@@ -183,7 +183,7 @@ def main() -> None:
 <p>Vacuum boundaries: \\(\\psi(-a,\\mu>0)=0\\) and
 \\(\\psi(a,\\mu<0)=0\\). The notebook derives the collision estimator
 and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
-<a class="lesson-inline-link" href="{esc(BASE)}/lab/index.html?path={esc(slug)}/lessons/02_mc_keff.ipynb">Continue to Lesson 02 — Monte Carlo criticality ↗</a>
+<a class="lesson-inline-link" href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb">Continue to Lesson 02 — Monte Carlo criticality ↗</a>
 </div></div>"""
         else:
             overview_heading = "From mathematical model to numerical result."
