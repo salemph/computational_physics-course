@@ -33,7 +33,7 @@ def lesson_sections(main):
             chosen = h2s
         else:
             chapter_pattern = re.compile(
-                r"^(?:part\\s+\\d+|chapter\\s+\\d+|appendix\\s+[a-z0-9]+)\\b",
+                r"^(?:part\s+\d+|chapter\s+\d+|appendix\s+[a-z0-9]+)\b",
                 re.I,
             )
             chosen = [
