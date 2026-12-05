@@ -11,7 +11,7 @@
     "Eigenvalue problems",
     "Scattering"
   ],
-  "workspace_path": "numerov-special-functions/vol1_numerov",
+  "workspace_path": "numerov-special-functions/vol1_numerov/python",
   "modules": [
     {
       "title": "Theory and recurrence",
