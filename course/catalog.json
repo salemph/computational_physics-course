@@ -16,7 +16,7 @@
         "lecture_codes"
       ],
       "course_page": "/computational_physics-course/course/monte-carlo-deterministic-methods.html",
-      "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods"
+      "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb"
     },
     {
       "slug": "numerov",
@@ -33,7 +33,7 @@
         "Numerov_codes"
       ],
       "course_page": "/computational_physics-course/course/numerov.html",
-      "workspace_url": "/computational_physics-course/lab/index.html?path=numerov"
+      "workspace_url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb"
     },
     {
       "slug": "special-functions",
