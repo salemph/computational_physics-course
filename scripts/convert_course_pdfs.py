@@ -87,8 +87,13 @@ def main() -> None:
                 dpi=150,
             )
             # Keep extracted images local and use paths relative to this HTML page.
+            image_prefix = image_dir.relative_to(ROOT).as_posix() + "/"
             markdown_text = markdown_text.replace(
-                str(image_dir) + "/", "media/" + safe_stem(pdf_path.name) + "/"
+                image_prefix, "media/" + safe_stem(pdf_path.name) + "/"
+            )
+            markdown_text = markdown_text.replace(
+                str(image_dir).replace("\\\\", "/") + "/",
+                "media/" + safe_stem(pdf_path.name) + "/",
             )
             body = markdown.markdown(
                 markdown_text,
