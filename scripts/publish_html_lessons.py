@@ -8,6 +8,19 @@ ROOT = Path(__file__).resolve().parents[1]
 LECTURE, SITE = ROOT / "lecture", ROOT / "site"
 BASE = "/computational_physics-course"
 md = mistune.create_markdown(plugins=["table", "strikethrough"])
+MATH_RE = re.compile(r"(\\\\\[.*?\\\\\]|\\\\\(.*?\\\\\))", re.DOTALL)
+
+def render_markdown(text):
+    """Protect MathJax delimiters from Markdown backslash-escape rules."""
+    saved = []
+    def hold(match):
+        token = f"MATHBLOCKTOKEN{len(saved)}END"
+        saved.append((token, match.group(0)))
+        return token
+    rendered = md(MATH_RE.sub(hold, text))
+    for token, expression in saved:
+        rendered = rendered.replace(token, expression)
+    return rendered
 
 def slug(course):
     name = course.name.replace("Methodds", "Methods")
@@ -30,7 +43,7 @@ def render(course, notebook_path):
         text = source(cell)
         if cell.get("cell_type") == "markdown":
             if text.strip():
-                cells.append('<section class="prose">' + md(text) + '</section>')
+                cells.append('<section class="prose">' + render_markdown(text) + '</section>')
         elif cell.get("cell_type") == "code":
             index += 1
             cells.append(
@@ -52,7 +65,7 @@ def render(course, notebook_path):
 <link rel="stylesheet" href="{BASE}/assets/css/site.css"><link rel="stylesheet" href="{BASE}/assets/css/course-editorial.css">
 <script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]}},svg:{{fontCache:'global'}}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+
 <style>
 .lesson{{max-width:980px;margin:auto;padding:46px 26px 90px}}.kicker{{font:10px monospace;letter-spacing:.13em;color:#a16f48}}
 h1{{font:700 clamp(34px,5vw,56px)/1.12 Manrope,sans-serif;color:#192f3d;letter-spacing:-.04em}}
@@ -70,7 +83,7 @@ h1{{font:700 clamp(34px,5vw,56px)/1.12 Manrope,sans-serif;color:#192f3d;letter-s
 <main class="lesson"><div class="kicker">{course_slug.upper()} / LESSON {number}</div><h1>{html.escape(title)}</h1>
 <p>Read the lesson and run or edit its Python cells on this page. Code executes locally in your browser using Pyodide.</p>
 <div class="actions"><button onclick="runAll()">Run all cells ▶</button><a href="{BASE}/course/{course_slug}.html">← Course overview</a><a href="{BASE}/lab/index.html?path={course_slug}/{relative.as_posix()}">Open JupyterLite notebook ↗</a></div>
-<div class="runtime" id="runtime">Loading the Python runtime…</div>
+<div class="runtime" id="runtime">Python is not loaded yet. Select “Run cell” to start the browser runtime.</div>
 {''.join(cells)}
 </main>
 <script>
@@ -81,6 +94,15 @@ async function runtime(){{
  loading=(async()=>{{
   const status=document.getElementById('runtime');
   try{{
+   status.textContent='Loading Python runtime for the first time…';
+   if(!window.loadPyodide){{
+    await new Promise((resolve,reject)=>{{
+     const script=document.createElement('script');
+     script.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';
+     script.onload=resolve;script.onerror=()=>reject(Error('Could not download the Python runtime'));
+     document.head.appendChild(script);
+    }});
+   }}
    pyodide=await loadPyodide();
    for(const [name,url] of Object.entries(deps)){{
     const response=await fetch(url);if(!response.ok)throw Error('Unable to load '+name);
@@ -114,13 +136,13 @@ json.dumps({{'stdout':_stdout.getvalue(),'stderr':_stderr.getvalue(),'figures':_
   const data=JSON.parse(raw);out.replaceChildren();
   const message=(data.stdout||'')+(data.stderr||'');
   if(message)out.append(document.createTextNode(message));
-  for(const figure of data.figures||{{}}){{const img=document.createElement('img');img.alt='Python output figure';img.src='data:image/png;base64,'+figure;out.append(img);}}
+  for(const figure of data.figures||[]){{const img=document.createElement('img');img.alt='Python output figure';img.src='data:image/png;base64,'+figure;out.append(img);}}
   if(!message&&!(data.figures||[]).length)out.textContent='Cell completed without printed output.';
  }}catch(e){{out.textContent='Execution error:\\n'+(e.message||String(e));}}
  finally{{button.disabled=false;}}
 }}
 async function runAll(){{for(const b of document.querySelectorAll('.cell button'))await runCell(b);}}
-runtime().catch(()=>{{}});
+// Python is deliberately initialized only after the reader runs a cell.
 </script></body></html>"""
     target = SITE / "course" / course_slug / "lessons" / (notebook_path.stem + ".html")
     target.parent.mkdir(parents=True, exist_ok=True)
