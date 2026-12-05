@@ -14,7 +14,7 @@
         "Eigenvalue problems",
         "Scattering"
       ],
-      "workspace_path": "numerov-special-functions/vol1_numerov",
+      "workspace_path": "numerov-special-functions/vol1_numerov/python",
       "modules": [
         {
           "title": "Theory and recurrence",
@@ -49,7 +49,7 @@
         "Bessel functions",
         "Quantum mechanics"
       ],
-      "workspace_path": "numerov-special-functions/vol2_special_functions",
+      "workspace_path": "numerov-special-functions/vol2_special_functions/python",
       "modules": [
         {
           "title": "Laguerre polynomials and hydrogenic states",
