@@ -250,7 +250,8 @@ def add_ids_and_toc(content):
         used.add(ident); entries.append({"level": level, "id": ident, "label": plain})
         return f'<h{level} id="{ident}">{label}</h{level}>'
     content = HEADING_RE.sub(add, content)
-    root, stack = [], [(1, root := [])]
+    root = []
+    stack = [(1, root)]
     for item in entries:
         while stack[-1][0] >= item["level"]:
             stack.pop()
