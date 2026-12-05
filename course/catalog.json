@@ -10,7 +10,8 @@
           "number": 2,
           "name": "Monte Carlo criticality of a bare slab",
           "path": "lessons/02_mc_keff.ipynb",
-          "url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb"
+          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb",
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/02_mc_keff.html"
         }
       ],
       "code_directories": [
@@ -28,7 +29,8 @@
           "number": 1,
           "name": "Numerov Method",
           "path": "lessons/numerov-method.ipynb",
-          "url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb"
+          "notebook_url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb",
+          "url": "/computational_physics-course/course/numerov/lessons/numerov-method.html"
         }
       ],
       "code_directories": [

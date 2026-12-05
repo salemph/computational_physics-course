@@ -1,0 +1,284 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 Mc Keff | Computational Physics</title>
+<link rel="stylesheet" href="/computational_physics-course/assets/css/site.css"><link rel="stylesheet" href="/computational_physics-course/assets/css/course-editorial.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<style>
+.lesson{max-width:980px;margin:auto;padding:46px 26px 90px}.kicker{font:10px monospace;letter-spacing:.13em;color:#a16f48}
+h1{font:700 clamp(34px,5vw,56px)/1.12 Manrope,sans-serif;color:#192f3d;letter-spacing:-.04em}
+.prose{margin:28px 0;color:#344953;font-size:15px;line-height:1.85}.prose h1,.prose h2,.prose h3{font-family:Manrope,sans-serif;color:#1c3442;line-height:1.25;margin:34px 0 12px}
+.prose pre{overflow:auto;padding:15px;background:#172b3a;color:#eaf1ee}.prose code{font-family:monospace}.prose mjx-container[display=true]{overflow-x:auto}
+.runtime{padding:12px 15px;margin:22px 0 32px;background:#e9eeea;border-left:3px solid #b47d4e;color:#52636b;font-size:12px}
+.cell{margin:24px 0 32px;border:1px solid #d9e1dc;background:#fff}.cell header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#edf1ed;color:#64747a;font:10px monospace;letter-spacing:.08em}
+.cell button{border:0;background:#c58f60;color:#172b3a;padding:8px 12px;font-weight:bold;cursor:pointer}
+.cell textarea{display:block;width:100%;min-height:110px;resize:vertical;box-sizing:border-box;padding:16px;background:#172b3a;color:#eaf1ee;border:0;border-top:1px solid #d9e1dc;font:12px/1.65 monospace;white-space:pre;overflow:auto}
+.output{margin:0;padding:14px 16px;min-height:35px;white-space:pre-wrap;overflow:auto;background:#f6f7f4;color:#314650;font:12px/1.6 monospace;border-top:1px solid #e0e6e2}
+.output img{display:block;max-width:100%;height:auto;margin:12px auto}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.actions a,.actions button{padding:11px 15px;background:#1b3545;color:white;font-size:12px;font-weight:bold;text-decoration:none;border:0;cursor:pointer}
+@media(max-width:600px){.lesson{padding:32px 18px 60px}}
+</style></head><body class="course-editorial course-monte-carlo-deterministic-methods">
+<header class="header"><div class="nav"><a class="brand" href="/computational_physics-course/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a><nav class="links"><a href="/computational_physics-course/course/monte-carlo-deterministic-methods.html">Course overview</a><a href="/computational_physics-course/lab/">JupyterLite</a></nav></div></header>
+<main class="lesson"><div class="kicker">MONTE-CARLO-DETERMINISTIC-METHODS / LESSON 02</div><h1>02 Mc Keff</h1>
+<p>Read the lesson and run or edit its Python cells on this page. Code executes locally in your browser using Pyodide.</p>
+<div class="actions"><button onclick="runAll()">Run all cells ▶</button><a href="/computational_physics-course/course/monte-carlo-deterministic-methods.html">← Course overview</a><a href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb">Open JupyterLite notebook ↗</a></div>
+<div class="runtime" id="runtime">Loading the Python runtime…</div>
+<section class="prose"><h1>Lesson 02 — Monte Carlo criticality of a bare slab</h1>
+<p><strong>Reference model:</strong> one-group PUb benchmark data attributed in the course
+engine to Sood, Forster &amp; Parsons (2003), Tables 5 and 11.</p>
+<p>This notebook is the teaching layer. The transport engine is imported
+unchanged from `mc_keff.py`; its random-number generator is `rng.py`.</p>
+<h2>1. Physical model</h2>
+<p>A one-speed neutron population moves in a homogeneous bare slab
+(-a &lt; x &lt; a). Scattering and fission are isotropic; both boundaries are
+vacuum. The one-group eigenvalue transport equation is</p>
+<p>[
+\mu\frac{\partial\psi}{\partial x}+\Sigma_t\psi
+=\frac{1}{2}\left(\Sigma_s+\frac{\nu\Sigma_f}{k}\right)
+\int_{-1}^{1}\psi(x,\mu'),d\mu'.
+]</p>
+<p>The incoming angular flux vanishes at each surface:
+[
+\psi(-a,\mu&gt;0)=0,\qquad \psi(a,\mu&lt;0)=0.
+]</p>
+<p>The material data define
+[
+\Sigma_a=\Sigma_c+\Sigma_f,\qquad
+c=\frac{\Sigma_s+\nu\Sigma_f}{\Sigma_t},\qquad
+k_\infty=\frac{\nu\Sigma_f}{\Sigma_a}.
+]</p>
+<p>Here (c) is the expected number of secondary neutrons per collision in
+this analog model, while (k_\infty) is the infinite-medium multiplication
+factor. Leakage reduces the multiplication in a finite bare slab.</p>
+</section><section class="cell"><header>PYTHON · CELL 01<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 1">import math
+import matplotlib.pyplot as plt
+from mc_keff import run, MATERIALS
+
+m = MATERIALS[&quot;PUb&quot;]
+Sigma_a = m[&quot;sc&quot;] + m[&quot;sf&quot;]
+c = (m[&quot;ss&quot;] + m[&quot;nu&quot;] * m[&quot;sf&quot;]) / m[&quot;st&quot;]
+k_inf = m[&quot;nu&quot;] * m[&quot;sf&quot;] / Sigma_a
+
+a_crit = 2.256751  # course benchmark half-thickness [cm]
+
+print(f&quot;Sigma_a       = {Sigma_a:.6f} cm^-1&quot;)
+print(f&quot;c             = {c:.6f}&quot;)
+print(f&quot;k_infinity    = {k_inf:.6f}&quot;)
+print(f&quot;a * Sigma_t   = {a_crit * m[&#x27;st&#x27;]:.4f} mean free paths&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><p><strong>Interpretation.</strong> The supplied PUb data give (c=1.4) and
+(k_\infty\approx2.29). Yet the half-thickness is only about 0.74
+total-collision mean free paths. Leakage is therefore important: this is
+a transport problem, and the diffusion approximation must be examined
+rather than assumed to be accurate.</p>
+<h2>2. Algorithm — power iteration on the fission source</h2>
+<p>For each generation, the engine:</p>
+<ol>
+<li>Starts from (N) source sites in the slab.</li>
+<li>Samples a free-flight distance (s=-\ln\xi/\Sigma_t).</li>
+<li>Records leakage if the sampled flight crosses a vacuum boundary.</li>
+<li>At a collision, samples scattering, fission or capture.</li>
+<li>Creates fission sites using the current estimate of (k).</li>
+<li>Resamples the fission bank to (N) sites and repeats.</li>
+</ol>
+<p>The collision estimator follows from the collision density
+(\Sigma_t\phi):
+[
+\nu\Sigma_f\phi
+=\frac{\nu\Sigma_f}{\Sigma_t},(\Sigma_t\phi).
+]
+Thus each collision contributes (\nu\Sigma_f/\Sigma_t) to the
+generation estimate. The implementation and random-number consumption
+order remain in the original Python engine and its Fortran counterpart.</p>
+</section><section class="cell"><header>PYTHON · CELL 02<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 2">N = 2_000
+n_inactive = 50
+n_active = 250
+
+k, sd, ks, Hs, flux = run(
+    &quot;slab&quot;, a_crit, &quot;PUb&quot;,
+    N=N, n_inact=n_inactive, n_act=n_active
+)
+
+print(f&quot;k_eff = {k:.6f} +/- {sd:.6f}&quot;)
+print(&quot;Reference criticality target: k_eff = 1&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>3. Exercise — locate the critical half-thickness</h2>
+<p>Change the half-thickness (a). A thicker slab generally leaks less and
+therefore has a larger multiplication factor. The task is to locate the
+point where (k_{\mathrm{eff}}) crosses unity, accounting for statistical
+uncertainty.</p>
+</section><section class="cell"><header>PYTHON · CELL 03<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 3">thicknesses = [1.5, 2.0, a_crit, 2.5, 3.0]
+results = []
+
+for a in thicknesses:
+    k_a, sd_a, *_ = run(
+        &quot;slab&quot;, a, &quot;PUb&quot;, N=2_000, n_inact=40, n_act=150
+    )
+    results.append((a, k_a, sd_a))
+    print(f&quot;a={a:8.4f} cm   k={k_a:.5f} +/- {sd_a:.5f}&quot;)
+
+plt.errorbar(
+    [r[0] for r in results],
+    [r[1] for r in results],
+    yerr=[r[2] for r in results],
+    fmt=&quot;o-&quot;,
+    capsize=3
+)
+plt.axhline(1.0, linestyle=&quot;--&quot;, color=&quot;black&quot;, label=&quot;criticality&quot;)
+plt.axvline(a_crit, linestyle=&quot;:&quot;, color=&quot;tab:red&quot;, label=&quot;reference half-thickness&quot;)
+plt.xlabel(&quot;Slab half-thickness a [cm]&quot;)
+plt.ylabel(&quot;Monte Carlo $k_{eff}$&quot;)
+plt.grid(alpha=0.25)
+plt.legend()
+plt.show()</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>4. Exercise — statistical convergence</h2>
+<p>For independent histories, the familiar Monte Carlo scaling is
+(\sigma\propto N^{-1/2}). Doubling the number of histories does not
+halve the uncertainty: a factor of 100 in histories is needed for a
+factor of 10 in standard error, all else equal.</p>
+</section><section class="cell"><header>PYTHON · CELL 04<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 4">for histories in [500, 2_000, 8_000]:
+    _, sigma, *_ = run(
+        &quot;slab&quot;, a_crit, &quot;PUb&quot;,
+        N=histories, n_inact=40, n_act=150
+    )
+    print(f&quot;N={histories:&gt;6}   reported generation-based sigma={sigma:.6f}&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>5. Exercise — source convergence and Shannon entropy</h2>
+<p>The source entropy is
+[
+H=-\sum_i p_i\log_2p_i,
+]
+where (p_i) is the fraction of source sites in spatial bin (i).
+Compare a uniform initial source with a source concentrated near the
+right-hand surface. The entropy history is a diagnostic; it is not by
+itself proof that the fission source has converged.</p>
+</section><section class="cell"><header>PYTHON · CELL 05<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 5">_, _, _, H_uniform, _ = run(
+    &quot;slab&quot;, a_crit, &quot;PUb&quot;, 2_000, 100, 100, start=&quot;uniform&quot;
+)
+_, _, _, H_edge, _ = run(
+    &quot;slab&quot;, a_crit, &quot;PUb&quot;, 2_000, 100, 100, start=&quot;edge&quot;
+)
+
+generations = range(1, len(H_uniform) + 1)
+plt.plot(generations, H_uniform, label=&quot;uniform initial source&quot;)
+plt.plot(generations, H_edge, label=&quot;edge initial source&quot;)
+plt.xlabel(&quot;Generation&quot;)
+plt.ylabel(&quot;Source entropy [bits]&quot;)
+plt.grid(alpha=0.25)
+plt.legend()
+plt.show()</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><p><strong>Question:</strong> how many inactive generations are needed before the two
+source histories become statistically indistinguishable? Test more than
+one random seed before drawing a conclusion.</p>
+<h2>6. Exercise — compare uncertainty estimates</h2>
+<p>The generation estimates are correlated because each fission source is
+produced by the preceding generation. The engine's reported uncertainty
+treats active-generation values as independent. Batch means provide a
+useful diagnostic: divide the <em>active</em> generations into non-overlapping
+batches, calculate each batch mean, and estimate the uncertainty from
+those means.</p>
+<p>This is a diagnostic comparison, not a universal guarantee that the
+batch estimate is exact. Try several batch sizes.</p>
+</section><section class="cell"><header>PYTHON · CELL 06<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 6">n_inactive = 50
+n_active = 400
+_, sigma_engine, ks_corr, _, _ = run(
+    &quot;slab&quot;, a_crit, &quot;PUb&quot;, 2_000, n_inactive, n_active
+)
+
+active_k = ks_corr[n_inactive:]
+mean_active = sum(active_k) / len(active_k)
+sigma_naive = math.sqrt(
+    sum((value - mean_active) ** 2 for value in active_k)
+    / (len(active_k) - 1)
+    / len(active_k)
+)
+
+batch_size = 40
+batches = [
+    active_k[i:i + batch_size]
+    for i in range(0, len(active_k), batch_size)
+]
+batch_means = [sum(batch) / len(batch) for batch in batches if len(batch) == batch_size]
+mean_batches = sum(batch_means) / len(batch_means)
+sigma_batch = math.sqrt(
+    sum((value - mean_batches) ** 2 for value in batch_means)
+    / (len(batch_means) - 1)
+    / len(batch_means)
+)
+
+print(f&quot;Engine reported sigma       = {sigma_engine:.6f}&quot;)
+print(f&quot;Naive active-generation SE = {sigma_naive:.6f}&quot;)
+print(f&quot;Batch-means SE (size {batch_size}) = {sigma_batch:.6f}&quot;)
+print(f&quot;Number of complete batches = {len(batch_means)}&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>7. Exercise — where does diffusion theory break down?</h2>
+<p>For isotropic scattering, (\Sigma_{tr}=\Sigma_t), so the diffusion
+coefficient is (D=1/(3\Sigma_t)). A simple bare-slab estimate uses
+(d=0.7104/\Sigma_{tr}), (B=\pi/[2(a+d)]), and
+[
+k_{\mathrm{diff}}=
+\frac{k_\infty}{1+B^2D/\Sigma_a}.
+]</p>
+<p>This is an approximate diffusion-model prediction. Compare it with the
+Monte Carlo transport calculation as the slab thickness changes.</p>
+</section><section class="cell"><header>PYTHON · CELL 07<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 7">D = 1.0 / (3.0 * m[&quot;st&quot;])
+L2 = D / Sigma_a
+d_extrap = 0.7104 / m[&quot;st&quot;]
+
+print(&quot; half-thickness       k_MC          k_diff       k_diff - k_MC&quot;)
+for a, k_mc, sigma_mc in results:
+    B = math.pi / (2.0 * (a + d_extrap))
+    k_diff = k_inf / (1.0 + B * B * L2)
+    print(f&quot;{a:12.5f}   {k_mc:10.5f}   {k_diff:10.5f}   {k_diff-k_mc:+12.5f}&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><p><strong>Interpretation task:</strong> explain why the diffusion approximation changes
+relative to transport as the slab becomes optically thicker. Discuss the
+assumptions behind diffusion theory, especially the angular-flux
+approximation near vacuum boundaries.</p>
+<h2>8. Benchmark check</h2>
+<p>This check is statistical: it asks whether the sampled result is within
+the larger of an absolute tolerance and five reported standard errors.
+It is not a substitute for checking convergence, independent seeds and
+agreement with the Fortran implementation.</p>
+</section><section class="cell"><header>PYTHON · CELL 08<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 8">tolerance = max(0.02, 5.0 * sd)
+assert abs(k - 1.0) &lt; tolerance, (
+    f&quot;Benchmark check failed: k_eff={k:.6f}, tolerance={tolerance:.6f}&quot;
+)
+print(&quot;Benchmark consistency check passed.&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section>
+</main>
+<script>
+const deps={"02_mc_keff.py": "/computational_physics-course/files/monte-carlo-deterministic-methods/lessons/02_mc_keff.py", "mc_keff.py": "/computational_physics-course/files/monte-carlo-deterministic-methods/lessons/mc_keff.py", "rng.py": "/computational_physics-course/files/monte-carlo-deterministic-methods/lessons/rng.py"};
+let pyodide=null, loading=null;
+async function runtime(){
+ if(pyodide)return pyodide;if(loading)return loading;
+ loading=(async()=>{
+  const status=document.getElementById('runtime');
+  try{
+   pyodide=await loadPyodide();
+   for(const [name,url] of Object.entries(deps)){
+    const response=await fetch(url);if(!response.ok)throw Error('Unable to load '+name);
+    pyodide.FS.writeFile('/'+name,new Uint8Array(await response.arrayBuffer()));
+   }
+   status.textContent='Python is ready. Edit a cell and press Run cell.';return pyodide;
+  }catch(e){status.textContent='Runtime error: '+e.message;throw e;}
+ })();return loading;
+}
+async function runCell(button){
+ const cell=button.closest('.cell'), code=cell.querySelector('textarea').value, out=cell.querySelector('.output');
+ button.disabled=true;out.textContent='Running…';
+ try{
+  const p=await runtime();await p.loadPackagesFromImports(code);
+  if(/matplotlib/.test(code))await p.runPythonAsync("import matplotlib; matplotlib.use('Agg')");
+  p.globals.set('__lesson_code',code);
+  const raw=await p.runPythonAsync(\`
+import io, contextlib, json, base64
+_stdout, _stderr, _figures = io.StringIO(), io.StringIO(), []
+with contextlib.redirect_stdout(_stdout), contextlib.redirect_stderr(_stderr):
+    exec(compile(__lesson_code, '<lesson-cell>', 'exec'), globals())
+try:
+    import matplotlib.pyplot as _plt
+    for _n in _plt.get_fignums():
+        _b=io.BytesIO(); _plt.figure(_n).savefig(_b,format='png',dpi=130,bbox_inches='tight')
+        _figures.append(base64.b64encode(_b.getvalue()).decode('ascii'))
+    _plt.close('all')
+except ImportError: pass
+json.dumps({'stdout':_stdout.getvalue(),'stderr':_stderr.getvalue(),'figures':_figures})
+\`);
+  const data=JSON.parse(raw);out.replaceChildren();
+  const message=(data.stdout||'')+(data.stderr||'');
+  if(message)out.append(document.createTextNode(message));
+  for(const figure of data.figures||{}){const img=document.createElement('img');img.alt='Python output figure';img.src='data:image/png;base64,'+figure;out.append(img);}
+  if(!message&&!(data.figures||[]).length)out.textContent='Cell completed without printed output.';
+ }catch(e){out.textContent='Execution error:\n'+(e.message||String(e));}
+ finally{button.disabled=false;}
+}
+async function runAll(){for(const b of document.querySelectorAll('.cell button'))await runCell(b);}
+runtime().catch(()=>{});
+</script></body></html>
