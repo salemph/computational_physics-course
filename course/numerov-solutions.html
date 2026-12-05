@@ -3,6 +3,45 @@
 <title>Numerov Worked Solutions | Computational Physics</title><link rel="stylesheet" href="../assets/css/site.css">
 <script defer src="../assets/js/site.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['</head>
+<body class="reader-page"><header class="reader-top"><a class="reader-brand" href="/computational_physics-course/">∇ <span>COMPUTATIONAL PHYSICS</span></a><nav><a href="./">Course catalogue</a><a href="../lab/">JupyterLab</a><a href="./numerov.html">Course overview</a></nav></header>
+<div class="reader-shell"><aside class="reader-rail"><span class="reader-label">READING ROOM</span><h2>Numerov Worked Solutions</h2><p>Complete exercise solutions · explanations, tables and convergence</p><a class="reader-back" href="./numerov.html">← Course overview</a><a class="reader-back" href="../lab/">Open JupyterLab ↗</a><div class="reader-note">Equations are typeset in the browser. Navigate by section using the contents list below.</div><div id="reader-toc" class="reader-toc"></div></aside>
+<main class="reader-main"><div class="reader-toolbar"><div><span class="reader-label">DIGITAL COURSE TEXT</span><h1>Numerov Worked Solutions</h1></div><a class="download-link" href="/computational_physics-course/assets/downloads/Numerov_Exercise_Solutions.pdf" download>Download PDF ↓</a></div>
+<div id="reading-content" class="markdown-content"><div class="reader-loading">Loading the course text…</div></div>
+<div class="reader-footer"><a href="../lab/">Continue in JupyterLab →</a><a href="./">All courses</a></div></main></div>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{(()=>{const source="https://raw.githubusercontent.com/salemph/computational_physics-course/main/PT724_drali/numerov-special-functions/vol1_numerov/docs/solutions/solutions.md";const target=document.getElementById('reading-content');const base=source.slice(0,source.lastIndexOf('/')+1);
+fetch(source).then(r=>{if(!r.ok)throw Error('Course text could not be loaded');return r.text()}).then(async md=>{
+ md=md.replace(/^---[\\s\\S]*?---\\s*/,'');\n const blocks=[...md.matchAll(/\{\{CODE:(python|fortran):([^}]+)\}\}/g)];for(const block of blocks){try{const response=await fetch(new URL(block[2],base));if(response.ok){const code=await response.text();md=md.replace(block[0],'\n\n```'+block[1]+'\n'+code+'\n```\n\n');}else{md=md.replace(block[0],'[Source code file: '+block[2]+']');}}catch(_){md=md.replace(block[0],'[Source code file: '+block[2]+']');}}
+ const renderer=new marked.Renderer();
+ renderer.image=(href,title,text)=>'<figure class="document-figure"><img loading="lazy" src="'+new URL(href,base).href+'" alt="'+(text||'')+'">'+(text?'<figcaption>'+text+'</figcaption>':'')+'</figure>';
+ renderer.link=(href,title,text)=>'<a href="'+new URL(href,base).href+'"'+(href.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+text+'</a>';
+ const html=marked.parse(md,{renderer,gfm:true,breaks:false});
+ target.innerHTML=html;
+ const h=target.querySelectorAll('h1,h2,h3');h.forEach((node,i)=>{if(!node.id)node.id='section-'+i});const toc=document.getElementById('reader-toc');target.querySelectorAll('h1,h2').forEach(node=>{const a=document.createElement('a');a.href='#'+node.id;a.textContent=node.textContent;toc.appendChild(a);});
+ if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([target]);
+ }).catch(e=>{target.innerHTML='<div class="notice">'+e.message+'. Please refresh the page.</div>';});
+})();});
+</script></body></html>,'</head>
+<body class="reader-page"><header class="reader-top"><a class="reader-brand" href="/computational_physics-course/">∇ <span>COMPUTATIONAL PHYSICS</span></a><nav><a href="./">Course catalogue</a><a href="../lab/">JupyterLab</a><a href="./numerov.html">Course overview</a></nav></header>
+<div class="reader-shell"><aside class="reader-rail"><span class="reader-label">READING ROOM</span><h2>Numerov Worked Solutions</h2><p>Complete exercise solutions · explanations, tables and convergence</p><a class="reader-back" href="./numerov.html">← Course overview</a><a class="reader-back" href="../lab/">Open JupyterLab ↗</a><div class="reader-note">Equations are typeset in the browser. Navigate by section using the contents list below.</div><div id="reader-toc" class="reader-toc"></div></aside>
+<main class="reader-main"><div class="reader-toolbar"><div><span class="reader-label">DIGITAL COURSE TEXT</span><h1>Numerov Worked Solutions</h1></div><a class="download-link" href="/computational_physics-course/assets/downloads/Numerov_Exercise_Solutions.pdf" download>Download PDF ↓</a></div>
+<div id="reading-content" class="markdown-content"><div class="reader-loading">Loading the course text…</div></div>
+<div class="reader-footer"><a href="../lab/">Continue in JupyterLab →</a><a href="./">All courses</a></div></main></div>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{(()=>{const source="https://raw.githubusercontent.com/salemph/computational_physics-course/main/PT724_drali/numerov-special-functions/vol1_numerov/docs/solutions/solutions.md";const target=document.getElementById('reading-content');const base=source.slice(0,source.lastIndexOf('/')+1);
+fetch(source).then(r=>{if(!r.ok)throw Error('Course text could not be loaded');return r.text()}).then(async md=>{
+ md=md.replace(/^---[\\s\\S]*?---\\s*/,'');\n const blocks=[...md.matchAll(/\{\{CODE:(python|fortran):([^}]+)\}\}/g)];for(const block of blocks){try{const response=await fetch(new URL(block[2],base));if(response.ok){const code=await response.text();md=md.replace(block[0],'\n\n```'+block[1]+'\n'+code+'\n```\n\n');}else{md=md.replace(block[0],'[Source code file: '+block[2]+']');}}catch(_){md=md.replace(block[0],'[Source code file: '+block[2]+']');}}
+ const renderer=new marked.Renderer();
+ renderer.image=(href,title,text)=>'<figure class="document-figure"><img loading="lazy" src="'+new URL(href,base).href+'" alt="'+(text||'')+'">'+(text?'<figcaption>'+text+'</figcaption>':'')+'</figure>';
+ renderer.link=(href,title,text)=>'<a href="'+new URL(href,base).href+'"'+(href.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+text+'</a>';
+ const html=marked.parse(md,{renderer,gfm:true,breaks:false});
+ target.innerHTML=html;
+ const h=target.querySelectorAll('h1,h2,h3');h.forEach((node,i)=>{if(!node.id)node.id='section-'+i});const toc=document.getElementById('reader-toc');target.querySelectorAll('h1,h2').forEach(node=>{const a=document.createElement('a');a.href='#'+node.id;a.textContent=node.textContent;toc.appendChild(a);});
+ if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([target]);
+ }).catch(e=>{target.innerHTML='<div class="notice">'+e.message+'. Please refresh the page.</div>';});
+})();});
+</script></body></html>],['\\\\(','\\\\)']],displayMath:[['$','$'],['\\\\[','\\\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="reader-page"><header class="reader-top"><a class="reader-brand" href="/computational_physics-course/">∇ <span>COMPUTATIONAL PHYSICS</span></a><nav><a href="./">Course catalogue</a><a href="../lab/">JupyterLab</a><a href="./numerov.html">Course overview</a></nav></header>
 <div class="reader-shell"><aside class="reader-rail"><span class="reader-label">READING ROOM</span><h2>Numerov Worked Solutions</h2><p>Complete exercise solutions · explanations, tables and convergence</p><a class="reader-back" href="./numerov.html">← Course overview</a><a class="reader-back" href="../lab/">Open JupyterLab ↗</a><div class="reader-note">Equations are typeset in the browser. Navigate by section using the contents list below.</div><div id="reader-toc" class="reader-toc"></div></aside>
