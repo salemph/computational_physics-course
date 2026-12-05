@@ -273,7 +273,7 @@ def build_page(course, slug, title, description):
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | Computational Physics</title>
 <link rel="stylesheet" href="{BASE}/assets/css/site.css"><link rel="stylesheet" href="{BASE}/assets/css/course-editorial.css">
-<script>window.MathJax={{{{tex:{{{{inlineMath:[['\\\\\\\\(','\\\\\\\\)'],['$','$']],displayMath:[['\\\\\\\\[','\\\\\\\\]'],['$$','$$']]}},svg:{{{{fontCache:'global'}}}}}}}};</script>
+<script>window.MathJax={{tex:{{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}},svg:{{fontCache:'global'}}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <style>
 :root{{--ink:#203746;--muted:#62747b;--line:#dce4df;--accent:#b17d52}}
