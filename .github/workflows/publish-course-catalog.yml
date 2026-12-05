@@ -30,6 +30,10 @@ jobs:
           ref: gh-pages
           path: site
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh Pages branch
+        run: |
+          git -C site fetch origin gh-pages
+          git -C site reset --hard origin/gh-pages
       - name: Generate catalogue
         run: python scripts/build_course_catalog.py --source courses --output site/course/catalog.json
       - name: Publish catalogue
@@ -37,7 +41,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin gh-pages
           git add course/catalog.json
           if git diff --cached --quiet; then
             echo "Catalogue is already up to date."
