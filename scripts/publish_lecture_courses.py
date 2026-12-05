@@ -98,7 +98,11 @@ def main() -> None:
         notebooks = sorted(
             p for p in folder.rglob("*.ipynb")
             if p.is_file()
-            and not any(part.lower() in SKIP_DIRS for part in p.relative_to(folder).parts)
+            and not any(
+                part.lower() in SKIP_DIRS
+                or any(skip in part.lower() for skip in SKIP_NAME_PARTS)
+                for part in p.relative_to(folder).parts
+            )
             and not any(part in p.name.lower() for part in SKIP_NAME_PARTS)
         )
         code_dirs = sorted(
