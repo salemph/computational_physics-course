@@ -77,3 +77,9 @@
 @media(max-width:900px){.course-hero-inner{grid-template-columns:1fr;gap:42px;padding:60px 26px}.hero-graphic{max-width:620px}.course-body{grid-template-columns:1fr;padding:46px 26px 75px}.rail-sticky{position:static;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:0 0 17px;border-bottom:1px solid #d8e0dc}.rail-label{width:100%;margin:0}.rail-sticky>a{padding:4px 0;border:0}.rail-note{display:none}}
 @media(max-width:600px){.course-editorial .nav{padding:0 18px}.course-hero-inner{padding:48px 20px 52px}.course-hero h1{font-size:42px}.course-intro{font-size:14px}.hero-graphic{padding:17px}.course-body{padding:38px 20px 58px}.method-strip{grid-template-columns:1fr}.method-strip>div,.method-strip>div+div{padding:16px 0;border-left:0;border-bottom:1px solid #d8e0dc}.method-strip>div:last-child{border-bottom:0}.lesson-grid,.material-list{grid-template-columns:1fr}.workspace-band{align-items:flex-start;flex-direction:column;padding:21px}.course-footer{padding:22px 20px;flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}.lesson-card:hover{transform:none}}
+
+/* Homepage hero: distinguish the sampled numerical field from the equation. */
+.wave-label{margin:0 0 8px;color:#9db5b7;font:9px 'DM Mono',monospace;letter-spacing:.09em;line-height:1.5}
+.math-display{min-height:1.4em}
+.math-display mjx-container{margin:0!important;color:#eff5f1}
+.math-display mjx-container svg{max-width:100%;height:auto}
