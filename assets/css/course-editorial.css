@@ -83,3 +83,12 @@
 .math-display{min-height:1.4em}
 .math-display mjx-container{margin:0!important;color:#eff5f1}
 .math-display mjx-container svg{max-width:100%;height:auto}
+
+
+/* Featured physical-model excerpt on the Monte Carlo course page. */
+.lesson-excerpt{margin-top:30px;padding:25px 28px;background:#fff;border:1px solid #e0e6e2}
+.lesson-excerpt p{max-width:800px;color:#5d6d74;font-size:13px;line-height:1.8}
+.lesson-equation{overflow-x:auto;padding:14px 12px;background:#f4f5f2;border-left:2px solid #c58f60;color:#203746}
+.lesson-equation mjx-container{margin:0!important}
+.lesson-inline-link{display:inline-flex;margin-top:12px;color:#9a6841;font-size:12px;font-weight:800}
+.lesson-inline-link:hover{text-decoration:underline}
