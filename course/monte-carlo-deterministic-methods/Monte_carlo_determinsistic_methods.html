@@ -471,7 +471,7 @@ window.MathJax = {
 <p><strong>In simple words.</strong> Neutrons fly in straight lines, hit nuclei, scatter, get absorbed or cause fission. The <em>transport equation</em> is a book-keeping rule for all of that: what comes in minus what goes out. We can solve it in two ways — by <strong>following many random neutrons</strong> (Monte Carlo) or by <strong>chopping space, angle and energy into small pieces and solving equations on them</strong> (deterministic methods). The hydrogen atom is our second test problem, because its exact answers are known. </p>
 <h3 id="01-the-linear-boltzmann-transport-equation"><strong>0.1 The linear Boltzmann transport equation</strong></h3>
 <p>Neutrons do not interact with each other, so their population obeys a <em>linear</em> balance equation in the sixdimensional phase space of position 𝐫 , direction 𝛺 and energy 𝐸 . In steady state, with isotropic fission emission [1, Sec. 1-5]: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0007-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0007-04.png"></p>
 <!-- Start of picture text -->
 <p>𝛺⋅∇𝜓(𝐫, 𝛺, 𝐸) + 𝛴𝑡(𝐫, 𝐸) 𝜓<br>∞ (𝐫, 𝐸′ →𝐸, 𝛺′ ⋅𝛺) 𝜓(𝐫, 𝛺′, 𝐸′) 𝑑𝛺′𝑑𝐸′ +  𝜒(𝐸) ∞ 𝛴𝑓(𝐫, 𝐸′)𝜙(𝐫, 𝐸′) 𝑑𝐸′<br>= ∫0 ∫𝛴4𝜋 𝑠 4𝜋𝑘 ∫𝜈0<br>+  𝑆(𝐫, 𝐸)   (0.1)<br>4𝜋<br><!-- End of picture text --></p>
 <p>The left side is loss by streaming and collision; the right side is gain by in-scattering, fission and an external source 𝑆 . Two classes of problem follow: </p>
@@ -485,11 +485,11 @@ window.MathJax = {
 </ul>
 <p>With the vacuum boundary condition 𝜓(𝐫𝑠, 𝛺, 𝐸) = 0 for 𝛺⋅𝐧&lt; 0 , Eq. (0.1) is well posed [1, Sec. 1-5]. The <strong>adjoint</strong> equation [1, Sec. 1-6] reverses the direction of streaming and scattering; its solution 𝜓<sup>†</sup> is the <em>importance</em> of a neutron to a chosen response and is the key to perturbation theory and to the hybrid methods of Chapter 8 [13]. </p>
 <p><strong>One-group, one-dimensional form.</strong> Integrating over energy with isotropic scattering, and restricting to a slab, gives the equation solved by most codes in these notes: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0007-10.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0007-10.png"></p>
 <!-- Start of picture text -->
 <p>𝜇 ∂𝜓(𝑥, 𝜇) + 𝛴𝑡𝜓(𝑥, 𝜇) =  1 1 (𝑥, 𝜇) 𝑑𝜇.  (0.2)<br>∂𝑥 2 [𝛴𝑠𝜙(𝑥) +  𝜈𝛴 𝑘 𝑓 𝜙(𝑥) + 𝑆(𝑥)] ,  𝜙(𝑥) = ∫𝜓−1<br><!-- End of picture text --></p>
 <p><strong>Integral form.</strong> Treating the right-hand side of (0.2) as a known emission density 𝑞(𝑥) and integrating along the characteristic gives the integral transport equation [1, Secs. 5-2 and 5-3] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0007-12.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0007-12.png"></p>
 <!-- Start of picture text -->
 <p>∞<br>𝜙(𝑥) = ∫1 2 𝑡 −𝑛 𝑑𝑡  (DLMF 8.19 [9]) .  (0.3)<br>⁄ 𝐸1(𝛴𝑡|𝑥−𝑥′|) 𝑞(𝑥′) 𝑑𝑥′,  𝐸𝑛(𝑧) = ∫𝑒1 −𝑧𝑡<br><!-- End of picture text --></p>
 <p>Equation (0.2) is the starting point of the discrete-ordinates, 𝑃𝑁 and finite-element methods; Eq. (0.3) is the starting point of the collision-probability method and — read as an expectation over random flights — of Monte Carlo. </p>
@@ -532,24 +532,24 @@ window.MathJax = {
 </tbody>
 </table>
 <p>Both families need the same nuclear data; both need verification against problems with known answers. The one-group benchmarks of Sood, Forster and Parsons [7] give <em>exact</em> transport answers and are used throughout. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-03.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-03.png"></p>
 <p><em>What each family discretises: a deterministic method fixes a mesh and a set of directions; Monte Carlo samples positions and directions at random.</em> </p>
 <h3 id="03-minimal-quantum-mechanics-the-hydrogen-atom"><strong>0.3 Minimal quantum mechanics: the hydrogen atom</strong></h3>
 <p>The Schrödinger equation is an eigenvalue problem of the same mathematical type as the reactor 𝑘 - problem: a self-adjoint operator, a discrete spectrum, orthogonal eigenfunctions. For hydrogen, separating 𝜓𝑛𝑙𝑚 = 𝑅𝑛𝑙(𝑟)𝑌𝑙𝑚(𝜃, 𝜑) and writing 𝑢= 𝑟𝑅 gives the radial equation [5, Sec. 4.2] (atomic units) </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-07.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-07.png"></p>
 <!-- Start of picture text -->
 <p>− 1 − 1<br>2 2𝑟 2 𝑟<br>𝑢″(𝑟) + [ 𝑙(𝑙+ 1) ]  𝑢(𝑟) = 𝐸 𝑢(𝑟),  𝑢(0) = 0, 𝑢(∞) = 0.  (0.4)<br><!-- End of picture text --></p>
 <p>Its bound-state eigenvalues [5, Eq. 4.70] and normalised eigenfunctions are </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-09.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-09.png"></p>
 <!-- Start of picture text -->
 <p>𝐸𝑛 = − 1 hartree = − 13.6  eV ,  𝑅𝑛𝑙(𝑟)<br>2𝑛 2 𝑛 2<br>) 3 (𝑛−𝑙−1)!  𝑒 −𝑟/𝑛 ( 2𝑟 ) 𝑙 𝐿𝑛−𝑙−1<br>𝑛 2𝑛 (𝑛+ 𝑙)! 𝑛 (2𝑙+1) ( 2𝑟 𝑛 )  ,  (0.5)<br>= √ ( 2<br><!-- End of picture text --></p>
 <p>with 𝐿(𝛼)𝑚 the generalised Laguerre polynomials in the modern convention (DLMF 18.3, 18.5.12 [9]). <em>Caution:</em> Griffiths’ first edition [5, Eqs. 4.86–4.88, Table 4.5] uses the older convention 𝐿𝑝𝑞−𝑝(𝑥) = (−1)<sup>𝑝</sup> 𝑞! 𝐿(𝑝)𝑞−𝑝(𝑥) , which changes the normalisation constant; mixing the two conventions is a classic source of wrong normalisation factors. Equation (0.5) has been checked numerically against our finitedifference eigenvectors (Section 2.5). Their <strong>generating function</strong> (DLMF 18.12.13 [9]) </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-11.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0008-11.png"></p>
 <!-- Start of picture text -->
 <p>∞<br>∑𝐿(𝛼)𝑚 (𝑥) 𝑧 𝑚 = (1 −𝑧) −𝛼−1 exp (1 −𝑧 −𝑥𝑧 ) ,  |𝑧| &lt; 1,  (0.6)<br>𝑚=0<br><!-- End of picture text --></p>
 <p>8 </p>
 <p>delivers the three-term recurrence used in our codes (DLMF 18.9.13), the orthogonality ∫0∞ 𝑥<sup>𝛼</sup> 𝑒<sup>−𝑥</sup> 𝐿(𝛼)𝑚 𝐿(𝛼)𝑚′ 𝑑𝑥= 𝛤(𝑚+ 𝛼+ 1)𝛿𝑚𝑚′/𝑚! (DLMF 18.3) and hence the normalisation in (0.5). ∞ Orthonormality of the radial functions, ∫0 𝑢𝑛𝑙 𝑢𝑛′𝑙 𝑑𝑟= 𝛿𝑛𝑛′ [5, Eq. 4.90], is the test we impose on every numerical eigenvector in Chapters 1 and 2. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0009-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0009-01.png"></p>
 <p><em>The Coulomb potential, the effective potential for</em> 𝑙= 1 <em>and the first four bound levels of hydrogen.</em> </p>
 <p>The hydrogen atom is used here as the <em>quantum</em> verification problem: Monte Carlo attacks it through the variational principle (Chapter 1) and deterministic methods through matrix eigenvalue problems (Chapter 2). </p>
 <p><strong>Key points to remember.</strong> (1) The transport equation is a balance: streaming + collisions = scattering + fission + source. (2) Fixed-source problems ask “how many neutrons arrive here?”; eigenvalue problems ask “is the system critical ( 𝑘= 1 )?”. (3) Monte Carlo approximates the <em>answer</em> by sampling; deterministic methods approximate the <em>equation</em> by discretising. (4) Hydrogen has exact eigenvalues 𝐸𝑛 = −1/(2𝑛<sup>2</sup> ) and orthonormal eigenfunctions — a perfect check for any eigenvalue solver. </p>
@@ -561,11 +561,11 @@ window.MathJax = {
 <h3 id="11-a-theory-and-illustration"><strong>1.1 (a) Theory and illustration</strong></h3>
 <h4 id="111-monte-carlo-as-statistical-estimation"><strong>1.1.1 Monte Carlo as statistical estimation</strong></h4>
 <p>A Monte Carlo calculation estimates an expectation. If 𝑥 is distributed with density 𝑓(𝑥) and 𝑔 is a score function, then </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0010-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0010-05.png"></p>
 <!-- Start of picture text -->
 <p>𝑁<br>𝐺= E[𝑔] = ∫𝑔(𝑥)𝑓(𝑥) 𝑑𝑥≈𝐺 ‾ 𝑁 = 1 (𝑥𝑖),  𝑥𝑖 ∼𝑓.  (1.1)<br>𝑁 ∑𝑔<br>𝑖=1<br><!-- End of picture text --></p>
 <p>𝐺<sup>‾</sup> 𝑁 is unbiased; by the law of large numbers it converges to 𝐺 , and by the <strong>central limit theorem</strong> (CLT) [2, Secs. 2.6–2.8] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0010-07.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0010-07.png"></p>
 <!-- Start of picture text -->
 <p>√𝑁 (𝐺 ‾ 𝑁 −𝐺) →𝑑  𝒩(0, 𝜎 2),  𝜎 2 = Var[𝑔],  𝑠𝐺‾ = 𝑠 .  (1.2)<br>√𝑁<br><!-- End of picture text --></p>
 <p>The error therefore falls as 𝑁<sup>−1/2</sup> <strong>in any dimension</strong> — the reason Monte Carlo wins for the sixdimensional transport problem. The quality of a scheme is summarised by the <strong>figure of merit</strong> FOM = 1/(𝑅<sup>2</sup> 𝑇) , with 𝑅= 𝑠𝐺‾/𝐺<sup>‾</sup> the relative error and 𝑇 the computing time; since 𝑅<sup>2</sup> ∝1/𝑁∝1/𝑇 , the FOM is constant for a given algorithm, and variance reduction aims to increase it [1, Sec. 7-4], [4]. </p>
@@ -573,7 +573,7 @@ window.MathJax = {
 <ul>
 <li><strong>Inversion.</strong> If 𝐹 is the cumulative distribution, 𝑥= 𝐹<sup>−1</sup> (𝜉) [2, Sec. 3.1]. The free-flight distance has 𝑓(𝑠) = 𝛴𝑡𝑒<sup>−𝛴𝑡𝑠</sup> , so </li>
 </ul>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0010-11.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0010-11.png"></p>
 <!-- Start of picture text -->
 <p>𝑠= − ln𝜉 .  (1.3)<br>𝛴𝑡<br><!-- End of picture text --></p>
 <ul>
@@ -597,7 +597,7 @@ window.MathJax = {
 </ul>
 <h4 id="113-neutron-transport-as-a-random-walk"><strong>1.1.3 Neutron transport as a random walk</strong></h4>
 <p>The integral form (0.3) of the transport equation is a Neumann series: the collision density is the sum of contributions of neutrons that have made 0,1,2, … collisions. Simulating flights and collisions with the physical probabilities (“analog” Monte Carlo) samples exactly this series [1, Sec. 7-3], [2, Secs. 6.1–6.4], [4]. Scores (“tallies”) convert the random walks into estimates: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0011-03.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0011-03.png"></p>
 <!-- Start of picture text -->
 <p>1 1<br>• collision estimator  of the scalar flux in a volume  𝑉 :  𝜙̂ = ∑ collisions in  𝑉 ;<br>𝑁𝑉 𝛴𝑡<br><!-- End of picture text --></p>
 <ul>
@@ -617,34 +617,34 @@ window.MathJax = {
 <p>— unbiased but with infinite variance if collisions can occur arbitrarily close to 𝐫𝑑 [1, Sec. 7-7], [4]. </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0011-06.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0011-06.png"></p>
 <p><em>Analog Monte Carlo in a slab: each history is a random sequence of free flights (straight lines) and collisions (dots) that ends in transmission, reflection or absorption.</em> </p>
 <h4 id="114-the-k-eigenvalue-and-power-iteration"><strong>1.1.4 The</strong> 𝒌 <strong>-eigenvalue and power iteration</strong></h4>
 <p>1 Writing (0.1) as 𝐿𝜓= 𝐹𝜓 , with 𝐿 the transport-loss-minus-scattering operator and 𝐹 the fission 𝑘 operator, the source iteration </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0011-10.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0011-10.png"></p>
 <!-- Start of picture text -->
 <p>1<br>𝑆 (𝑔+1) = 𝐹𝐿 −1 𝑆 (𝑔) ,  𝑘 (𝑔+1) = 𝑘 (𝑔) ⟨𝐹𝐿−1𝑆(𝑔)⟩   (1.4)<br>𝑘 (𝑔) ⟨𝑆 (𝑔) ⟩<br><!-- End of picture text --></p>
 <p>converges to the fundamental mode. Monte Carlo performs exactly this power iteration, with 𝐿<sup>−1</sup> evaluated by random walks of one <em>generation</em> (cycle) of 𝑁 neutrons [1, Sec. 7-8], [11]. If the source is expanded in the eigenfunctions 𝑆𝑛 of 𝐹𝐿<sup>−1</sup> , with eigenvalues 𝑘0 &gt; |𝑘1| ≥⋯ , </p>
 <p>11 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0012-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0012-00.png"></p>
 <!-- Start of picture text -->
 <p>( 𝑘𝑛 ) 𝑔 𝑆𝑛,  (1.5)<br>𝑆 (𝑔) ∝𝑆0 + ∑𝑎𝑛 𝑘0<br>𝑛≥1<br><!-- End of picture text --></p>
 <p>so the error in the <em>source</em> decays like (𝑘1/𝑘0)<sup>𝑔</sup> . The <strong>dominance ratio</strong> DR = 𝑘1/𝑘0 controls (i) how many inactive generations are needed and (ii) how strongly successive generations are correlated (Section 1.7). The eigenvalue 𝑘 converges faster than the source shape, because it is a ratio of integrals [11]. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0012-02.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0012-02.png"></p>
 <p><em>Power iteration: an arbitrary starting source loses its higher harmonics generation by generation and settles into the fundamental mode (schematic, dominance ratio 0.6).</em> </p>
 <p>12 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0013-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0013-00.png"></p>
 <p><em>Analog Monte Carlo</em> 𝑘 <em>-eigenvalue algorithm as implemented in mc_keff.py / mc_keff.f90.</em> </p>
 <h3 id="12-b-analytical-scheme"><strong>1.2 (b) Analytical scheme</strong></h3>
 <p><strong>Expected value of the collision estimator.</strong> Let 𝐶(𝐫) be the collision density (collisions per cm<sup>3</sup> per source neutron). Since 𝐶= 𝛴𝑡𝜙 , the score 𝜈𝛴𝑓/𝛴𝑡 per collision has expectation </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0013-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0013-04.png"></p>
 <!-- Start of picture text -->
 <p>𝐶 𝑑𝑉= ∫𝜈𝛴𝑓𝜙 𝑑𝑉,  (1.6)<br>𝛴𝑡 𝛴𝑡<br>E [∑ coll 𝜈𝛴𝑓 ]  = ∫ 𝜈𝛴𝑓<br><!-- End of picture text --></p>
 <p>the number of fission neutrons produced per source neutron, i.e. the generation multiplication. Dividing by the number of starters gives 𝑘𝑔 — the estimator used in our codes. </p>
 <p><strong>Survival biasing (implicit capture).</strong> Instead of killing a neutron with probability 𝛴𝑎/𝛴𝑡 , multiply its weight by 𝑐= 𝛴𝑠/𝛴𝑡 at every collision. The expected weight leaving a collision is unchanged ( 𝑐⋅1 ), so the estimator remains unbiased; the variance falls because the absorption “coin flip” is removed. When the weight falls below 𝑤low , <strong>Russian roulette</strong> keeps the neutron with probability 𝑤/𝑤𝑠 and resets its weight to 𝑤𝑠 — again preserving the expectation [1, Sec. 7-6], [4]. </p>
 <p><strong>Variational principle (hydrogen).</strong> For any normalisable trial function 𝜓𝛼 , </p>
 <p>13 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0014-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0014-00.png"></p>
 <!-- Start of picture text -->
 <p>𝐸(𝛼) =  ⟨𝜓𝛼|𝐻|𝜓𝛼⟩ = ∫ |𝜓𝛼|2  𝐸𝐿(𝐫) 𝑑 3 𝑟 ≥ 𝐸0,  𝐸𝐿 =  𝐻𝜓𝛼 .  (1.7)<br>⟨𝜓𝛼|𝜓𝛼⟩ ∫|𝜓𝛼| 2 𝜓𝛼<br> is the mean of the  local energy  over  |𝜓𝛼|𝛼|| 2 , which Metropolis sampling delivers without knowing<br>the normalisation [2, Sec. 8.1], [6]. For  𝜓𝛼𝛼 = 𝑒 −𝛼𝑟 :<br>𝐸𝐿(𝑟) = − 𝛼2 +  𝛼−1 ,  𝐸(𝛼) =  𝛼2 −𝛼.  (1.8)<br>2 𝑟 2<br><!-- End of picture text --></p>
 <p>𝐸(𝛼) is the mean of the <em>local energy</em> over |𝜓𝛼|𝛼||<sup>2</sup> , which Metropolis sampling delivers without knowing the normalisation [2, Sec. 8.1], [6]. For 𝜓𝛼𝛼 = 𝑒<sup>−𝛼𝑟</sup> : </p>
@@ -667,7 +667,7 @@ window.MathJax = {
 </ol>
 <p>The fixed-source code (mc_fixed) follows a normally incident beam through a slab and scores transmission and reflection, in analog or survival-biasing mode. The variational code (vmc_h) is shown below. </p>
 <p>14 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0015-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0015-00.png"></p>
 <p><em>Variational Monte Carlo (Metropolis) algorithm as implemented in vmc_h.py / vmc_h.f90.</em> </p>
 <h3 id="14-d-codes-python-3-and-fortran-90"><strong>1.4 (d) Codes — Python 3 and Fortran 90</strong></h3>
 <p>Four programs, each in both languages (full listings in Appendix C): </p>
@@ -795,7 +795,7 @@ end function rng
 <p><strong>Fixed source with an exact answer.</strong> For a pure absorber ( 𝑐= 0 ) the transmission is 𝑒<sup>−𝑇</sup> ; the convergence study of Section 1.6 uses 𝑇= 2 ( 𝑒<sup>−2</sup> = 0.135335 ). With scattering ( 𝑇= 2 , 𝑐= 0.9 , 10<sup>6</sup> histories) the analog and implicit estimates, 0.35641 ± 0.00048 and 0.35697 ± 0.00041 , agree with the independent deterministic 𝑆16 first-collision result 0.35648 of Chapter 2. </p>
 <p><strong>Spatial shape.</strong> The Ua-1-0-SP fundamental mode tallied per unit volume is compared with diffusion theory in the figure below; Sood et al. give transport flux ratios only for the slabs, which are checked with 𝑆𝑁 in Chapter 2. </p>
 <p>16 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0017-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0017-00.png"></p>
 <p><em>Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo against diffusion theory. Diffusion predicts</em> 𝑘= 0.952 <em>for this exactly critical sphere.</em> </p>
 <p><strong>Hydrogen.</strong> VMC gives 𝐸(1.0) = −0.500000 with zero variance, and every other 𝛼 lies above −1/2 and on the exact curve 𝛼<sup>2</sup> /2 −𝛼 within error bars (Table 1.2). </p>
 <table>
@@ -845,13 +845,13 @@ end function rng
 </tbody>
 </table>
 <p><em>Table 1.2 — VMC for hydrogen,</em> 10<sup>5</sup> <em>steps per</em> 𝛼 <em>,</em> 𝛿= 1 <em>, blocking errors in parentheses.</em> </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0017-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0017-05.png"></p>
 <p><em>Left: VMC energy versus the variational parameter, with the exact curve; right: variance of the local energy, which vanishes at the exact eigenfunction.</em> </p>
 <h3 id="16-f-normalisation-eigen-structure-generating-functions-error-and-convergence"><strong>1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence</strong></h3>
 <p><strong>Normalisation.</strong> Monte Carlo tallies are normalised <em>per source particle</em> . In a fixed-source problem the physical rate follows by multiplying with the source strength (for Cf-252 the neutron emission rate per microgram [VERIFY: ≈ 2.3×10⁶ n s⁻¹ µg⁻¹]). In a 𝑘 -calculation tallies are per fission-source neutron; the absolute level is fixed only by the reactor power. Because the Metropolis algorithm samples |𝜓|<sup>2</sup> up to a constant, VMC never needs ∫|𝜓|<sup>2</sup> — the normalisation cancels in (1.7). </p>
 <p>17 </p>
 <p><strong>Eigenvalues and eigenfunctions.</strong> The Monte Carlo 𝑘 -calculation is a stochastic power iteration (1.4); its output is the largest eigenvalue 𝑘0 and the fundamental eigenfunction (the converged fission source). Higher modes are not computed, but they set the convergence rate through the dominance ratio, Eq. (1.5). For the one-group diffusion model of a slab of half-width 𝑎 the modes are cos𝐵𝑛𝑥 with 𝐵𝑛 = (2𝑛+ 1)𝜋/(2𝑎̃) and </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0018-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0018-01.png"></p>
 <!-- Start of picture text -->
 <p>𝑘𝑛 = 𝛴𝑎 𝜈𝛴+ 𝐷𝐵𝑓 𝑛 2 ,  DR =  𝑘 𝑘 1 0 = 1 + 9𝐿 1 + 𝐿22𝐵 𝐵 0 202 , 𝐿 2 = 𝛴 𝐷 𝑎 ,  (1.10)<br><!-- End of picture text --></p>
 <p>which approaches 1 for large, loosely coupled systems: the 60 cm PUb slab used below has DR ≈0.95 , the small benchmark slabs about 0.4 (Chapter 2). </p>
@@ -865,7 +865,7 @@ end function rng
 </li>
 </ol>
 <p><strong>Convergence theory and observed order.</strong> For an unbiased estimator the root-mean-square error is 𝜎/√𝑁 , so the theoretical order is −1/2 in 𝑁 . The figure below shows the RMS error over 20 independent seeds for the pure-absorber transmission ( 𝑇= 2 ); the fitted slope is <strong>−0.493</strong> , against the theoretical −0.5, and the code’s own error estimate (mean of the 20 𝑠/√𝑁 values) lies on the measured RMS error — the variance estimator is itself unbiased here because histories are independent. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0018-07.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0018-07.png"></p>
 <p><em>Observed versus theoretical order of convergence for Monte Carlo.</em> </p>
 <p><strong>Efficiency (FOM).</strong> Table 1.3 shows the effect of survival biasing with Russian roulette ( 𝑤low = 0.1 , 𝑤𝑠 = 0.5 ; 10<sup>6</sup> histories, Fortran). </p>
 <p>18 </p>
@@ -924,7 +924,7 @@ end function rng
 <p>Survival biasing helps, most in the thick, highly scattering case, but cannot cure deep penetration: what is needed is importance sampling that pushes particles <em>towards</em> the detector — weight windows generated from an adjoint (deterministic) calculation, i.e. CADIS (Chapter 8) [13]. </p>
 <h3 id="17-g-known-faults-and-pitfalls-with-demonstrations"><strong>1.7 (g) Known faults and pitfalls — with demonstrations</strong></h3>
 <p><strong>Pitfall 1 — unconverged fission source.</strong> In a large system the source shape converges as DR<sup>𝑔</sup> . In a PUb slab of half-thickness 60 cm (DR ≈ 0.95) we started all neutrons at 𝑥= 0.98𝑎 . Within ten generations 𝑘𝑔 looked “reasonable” (mean 1.92, against 2.28 at convergence), but the Shannon entropy took <strong>≈ 100 generations</strong> to reach its plateau. Any tally accumulated before that is biased. The cure is to monitor 𝐻𝑔 , not just 𝑘𝑔 , and to start from a source spread over all fissile material [11]. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0019-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0019-05.png"></p>
 <p><em>Pitfall:</em> 𝑘𝑔 <em>converges long before the source distribution; the Shannon entropy reveals it.</em> </p>
 <p>assumes <strong>Pitfall 2 — correlated generations make error bars too small.</strong> The textbook error 𝑠/√𝑛active independent generations; power iteration correlates them. We ran 30 independent replicas of the 60 cm slab ( 𝑁= 500 , 60 inactive, 200 active) and compared the <em>true</em> scatter of the replica means with the <em>quoted</em> 𝜎 : </p>
 <table>
@@ -954,10 +954,10 @@ end function rng
 <p>The global 𝑘 is almost insensitive, but the local flux has a lag-1 autocorrelation of 0.74 between generations and its error bar is too small by a factor of eight. This is the classic real-world failure of Monte Carlo criticality calculations [11]. </p>
 <p>19 </p>
 <p><strong>Pitfall 3 — correlated Markov-chain samples (VMC).</strong> With a small Metropolis step ( 𝛿= 0.2 , acceptance 0.96) the naive error of 𝐸 is 2.0 × 10<sup>−4</sup> , but the blocking analysis plateaus at 2.8 × 10<sup>−3</sup> — <strong>14 times larger</strong> . Always analyse the error as a function of block size and quote the plateau. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0020-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0020-01.png"></p>
 <p><em>Pitfall: naive error versus blocked error for correlated Metropolis samples.</em> </p>
 <p><strong>Pitfall 4 — a bad random-number generator.</strong> Kalos and Whitlock’s example generator 𝑥𝑛+1 = (2<sup>18</sup> + 1)𝑥𝑛 + 1 mod 2<sup>35</sup> [2, Eq. 9.22, Sec. 9.3.2] puts all consecutive pairs on two lines (figure below). Remarkably, it still estimates 𝜋 from 𝑃(𝜉12 + 𝜉22 &lt; 1) acceptably (3.1445 against 3.1426 for the good generator, 2 × 10<sup>5</sup> pairs) — the lesson is that <em>passing one test proves nothing</em> ; a transport calculation that uses consecutive pairs (direction cosines!) would be badly wrong. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0020-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0020-04.png"></p>
 <p><em>Pitfall: consecutive pairs from a good and a bad linear congruential generator.</em> </p>
 <p><strong>Further pitfalls (discussed in the exercises).</strong> (i) Point detectors inside or next to scattering media have infinite variance unless an exclusion sphere is used; (ii) a tally with a few huge scores (heavy tail) can look converged while being biased — check the variance of the variance and the FOM history [4]; (iii) the population-control step introduces an 𝑂(1/𝑁) bias in 𝑘 ; (iv) Monte Carlo cannot detect errors in the <em>nuclear data</em> — the one-group “Godiva” sphere is exactly critical by construction, the real Godiva only within the data uncertainty. </p>
 <p><strong>Key points to remember.</strong> (1) Sample distances with 𝑠= −ln𝜉/𝛴𝑡 , directions isotropically, events by their probabilities. (2) The error falls as 1/√𝑁 in any dimension; the figure of merit 1/(𝑅<sup>2</sup> 𝑇) measures efficiency. (3) A 𝑘 -calculation is a power iteration over generations: discard inactive generations until the Shannon entropy is flat. (4) Error bars assume independent samples — correlated generations or Metropolis steps make them too small. (5) A good random-number generator is essential; passing one test proves nothing. </p>
@@ -1021,12 +1021,12 @@ end function rng
 <p><strong>Iteration and acceleration</strong> [1, Sec. 3-5], [8]. The source iteration converges with spectral radius 𝜌= 𝑐 for an infinite medium; it is hopeless for 𝑐→1 . Diffusion synthetic acceleration (DSA) corrects each transport sweep with a diffusion solve and reduces 𝜌 to at most 0.2247𝑐 [8]. Coarse-mesh rebalance, </p>
 <p>22 </p>
 <p>the 𝑃1 synthetic acceleration of Voloschenko consistent with weighted nodal schemes [10], and Krylov methods are alternatives. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0023-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0023-01.png"></p>
 <p><em>Logic of a discrete-ordinates</em> 𝑘 <em>-eigenvalue solver: outer power iteration, inner source iteration, sweeps, optional DSA (sn_slab.py / sn_slab.f90).</em> </p>
 <h3 id="22-b-analytical-schemes-and-derivations"><strong>2.2 (b) Analytical schemes and derivations</strong></h3>
 <h4 id="221-legendre-expansion-pn-and-diffusion"><strong>2.2.1 Legendre expansion,</strong> 𝑷𝑵 <strong>and diffusion</strong></h4>
 <p>Expand the slab angular flux in Legendre polynomials, 𝜓(𝑥, 𝜇) = ∑𝑁𝑙=0 2𝑙+12 𝜙𝑙(𝑥)𝑃𝑙(𝜇) , with 𝜙0 = 𝜙 and 𝜙1 = 𝐽 . The polynomials follow from the <strong>generating function</strong> (DLMF 18.12.11 [9]) </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0023-06.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0023-06.png"></p>
 <!-- Start of picture text -->
 <p>∞<br>1<br>(𝜇) 𝑡 𝑙 ,  (2.1)<br>= ∑𝑃𝑙<br>√1 −2𝜇𝑡+ 𝑡 2 𝑙=0<br><!-- End of picture text --></p>
 <p>whose derivative in 𝑡 gives the recurrence (DLMF 18.9.1) </p>
@@ -1035,55 +1035,55 @@ end function rng
 <p>𝑙+ 1 𝑑𝜙𝑙+1 𝑙 𝑑𝜙𝑙−1 + + 𝛴𝑡𝜙𝑙 = 𝛴𝑠,𝑙𝜙𝑙 + 𝛿𝑙0 𝑄,  𝑙= 0, … , 𝑁,  𝜙𝑁+1 = 0.  (2.3) 2𝑙+ 1 𝑑𝑥 2𝑙+ 1 𝑑𝑥 </p>
 <p>23 </p>
 <p>1 For 𝑁= 1 , with isotropic scattering, the 𝑙= 1 equation is Fick’s law 𝐽= − 𝜙′ and the 𝑙= 0 equation 3𝛴𝑡 becomes the <strong>diffusion equation</strong> </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-01.png"></p>
 <!-- Start of picture text -->
 <p>− 𝑑 1<br>𝜈𝛴𝑓𝜙,  𝐷= .  (2.4)<br>𝑑𝑥 (𝐷 𝑑𝜙 𝑑𝑥 )  + 𝛴𝑎𝜙= 𝑘 1 3𝛴𝑡𝑟<br><!-- End of picture text --></p>
 <p>At a free surface the exact transport solution extrapolates linearly to zero at 𝑧0 = 0.7104 𝜆𝑡𝑟 [3, Eq. 5- 2 14]; our solver uses the Marshak condition 𝜙/2 + 𝐷𝜙′ = 0 (i.e. 𝑧0 = 𝜆𝑡𝑟 ), the natural boundary 3 condition of 𝑃1 . </p>
 <p><strong>Diffusion eigen-solution.</strong> In a homogeneous bare body (2.4) reduces to the Helmholtz problem ∇<sup>2</sup> 𝜙+ 𝐵<sup>2</sup> 𝜙= 0 [3, Ch. 5 §IV]: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-04.png"></p>
 <!-- Start of picture text -->
 <p>1<br>slab:  𝜙𝑛 = cos𝐵𝑛𝑥, tan(𝐵𝑛𝑎) = ;   sphere:  𝜙𝑛 =  sin𝐵𝑛𝑟 , 1 −𝐵𝑛𝑅cot𝐵𝑛𝑅= 𝑅 ;  𝑘𝑛<br>2𝐷𝐵𝑛 𝑟 2𝐷<br>𝜈𝛴𝑓<br>=<br>.  (2.5)<br>𝛴𝑎 + 𝐷𝐵𝑛 2<br><!-- End of picture text --></p>
 <p>𝑎 The eigenfunctions are orthogonal, ∫cos0 𝐵𝑚𝑥cos𝐵𝑛𝑥 𝑑𝑥= 0 for 𝑚≠𝑛 , and complete; any initial flux in the power iteration decays towards 𝜙0 as (𝑘1/𝑘0)<sup>𝑖</sup> . </p>
 <h4 id="222-discrete-ordinates-and-gauss-quadrature"><strong>2.2.2 Discrete ordinates and Gauss quadrature</strong></h4>
 <p>Collocating (0.2) at 𝑁 directions and replacing ∫𝑑𝜇 by ∑𝑤𝑛 𝑛 gives the 𝑆𝑁 equations [1, Sec. 3-2] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-08.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-08.png"></p>
 <!-- Start of picture text -->
 <p>𝑑𝜓𝑛<br>𝜇𝑛 + 𝛴𝑡𝜓𝑛 =  1 𝜓𝑚 +  𝜈𝛴𝑓<br>𝑑𝑥 2 𝑘 ∑𝑤𝑚<br>[𝛴𝑠 ∑𝑤𝑚 𝑚 𝑚 𝜓𝑚 + 𝑆] .  (2.6)<br><!-- End of picture text --></p>
 <p>With <strong>Gauss–Legendre</strong> nodes — the zeros of 𝑃𝑁 — and weights 𝑤𝑛 = 2/[(1 −𝜇𝑛<sup>2</sup> )𝑃𝑁′(𝜇𝑛)<sup>2</sup> ] (DLMF 3.5(v), 18.2) the quadrature integrates polynomials of degree 2𝑁−1 exactly, and in slab geometry with isotropic scattering 𝑆𝑁 is equivalent to 𝑃𝑁−1 [1, Sec. 3-2]. At a vacuum boundary, however, 𝜓(𝜇) is <em>discontinuous</em> at 𝜇= 0 (zero for incoming, finite for outgoing directions) and a full-range rule converges only algebraically. <strong>Double-Gauss</strong> (Gauss on each half-range) integrates half-range moments — the quantities that enter leakage — exactly and restores rapid convergence; this is demonstrated in Section 2.6. </p>
 <h4 id="223-diamond-difference"><strong>2.2.3 Diamond difference</strong></h4>
 <p>Integrating (2.6) over cell 𝑖 of width 𝛥𝑖 gives the exact balance [1, Eqs. 3-36, 3-37] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-12.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-12.png"></p>
 <!-- Start of picture text -->
 <p>𝜇𝑛(𝜓𝑖+1/2,𝑛 −𝜓𝑖−1/2,𝑛) + 𝛴𝑡𝛥𝑖𝜓𝑖,𝑛 = 𝛥𝑖𝑞𝑖,𝑛,  (2.7)<br><!-- End of picture text --></p>
 <p>1 and the <strong>diamond-difference</strong> closure 𝜓𝑖,𝑛 = 2 (𝜓𝑖+1/2,𝑛 + 𝜓𝑖−1/2,𝑛) [1, Eq. 3-39] yields, for 𝜇𝑛 &gt; 0 [1, Eqs. 3-40, 3-41], </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-14.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0024-14.png"></p>
 <!-- Start of picture text -->
 <p>𝑞𝑖,𝑛 +  2|𝜇𝑛| 𝜓𝑖−1/2,𝑛<br>𝛥𝑖<br>𝜓𝑖,𝑛 = ,  𝜓𝑖+1/2,𝑛 = 2𝜓𝑖,𝑛 −𝜓𝑖−1/2,𝑛,  (2.8)<br>𝛴𝑡 +  2|𝜇𝑛|<br>𝛥𝑖<br><!-- End of picture text --></p>
 <p>and the mirror image for 𝜇𝑛 &lt; 0 [1, Eqs. 3-42, 3-43]. </p>
 <p>24 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-00.png"></p>
 <p><em>Left: the eight</em> 𝑆8 <em>Gauss–Legendre directions; right: the diamond-difference cell, in which the cell-average flux is the mean of the two edge fluxes.</em> </p>
 <p>The scheme is second-order accurate and conserves particles, but for a source-free cell it predicts 𝜓out/𝜓in = (1 −𝜏/2𝜇)/(1 + 𝜏/2𝜇) , 𝜏= 𝛴𝑡𝛥 , which is <strong>negative</strong> when 𝜏&gt; 2𝜇 (Section 2.7). </p>
 <h4 id="224-fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration"><strong>2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</strong></h4>
 <p>Consider an infinite homogeneous medium and an error mode 𝜖<sup>ℓ</sup> (𝑥) = 𝜔<sup>ℓ</sup> 𝑒<sup>𝑖𝜆𝛴𝑡𝑥</sup> . One transport sweep multiplies it by [8, Sec. 2] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-05.png"></p>
 <!-- Start of picture text -->
 <p>1 𝑑𝜇 = 𝑐  arctan𝜆 ,  𝜌𝑆𝐼 = sup|𝜔𝑆𝐼| = 𝑐 (𝜆→0).  (2.9)<br>𝜔𝑆𝐼(𝜆) = 𝑐∫0 1 + 𝜆 2 𝜇 2 𝜆 𝜆<br><!-- End of picture text --></p>
 <p>The slowest error modes are the flat ( 𝜆→0 ) ones — exactly the modes that diffusion describes well. Adding the diffusion correction gives </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-07.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-07.png"></p>
 <!-- Start of picture text -->
 <p>𝜔𝐷𝑆𝐴(𝜆) = 𝑐𝐴− 𝑐 (1 −𝑐𝐴) ,  𝐴=  arctan𝜆 ,  𝜌𝐷𝑆𝐴 = sup|𝜔𝐷𝑆𝐴| ≤0.2247 𝑐,  (2.10)<br>𝜆 2 /3 + 1 −𝑐 𝜆 𝜆<br><!-- End of picture text --></p>
 <p>which we evaluated numerically: 𝜌𝐷𝑆𝐴 = 0.0958, 0.1664, 0.1939, 0.2214, 0.2243 for 𝑐= 0.5, 0.8, 0.9, 0.99, 0.999 , approaching the bound 0.22467𝑐 as 𝑐→1 (where Eq. 2.10 reduces to 𝐴− 3(1 −𝐴)/𝜆<sup>2</sup> ). These eigenvalues of the iteration operator are the theory against which the measured spectral radii of Section 2.6 are compared. </p>
 <h4 id="225-collision-probabilities"><strong>2.2.5 Collision probabilities</strong></h4>
 <p>Dividing the slab into regions with flat emission density 𝑞𝑖 , Eq. (0.3) becomes 𝛴𝑡𝑉𝑗𝜙𝑗 = ∑𝑃𝑖 𝑖𝑗 𝑉𝑖𝑞𝑖 , where 𝑃𝑖𝑗 is the probability that a neutron born uniformly and isotropically in region 𝑖 suffers its next collision in region 𝑗 [1, Secs. 5-3, 5-6]. For equal optical thicknesses 𝜏 and a gap of optical thickness 𝑡 between the regions, </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-11.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0025-11.png"></p>
 <!-- Start of picture text -->
 <p>𝑃𝑖𝑖 = 1 − 1 [𝐸3(𝑡) −2𝐸3(𝑡+ 𝜏) + 𝐸3(𝑡+ 2𝜏)],  (2.11)<br>𝜏 [2 1 −𝐸3(𝜏)] ,  𝑃𝑖𝑗 = 2𝜏 1<br><!-- End of picture text --></p>
 <p>with 𝐸3 the exponential integral (DLMF 8.19 [9]). The 𝑘 -eigenvalue follows from the dense generalised eigenproblem (𝛴𝑡𝐼−𝛴𝑠𝑃<sup>𝑇</sup> )𝜙= 1𝑘 𝜈𝛴𝑓𝑃<sup>𝑇</sup> 𝜙 . </p>
 <h4 id="226-transport-eigenfunctions-cases-method"><strong>2.2.6 Transport eigenfunctions (Case’s method)</strong></h4>
 <p>The source-free, one-group slab equation with isotropic scattering 𝑐&lt; 1 has separable solutions 𝜓= 𝜙𝜈(𝜇)𝑒<sup>−𝑥/𝜈</sup> [1, Sec. 3-2]. The discrete pair ±𝜈0 satisfies </p>
 <p>25 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0026-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0026-00.png"></p>
 <!-- Start of picture text -->
 <p>𝑐𝜈0<br>,  (2.12)<br>1 = 𝑐 𝜈0tanh −1 (𝜈 1 0 )  ,  𝜙𝜈0(𝜇) = 2(𝜈0 −𝜇)<br><!-- End of picture text --></p>
 <p>while a continuum of singular eigenfunctions 𝜈∈(−1,1) describes the boundary layers. Far from boundaries only 𝑒<sup>−𝑥/𝜈0</sup> survives: 1/𝜈0 is the exact <em>transport</em> inverse diffusion length. Comparing it with diffusion theory, 𝜅= √3(1 −𝑐) 𝛴𝑡 , shows when diffusion is accurate: </p>
@@ -1124,7 +1124,7 @@ end function rng
 <p><em>Table 2.1 — The discrete eigenvalue of the transport operator against its diffusion estimate (computed by root finding on Eq. 2.12).</em> Diffusion is excellent for weak absorption ( 𝑐→1 ) and fails by 45% for strong absorbers. </p>
 <h4 id="227-hydrogen-as-a-matrix-eigenproblem"><strong>2.2.7 Hydrogen as a matrix eigenproblem</strong></h4>
 <p>With 𝑟𝑖 = 𝑖ℎ , the three-point formula 𝑢″𝑖 ≈(𝑢𝑖+1 −2𝑢𝑖 + 𝑢𝑖−1)/ℎ<sup>2</sup> turns (0.4) into a symmetric tridiagonal eigenproblem </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0026-06.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0026-06.png"></p>
 <!-- Start of picture text -->
 <p>𝐇𝐮= 𝐸𝐮,  𝐻𝑖𝑖 = ℎ 12 +  𝑙(𝑙+ 1) 2𝑟𝑖2 − 𝑟 1 𝑖 ,  𝐻𝑖,𝑖±1 = − 2ℎ 12 ,  (2.13)<br><!-- End of picture text --></p>
 <p>with truncation error 𝑂(ℎ<sup>2</sup> ) . Because 𝐇 is real symmetric, its eigenvectors are exactly orthogonal in the discrete inner product ℎ∑𝑢𝑖 𝑖 𝑣𝑖 — the discrete image of [5, Eq. 4.90]. The Numerov alternative, of order ℎ<sup>4</sup> , is in Appendix B. </p>
@@ -1147,7 +1147,7 @@ end function rng
 </li>
 </ul>
 <p>26 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0027-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0027-00.png"></p>
 <p><em>Finite-difference hydrogen eigen-solver (fd_hydrogen.py / fd_hydrogen.f90).</em> </p>
 <h3 id="24-d-codes-python-3-and-fortran-90"><strong>2.4 (d) Codes — Python 3 and Fortran 90</strong></h3>
 <table>
@@ -1293,7 +1293,7 @@ w = 2.0 / ((1.0 - x*x) * dp * dp)
 </table>
 <p><em>Table 2.3 — Transport methods reproduce</em> 𝑘= 1 <em>; diffusion theory is wrong by 5–11% in these small (1.5– 5 mean-free-path) systems.</em> (Our 𝑆𝑁 code is slab-only; curvilinear 𝑆𝑁 requires the angular-redistribution term of [1, Sec. 4-4] and is set as Exercise 2.8.) </p>
 <p><strong>Hydrogen</strong> (FD, 𝑅max = 60 , 𝑁= 2000 , ℎ= 0.030 ): 𝐸1 = −0.49988766 (error 1.1 × 10<sup>−4</sup> ), 𝐸2 = −0.12499298 , 𝐸3 = −0.05555417 ; norms 1.0000000000 ; largest off-diagonal overlap 6 × 10<sup>−14</sup> (Fortran) and 7 × 10<sup>−17</sup> (Python); ∥𝑢𝑛0 −𝑢𝑛0exact ∥2≈10−4 for 𝑛≤3 . </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0028-08.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0028-08.png"></p>
 <p><em>Left: observed second-order convergence of the FD hydrogen eigenvalues; right: FD eigenfunctions against the exact Laguerre solutions (Eq. 0.5).</em> </p>
 <h3 id="26-f-normalisation-orthogonality-eigen-structure-error-and-convergence"><strong>2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence</strong></h3>
 <p><strong>Normalisation.</strong> In a 𝑘 -problem the eigenfunction is defined up to a constant; our codes normalise the power iteration by the total fission source and report shapes as 𝜙(𝑟)/𝜙(0) . In the hydrogen problem the discrete eigenvectors are normalised to ℎ∑𝑢𝑖2 = 1 , the trapezoidal image of ∫𝑢2𝑑𝑟= 1 . </p>
@@ -1301,29 +1301,29 @@ w = 2.0 / ((1.0 - x*x) * dp * dp)
 <p>28 </p>
 <p>transport operator is <em>not</em> self-adjoint: its eigenfunctions are orthogonal only to the eigenfunctions of the adjoint operator, the bi-orthogonality that underlies perturbation theory [1, Sec. 1-6]. </p>
 <p><strong>Eigen-spectrum and dominance ratio.</strong> For a Ua slab six times the critical half-thickness the first three diffusion eigenvalues are 𝑘0 = 2.0705 , 𝑘1 = 1.2562 , 𝑘2 = 0.6937 (dominance ratio 0.607), with eigenfunctions cos𝐵𝑛𝑥 (figure below). For the critical Ua slab itself the collision-probability spectrum gives 𝑘1/𝑘0 = 0.412 : the power iteration gains a factor 2.4 per outer iteration. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0029-02.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0029-02.png"></p>
 <p><em>Left: second-order convergence of the finite-volume diffusion eigenvalue to the exact diffusion eigenvalue; right: the first three diffusion eigenfunctions of a large Ua slab.</em> </p>
 <p><strong>Angular convergence.</strong> With Gauss–Legendre quadrature the 𝑘 error of PUb-1-0-SL falls only as 𝑁<sup>−2.10</sup> — the vacuum-boundary discontinuity at 𝜇= 0 . Double-Gauss quadrature reaches 5 × 10<sup>−7</sup> at 𝑆8 and 2 × 10<sup>−8</sup> at 𝑆16 , below which the spatial error of 1600 cells dominates. Gauss–Legendre 𝑆128 is less accurate than double-Gauss 𝑆16 . </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0029-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0029-05.png"></p>
 <p><em>Angular convergence: full-range versus half-range (double-Gauss) quadrature.</em> </p>
 <p><strong>Spatial convergence.</strong> For Ua-1-0-SL with 𝑆16 double-Gauss, the observed order from three successive 𝑘ℎ−𝑘ℎ/2 meshes, 𝑝= log2 , is <strong>1.995, 2.000, 2.000, 1.999, 2.002</strong> for ℎ from 0.57 to 0.009 cm, against the 𝑘ℎ/2−𝑘ℎ/4 theoretical order 2 of diamond difference. Richardson extrapolation gives 𝑘= 1.00000075 ; the remaining 7.5 × 10<sup>−7</sup> is the angular error of 𝑆16 . </p>
 <p>29 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0030-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0030-00.png"></p>
 <p><em>Spatial convergence of diamond difference: observed order 2.00.</em> </p>
 <p><strong>Diffusion</strong> converges as ℎ<sup>−2.000</sup> to its own exact eigenvalue (0.9072213 for Ua-1-0-SL, 𝐵= 0.336947 cm<sup>−1</sup> ). The convergence is to the <em>wrong</em> answer, 9% below the transport value: a perfect illustration of <strong>verification</strong> (solving the equations right) against <strong>validation</strong> (solving the right equations). </p>
 <p><strong>Hydrogen</strong> finite differences converge with observed order <strong>1.999</strong> (theory 2); Numerov with <strong>3.997</strong> (theory 4, Appendix B). </p>
 <p><strong>Iterative convergence: theory against measurement.</strong> For a 200 mean-free-path slab ( 𝑆8 , 𝛥𝑥= 0.1 mfp) the measured spectral radius of source iteration equals 𝑐 to four digits (0.5000, 0.8000, …, 0.9989), as predicted by Eq. (2.9). With DSA the measured radii (0.079, 0.141, 0.168, 0.181, 0.193, 0.197) lie slightly below the infinite-medium prediction of Eq. (2.10) — finite slab and vacuum boundaries damp the worst modes — and the iteration count drops from 10 876 to 10 at 𝑐= 0.999 . </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0030-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0030-05.png"></p>
 <p><em>Source iteration and DSA: measured spectral radii and iteration counts against Fourier theory, Eqs. (2.9)–(2.10).</em> </p>
 <p><strong>Error estimate for an iteration.</strong> If successive iterates differ by 𝛿<sup>ℓ</sup> and the spectral radius is 𝜌 , the remaining error is about 𝛿<sup>ℓ</sup> 𝜌/(1 −𝜌) . At 𝑐= 0.999 a stopping test 𝛿&lt; 10<sup>−8</sup> leaves an error of ≈10<sup>−5</sup> — false convergence, unless 𝜌 is monitored. </p>
 <p>30 </p>
 <h3 id="27-g-known-faults-and-pitfalls-with-demonstrations"><strong>2.7 (g) Known faults and pitfalls — with demonstrations</strong></h3>
 <p><strong>Pitfall 1 — full-range quadrature at vacuum boundaries.</strong> Demonstrated above: Gauss–Legendre 𝑆128 is worse than double-Gauss 𝑆16 in a thin slab. Use half-range sets for slabs with free surfaces. </p>
 <p><strong>Pitfall 2 — negative fluxes from diamond difference.</strong> For a source-free cell the DD transmission factor turns negative for 𝜏&gt; 2𝜇 (figure). In a deep-penetration shield with coarse cells, negative angular — and occasionally scalar — fluxes appear and can even drive the iteration unstable. Remedies: refine the mesh near grazing directions, use the set-to-zero fix-up (implemented as an option in sn_slab.py; it conserves particles but is non-linear and loses second-order accuracy) or switch to linear-discontinuous or stepcharacteristic schemes [1, Sec. 3-3]. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0031-03.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0031-03.png"></p>
 <p><em>Pitfall: the diamond-difference transmission factor becomes negative in optically thick cells.</em> </p>
 <p><strong>Pitfall 3 — ray effects</strong> [12], [1, Sec. 4-6]. A small isotropic source in a 20 cm × 20 cm pure absorber ( 𝛴= 0.05 cm<sup>−1</sup> ), computed with a 2-D 𝑆𝑁 sweep (Python, illustrative): with 32 directions the flux on a circle of radius 7 cm, which should be constant, varies between 0 and 3.9 times its mean, and the coarse quadrature even produces negative DD values; 192 directions reduce but do not remove the ripple. Ray effects are worst for localised sources in weakly scattering media — exactly the Cf-252 detector problem of Chapter 7. Remedies: higher order, rotated or randomised quadratures, a first-collision source computed by ray tracing (our beam solver), or Monte Carlo. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0031-06.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0031-06.png"></p>
 <p><em>Pitfall: ray effects in 2-D</em> 𝑆𝑁 <em>(log₁₀ scalar flux and flux on a circle).</em> </p>
 <p><strong>Pitfall 4 — an inconsistent acceleration can diverge.</strong> Our DSA uses a cell-centred diffusion discretisation that is <em>not</em> consistent with diamond difference. At 𝑐= 0.999 it works for thin cells (ρ = 0.197 at 𝛥𝑥= 0.1 </p>
 <p>31 </p>
@@ -1474,20 +1474,20 @@ w = 2.0 / ((1.0 - x*x) * dp * dp)
 </table>
 <p>34 </p>
 <p><strong>The Neumann series: the recurrence that connects the two families.</strong> Write the emission density after the 𝑛 -th collision as 𝑒𝑛 . Between collisions, neutrons stream and collide; with the collision-probability matrix 𝑃 of Chapter 2 [1, Sec. 5-3], </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0035-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0035-01.png"></p>
 <!-- Start of picture text -->
 <p>∞<br>.  (3.1)<br>𝑓𝑛+1 = 𝑐 𝑃 𝑇 𝑓𝑛,  𝑇𝑛 = ∑𝑐  𝑓𝑛,𝑖 𝑃𝑖→𝑅,  𝜙= ∑𝜙𝑛<br>𝑖 𝑛=0<br><!-- End of picture text --></p>
 <p>Monte Carlo samples the terms of this series one history at a time — a neutron that has made 𝑛 collisions contributes to term 𝑛 — while the deterministic method sums the same terms by matrix– vector recurrence. Counting the collisions of each transmitted Monte Carlo neutron gives the individual terms 𝑇𝑛 and allows a term-by-term comparison of the two families (Section 3.5). </p>
 <h3 id="32-b-analytical-schemes"><strong>3.2 (b) Analytical schemes</strong></h3>
 <p><strong>Skip-ahead for the generator.</strong> Because 𝑥𝑛 = 𝑔<sup>𝑛</sup> 𝑥0 mod 2<sup>48</sup> , the state 𝑘 steps ahead is </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0035-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0035-05.png"></p>
 <!-- Start of picture text -->
 <p>,  (3.2)<br>𝑥𝑛+𝑘 = (𝑔 𝑘  mod 2 48 ) 𝑥𝑛 mod 2 48 ,  𝑔 𝑘 by repeated squaring:  𝑔 𝑘 = ∏𝑔 2𝑗<br>𝑗: 𝑘𝑗=1<br><!-- End of picture text --></p>
 <p>which costs 𝑂(log2𝑘) multiplications. It gives every replica, batch or parallel process its own nonoverlapping stream — the basis of reproducible parallel Monte Carlo. </p>
 <p><strong>Stability of the</strong> 𝐸𝑛 <strong>recurrence.</strong> From 𝐸𝑛+1 = (𝑒<sup>−𝑥</sup> −𝑥𝐸𝑛)/𝑛 , a perturbation 𝜀𝑛 propagates forward as 𝑥 𝑛 𝜀𝑛+1 = − 𝜀𝑛 and backward ( 𝐸𝑛 = (𝑒<sup>−𝑥</sup> −𝑛𝐸𝑛+1)/𝑥 ) as 𝜀𝑛 = − 𝜀𝑛+1 . Forward, errors are damped 𝑛 𝑥 whenever 𝑛&gt; 𝑥 ; backward, they are amplified by ∏𝑛/𝑥 , which for 𝑥= 0.5 and 𝑛 from 30 down to 1 is 30!/0.5<sup>29</sup> ≈1.4 × 10<sup>41</sup> in the worst case. The rule — recur in the direction in which the error multiplier is below one — is the content of Gautschi’s theory of minimal solutions [20]. </p>
 <p><strong>Legendre series and the generating function.</strong> The partial sums ∑𝑙≤𝐿 𝑃𝑙 (𝜇)𝑡<sup>𝑙</sup> converge to (1 −2𝜇𝑡+ 𝑡<sup>2</sup> )<sup>−1/2</sup> geometrically, like 𝑡<sup>𝐿</sup> (for |𝜇| &lt; 1 ); comparing them with the closed form (2.1) is an independent check of the recurrence that does not need any tabulated value. </p>
 <p><strong>Neumann recurrence and its eigenvalue.</strong> By the Perron–Frobenius theorem the non-negative matrix 𝑐𝑃<sup>𝑇</sup> has a dominant eigenvalue 𝜌 with a positive eigenvector. For large 𝑛 , 𝑓𝑛 ∝𝜌<sup>𝑛</sup> and therefore </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0035-10.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0035-10.png"></p>
 <!-- Start of picture text -->
 <p>𝑇𝑛+1 𝜌<br>≈𝑇𝑁 .  (3.3)<br>𝑇𝑛  → 𝜌(𝑐𝑃 𝑇 ),  ∑𝑇𝑛 1 −𝜌<br>𝑛&gt;𝑁<br><!-- End of picture text --></p>
 <p>The ratio of successive collision orders is an <em>eigenvalue</em> of the recurrence, and 𝜌&lt; 1 is the condition for the series — and for source iteration, which sums it — to converge (compare 𝜌𝑆𝐼 = 𝑐 in an infinite medium, Eq. 2.9). </p>
@@ -1616,12 +1616,12 @@ end function skip_ahead
 </table>
 <p>The two families agree term by term. ( 𝑇0 = 𝑒<sup>−2</sup> exactly in the deterministic column.) The sum of the CP terms through 𝑛= 40 is 0.356504, against the 𝑆256 transmission 0.356501 of Chapter 6 — the Neumann series and the discrete-ordinates solution are the same answer. </p>
 <p>36 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0037-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0037-00.png"></p>
 <p><em>Left: transmission by collision order, Monte Carlo against the deterministic recurrence; right: partial sums converging to the total transmission.</em> </p>
 <h3 id="36-f-normalisation-eigen-structure-error-and-convergence"><strong>3.6 (f) Normalisation, eigen-structure, error and convergence</strong></h3>
 <p><strong>The eigenvalue of the Neumann recurrence.</strong> The ratio 𝑇𝑛+1/𝑇𝑛 at 𝑛= 39 is 0.704717, equal to the dominant eigenvalue of 𝑐𝑃<sup>𝑇</sup> , 𝜌= 0.704717 , computed independently by a dense eigen-solver. The series therefore converges geometrically with ratio 0.70; the tail after 40 collisions is ≈𝑇40𝜌/(1 −𝜌) ≈ 2 × 10<sup>−7</sup> . In an infinite medium 𝜌= 𝑐 ; leakage lowers it — the same spectral radius that governs source iteration. </p>
 <p><strong>Error propagation in recurrences.</strong> The figure below shows the relative error of 𝐸𝑛(𝑥) computed forward (solid) and backward from a value perturbed by 10<sup>−10</sup> (dashed). Forward is accurate to 10<sup>−16</sup> at all three arguments. Backward at 𝑥= 0.5 amplifies the 10<sup>−10</sup> start error to 10<sup>28</sup> at 𝑛= 1 ; at 𝑥= 20 it is harmless ( &lt; 10<sup>−9</sup> ), exactly as the multiplier 𝑛/𝑥 predicts. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0037-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0037-05.png"></p>
 <p><em>Stability of the</em> 𝐸𝑛 <em>recurrence: the direction of recursion decides the error.</em> </p>
 <p><strong>Normalisation.</strong> In the Neumann comparison both columns are per incident neutron; the Monte Carlo tally of order 𝑛 is a Bernoulli score with variance 𝑇𝑛(1 −𝑇𝑛)/𝑁 , the error bars in the table. </p>
 <p>37 </p>
@@ -1645,12 +1645,12 @@ end function skip_ahead
 <p>Between about 1 eV and 10 keV the capture cross section of U-238 consists of sharp resonances whose peaks exceed the potential-scattering cross section by three orders of magnitude. How many neutrons survive slowing down through them — the <strong>resonance escape probability</strong> 𝑝 of the four-factor formula — is one of the most important numbers in thermal-reactor physics, and a perfect problem for comparing the two families: Monte Carlo follows neutrons through the resonance with continuous energy, while deterministic methods either solve the slowing-down equation on a fine energy grid or use the classical narrow- and wide-resonance approximations that underlie multigroup cross sections [3, Ch. 8]. </p>
 <h3 id="41-a-theory-and-illustration"><strong>4.1 (a) Theory and illustration</strong></h3>
 <p><strong>Slowing down in an infinite medium.</strong> For elastic scattering on a nucleus of mass number 𝐴 , a neutron of 𝐴−1 energy 𝐸′ emerges uniformly distributed in [𝛼𝐸′, 𝐸′] , 𝛼= ~~(~~ )<sup>2</sup> ( 𝛼= 0 for hydrogen). The collision 𝐴+1 density 𝐹(𝐸) = 𝛴𝑡𝜙 then satisfies [3, Eqs. 8-44, 8-99] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0039-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0039-05.png"></p>
 <!-- Start of picture text -->
 <p>𝐹(𝐸) = ∑∫𝐸𝐸/𝛼𝑗 𝛴𝛴𝑠,𝑡𝑗(𝐸′)(𝐸′) (1 −𝛼 𝐹(𝐸′) 𝑑𝐸′ 𝑗)𝐸′ + 𝑆(𝐸),  𝑝= 1 −∫ 𝛴 𝛴 𝛾 𝑡(𝐸) (𝐸) 𝐹(𝐸) 𝑑𝐸.  (4.1)<br>𝑗<br><!-- End of picture text --></p>
 <p>Without absorption and with hydrogen alone, 𝐹= 𝑆0/𝐸 : the flux per unit lethargy is flat [3, Eqs. 8-12, 8- 13]. A resonance depresses the flux where the cross section is large — <strong>energy self-shielding</strong> [3, Fig. 8-3]: the absorber partly hides itself from the neutrons. </p>
 <p><strong>The single-level Breit–Wigner resonance.</strong> For an isolated s-wave resonance at 𝐸0 with neutron and radiative widths 𝛤𝑛 , 𝛤𝛾 ( 𝛤= 𝛤𝑛 + 𝛤𝛾 ) [3, Eq. 8-70]: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0039-08.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0039-08.png"></p>
 <!-- Start of picture text -->
 <p>𝛤𝛾 𝛤𝑛<br>𝜎𝛾(𝐸) = 𝜎0  𝜓(𝑥, 𝜉),  𝜎𝑛,𝑟(𝐸) = 𝜎0 𝜓(𝑥, 𝜉),  𝑥=  2(𝐸−𝐸0) ,  (4.2)<br>𝛤 𝐸 𝛤 𝛤<br>√ 𝐸0<br>𝜉 ∞ exp[−𝜉 2 (𝑥−𝑦) 2 /4]<br>𝜓(𝑥, 𝜉) =  𝑑𝑦,  𝜉=  𝛤 ,  (4.3)<br>2√𝜋 ∫−∞ 1 + 𝑦 2 𝛥 𝐴<br>, 𝛥=  √4𝐸0𝑘𝑇<br><!-- End of picture text --></p>
 <p>with 𝜎0 = 2.6056 × 10<sup>6</sup> ~~(~~ 𝐴+1)<sup>2 𝑔𝛤𝑛</sup> b ( 𝐸 in eV). At 𝑇= 0 , 𝜓= 1/(1 + 𝑥<sup>2</sup> ) (a Lorentzian); thermal motion 𝐴 𝐸0𝛤 of the absorber nuclei broadens it into a Voigt profile — <strong>Doppler broadening</strong> — lowering the peak but conserving the area. We use the U-238 resonance at 𝐸0 = 6.674 eV with 𝛤𝑛 = 1.476 meV, 𝛤𝛾 = 23.0 meV, potential scattering 𝜎𝑝 = 10.6 b [VERIFY these parameters against an evaluated data file such as ENDF/B-VIII.0], giving 𝜎0 = 23 742 b. Resonance–potential interference is neglected. </p>
@@ -1659,27 +1659,27 @@ end function skip_ahead
 <h3 id="42-b-analytical-schemes"><strong>4.2 (b) Analytical schemes</strong></h3>
 <p><strong>Narrow resonance (NR).</strong> If the resonance is narrow compared with the energy lost in a collision with <em>any</em> nucleus, neutrons arrive from far above it, where 𝐹≈𝐶/𝐸 ; Eq. (4.1) gives 𝜙(𝐸) ≈ 𝜎𝑏 with 𝐸 (𝜎𝑡(𝐸)) </p>
 <p>background 𝜎𝑏 = 𝜎𝑑 + 𝜎𝑝 and [3, Eqs. 8-100 to 8-104] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-04.png"></p>
 <!-- Start of picture text -->
 <p>𝐼𝑁𝑅 𝜎𝛾 𝜎𝑏 𝑑𝐸<br>,  𝜉𝑗 = 1 +  𝛼𝑗ln𝛼𝑗 .  (4.4)<br>𝐸<br>𝑝𝑁𝑅 = exp [− 𝜉𝐻𝜎𝑑 + 𝜉𝑈𝜎𝑝 ]  ,  𝐼𝑁𝑅 = ∫ 𝜎𝛾 + 𝜎𝑛,𝑟 + 𝜎𝑏 1 −𝛼𝑗<br><!-- End of picture text --></p>
 <p><strong>Wide resonance / narrow resonance infinite mass (WR, NRIM).</strong> If the resonance is wide compared with the energy lost in a collision with the <em>absorber</em> (practical width ≫(1 −𝛼𝑈)𝐸0 ≈0.11 eV), the absorber behaves as infinitely heavy: its scattering does not change the energy, cancels from the balance, and [3, Eqs. 8-105 to 8-109] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-06.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-06.png"></p>
 <!-- Start of picture text -->
 <p>𝜎𝛾 𝜎𝑑 𝑑𝐸<br>.  (4.5)<br>𝑝𝑊𝑅 = exp [− 𝜉 𝐼 𝐻 𝑊𝑅 𝜎𝑑 ] ,  𝐼𝑊𝑅 = ∫ 𝜎𝛾 + 𝜎𝑑 𝐸<br><!-- End of picture text --></p>
 <p><strong>Infinite dilution.</strong> For 𝜎𝑑 →∞ both approximations give the unshielded resonance integral 𝐼∞ = 𝜋𝜎0𝛤𝛾 ∫𝜎𝛾 𝑑𝐸/𝐸≈ [3, Eqs. 8-72, 8-114], which is independent of temperature because Doppler 2𝐸0 broadening conserves the area of 𝜓 . </p>
 <p><strong>Self-shielded group cross section (Bondarenko).</strong> The capture cross section of a group 𝑔 , weighted with the NR flux, is </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-09.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-09.png"></p>
 <!-- Start of picture text -->
 <p>𝜎𝛾,𝑔(𝜎0,𝑇) = ∫𝜎𝑔 𝛾 𝜙𝑁𝑅 𝑑𝐸 ,  𝜙𝑁𝑅 = 1 ;  (4.6)<br>∫𝜙𝑁𝑅  𝑑𝐸 𝐸 [𝜎𝑡(𝐸) + 𝜎0]<br>𝑔<br><!-- End of picture text --></p>
 <p>tabulated against the background 𝜎0 and 𝑇 , these “Bondarenko tables” are how multigroup deterministic codes import resonance self-shielding. </p>
 <p><strong>Deterministic solution of Eq. (4.1).</strong> On a logarithmic grid 𝐸𝑖 = 𝐸𝑠𝑒<sup>−𝑖𝛥𝑢</sup> the integrals in (4.1) run only over <em>higher</em> energies, so 𝐹𝑖 follows from 𝐹0, … , 𝐹𝑖−1 plus the trapezoid half-weight of 𝐹𝑖 itself: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-12.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0040-12.png"></p>
 <!-- Start of picture text -->
 <p>1<br>𝑆1(𝐸𝑖) + ∑𝑗 [𝐶𝑗(𝐸𝑖−1) + 1⁄2 𝑤𝑖𝑔𝑗(𝐸𝑖−1) −𝐶𝑗(𝐸𝑖/𝛼𝑗)]<br>1 −𝛼𝑗<br>𝐹𝑖 = ,  𝑔𝑗 =  𝑐𝑗𝐹 , 𝐶𝑗(𝐸)<br>𝑐𝑗(𝐸𝑖) 𝐸<br>1 −1⁄2 𝑤𝑖 ∑𝑗 (1 −𝛼𝑗)𝐸𝑖<br>𝐸𝑠<br> 𝑑𝐸′,  (4.7)<br>= ∫𝑔𝐸 𝑗<br><!-- End of picture text --></p>
 <p>with 𝑐𝑗 = 𝛴𝑠,𝑗/𝛴𝑡 and 𝑆1 the first-collision source from the 50 eV neutrons. Equation (4.7) is a <em>recurrence in energy</em> (Chapter 3): no iteration is needed, because neutrons only lose energy. </p>
 <p>40 </p>
 <h3 id="43-c-numerical-schemes"><strong>4.3 (c) Numerical schemes</strong></h3>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0041-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0041-01.png"></p>
 <p><em>Monte Carlo and deterministic schemes for resonance absorption (resonance.py / resonance.f90).</em> </p>
 <ul>
 <li>
@@ -1813,20 +1813,20 @@ end function skip_ahead
 <p>41 </p>
 <p><em>Table 4.1 — Resonance escape probability by four methods.</em> Monte Carlo and the deterministic solution — two exact treatments of the same model — agree within 1.2𝜎 in all eighteen cases computed (twelve shown). </p>
 <p><strong>Area conservation.</strong> The infinite-dilution resonance integral over 4–50 eV is 128.336, 128.343 and 128.361 b at 0, 300 and 1000 K: constant to 0.02%, while the peak capture cross section falls from 22 309 b to 7 078 b and 4 301 b. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0042-02.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0042-02.png"></p>
 <p><em>Doppler broadening of the 6.67 eV capture resonance.</em> </p>
 <h3 id="46-f-normalisation-eigen-structure-error-and-convergence"><strong>4.6 (f) Normalisation, eigen-structure, error and convergence</strong></h3>
 <p><strong>Normalisation.</strong> All results are per source neutron; 𝑝 is a probability, so the Monte Carlo score is Bernoulli . and 𝜎= √𝑝(1 −𝑝)/𝑁 </p>
 <p><strong>Self-shielding seen directly.</strong> The deterministic collision density, multiplied by 𝐸 and normalised above the resonance, shows the flux depression: deep and wide at 𝜎𝑑 = 10 b, almost absent at 1000 b. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0042-07.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0042-07.png"></p>
 <p><em>Energy self-shielding: the collision density in the resonance at three dilutions.</em> </p>
 <p><strong>Which approximation, when.</strong> The figure and Table 4.1 reproduce the textbook rule [3, Ch. 8 §II]. For the low-lying 6.67 eV resonance the practical width at low dilution is far larger than the energy lost in a collision with U-238, so <strong>WR is accurate</strong> (error ≤ 0.0002 in 𝑝 at all dilutions here) while <strong>NR is 10% wrong at</strong> 𝜎𝑑 = 10 <strong>b</strong> ; NR becomes accurate only when dilution makes the resonance effectively narrow. For high-lying, narrow resonances the ranking reverses. </p>
 <p>42 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0043-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0043-00.png"></p>
 <p><em>Absorption probability</em> 1 −𝑝 <em>against dilution at 300 K: Monte Carlo, deterministic, NR and WR.</em> </p>
 <p><strong>Doppler coefficient.</strong> Raising 𝑇 from 300 to 1000 K lowers 𝑝 at every dilution (e.g. 0.91537 → 0.90676 at 100 b): the broadened resonance is less self-shielded and absorbs more. This is the physical origin of the prompt negative fuel-temperature coefficient [3, Eq. 8-115]. </p>
 <p><strong>Bondarenko curves.</strong> The NR-weighted group capture cross section (4–10 eV) rises from 3.8 b at 𝜎0 = 1 b to 126–136 b at 10<sup>5</sup> b; at 10<sup>5</sup> b the curve has not yet reached infinite dilution (the 0 K peak, 22 300 b, is still a fifth of the background), which is why the high- 𝜎0 values still differ with temperature. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0043-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0043-04.png"></p>
 <p><em>Bondarenko self-shielding curves for the 4–10 eV group at three temperatures.</em> </p>
 <p><strong>Convergence.</strong> Deterministic: second-order trapezoid in lethargy, already converged to 10<sup>−6</sup> . Monte Carlo: 𝑁<sup>−1/2</sup> , 𝜎(𝑝) = 1.6 – 4.2 × 10<sup>−4</sup> for 10<sup>6</sup> histories. </p>
 <h3 id="47-g-known-faults-and-pitfalls-with-demonstrations"><strong>4.7 (g) Known faults and pitfalls — with demonstrations</strong></h3>
@@ -1894,21 +1894,21 @@ end function skip_ahead
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0045-07.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0045-07.png"></p>
 <p><em>Iteration schemes as recursions, and the convergence test that must accompany them.</em> </p>
 <p><strong>Markov chains as recursions.</strong> The Metropolis walker of Chapter 1 is a recursion 𝐫<sup>(𝑛+1)</sup> = ℳ(𝐫<sup>(𝑛)</sup> ,𝜉𝑛) whose transition kernel 𝒦 has the target |𝜓|<sup>2</sup> as eigenfunction with eigenvalue 1. The second eigenvalue 𝜆2 of 𝒦 sets the correlation between successive samples, corr(𝐸𝑛,𝐸𝑛+𝑡) ∼𝜆𝑡2 , and the <strong>integrated autocorrelation time</strong> [24] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0045-10.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0045-10.png"></p>
 <!-- Start of picture text -->
 <p>∞<br>𝜏𝑖𝑛𝑡 =  1 (𝑡),  𝜎 2 (𝐸 ‾ ) =  2𝜏𝑖𝑛𝑡 Var(𝐸),  𝑁eff = 𝑁 ,  (5.1)<br>2 + ∑𝜌 𝑁 2𝜏𝑖𝑛𝑡<br>𝑡=1<br><!-- End of picture text --></p>
 <p>measures how many steps make one independent sample. It is the Monte Carlo counterpart of 1/(1 −𝜌) for a deterministic iteration, and it explains the blocking plateau of Chapter 1. </p>
 <p>45 </p>
 <h3 id="52-b-analytical-schemes"><strong>5.2 (b) Analytical schemes</strong></h3>
 <p>1 1 <strong>Wielandt shift.</strong> Starting from 𝐴𝜙= 𝐹𝜙 and subtracting 𝐹𝜙 from both sides, 𝑘 𝑘𝑒 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0046-02.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0046-02.png"></p>
 <!-- Start of picture text -->
 <p>− 1<br>(𝐴− 𝑘 1 𝑒 𝐹) 𝜙= (𝑘 1 𝑘𝑒) 𝐹𝜙.  (5.2)<br><!-- End of picture text --></p>
 <p>Power iteration on (5.2) converges to the eigenvalue 𝜇= 1/𝑘−1/𝑘𝑒 of smallest modulus of the shifted problem; its dominance ratio is </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0046-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0046-04.png"></p>
 <!-- Start of picture text -->
 <p>DR𝑊 =  1/𝑘0 −1/𝑘𝑒 ≪ 𝑘1 when  𝑘𝑒 ≳𝑘0.  (5.3)<br>1/𝑘1 −1/𝑘𝑒 𝑘0<br><!-- End of picture text --></p>
 <p>The price is a shifted operator that becomes nearly singular as 𝑘𝑒 →𝑘0 (and indefinite if 𝑘𝑒 &lt; 𝑘0 ): the inner solves get harder. Our code updates 𝑘𝑒 = 𝑘<sup>(𝑛)</sup> + 𝛿 with 𝛿= 0.05 , so DR𝑊 shrinks as 𝑘<sup>(𝑛)</sup> converges. In Monte Carlo, Wielandt’s method generates part of the next generation within the current one and reduces the generation-to-generation correlation of Chapter 1 at the cost of longer histories. </p>
@@ -1982,7 +1982,7 @@ end do
 </tbody>
 </table>
 <p><em>Table 5.1 — Wielandt shift (</em> 𝑘𝑒 = 𝑘<sup>(𝑛)</sup> + 0.05 <em>) against power iteration.</em> The power-iteration count grows like 1/(1 −DR) ; the Wielandt count hardly changes. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0047-04.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0047-04.png"></p>
 <p><em>Convergence history for</em> 𝑎= 100 <em>cm: power iteration against Wielandt shift.</em> </p>
 <p><strong>Within-group solvers</strong> ( 𝑆8 , 100 mfp, 1000 cells, uniform source): </p>
 <table>
@@ -2091,7 +2091,7 @@ end do
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0048-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0048-01.png"></p>
 <p><em>Integrated autocorrelation time of the Metropolis chain against step size (labels: acceptance ratio).</em> </p>
 <p>At 𝛿= 1 , 𝑁= 10<sup>5</sup> : naive error 2.9 × 10<sup>−4</sup> , 𝜏𝑖𝑛𝑡 = 10.2 , 𝑁eff = 4882 , corrected error 1.30 × 10<sup>−3</sup> — consistent with the blocking plateau of Chapter 1. </p>
 <h3 id="57-g-known-faults-and-pitfalls-with-demonstrations"><strong>5.7 (g) Known faults and pitfalls — with demonstrations</strong></h3>
@@ -2155,19 +2155,19 @@ end do
 <p>A complete calculation has all three: a Monte Carlo 𝑘 -eigenvalue run has statistical error, an iteration (source convergence) and — with multigroup data — a discretisation in energy; an 𝑆𝑁 result has discretisation and iteration error. Each must be shown to be small. </p>
 <p><strong>Lax equivalence theorem</strong> [23]. For a well-posed linear problem and a consistent discretisation, stability is necessary and sufficient for convergence. <em>Consistency</em> (the scheme reproduces the equation as ℎ→0 ) is easy to check by Taylor expansion; <em>stability</em> (errors are not amplified without bound) is the condition that fails in practice. </p>
 <p><strong>Central limit theorem and its fine print.</strong> 𝐺<sup>‾</sup> 𝑁 is asymptotically normal with 𝜎/√𝑁 <em>if</em> the score has a finite variance and <em>if</em> 𝑁 is large enough that the sample has explored the tail of the score distribution. The Berry–Esseen bound makes “large enough” quantitative: the error of the normal approximation is at most 𝐶 E|𝑔−𝐺|<sup>3</sup> /(𝜎<sup>3</sup> √𝑁) — large for skewed, rare-event scores. Two diagnostics follow (both used by MCNP): </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0050-09.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0050-09.png"></p>
 <!-- Start of picture text -->
 <p>𝑅=  𝑠𝐺‾ ,  VOV = ∑(𝑔𝑖 − 𝑔‾) 4 − 1 ,  (6.1)<br>𝐺 ‾ [∑(𝑔𝑖 −𝑔‾) 2 ] 2 𝑁<br><!-- End of picture text --></p>
 <p>the relative error and the relative variance of the variance; an error bar is trustworthy only if 𝑅≲0.05 – 0.1 , VOV &lt; 0.1 , and both fall as 1/𝑁 . </p>
 <h3 id="62-b-analytical-schemes"><strong>6.2 (b) Analytical schemes</strong></h3>
 <p><strong>Consistency and stability of three streaming schemes.</strong> For 𝜇𝜓′ + 𝜓= 0 on cells of optical width 𝜏 , writing 𝑟= 𝜏/𝜇 , </p>
 <p>50 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0051-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0051-00.png"></p>
 <!-- Start of picture text -->
 <p>𝜓𝑖<br>explicit Euler:  𝜓𝑖+1 = (1 −𝑟)𝜓𝑖,   implicit (step):  𝜓𝑖+1 = ,   diamond:  𝜓𝑖+1<br>1 + 𝑟<br>=  1 −𝑟/2 𝜓𝑖.  (6.2)<br>1 + 𝑟/2<br><!-- End of picture text --></p>
 <p>All three are consistent with 𝑒<sup>−𝑟</sup> (truncation errors 𝑂(𝑟<sup>2</sup> ) , 𝑂(𝑟<sup>2</sup> ) , 𝑂(𝑟<sup>3</sup> ) per cell, i.e. orders 1, 1, 2). Stability requires the amplification factor to have modulus ≤1 : implicit and diamond satisfy this for every 𝑟 (A-stable); explicit Euler only for 𝑟≤2 . By Lax, explicit Euler converges only once the mesh is fine enough — and gives nonsense before that. </p>
 <p><strong>Richardson extrapolation and the grid convergence index.</strong> With results 𝑢1, 𝑢2, 𝑢3 on meshes refined by a factor 2, the observed order is 𝑝= log2 𝑢3−𝑢2 , the extrapolated value 𝑢∞ ≈𝑢1 + 𝑢1−𝑢2 ~~,~~ and Roache’s 𝑢2−𝑢1 2<sup>𝑝</sup> −1 grid convergence index [22] </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0051-03.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0051-03.png"></p>
 <!-- Start of picture text -->
 <p>|(𝑢1 −𝑢2)/𝑢1|<br>GCI = 𝐹𝑠 ,  𝐹𝑠 = 1.25  (three meshes) ,  (6.3)<br>2 𝑝 −1<br><!-- End of picture text --></p>
 <p>is a conservative relative error band for 𝑢1 . </p>
@@ -2252,7 +2252,7 @@ end do
 <p><em>Table 6.1 — Consistent schemes, different stability.</em> Explicit Euler gives −7, +9 and 1 for coarse cells ( 𝑟&gt; 2 , unstable) and converges only once 𝑟&lt; 2 ; the implicit scheme is stable but first order (still 13% high at </p>
 <p>51 </p>
 <p>256 cells); diamond difference is stable and second order but <em>oscillates</em> (negative at one cell, zero at four) — the negative-flux pitfall of Chapter 2. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0052-01.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0052-01.png"></p>
 <p><em>Lax equivalence: consistency plus stability gives convergence; the shaded region is where explicit Euler is unstable.</em> </p>
 <p><strong>Do Monte Carlo error bars mean what they say?</strong> (1000 replicas each; Fortran and Python identical): </p>
 <p>|<strong>problem</strong>|𝑁<strong>per</strong><br><strong>replica</strong>|𝑃(|𝑒𝑟𝑟|<br>&lt; 1𝜎)|𝑃(|𝑒𝑟𝑟|<br>&lt; 2𝜎)|<strong>mean</strong><br>𝑅|<strong>mean</strong><br><strong>VOV</strong>|<strong>zero-score</strong><br><strong>replicas</strong>|
@@ -2569,7 +2569,7 @@ make -j4
 </table>
 <p><strong>How Geant4 processes a calculation.</strong> The vocabulary is <em>run → event → track → step</em> [25]. A <strong>run</strong> ( <code>/run/beamOn N</code> ) contains 𝑁 <strong>events</strong> ; an event starts with the primary particle(s) from your generator; every particle (primary or secondary) is a <strong>track</strong> taken from a stack; each track advances in <strong>steps</strong> . At each step, every physics process that applies to the particle proposes a distance to its next interaction — sampled from its cross section exactly as in Eq. (1.3) — and the shortest proposal, or the distance to the next volume boundary, wins. The particle moves, the winning process acts (elastic scatter, capture, fission…), secondaries are pushed on the stack, and your stepping action is called. When the stack is empty the event ends; when all events are done, your run action writes the results. </p>
 <p>56 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0057-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0057-00.png"></p>
 <p><em>How Geant4 processes a calculation: run, event, track and step, with the user hooks.</em> </p>
 <p><strong>Typical commands in a macro.</strong> <code>/run/initialize</code> (build geometry and physics), <code>/run/beamOn 1000000</code> (start), <code>/random/setSeeds 1 2</code> (reproducibility), <code>/vis/open</code> … (visualisation), <code>/control/execute file.mac</code> . Our application adds <code>/nsrc/problem A|B</code> . </p>
 <p><strong>What Geant4 does not do.</strong> It has no built-in 𝑘 -eigenvalue iteration and no automatic tally statistics: the user computes means and errors (our <code>RunAction</code> ). That is why Godiva’s 𝑘eff is computed with MCNP, OpenMC or KENO. </p>
@@ -2587,7 +2587,7 @@ mcnp6 c runtpe=runtpe               # continue an interrupted run
 </code></pre>
 <p>The run produces an output file <code>outp</code> and a continue-run file <code>runtpe</code> (plus <code>mctal</code> for tallies in machinereadable form and <code>meshtal</code> for mesh tallies) [18]. </p>
 <p><strong>How MCNP processes a calculation.</strong> After reading and checking the input and loading the ACE data tables listed in <code>xsdir</code> , MCNP runs <em>histories</em> : sample a source particle; sample the distance to collision and compare it with the distance to the next surface; at a surface, enter the next cell (applying importance splitting or roulette); at a collision, choose the nuclide, the reaction and the outgoing energy and direction; score tallies; continue until the particle is absorbed, escapes or is killed. In a <code>KCODE</code> run the histories are grouped into cycles exactly as in our <code>mc_keff</code> (Chapter 1): fission sites of one cycle are the source of the next, inactive cycles are skipped, and 𝑘 is averaged over the active ones. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0058-03.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0058-03.png"></p>
 <p><em>How MCNP processes a calculation.</em> </p>
 <p><strong>How to read the output.</strong> Check, in this order: (1) warnings and fatal errors at the top; (2) for <code>KCODE</code> , the Shannon entropy and the final 𝑘eff with its confidence intervals; (3) for each tally, the <strong>ten statistical checks</strong> (relative error, VOV, figure-of-merit stability, slope of the score tail — Chapter 6); only tallies that pass them should be reported. </p>
 <h4 id="703-openmc"><strong>7.0.3 OpenMC</strong></h4>
@@ -2645,7 +2645,7 @@ export OPENMC_CROSS_SECTIONS=/path/to/endfb-vii.1-hdf5/cross_sections.xml
 </tbody>
 </table>
 <p><strong>How OpenMC processes a calculation.</strong> The Python script writes XML; the <code>openmc</code> executable reads it, loads the HDF5 data, and loops over <strong>batches</strong> and, inside each batch, over <strong>particles</strong> (in parallel with threads and MPI). Each particle is transported exactly as in MCNP; tallies accumulate; at the end of a batch OpenMC updates 𝑘 and the Shannon entropy (eigenvalue mode) and the batch statistics of every tally. Results are written to <code>statepoint.N.h5</code> and read back in Python. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0059-02.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0059-02.png"></p>
 <p><em>How OpenMC processes a calculation.</em> </p>
 <p><strong>How to run our model.</strong> <code>python3 build_models.py godiva --run</code> builds the model, runs OpenMC and prints the detector table (Section 7.2). </p>
 <h4 id="704-scale"><strong>7.0.4 SCALE</strong></h4>
@@ -2687,7 +2687,7 @@ export OPENMC_CROSS_SECTIONS=/path/to/endfb-vii.1-hdf5/cross_sections.xml
 scalerte -m -T /scratch/tmp file.inp   # keep temporary files in a chosen directory
 </code></pre>
 <p><strong>How SCALE processes a calculation.</strong> <code>scalerte</code> starts the sequence. <strong>XSProc</strong> first turns the composition block into number densities and — for multigroup calculations — performs <strong>resonance self-shielding</strong> : the problem-dependent version of the Bondarenko and NR/WR treatment of Chapter 4. The transport module then runs (KENO-VI tracks neutrons generation by generation; XSDRNPM sweeps the 𝑆𝑁 equations; MAVRIC first solves an adjoint 𝑆𝑁 problem with Denovo to build importance maps, then runs Monaco). Results go to <code>input.out</code> , with additional data files for plotting in Fulcrum. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0060-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0060-05.png"></p>
 <p><em>How SCALE processes a calculation: the runtime driver, XSProc and the transport modules.</em> </p>
 <h4 id="705-which-code-for-which-task-and-how-they-relate-to-our-small-codes"><strong>7.0.5 Which code for which task — and how they relate to our small codes</strong></h4>
 <table>
@@ -2733,7 +2733,7 @@ scalerte -m -T /scratch/tmp file.inp   # keep temporary files in a chosen direct
 <p>Both problems use the same fifteen detectors: He-3 spheres of radius 2 cm filled to 4 atm at 293 K (atom density 1.0014 × 10<sup>−4</sup> b<sup>−1</sup> cm<sup>−1</sup> ), centred in the 𝑧= 0 plane at distances 𝑅= 25 , 50, 100 cm from the origin and at angles 𝜃= 0°, 45°, 90°, 135°, 180° measured from the +𝑥 axis. The detector response is the He-3(n,p) reaction rate (MT 103), ∫𝛴𝑛,𝑝(𝐸)𝜙(𝐸) 𝑑𝑉 , per source neutron. </p>
 <p><strong>Problem A — Cf-252 in a lead-shielded polyethylene block.</strong> A point Cf-252 spontaneous-fission source at the origin, with the Watt spectrum 𝑓(𝐸) ∝𝑒<sup>−𝐸/𝑎</sup> sinh√𝑏𝐸 , 𝑎= 1.025 MeV, 𝑏= 2.926 MeV<sup>−1</sup> [VERIFY: MCNP default Watt parameters for Cf-252 spontaneous fission; the Watt-fit evaluation of Cf-252 is Fröhner [16]], sits inside a polyethylene cube (CH 2 , 0.95 g cm<sup>−3</sup> , H bound in polyethylene: thermal scattering law 𝑆(𝛼, 𝛽) ) of side 30 cm; a 5 cm lead slab (11.35 g cm<sup>−3</sup> ) covers the +𝑥 face. The room is dry air out to 200 cm. Physics content: moderation in hydrogen, thermalisation, fast-neutron attenuation and scattering in lead, angular anisotropy of the leakage, 1/𝑅<sup>2</sup> geometric fall-off modified by air scattering. </p>
 <p><strong>Problem B — Godiva.</strong> A bare sphere of highly enriched uranium metal (ICSBEP HEU-MET-FAST-001 [17]): radius 8.7407 cm, atom densities U-234 4.9184 × 10<sup>−4</sup> , U-235 4.4994 × 10<sup>−2</sup> , U-238 2.4984 × 10<sup>−3</sup> b<sup>−1</sup> cm<sup>−1</sup> [VERIFY radius and densities against the current ICSBEP handbook; another evaluation quotes 8.7404 cm], benchmark 𝑘eff = 1.0000 ± 0.0010 [VERIFY]. The detectors are in vacuum. Physics content: fast fission chain, 𝑘 -eigenvalue, fission spectrum leakage. The one-group sphere Ua-1-0-SP of Chapters 1–2 is a “one-group Godiva”. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0061-05.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0061-05.png"></p>
 <p><em>Geometry of the two problems in the</em> 𝑧= 0 <em>plane (detectors drawn enlarged).</em> </p>
 <p><strong>Status of the inputs.</strong> None of the four production codes could be run in the authoring environment (MCNP and SCALE are licence-controlled; Geant4 and OpenMC, with their nuclear data, were not installed). The inputs below are complete and annotated but <strong>untested</strong> ; they are to be run by a licensed user, and Section 7.6 lists the results they must reproduce. Lines whose keyword syntax could not be checked against the current manual are marked [VERIFY]. </p>
 <h3 id="72-openmc-python-api-14"><strong>7.2 OpenMC (Python API) [14]</strong></h3>
@@ -3529,7 +3529,7 @@ end
 </tbody>
 </table>
 <p>70 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0071-00.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0071-00.png"></p>
 <p><em>Cost against accuracy for the one-group slab: the deterministic method is several orders of magnitude cheaper in 1-D.</em> </p>
 <p>To match the 𝑆16 accuracy of 2 × 10<sup>−7</sup> Monte Carlo would need (3.3 × 10<sup>−4</sup> /2 × 10<sup>−7</sup> )<sup>2</sup> ≈3 × 10<sup>6</sup> times more histories — about two months on one core. <strong>In one dimension, with one group, deterministic methods win by six or more orders of magnitude.</strong> </p>
 <p>Why does the picture reverse in real reactor and shielding problems? Count unknowns. A 3-D 𝑆𝑁 calculation with 10<sup>7</sup> cells, 300 groups and 𝑆16 (288 directions) carries ∼10<sup>12</sup> angular-flux unknowns, plus memory and meshing of every pin and detector; the deterministic cost grows with the <em>size of phase space</em> , whatever the question. The Monte Carlo cost depends on the <em>question</em> : an integral quantity such as 𝑘eff to 10<sup>−4</sup> needs ∼10<sup>8</sup> histories regardless of geometric detail, in continuous energy and exact geometry. The cross-over in favour of Monte Carlo occurs when geometric complexity, continuousenergy physics or the need to avoid any discretisation dominates — which is the case for most criticalitysafety and many detector problems. </p>
@@ -3711,7 +3711,7 @@ end
 <p>77 </p>
 <h2 id="appendix-b-the-numerov-method-for-the-hydrogen-atom"><strong>Appendix B — The Numerov Method for the Hydrogen Atom</strong></h2>
 <p><strong>Scheme.</strong> For 𝑢″ = 𝑓(𝑟)𝑢 with 𝑓= 𝑙(𝑙+ 1)/𝑟<sup>2</sup> −2/𝑟−2𝐸 , Taylor expansion of 𝑢𝑖±1 and elimination of 𝑢<sup>(4)</sup> through 𝑢<sup>(4)</sup> = (𝑓𝑢)″ gives the Numerov recurrence, local error 𝑂(ℎ<sup>6</sup> ) , global error 𝑂(ℎ<sup>4</sup> ) [2, Ch. 8 context; standard]: </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0078-02.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0078-02.png"></p>
 <!-- Start of picture text -->
 <p>12 12 12<br>𝑢𝑖+1 (1 − ℎ2𝑓𝑖+1 )  = 2𝑢𝑖 (1 +  5ℎ2𝑓𝑖 )  −𝑢𝑖−1 (1 − ℎ2𝑓𝑖−1 )  .  (B. 1)<br><!-- End of picture text --></p>
 <p><strong>Shooting.</strong> Integrate outward from 𝑟= 0 for trial 𝐸 ; the 𝑛 -th state with angular momentum 𝑙 has 𝑛−𝑙− 1 interior nodes. Bisection on the node count brackets 𝐸𝑛 ; the number of sign changes of 𝑢 on [0, 𝑅max] jumps by one each time 𝐸 crosses an eigenvalue (Sturm oscillation theorem). </p>
@@ -3752,7 +3752,7 @@ u2 = (2*u1*(1 + 5*h*h*f1/12) + h*h*g0/12) / (1 - h*h*f2/12)
 </tbody>
 </table>
 <p>Observed orders: <strong>1.97</strong> (naive) and <strong>3.997</strong> (series) against the theoretical 4. The Python and Fortran codes (numerov_h.py, numerov_h.f90) give identical eigenvalues to 10 digits; at ℎ= 0.01 the series start is 20 000 times more accurate than the naive start at the same cost. </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0078-09.png"></p>
+<p><img alt="" src="media/Monte_carlo_determinsistic_methods/Monte_carlo_determinsistic_methods.pdf-0078-09.png"></p>
 <p><em>Numerov for hydrogen: the singular start degrades a fourth-order method to second order.</em> </p>
 <p>78 </p>
 <h2 id="appendix-c-program-listings"><strong>Appendix C — Program Listings</strong></h2>

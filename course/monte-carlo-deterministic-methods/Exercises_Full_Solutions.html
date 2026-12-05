@@ -73,7 +73,7 @@ window.MathJax = {
 </ul>
 <p><strong>S1.2 — Error of a Bernoulli score.</strong> Each history scores 1 with probability 𝑝 , else 0. Mean 𝑝 , variance 𝑝(1 −𝑝) , so </p>
 <p>2 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0003-00.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0003-00.png"></p>
 <!-- Start of picture text -->
 <p>,  𝑅=  𝜎𝑝‾ ,  𝑁=  1 −𝑝 .<br>𝑁 𝑝 𝑁𝑝 𝑝𝑅 2<br>𝜎𝑝‾ =  √𝑝(1 −𝑝) = √ 1 −𝑝<br><!-- End of picture text --></p>
 <p>With 𝑅= 0.01 : 𝑇= 2 , 𝑝= 0.1353 : 𝑁= 6.4 × 10<sup>4</sup> . 𝑇= 5 , 𝑝= 6.74 × 10<sup>−3</sup> : 𝑁= 1.5 × 10<sup>6</sup> . 𝑇= 10 , 𝑝= 4.54 × 10<sup>−5</sup> : 𝑁= 2.2 × 10<sup>8</sup> . Each extra mean free path multiplies the cost by 𝑒≈2.7 : the deeppenetration problem. </p>
@@ -81,46 +81,46 @@ window.MathJax = {
 <p><strong>S1.4 — Variational Monte Carlo.</strong> (a) For a function of 𝑟 , ∇<sup>2</sup> 𝑓= 1 𝑑 (𝑟<sup>2</sup> 𝑓′) . With 𝑓= 𝑒<sup>−𝛼𝑟</sup> : ∇<sup>2</sup> 𝑓= 𝑟<sup>2</sup> 𝑑𝑟 (𝛼<sup>2</sup> −2𝛼/𝑟)𝑓 . Then </p>
 <p>−<sup>1</sup> ∇<sup>2</sup> 𝜓−𝜓/𝑟 𝐸𝐿 = <u>2</u> = −<sup>𝛼2</sup> +<sup>𝛼</sup> −<sup>1</sup> = −<sup>𝛼2</sup> +<sup>𝛼−1</sup> ~~.~~ 𝜓 2 𝑟 𝑟 2 𝑟 ∞ Under |𝜓|<sup>2</sup> ∝𝑒<sup>−2𝛼𝑟</sup> : ⟨1/𝑟⟩= ∫∞0 𝑟𝑒<sup>−2𝛼𝑟</sup> 𝑑𝑟 = 1/(2𝛼)<sup>2</sup> = 𝛼 . Hence 𝐸(𝛼) = − 𝛼<sup>2</sup> + (𝛼−1)𝛼= 𝛼<sup>2</sup> −𝛼 , ∫0 𝑟<sup>2</sup> 𝑒<sup>−2𝛼𝑟</sup> 𝑑𝑟 2/(2𝛼)<sup>3</sup> 2 2 1 1 minimum − at 𝛼= 1 . At 𝛼= 1 , 𝐸𝐿 = − for every 𝑟 : zero variance, because 𝜓 is then the exact 2 2 3𝛽 3𝛽 eigenfunction. (b) For 𝜓= 𝑒<sup>−𝛽𝑟2</sup> : ⟨𝑇⟩= 2 , ⟨1/𝑟⟩= 2√2𝛽/𝜋 , so 𝐸(𝛽) = 2 −2√<sup>2</sup> 𝜋<sup><u>𝛽</u></sup> ~~.~~ Setting 𝑑𝐸/𝑑𝛽= 3 2 8 4 = 0 gives 𝛽= = 0.2829 and 𝐸= − = −0.4244 hartree, 15% above −0.5 . A Gaussian has 2 −√𝜋𝛽 9𝜋 3𝜋 the wrong cusp at 𝑟= 0 and the wrong tail. </p>
 <p><strong>S1.5 — Dominance ratio.</strong> 𝛴𝑡 = 0.3264 , 𝛴𝑎 = 0.1012 cm⁻¹; 𝐷= 1/3𝛴𝑡 = 1.021 cm; 𝐿<sup>2</sup> = 𝐷/𝛴𝑎 = 10.09 cm². With extrapolated half-width 𝑎̃ = 𝑎+ 2𝐷= 62.04 cm: 𝐵0 = 𝜋/2𝑎̃ = 0.0253 cm⁻¹, 𝐿<sup>2</sup> 𝐵02 = 0.00647 . The next symmetric mode has 𝐵1 = 3𝐵0 , so </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0003-06.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0003-06.png"></p>
 <!-- Start of picture text -->
 <p>DR = 𝑘1 = 1 + 𝐿2𝐵0 2 =  1.00647 = 0.951.<br>𝑘0 1 + 9𝐿 2 𝐵02 1.05823<br><!-- End of picture text --></p>
 <p>Generations: 𝑔= ln10<sup>−3</sup> /ln0.951 ≈138 . The Shannon-entropy figure (Section 1.9) flattens after about 100 generations, consistent with this estimate. </p>
 <p><strong>S1.6 — Skip-ahead cost.</strong> 𝑔<sup>𝑘</sup> is built from the squares 𝑔, 𝑔<sup>2</sup> ,𝑔<sup>4</sup> , … , one squaring per binary digit of 𝑘 ( ⌈log2𝑘⌉= 40 for 𝑘= 10<sup>12</sup> ), and one multiplication for each 1-bit: 10<sup>12</sup> has 13 of them. With the final multiplication by 𝑥𝑛 : 40 + 13 + 1 = <strong>54</strong> modular multiplications, instead of 10<sup>12</sup> steps. </p>
 <p><strong>S1.7 — Autocorrelation time.</strong> Stationarity gives Var𝑋= 𝜆<sup>2</sup> Var𝑋+ 𝜎𝜖<sup>2</sup> and Cov(𝑋𝑛, 𝑋𝑛+𝑡) = 𝜆<sup>𝑡</sup> Var𝑋 , so 𝜌(𝑡) = 𝜆<sup>𝑡</sup> . Then </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0003-10.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0003-10.png"></p>
 <!-- Start of picture text -->
 <p>𝜏𝑖𝑛𝑡 =  1 =  1 + 𝜆 =  1 1 + 𝜆 .<br>2 + ∑𝜆 𝑡 2 1 −𝜆 2 1 −𝜆<br>𝑡≥1<br><!-- End of picture text --></p>
 <p>3 </p>
 <p>The true variance of the mean is 2𝜏𝑖𝑛𝑡Var𝑋/𝑁 , so the blocking plateau is √2𝜏𝑖𝑛𝑡 times the naive error. Example: 𝜆= 0.9 gives 𝜏𝑖𝑛𝑡 = 9.5 , so the naive error is √19 = 4.4 times too small. </p>
 <p><strong>S1.8 — Multiplicity generating function.</strong> 𝐺(𝑧) = ∑𝑝𝜈 𝜈 𝑧<sup>𝜈</sup> , so 𝐺(1) = 1 , 𝐺′(1) = ∑𝜈𝑝𝜈 = 𝜈‾ and 𝐺″(1) = ∑𝜈(𝜈−1)𝑝𝜈 = 𝜈(𝜈−1) . Hence Var(𝜈) = 𝐺″(1) + 𝐺′(1) −𝐺′(1)<sup>2</sup> and the Diven factor is 𝐷= 𝐺″(1)/𝐺′(1)<sup>2</sup> . </p>
 <p>: <strong>S1.9 — Scaling of the error.</strong> If generations are independent, 𝜎𝑘 ∝1/√𝑁 𝑛act </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0004-03.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0004-03.png"></p>
 <!-- Start of picture text -->
 <p>= 3.6 × 10 −4 × √10 = 1.1 × 10 −3 .<br>5000 × 200<br>𝜎= 3.6 × 10 −4√20 000 × 500<br><!-- End of picture text --></p>
 <p>The assumption is that generations are uncorrelated. That is nearly true for the global 𝑘 (ratio 1.03 in Section 1.9), but false for local tallies in a high-DR system. </p>
 <h3 id="chapter-2"><strong>Chapter 2</strong></h3>
 <p>1 <strong>S2.1 — Marshak condition.</strong> In the 𝑃1 approximation, 𝜓= (𝜙+ 3𝜇𝐽) . The incoming current at the 4𝜋 right face is </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0004-07.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0004-07.png"></p>
 <!-- Start of picture text -->
 <p>|𝜇| 𝜓 𝑑𝛺=  2𝜋 0 (𝜙+ 3𝜇𝐽) 𝑑𝜇=  𝜙 − 𝐽 .<br>𝐽 − = ∫𝜇&lt;0 4𝜋 ∫(−𝜇)−1 4 2<br>𝜙 𝐷𝜙′ 𝜙<br>With Fick’s law  𝐽= −𝐷𝜙′ :  𝐽 − = 0 ⇔ + = 0 ⇔ + 𝐷𝜙′ = 0 .<br>4 2 2<br><!-- End of picture text --></p>
 <p><strong>S2.2 — Legendre polynomials from the generating function.</strong> Let 𝑔(𝜇, 𝑡) = (1 −2𝜇𝑡+ 𝑡<sup>2</sup> )<sup>−1/2</sup> = ∑𝑙 𝑃𝑙 (𝜇)𝑡<sup>𝑙</sup> . * 𝜇= 1 : 𝑔= (1 −𝑡)<sup>−1</sup> = ∑𝑡<sup>𝑙</sup> , so 𝑃𝑙(1) = 1 . * 𝑔(−𝜇, −𝑡) = 𝑔(𝜇, 𝑡) , so ∑𝑃𝑙(−𝜇)(−𝑡)<sup>𝑙</sup> = ∑𝑃𝑙(𝜇)𝑡<sup>𝑙</sup> , i.e. 𝑃𝑙(−𝜇) = (−1)<sup>𝑙</sup> 𝑃𝑙(𝜇) . * ∂𝑡𝑔= (𝜇−𝑡)(1 −2𝜇𝑡+ 𝑡<sup>2</sup> )<sup>−3/2</sup> , so (1 −2𝜇𝑡+ 𝑡<sup>2</sup> ) ∂𝑡𝑔= (𝜇−𝑡)𝑔 . Insert the series and collect 𝑡<sup>𝑙</sup> : (𝑙+ 1)𝑃𝑙+1 −2𝜇𝑙𝑃𝑙 + (𝑙−1)𝑃𝑙−1 = 𝜇𝑃𝑙 −𝑃𝑙−1 , i.e. (𝑙+ 1)𝑃𝑙+1 = (2𝑙+ 1)𝜇𝑃𝑙 −𝑙𝑃𝑙−1 . </p>
 <p><strong>S2.3 — Diamond difference.</strong> With 𝑞= 0 , the cell balance is 𝜇(𝜓+ −𝜓−) + 𝛴𝑡𝛥 𝜓𝑐 = 0 , and the closure 1 is 𝜓𝑐 = (𝜓+ + 𝜓−) . With 𝑥= 𝜏/𝜇 , 𝜏= 𝛴𝑡𝛥 : 2 </p>
 <p>𝜓+ −𝜓− +<sup>𝑥</sup> (𝜓+ + 𝜓−) = 0 ⇒<sup>𝜓+</sup> =<sup>1 −𝑥/2</sup> . 2 𝜓− 1 + 𝑥/2 𝑥<sup>2</sup> − 𝑥<sup>3</sup> 1−𝑥/2 𝑥<sup>2</sup> − 𝑥<sup>3</sup> The exact factor is 𝑒<sup>−𝑥</sup> = 1 −𝑥+ + ⋯ , and = 1 −𝑥+ + ⋯ : equal through 𝑥<sup>2</sup> , the 2 6 1+𝑥/2 2 4 (1,1) Padé approximant. The error per cell is 𝑥<sup>3</sup> /12 , which gives second order overall. The factor is negative for 𝑥&gt; 2 , i.e. 𝜏&gt; 2𝜇 . Grazing directions (small 𝜇 ) are the first to fail. </p>
 <p><strong>S2.4 — Source iteration.</strong> Put an error 𝜖(𝑥) = 𝑒<sup>𝑖𝜆𝛴𝑡𝑥</sup> in the scalar flux. The sweep solves 𝜇𝜓′ + 𝛴𝑡𝜓= 𝑐𝛴𝑡 𝑐 𝑒<sup>𝑖𝜆𝛴𝑡𝑥</sup> 𝑒<sup>𝑖𝜆𝛴𝑡𝑥</sup> , whose bounded solution is 𝜓= . The new scalar error is 2 2 1+𝑖𝜆𝜇 </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0004-12.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0004-12.png"></p>
 <!-- Start of picture text -->
 <p>𝜔= 𝑐 1 𝑑𝜇 = 𝑐 1 1 −𝑖𝜆𝜇 1 𝑑𝜇 = 𝑐  arctan𝜆<br>2 ∫−1 1 + 𝑖𝜆𝜇 2 ∫−1 1 + 𝜆 2 𝜇 2 𝑑𝜇= 𝑐∫0 1 + 𝜆 2 𝜇 2 𝜆<br><!-- End of picture text --></p>
 <p>(the odd imaginary part integrates to 0). Since arctan𝜆/𝜆→1 as 𝜆→0 , 𝜌= 𝑐 . Iterations: 𝑛= ln10<sup>−8</sup> /ln0.999 = 18 400 . We measured 9005 <em>sweeps</em> to a step of 10<sup>−8</sup> , which stops early — false convergence (Section 2.4). </p>
 <p>4 </p>
 <p><strong>S2.5 — Case’s discrete eigenvalue.</strong> Solve 𝑓(𝜈0) = 0.8 𝜈0tanh<sup>−1</sup> (1/𝜈0) −1 = 0 by bisection on (1,50) : 𝜈0 = 1.4076 , 1/𝜈0 = 0.7104 . Diffusion: √3(1 −𝑐) = √0.6 = 0.7746 , 9% too large. Expanding tanh<sup>−1</sup> (1/𝜈) = 1/𝜈+ 1/3𝜈<sup>3</sup> + ⋯ gives 1 ≈𝑐(1 + 1/3𝜈02) , i.e. 1/𝜈02 ≈3(1 −𝑐)/𝑐 . This agrees with diffusion as 𝑐→1 , and only then. </p>
 <p><strong>S2.6 — Wielandt shift.</strong> 1/𝑘0 = 0.44582 , 1/𝑘1 = 1/(0.976𝑘0) = 0.45678 , 1/𝑘𝑒 = 1/2.29307 = 0.43610 . </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0005-02.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0005-02.png"></p>
 <!-- Start of picture text -->
 <p>DR𝑊 =  1/𝑘0 −1/𝑘𝑒 =  0.00972 = 0.470.<br>1/𝑘1 −1/𝑘𝑒 0.02068<br><!-- End of picture text --></p>
 <p>Iterations for 10<sup>−10</sup> : ln10<sup>−10</sup> /ln0.470 = 31 ; measured 28. Without the shift: ln10<sup>−10</sup> /ln0.976 = 948 for the full source error (the power iteration stopped on |𝛥𝑘| after 585). The shift costs a harder inner solve, because 𝐴−𝐹/𝑘𝑒 is nearly singular. </p>
 <p><strong>S2.7 — Practical width.</strong> 𝛤𝑝 = 𝛤√𝜎0/𝜎𝑏 , with 𝜎0 = 23 742 b and 𝛤= 24.48 meV: 𝛤𝑝 = 1.19 eV at 𝜎𝑏 = 10 b, and 0.12 eV at 𝜎𝑏 = 1010 b. The largest energy loss per collision is (1 −𝛼)𝐸0 : U-238 ( 𝛼= 0.9833 ) 0.111 eV; H ( 𝛼= 0 ) 6.67 eV. At low dilution 𝛤𝑝 ≫0.111 eV, so collisions with U do not leave the resonance: <strong>WR</strong> for the absorber (NR for hydrogen, which is included in both). At high dilution 𝛤𝑝 ≈0.11 eV, both approximations work. Table 2.1 confirms it: WR within 0.0002 everywhere, NR 0.08 low at 10 b. </p>
 <p><strong>S2.8 — Doppler coefficient.</strong> </p>
-<p><img alt="" src="site/course/monte-carlo-deterministic-methods/media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0005-06.png"></p>
+<p><img alt="" src="media/Exercises_Full_Solutions/Exercises_Full_Solutions.pdf-0005-06.png"></p>
 <!-- Start of picture text -->
 <p>1 𝑑𝑝 ≈ 0.90676 −0.91537 = −1.3 × 10 −5  K −1 .<br>𝑝 𝑑𝑇 0.91537 × 700 K<br><!-- End of picture text --></p>
 <p>Heating broadens the resonance while keeping its area. The peak falls, so self-shielding weakens, absorption rises and 𝑝 falls. Hotter fuel gives lower reactivity: negative feedback, a prompt safety mechanism. </p>

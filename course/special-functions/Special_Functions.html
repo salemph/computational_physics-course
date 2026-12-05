@@ -273,7 +273,7 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 <h2 id="part-0-common-foundations"><strong>Part 0 — Common foundations</strong></h2>
 <h3 id="what-a-special-function-is"><strong>What a “special function” is</strong></h3>
 <p>Special functions are functions that have established names and notations because of their importance in analysis, physics and engineering; the term is defined by consensus rather than formally. In the narrow sense used here they are the <em>special functions of mathematical physics</em> : solutions of the ordinary differential equations obtained when a partial differential equation (Laplace, Helmholtz, Schrödinger, wave, heat) is solved by separation of variables [EoM; DLMF Ch. 10, 14, 18; Lebedev 1965]. The standard modern reference is the DLMF, the online version of the <em>NIST Handbook of Mathematical Functions</em> (Olver et al. 2010), which continues Abramowitz &amp; Stegun (1964). </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0005-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0005-03.png"></p>
 <p><em>Separation of variables leads from the Schrödinger equation to the four families of this course.</em> </p>
 <h3 id="sturmliouville-structure"><strong>Sturm–Liouville structure</strong></h3>
 <p>All four ordinary differential equations are of Sturm–Liouville form </p>
@@ -370,7 +370,7 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 <p>The two “square-root” transformations were verified symbolically (sympy residual = 0). They are exact, but they have a hidden cost discussed below: they make the solution <strong>non-analytic</strong> at the singular point. </p>
 <h3 id="three-term-recurrences-and-their-stability"><strong>Three-term recurrences and their stability</strong></h3>
 <p>Every family in this course satisfies a three-term recurrence in its index, for example </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0006-04.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0006-04.png"></p>
 <!-- Start of picture text -->
 <p>𝐽𝑛+1(𝑥) =  2𝑛 𝐽𝑛(𝑥) −𝐽𝑛−1(𝑥),  (𝑙+ 1)𝑃𝑙+1 = (2𝑙+ 1)𝑥𝑃𝑙 −𝑙𝑃𝑙−1.<br>𝑥<br><!-- End of picture text --></p>
 <p>Recurrences are the fastest and usually the most accurate way to compute special functions — <em>provided they are run in the right direction</em> . A second-order difference equation has two independent solutions 𝑓𝑛 , 𝑔𝑛 . If 𝑓𝑛/𝑔𝑛 →0 as 𝑛→∞ , 𝑓 is called <strong>minimal</strong> and 𝑔 <strong>dominant</strong> . Round-off errors excite the dominant solution, so (Gautschi 1967; DLMF §3.6): </p>
@@ -382,15 +382,15 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 <p>a <strong>minimal</strong> solution must be computed <strong>backwards</strong> . 𝐽𝑛(𝑥) and 𝑗𝑙(𝑥) are minimal once 𝑛&gt; 𝑥 . <strong>Miller’s algorithm</strong> (Miller 1952; error analysis Olver 1964) starts far above the wanted index with arbitrary values, recurs downwards (the wanted solution grows in that direction), and fixes the scale with a known value or sum. </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0006-08.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0006-08.png"></p>
 <p><em>Minimal and dominant solutions of the Bessel recurrence, and the resulting rule.</em> </p>
 <p>6 </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0007-00.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0007-00.png"></p>
 <p><em>Logic chart: choosing the direction of a recurrence; Miller’s algorithm.</em> </p>
 <h3 id="gaussian-quadrature"><strong>Gaussian quadrature</strong></h3>
 <p>The zeros of orthogonal polynomials are the nodes of Gaussian quadrature: an 𝑛 -point rule ∫𝑤(𝑥)𝑓(𝑥) 𝑑𝑥≈∑𝑤𝑖 𝑖 𝑓(𝑥𝑖) is exact for polynomials of degree ≤2𝑛−1 (DLMF §3.5(v)). Nodes are found either by Newton’s method on 𝑝𝑛 with good initial guesses, or as eigenvalues of the symmetric tridiagonal Jacobi matrix built from the recurrence coefficients (Golub &amp; Welsch 1969). We use Newton (in both languages) and Golub–Welsch (Python) as an independent check. Gauss rules converge <strong>exponentially</strong> for analytic integrands — a property we use both as a verification and as an example of error analysis. </p>
 <p>7 </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0008-00.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0008-00.png"></p>
 <p><em>Logic chart of the Gauss-rule generator.</em> </p>
 <h3 id="numerov-near-a-regular-singular-point-the-frobenius-start-and-the-start-fault"><strong>Numerov near a regular singular point: the Frobenius start and the start fault</strong></h3>
 <p>Near 𝑟= 0 the solutions of the normal-form equations behave like 𝑟<sup>𝑠</sup> , where 𝑠 solves the indicial equation: </p>
@@ -426,7 +426,7 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 </table>
 <p><strong>Frobenius start.</strong> Inserting 𝑢= 𝑟<sup>𝑠</sup> ∑𝑎𝑘 𝑘 𝑟<sup>𝑘</sup> into the equation gives a recurrence for the 𝑎𝑘 ; with 25–40 terms the series is accurate to machine precision for small 𝑟 . The series values provide the starting values that Numerov needs (fault no. 2 of the first course). </p>
 <p><strong>The start fault.</strong> A useful way to understand what goes wrong near 𝑟= 0 is the following argument. Suppose that near 𝑟≈ℎ the computation makes a <em>relative</em> error 𝛿 . Such a local error adds a small multiple of the <strong>irregular</strong> solution to the computed one, with amplitude </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0008-07.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0008-07.png"></p>
 <!-- Start of picture text -->
 <p>𝛼 ∼ 𝛿  𝑢 reg (ℎ)  = 𝛿 ℎ  𝑠 reg −𝑠 irr ,<br>𝑢 irr (ℎ)<br><!-- End of picture text --></p>
 <p>and the error in the eigenvalue is proportional to 𝛼 . Two mechanisms produce an ℎ -independent 𝛿 : </p>
@@ -438,7 +438,7 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 <li><strong>Analytic solution, “naive” textbook start</strong> 𝑢0 = 0, 𝑢1 = ℎ<sup>𝑙+1</sup> with 𝑐0𝑢0 taken as 0 . The correct value of 𝑐0𝑢0 = lim𝑟→0(𝑢+ ℎ<sup>2</sup> ⁄12 𝑘<sup>2</sup> 𝑢) is <em>not</em> zero when 𝑘<sup>2</sup> 𝑢 has a finite limit at 𝑟= 0 — this happens for the Coulomb term with 𝑙= 0 and for the centrifugal term with 𝑙= 1 . The resulting defect gives order ℎ<sup>2</sup> (hydrogen s states) and ℎ<sup>3</sup> (p states). </li>
 </ol>
 <p><strong>The cure</strong> is simple: evaluate the Frobenius series on [0, 𝑟𝑠] for a <em>fixed</em> 𝑟𝑠 (independent of ℎ ; we use 𝑟𝑠 = 1/8 , 𝜃𝑠 = 0.4 or 𝑟𝑠 = 0.25 ) and start Numerov from there. The solution is then smooth on the Numerov interval and fourth order is restored in every case. This “start fault and its cure” is the central numerical lesson of this course; each chapter demonstrates it. </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0009-02.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0009-02.png"></p>
 <p><em>(a) Regular and irregular solutions for</em> 𝑚= 0 <em>. (b) Relative defect of the Numerov stencil applied to the exact solution near the origin: for</em> √𝑟𝐽𝑚 <em>it does not decrease with</em> ℎ <em>(curves for</em> ℎ= 0.02 <em>and</em> 0.005 <em>coincide), for the analytic</em> 𝑟𝑗1 <em>it is tiny. (c) The cure: Frobenius series up to a fixed</em> 𝑟𝑠 <em>, Numerov beyond.</em> </p>
 <h3 id="verification-and-error-analysis-toolkit"><strong>Verification and error-analysis toolkit</strong></h3>
 <p>Each program applies the following checks, which the student should regard as compulsory for any numerical work on special functions: </p>
@@ -496,11 +496,11 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 <h2 id="chapter-1-laguerre-polynomials-and-the-hydrogen-atom"><strong>Chapter 1 — Laguerre polynomials and the hydrogen atom</strong></h2>
 <h3 id="11-the-function"><strong>1.1 The function</strong></h3>
 <p>The <strong>generalised (associated) Laguerre polynomials</strong> 𝐿(𝛼)𝑛 (𝑥) , 𝛼&gt; −1 , are the polynomial solutions of </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0010-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0010-03.png"></p>
 <!-- Start of picture text -->
 <p>𝑥 𝑦″ + (𝛼+ 1 −𝑥) 𝑦′ + 𝑛 𝑦= 0   (DLMF §18.8) .<br><!-- End of picture text --></p>
 <p>Main properties (DLMF §18.3, §18.5, §18.9; Szegő 1939, ch. 5; Arfken et al. 2013, §18.3): </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0010-05.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0010-05.png"></p>
 <!-- Start of picture text -->
 <p>𝑥 −𝛼 𝑒 𝑥 𝑑 𝑛<br>•<br>Rodrigues formula:  𝐿(𝛼)𝑛 (𝑥) = 𝑛! 𝑑𝑥 𝑛 (𝑒 −𝑥 𝑥 𝑛+𝛼 ) .<br>• Explicit sum:  𝐿(𝛼)𝑛 (𝑥) = ∑𝑛𝑘=0(−1) 𝑘 ( 𝑛+𝛼 𝑛−𝑘 ) 𝑥𝑘! 𝑘 .<br>∞ 𝛤(𝑛+𝛼+1)<br>• Orthogonality on  [0, ∞) :  ∫0 𝑥 𝛼 𝑒 −𝑥 𝐿(𝛼)𝑚 𝐿(𝛼)𝑛  𝑑𝑥= 𝑛!  𝛿𝑚𝑛 .<br>•<br>Three-term recurrence:  (𝑛+ 1)𝐿(𝛼)𝑛+1 = (2𝑛+ 1 + 𝛼−𝑥)𝐿(𝛼)𝑛  −(𝑛+ 𝛼)𝐿(𝛼)𝑛−1 ,  𝐿0 = 1 ,  𝐿1 = 1 +<br>𝛼−𝑥 .<br><!-- End of picture text --></p>
 <ul>
@@ -520,15 +520,15 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 <p>Zeros: 𝑛 real simple zeros in (0,4𝑛+ 2𝛼+ 2) ; they are the nodes of Gauss–Laguerre quadrature. </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0010-09.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0010-09.png"></p>
 <p><em>Laguerre polynomials and the orthonormal Laguerre functions</em> 𝑒<sup>−𝑥/2</sup> 𝐿𝑛(𝑥) <em>.</em> </p>
 <h3 id="12-the-physics-hydrogen-atom"><strong>1.2 The physics: hydrogen atom</strong></h3>
 <p>For 𝑉= −𝑍/𝑟 the separation 𝜓= 𝑅𝑛𝑙(𝑟)𝑌𝑙𝑚(𝜃, 𝜙) , 𝑢= 𝑟𝑅 , gives </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0010-13.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0010-13.png"></p>
 <!-- Start of picture text -->
 <p>− 2𝑍<br>𝑟 2 𝑟<br>𝑢″ = [ 𝑙(𝑙+ 1) −2𝐸] 𝑢,  𝑢(0) = 0, 𝑢(∞) = 0.<br><!-- End of picture text --></p>
 <p>Writing 𝑢= 𝜌<sup>𝑙+1</sup> 𝑒<sup>−𝜌/2</sup> 𝑓(𝜌) , 𝜌= 2𝑍𝑟/𝑛 , turns this into the Laguerre equation with 𝛼= 2𝑙+ 1 ; normalisability forces 𝑓 to be a polynomial, which quantises the energy (Bethe &amp; Salpeter 1957, §1–3; Landau &amp; Lifshitz 1977, §36; Griffiths &amp; Schroeter 2018, §4.2; DLMF §18.39): </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0010-15.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0010-15.png"></p>
 <!-- Start of picture text -->
 <p>𝐸𝑛 = − 𝑍2 3 (𝑛−𝑙−1)! 𝑒 −𝜌/2 𝜌 𝑙  𝐿(2𝑙+1)𝑛−𝑙−1(𝜌), 𝑛= 𝑙+ 1, 𝑙+ 2, …<br>2𝑛 2 𝑛 ) 2𝑛 (𝑛+ 𝑙)!<br>,  𝑅𝑛𝑙(𝑟) =  √ ( 2𝑍<br>10<br><!-- End of picture text --></p>
 <p>Exact expectation values used for verification: ⟨𝑟⟩= 1⁄2𝑍 [3𝑛<sup>2</sup> −𝑙(𝑙+ 1)] , ⟨𝑟<sup>2</sup> ⟩= 𝑛<sup>2</sup> ⁄2𝑍<sup>2</sup> [5𝑛<sup>2</sup> + 1 − 3𝑙(𝑙+ 1)] , ⟨1/𝑟⟩= 𝑍/𝑛<sup>2</sup> , virial theorem ⟨𝑉⟩= 2𝐸 . </p>
@@ -573,7 +573,7 @@ python3 plot_fortran_results.py         # plots the .dat files written by the Fo
 </ul>
 <p>11 </p>
 <h3 id="14-logic-chart"><strong>1.4 Logic chart</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0012-01.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0012-01.png"></p>
 <p><em>Logic chart of the hydrogen program (Part B). Part A follows the generic charts of Part 0.</em> </p>
 <h3 id="15-python-3-code"><strong>1.5 Python 3 code</strong></h3>
 <p>File: <code>ch1_laguerre_hydrogen.py</code> </p>
@@ -1209,10 +1209,10 @@ end program ch1
 |4<br>3|−0.031250000000|−1/32|1.0e-13|1.000000000000|3.1e-12|18.00000|18|1.0000000|</p>
 <p>The energy scan finds, for each 𝑙 , exactly the levels 𝑛= 𝑙+ 1, 𝑙+ 2, … — the 𝑙 <strong>-degeneracy</strong> of the Coulomb problem is reproduced. States of equal 𝑙 are orthogonal (below 10<sup>−9</sup> ), and the virial theorem holds to 7 digits. </p>
 <p>20 </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0021-00.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0021-00.png"></p>
 <p><em>(a) Radial probability densities</em> 𝑢𝑛𝑙2 <em>(lines: Numerov; dots: exact functions built from the Laguerre recurrence). (b) Pointwise error at</em> ℎ= 0.01 <em>.</em> </p>
 <h3 id="18-error-analysis-and-convergence"><strong>1.8 Error analysis and convergence</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0021-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0021-03.png"></p>
 <p><em>(a)</em> 𝐿(1)30 <em>: the explicit sum loses all accuracy for</em> 𝑥≳15 <em>, the recurrence stays at round-off level. (b) Gauss–Laguerre quadrature: exponential convergence for the entire function</em> 𝑐𝑜𝑠𝑥 <em>, slower for</em> 1/(1 + 𝑥) <em>(pole at</em> 𝑥= −1 <em>), and only algebraic (</em> ∝𝑛<sup>−1.5</sup> <em>) for</em> √𝑥 <em>, whose derivative is singular at the end point.</em> </p>
 <h4 id="discretisation-error-and-the-start-part-b"><strong>Discretisation error and the start (Part B).</strong></h4>
 <table>
@@ -1285,7 +1285,7 @@ end program ch1
 </tbody>
 </table>
 <p>21 </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0022-00.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0022-00.png"></p>
 <p><em>Hydrogen: convergence of the energy for the naive and the Frobenius start.</em> </p>
 <p>Interpretation (Part 0): 𝑢 is analytic, so the stencil itself is fine; but the naive start sets 𝑐0𝑢0 = 0 although lim𝑟→0𝑘<sup>2</sup> 𝑢= 2𝑍𝑢′(0) ≠0 for 𝑙= 0 and = −𝑙(𝑙+ 1) 𝑢″(0)/2 ≠0 for 𝑙= 1 . The resulting defect excites the irregular solution with relative amplitude ℎ<sup>2𝑙+1</sup> × 𝛿 , giving order 2 for s states and 3 for p states. For 𝑙≥2 the limit vanishes and the naive start is harmless. With the Frobenius start the order is 4 for all 𝑙 , until the round-off floor ( ∼2 × 10<sup>−13</sup> ) is reached. </p>
 <p><strong>Richardson extrapolation</strong> (2p): 𝐸(0.04) = −0.124999999585 , 𝐸(0.02) = −0.124999999974 , 𝐸𝑅 = −0.125000000000 (error 8 × 10<sup>−15</sup> ). </p>
@@ -1329,11 +1329,11 @@ end program ch1
 <p><strong>Chapter 2 — Legendre functions and the angular Schrödinger equation</strong> </p>
 <h3 id="21-the-function"><strong>2.1 The function</strong></h3>
 <p>The <strong>associated Legendre equation</strong> (DLMF §14.2) </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0024-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0024-03.png"></p>
 <!-- Start of picture text -->
 <p>𝑚 2<br>1 −𝑥 2<br>(1 −𝑥 2 ) 𝑦″ −2𝑥 𝑦′ + [𝑙(𝑙+ 1) − ]  𝑦= 0<br><!-- End of picture text --></p>
 <p>has, for integer 0 ≤𝑚≤𝑙 , the solution bounded on [−1,1] </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0024-05.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0024-05.png"></p>
 <!-- Start of picture text -->
 <p>𝑃𝑙𝑚(𝑥) = (−1)𝑚(1 −𝑥2)𝑚/2 𝑑𝑚 𝑃𝑙(𝑥),  𝑃𝑙(𝑥) = 1 𝑑 𝑙 (𝑥 2 −1) 𝑙 (Rodrigues)<br>𝑑𝑥 𝑚 2 𝑙 𝑙! 𝑑𝑥 𝑙<br><!-- End of picture text --></p>
 <p>(the factor (−1)<sup>𝑚</sup> is the Condon–Shortley phase, used by the DLMF, mpmath and SciPy). Main properties (DLMF §14.7, §14.10, §14.17, §18.3, §18.9; Arfken et al. 2013, ch. 15; Lebedev 1965, ch. 7): </p>
@@ -1355,29 +1355,29 @@ end program ch1
 </li>
 </ul>
 <p><strong>Overflow-free normalised recurrence</strong> (used in both codes): with 𝑠= √1 −𝑥<sup>2</sup> , </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0024-13.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0024-13.png"></p>
 <!-- Start of picture text -->
 <p>𝑃 ‾ 00 = 1⁄√2 , 𝑃 ‾ 𝑚 𝑚 = −√2𝑚+ 1⁄2𝑚  𝑠 𝑃 ‾ 𝑚−1𝑚−1, 𝑃‾𝑚+1𝑚 = √2𝑚+ 3 𝑥 𝑃 ‾ 𝑚 𝑚 , 𝑃 ‾ 𝑙𝑚<br>= 𝑎𝑙 (𝑥𝑃 ‾ 𝑙−1𝑚 − 𝑎 𝑃‾𝑙−2 𝑙−1𝑚 )  , 𝑎𝑙 =  √4𝑙 𝑙 2 2 −𝑚  −12 .<br><!-- End of picture text --></p>
 <p>No factorials appear, so arbitrarily large 𝑙, 𝑚 can be handled (the textbook form starts with (2𝑚−1)!! , which overflows for 𝑚≳150 ). </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0024-15.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0024-15.png"></p>
 <p><em>Legendre polynomials and orthonormal associated Legendre functions.</em> </p>
 <p>24 </p>
 <h3 id="22-the-physics-the-angular-equation"><strong>2.2 The physics: the angular equation</strong></h3>
 <p>For any central potential, 𝜓= 𝑅(𝑟)𝛩(𝜃)𝑒<sup>𝑖𝑚𝜙</sup> and the polar part satisfies </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0025-02.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0025-02.png"></p>
 <!-- Start of picture text -->
 <p>1 𝑑<br>−<br>𝛩= 𝜆 𝛩,<br>sin𝜃 𝑑𝜃 (sin𝜃 𝑑𝛩 𝑑𝜃 )  + sin 𝑚22 𝜃<br><!-- End of picture text --></p>
 <p>i.e. the eigenvalue problem of 𝐿̂<sup>2</sup> . Regularity at both poles quantises 𝜆= 𝑙(𝑙+ 1) , 𝑙= |𝑚|, |𝑚| + 1, … , with 𝛩= 𝑃<sup>‾</sup> 𝑙𝑚(cos𝜃) (Messiah 1961, App. B; Sakurai &amp; Napolitano 2017, §3.6). The same equation is the Schrödinger equation of the <strong>rigid rotor</strong> (diatomic molecule) with 𝐸= 𝜆/2𝐼 . Exact checks: ⟨cos<sup>2</sup> 𝜃⟩= 2𝑙(𝑙+1)−2𝑚<sup>2</sup> −1 ~~,~~ parity 𝛩(𝜋−𝜃) = (−1)<sup>𝑙+𝑚</sup> 𝛩(𝜃) . (2𝑙−1)(2𝑙+3) </p>
 <h3 id="23-analytical-scheme"><strong>2.3 Analytical scheme</strong></h3>
 <p><strong>Part A.</strong> Bonnet recurrence (stable forwards); explicit sum for comparison; normalised recurrence for 𝑃<sup>‾</sup> 𝑙𝑚 ; Gauss–Legendre nodes by Newton from Tricomi’s guesses cos(𝜋(𝑖−1⁄4)/(𝑛+ 1⁄2)) , weights 𝑤𝑖 = 2/[(1 −𝑥𝑖2)𝑃𝑛′(𝑥𝑖)2] . </p>
 <p><strong>Part B.</strong> Liouville transform 𝑢= √sin𝜃 𝛩 : </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0025-07.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0025-07.png"></p>
 <!-- Start of picture text -->
 <p>⁄ −𝑚 2 𝜋 𝜋<br>⁄ +  1 4 sin𝜃 𝑑𝜃.<br>𝑢″ + [𝜆+ 1 4 sin 2 𝜃 ]𝑢= 0,  𝑢∼𝜃 𝑚+1/2  (𝜃→0),  ∫𝑢0 2  𝑑𝜃= ∫𝛩0 2<br>•<br>Grid  𝜃𝑗 = 𝑗𝜋/𝑁 ,  𝑁  even;  𝑐𝑗 = 1 + ℎ 2 𝑘𝑗2/12 .<br><!-- End of picture text --></p>
 <ul>
 <li>Frobenius series 𝑢= 𝜃<sup>𝑚+1/2</sup> ∑𝑎𝑘 𝑘 𝜃<sup>2𝑘</sup> with 1/sin<sup>2</sup> 𝜃= ∑𝑏𝑗 𝑗 𝜃<sup>2𝑗−2</sup> ( 𝑏= 1, 1⁄3 , 1⁄15 , 2⁄189 , 1⁄675 , … ): </li>
 </ul>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0025-09.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0025-09.png"></p>
 <!-- Start of picture text -->
 <p>2𝑘(2𝑘+ 2𝑚) 𝑎𝑘 = −(𝜆+ 1⁄4) 𝑎𝑘−1 −(1 4 𝑎𝑘−𝑗.<br>⁄ −𝑚 2 ) ∑𝑏𝑗<br>𝑗≥1<br><!-- End of picture text --></p>
 <ul>
@@ -1390,7 +1390,7 @@ end program ch1
 </ul>
 <p>25 </p>
 <h3 id="24-logic-chart"><strong>2.4 Logic chart</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0026-01.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0026-01.png"></p>
 <p><em>Logic chart of the angular-equation program.</em> </p>
 <h3 id="25-python-3-code"><strong>2.5 Python 3 code</strong></h3>
 <p>File: <code>ch2_legendre_rotor.py</code> </p>
@@ -2002,10 +2002,10 @@ end program ch2
 |3|2|11.999999989533|12|1.0e-08|1.000000000000|4.0e-10|0.3333333|0.3333333|
 |5|3|29.999999892684|30|1.1e-07|1.000000000000|4.7e-09|0.3504273|0.3504274|</p>
 <p>Orthogonality for 𝑚= 1 : 7 × 10<sup>−10</sup> ; parity (−1)<sup>𝑙+𝑚</sup> satisfied to 8 × 10<sup>−12</sup> . </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0034-04.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0034-04.png"></p>
 <p><em>(a) Numerov solutions</em> 𝑢(𝜃) <em>and the exact</em> √𝑠𝑖𝑛𝜃 𝑃<sup>‾</sup> 𝑙𝑚(𝑐𝑜𝑠𝜃) <em>. (b) Polar diagrams of</em> |𝑃‾𝑙𝑚(𝑐𝑜𝑠𝜃)|2 <em>(the familiar orbital shapes).</em> </p>
 <h3 id="28-error-analysis-and-convergence"><strong>2.8 Error analysis and convergence</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0034-07.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0034-07.png"></p>
 <p><em>(a)</em> 𝑃40(𝑥) <em>: the explicit sum loses accuracy away from</em> 𝑥= 0 <em>, the Bonnet recurrence does not. (b) Gauss–Legendre converges exponentially for</em> 𝑒<sup>𝑥</sup> <em>(machine precision with 8 nodes) and for the Runge function</em> 1/(1 + 25𝑥<sup>2</sup> ) <em>(more slowly, because of the poles at</em> ±𝑖/5 <em>), algebraically for</em> |𝑥|<sup>3</sup> <em>; the trapezoid rule converges only as</em> 𝑛<sup>−2</sup> <em>.</em> </p>
 <p><strong>N h m=0 first nodes m=0 θ_s=0.4 m=1 first nodes m=1 θ_s=0.4 m=2 first nodes m=2 θ_s=0.4</strong> </p>
 <p>34 </p>
@@ -2105,7 +2105,7 @@ end program ch2
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0035-01.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0035-01.png"></p>
 <p><em>The start fault in the angular equation: with the start at the first grid nodes the order is</em> 𝑚𝑖𝑛(4,2𝑚) <em>— no convergence at all for</em> 𝑚= 0 <em>; the Frobenius start at fixed</em> 𝜃𝑠 <em>gives order 4 for every</em> 𝑚 <em>.</em> </p>
 <p>This table is the clearest illustration of the start fault of Part 0: for 𝑚= 0 the error is 1.7 × 10<sup>−2</sup> <em>whatever the step</em> — a calculation that looks perfectly converged in ℎ and is wrong in the second digit. Only a comparison with the exact result or a change of start strategy reveals it. </p>
 <h3 id="29-exercises"><strong>2.9 Exercises</strong></h3>
@@ -2131,11 +2131,11 @@ end program ch2
 <h2 id="chapter-3-cylindrical-bessel-functions-and-the-circular-well"><strong>Chapter 3 — Cylindrical Bessel functions and the circular well</strong></h2>
 <h3 id="31-the-function"><strong>3.1 The function</strong></h3>
 <p>Bessel’s equation of order 𝜈 (DLMF §10.2; Watson 1944, ch. 3) </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0037-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0037-03.png"></p>
 <!-- Start of picture text -->
 <p>𝑥 2 𝑦″ + 𝑥 𝑦′ + (𝑥 2 −𝜈 2 ) 𝑦= 0<br><!-- End of picture text --></p>
 <p>has the solution regular at the origin </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0037-05.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0037-05.png"></p>
 <!-- Start of picture text -->
 <p>∞ (−1) 𝑘<br>( 𝑥 ) 2𝑘+𝜈<br>𝐽𝜈(𝑥) = ∑ 𝑘! 𝛤(𝑘+ 𝜈+ 1) 2<br>𝑘=0<br><!-- End of picture text --></p>
 <p>and a second solution 𝑌𝜈 that is singular at 𝑥= 0 ( 𝑌0 ∼2⁄𝜋 ln𝑥 , 𝑌𝑛 ∼−(𝑛−1)!⁄𝜋 (2/𝑥)<sup>𝑛</sup> ). For integer 𝑛 (DLMF §10.6, §10.9, §10.12, §10.17, §10.21; Watson 1944; Arfken et al. 2013, ch. 14): </p>
@@ -2162,17 +2162,17 @@ end program ch2
 <p>Zeros 𝑗𝑛,𝑠 (McMahon): 𝑗𝑛,𝑠 ≈𝛽− ~~,~~ 𝛽= (𝑠+ 𝑛2⁄ −1⁄4)𝜋 , 𝜇= 4𝑛<sup>2</sup> . 8𝛽 3(8𝛽)<sup>3</sup> </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0037-12.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0037-12.png"></p>
 <!-- Start of picture text -->
 <p>1<br>•<br>Orthogonality on  [0,1] :  ∫𝐽0 𝑛 (𝑗𝑛,𝑠𝑟)𝐽𝑛(𝑗𝑛,𝑠′𝑟) 𝑟 𝑑𝑟= 1⁄2 𝐽𝑛+1(𝑗𝑛,𝑠)2 𝛿𝑠𝑠′ .<br><!-- End of picture text --></p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0037-13.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0037-13.png"></p>
 <p>𝐽𝑛 <em>with its first zeros, and the singular second solution</em> 𝑌𝑛 <em>.</em> </p>
 <h3 id="32-the-physics-circular-infinite-well"><strong>3.2 The physics: circular infinite well</strong></h3>
 <p>A particle confined to a disc of radius 𝑎= 1 (a “quantum corral”, a cylindrical waveguide, a drum) obeys −1⁄2 ∇<sup>2</sup> 𝜓= 𝐸𝜓 with 𝜓= 0 at 𝑟= 1 . Separation 𝜓= 𝑅(𝑟)𝑒<sup>𝑖𝑚𝜙</sup> gives Bessel’s equation in 𝑘𝑟 , 𝑘= √2𝐸 ; regularity at the origin selects 𝐽𝑚 and the boundary condition gives </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0037-17.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0037-17.png"></p>
 <!-- Start of picture text -->
 <p>𝐸𝑚,𝑠 =  𝑗𝑚 2 ,𝑠 ,  𝑅𝑚,𝑠(𝑟) =  √2  𝐽𝑚(𝑗𝑚,𝑠𝑟) 1<br>2<br>|𝐽𝑚+1(𝑗𝑚,𝑠)|  (∫𝑅0 2  𝑟 𝑑𝑟= 1).<br><!-- End of picture text --></p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0037-18.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0037-18.png"></p>
 <!-- Start of picture text -->
 <p>37<br><!-- End of picture text --></p>
 <p>States with 𝑚≠0 are doubly degenerate ( ±𝑚 ). Exact check: ⟨𝑟<sup>2</sup> ⟩= 1⁄3 + 2(𝑚<sup>2</sup> −1)⁄3𝑗𝑚,𝑠2 (follows from the Bessel-function integrals of Watson 1944, §5.11). </p>
@@ -2196,13 +2196,13 @@ end program ch2
 </li>
 </ol>
 <p><strong>Part B — Numerov.</strong> 𝑢= √𝑟 𝑅 : </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0038-09.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0038-09.png"></p>
 <!-- Start of picture text -->
 <p>⁄<br>𝑟 2𝑘 ,  2𝑘(2𝑘+ 2𝑚) 𝑎𝑘 = −2𝐸 𝑎𝑘−1.<br>𝑟 2<br>𝑢″ + [2𝐸− 𝑚2 −1 4 ] 𝑢= 0, 𝑢(1) = 0, 𝑢= 𝑟 𝑚+1/2 ∑𝑎𝑘<br>𝑘<br><!-- End of picture text --></p>
 <p>Outward shooting from the Frobenius values on [0, 𝑟𝑠 + ℎ] ( 𝑟𝑠 = 1/8 , or the first two nodes for comparison) to 𝑟= 1 ; bisection on the sign of 𝐹(𝐸) = 𝑢𝑁(𝐸) in [0.85,1.15] × 𝑗𝑚,𝑠2 /2 , with the zeros from Part A. </p>
 <p>38 </p>
 <h3 id="34-logic-chart"><strong>3.4 Logic chart</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0039-01.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0039-01.png"></p>
 <p><em>Logic chart common to Chapters 3 and 4 (Part B).</em> </p>
 <h3 id="35-python-3-code"><strong>3.5 Python 3 code</strong></h3>
 <p>File: <code>ch3_bessel_circular.py</code> </p>
@@ -2800,10 +2800,10 @@ end program ch3
 |2<br>1|13.187308212838|13.187308213582|7.4e-10|1.000000000000|4.9e-11|0.409164|0.409164|
 |3<br>1|20.353232907800|20.353232909100|1.3e-09|1.000000000000|1.8e-10|0.464353|0.464353|</p>
 <p>Orthogonality of the 𝑚= 0 states: 7.5 × 10<sup>−10</sup> . (Note ⟨𝑟<sup>2</sup> ⟩= 1/3 exactly for every 𝑚= 1 state — a nice check of the formula.) </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0047-02.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0047-02.png"></p>
 <p><em>(a) Radial functions</em> 𝑅(𝑟) <em>(lines) and the exact</em> √2𝐽𝑚(𝑗𝑟)/|𝐽𝑚+1(𝑗)| <em>(dots). (b) Probability density of the real standing wave</em> 𝐽1(𝑗1,2𝑟)𝑐𝑜𝑠𝜙 <em>.</em> </p>
 <h3 id="38-error-analysis-and-convergence"><strong>3.8 Error analysis and convergence</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0047-05.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0047-05.png"></p>
 <p><em>(a) The power series for</em> 𝐽0 <em>loses accuracy like</em> 𝑒<sup>𝑥</sup> <em>. (b) Forward recurrence explodes for</em> 𝑛&gt; 𝑥 <em>; Miller’s backward recurrence does not. (c) Convergence of Miller’s algorithm with the start index</em> 𝑀 <em>and of the trapezoid rule with the number of panels</em> 𝐾 <em>for</em> 𝐽5(10) <em>: both geometric; the trapezoid rule reaches machine precision with</em> 𝐾≈20 <em>.</em> </p>
 <table>
 <thead>
@@ -2893,7 +2893,7 @@ end program ch3
 </tbody>
 </table>
 <p>47 </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0048-00.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0048-00.png"></p>
 <p><em>The start fault for the circular well: identical behaviour to the angular equation (order</em> 𝑚𝑖𝑛(4,2𝑚) <em>), cured by the Frobenius start at a fixed radius.</em> </p>
 <p>At 𝑁= 20 the 𝑚= 1 entry with 𝑟𝑠 = 1/8 ( 4.4 × 10<sup>−7</sup> ) is accidentally small (errors of opposite sign cancel); the asymptotic ℎ<sup>4</sup> behaviour starts at 𝑁= 40 . <strong>Richardson</strong> ( 𝑚= 0 ): 𝐸(1/160) = 2.891592675486 , 𝐸(1/320) = 2.891592961368 , 𝐸𝑅 = 2.891592980427 , error 1.0 × 10<sup>−9</sup> — a factor 20 better than the finer grid. </p>
 <h3 id="39-exercises"><strong>3.9 Exercises</strong></h3>
@@ -2918,7 +2918,7 @@ end program ch3
 <p><strong>Chapter 4 — Spherical Bessel functions and the spherical well</strong> </p>
 <h3 id="41-the-function"><strong>4.1 The function</strong></h3>
 <p>The spherical Bessel functions solve (DLMF §10.47) </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0049-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0049-03.png"></p>
 <!-- Start of picture text -->
 <p>𝑌𝑙+1/2(𝑥).<br>𝑥 2 𝑦″ + 2𝑥 𝑦′ + [𝑥 2 −𝑙(𝑙+ 1)] 𝑦= 0,  𝑗𝑙(𝑥) = √2𝑥 𝜋  𝐽𝑙+1/2(𝑥), 𝑦𝑙(𝑥) = √2𝑥 𝜋<br><!-- End of picture text --></p>
 <p>Main properties (DLMF §10.49–§10.53, §10.60; Arfken et al. 2013, §14.7; Messiah 1961, App. B.6): </p>
@@ -2954,11 +2954,11 @@ end program ch3
 <p>Zeros 𝑧𝑙,𝑠 of 𝑗𝑙 : 𝑧0,𝑠 = 𝑠𝜋 ; they interlace and determine the spectrum of the spherical well. </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0049-10.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0049-10.png"></p>
 <p>𝑗𝑙 <em>with its first zeros, and the singular</em> 𝑦𝑙 <em>.</em> </p>
 <h3 id="42-the-physics-spherical-infinite-well"><strong>4.2 The physics: spherical infinite well</strong></h3>
 <p>For 𝑉= 0 inside a sphere of radius 1 and an infinite wall at 𝑟= 1 , 𝜓= 𝑅(𝑟)𝑌𝑙𝑚 , 𝑢= 𝑟𝑅 : </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0049-14.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0049-14.png"></p>
 <!-- Start of picture text -->
 <p>2  𝑗𝑙(𝑧𝑙,𝑠𝑟)<br>, 𝑅=  √2 .<br>𝑟 2 2<br>𝑢″ + [2𝐸− 𝑙(𝑙+ 1) ]  𝑢= 0,  𝑢(0) = 𝑢(1) = 0,  𝐸𝑙,𝑠 =  𝑧𝑙,𝑠 |𝑗𝑙+1(𝑧𝑙,𝑠)|<br><!-- End of picture text --></p>
 <p>Each level is (2𝑙+ 1) -fold degenerate. This is the simplest model of a nucleus or a quantum dot: the level order 1𝑠, 1𝑝, 1𝑑, 2𝑠, 1𝑓, 2𝑝, 1𝑔, … and the cumulative occupancies 2,8,18,20,34,40,58,68,90,92, … reproduce the first nuclear magic numbers 2, 8, 20 and, after the spin–orbit splitting is added, 28, 50, 82, 126 (Bohr &amp; Mottelson 1969, vol. I, §2-4). </p>
@@ -3593,10 +3593,10 @@ end program ch4
 |2<br>1|16.608730956157|16.608730957134|9.8e-10|1.000000000000|1.1e-10|0.438700|0.438700|
 |3<br>1|24.415596820069|24.415596821810|1.7e-09|1.000000000000|2.5e-10|0.486924|0.486924|</p>
 <p>(The exact ⟨𝑟<sup>2</sup> ⟩ was obtained by 50-digit quadrature of 𝑗𝑙2 .) Orthogonality between states of equal 𝑙 : 1.5 × 10<sup>−11</sup> . </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0058-02.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0058-02.png"></p>
 <p><em>(a) Numerov</em> 𝑢(𝑟) <em>(lines) vs</em> √2 𝑟 𝑗𝑙(𝑧𝑟)/|𝑗𝑙+1(𝑧)| <em>(dots). (b) Level scheme of the spherical well — the ordering behind the nuclear shell model.</em> </p>
 <h3 id="48-error-analysis-and-convergence"><strong>4.8 Error analysis and convergence</strong></h3>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0058-05.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0058-05.png"></p>
 <p><em>(a)</em> 𝑗𝑙(1) <em>: the upward recurrence loses about one digit per step of</em> 𝑙 <em>once</em> 𝑙&gt; 𝑥 <em>; Miller does not. (b)</em> 𝑗3(𝑥) <em>from its closed trigonometric form: relative error grows like</em> 𝑥<sup>−7</sup> <em>for small</em> 𝑥 <em>(the result is</em> ∼𝑥<sup>3</sup> <em>, the terms</em> ∼𝑥<sup>−4</sup> <em>).</em> </p>
 <table>
 <thead>
@@ -3686,7 +3686,7 @@ end program ch4
 </tbody>
 </table>
 <p>58 </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0059-00.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0059-00.png"></p>
 <p><em>Spherical well: because</em> 𝑢= 𝑟𝑅 <em>is analytic, Frobenius values at the first nodes are enough; only the naive start for</em> 𝑙= 1 <em>(where</em> 𝑙𝑖𝑚𝑟→0𝑘<sup>2</sup> 𝑢≠0 <em>) loses one order.</em> </p>
 <p>Observations: </p>
 <ul>
@@ -3730,7 +3730,7 @@ end program ch4
 <h2 id="chapter-5-cross-check-of-the-fortran-and-python-implementations"><strong>Chapter 5 — Cross-check of the Fortran and Python implementations</strong></h2>
 <p>The four Fortran 2008 programs implement exactly the same algorithms as the Python programs (same recurrences, same Frobenius series, same grids, same start index 𝑗𝑠 = nint(𝑟𝑠/ℎ) , same bisection counts). All tables in Chapters 1–4 are reproduced by the Fortran codes to every printed digit; the only differences are at the round-off level (last digit of numbers below 10<sup>−12</sup> ). In addition, the Fortran versions use independent references that are unavailable in pure Python: the Fortran 2008 intrinsic <code>bessel_jn</code> (agreement with Miller’s algorithm: 2.8 × 10<sup>−16</sup> for 𝑛≤10 , 0.1 ≤𝑥≤40 ), and the exact value |𝐽𝑚(𝑗𝑚,1)| ≤2 × 10<sup>−16</sup> at the computed zeros. </p>
 <p>The Fortran programs write their convergence data to <code>ch1_f_conv.dat</code> … <code>ch4_f_conv.dat</code> ; <code>plot_fortran_results.py</code> produces the following figure. </p>
-<p><img alt="" src="site/course/special-functions/media/Special_Functions/Special_Functions.pdf-0061-03.png"></p>
+<p><img alt="" src="media/Special_Functions/Special_Functions.pdf-0061-03.png"></p>
 <p><em>Convergence plots drawn from the Fortran output files. Left to right: hydrogen (naive vs Frobenius start), angular equation, circular well (start at first nodes vs at a fixed point), spherical well.</em> </p>
 <p><strong>Pitfalls met while writing the Fortran versions</strong> (worth knowing for any Fortran work): </p>
 <ul>

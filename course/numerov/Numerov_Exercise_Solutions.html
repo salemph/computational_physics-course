@@ -327,18 +327,18 @@ window.MathJax = {
 </tbody>
 </table>
 <p>Fitted orders: exact start 3.99, first-order Taylor 2.02, <strong>third-order Taylor 4.00</strong> . </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0005-06.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0005-06.png"></p>
 <p><em>Exercise 2. The third-order Taylor start (triangles, dashed) lies on top of the exact start: the global order 4 is restored.</em> </p>
 <p><strong>Answer.</strong> As predicted, the global order is 4. The third-order start adds only about 2 % to the error (the start contribution |𝜀3 −𝜀 exact | is 1.4 × 10<sup>−6</sup> at 𝑁= 100 against a total of 6.4 × 10<sup>−5</sup> ). Rule: <em>the starting value must be accurate to</em> 𝑂(ℎ<sup>5</sup> ) ; any Taylor start of order 4 or higher is sufficient. </p>
 <p>5 </p>
 <h2 id="exercise-3-points-per-wavelength"><strong>Exercise 3 — Points per wavelength</strong></h2>
 <p><strong>Question.</strong> For the box ( 𝐿= 1 ), find the smallest 𝑁 that gives 𝐸10 with relative error below 10<sup>−6</sup> ; express it as points per wavelength and compare with the rule of thumb. </p>
 <p><strong>Theory (prediction).</strong> In the box, sin(𝑘ℎ𝑥) with the <em>discrete</em> wave number 𝑘ℎ satisfies the Numerov recursion exactly and vanishes at 𝑥= 0 and 𝑥= 𝐿 when 𝑘ℎ = 𝑛𝜋/𝐿 . Hence the numerical eigenvalue obeys 𝑘ℎ(𝐸) = 𝑛𝜋/𝐿 exactly. Using the dispersion relation of Part I, 𝑘ℎ = 𝑘[1 + (𝑘ℎ)<sup>4</sup> /480] , the numerical 𝑘 is too small by the factor 1 −(𝑘ℎ)<sup>4</sup> /480 and, since 𝐸∝𝑘<sup>2</sup> , </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0006-03.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0006-03.png"></p>
 <!-- Start of picture text -->
 <p>𝐸𝑛 num 𝐸𝑛−𝐸𝑛 ≈− (𝑘ℎ) 240 4 ,  𝑘ℎ=  2𝜋 𝑃 ,<br><!-- End of picture text --></p>
 <p>where 𝑃= 𝜆/ℎ is the number of grid points per wavelength. Setting this equal to 10<sup>−6</sup> : </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0006-05.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0006-05.png"></p>
 <!-- Start of picture text -->
 <p>2𝜋 2𝜋<br>𝑃= = ≈50.5.<br>(240 × 10 −6 ) 1/4 0.1245<br><!-- End of picture text --></p>
 <p>The numerical energy is always <strong>below</strong> the exact one (as in the table of Problem 1). </p>
@@ -423,7 +423,7 @@ window.MathJax = {
 </tbody>
 </table>
 <p>6 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0007-00.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0007-00.png"></p>
 <p><em>Exercise 3. Relative error of</em> 𝐸10 <em>versus points per wavelength; the formula</em> (𝑘ℎ)<sup>4</sup> /240 <em>(dashed) coincides with the computation.</em> </p>
 <p><strong>Comparison with the rule of thumb.</strong> The rule “20–30 points per wavelength” of Part I gives relative errors of (2𝜋/20)<sup>4</sup> /240 = 4.1 × 10<sup>−5</sup> to (2𝜋/30)<sup>4</sup> /240 = 8.0 × 10<sup>−6</sup> : it is adequate for 4–5 significant digits. For 10<sup>−6</sup> one needs about <strong>51 points per wavelength</strong> ; in general 𝑃≈2𝜋 (240 𝜀)<sup>−1/4</sup> for a target relative error 𝜀 — doubling the accuracy demand costs only a factor 2<sup>1/4</sup> = 1.19 in grid points, the benefit of a fourth-order method. </p>
 <p>7 </p>
@@ -492,7 +492,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0008-06.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0008-06.png"></p>
 <p><em>Exercise 4. The four curves for each energy practically coincide: replacing</em> 𝑘 <em>by</em> 𝑘ℎ <em>does not change the convergence.</em> </p>
 <p><strong>Answer.</strong> The error changes by only −8 % to +2 %, and the order remains 4. With 𝑒<sup>𝑖𝑘ℎ𝑥</sup> the result becomes <strong>exactly independent of the padding length</strong> (identical digits for padding 2 and 20), which confirms that the free regions are now treated exactly; with 𝑒<sup>𝑖𝑘𝑥</sup> a 2–10 % padding dependence remains. The error does not decrease substantially because: </p>
 <ol>
@@ -668,7 +668,7 @@ window.MathJax = {
 <h2 id="exercise-6-smooth-barrier"><strong>Exercise 6 — Smooth barrier</strong></h2>
 <p><strong>Question.</strong> Replace the square barrier by 𝑉(𝑥) = 𝑉0/cosh<sup>2</sup> (𝑥/𝑤) , whose exact 𝑇 is known; show that no correction is needed to obtain fourth order. </p>
 <p><strong>Exact result</strong> (Pöschl–Teller / Eckart barrier; Landau &amp; Lifshitz §25) for ℏ= 𝑚= 1 and 8𝑉0𝑤<sup>2</sup> &gt; 1 : </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0012-03.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0012-03.png"></p>
 <!-- Start of picture text -->
 <p>sinh 2 (𝜋𝑘𝑤)<br>𝑇(𝐸) = ,  𝑘= √2𝐸,<br>sinh 2 (𝜋𝑘𝑤) + cosh 2 ( 𝜋 2 √8𝑉0𝑤 2 −1)<br><!-- End of picture text --></p>
 <p>( cosh<sup>2</sup> →cos<sup>2</sup> (𝜋2 √1 −8𝑉0𝑤<sup>2</sup> ) when 8𝑉0𝑤<sup>2</sup> &lt; 1 ). Parameters: 𝑉0 = 5 , 𝑤= 0.5 ( 8𝑉0𝑤<sup>2</sup> = 10 ), computational box [−12,12] , where 𝑉(±12) = 3 × 10<sup>−20</sup> is negligible. </p>
@@ -689,7 +689,7 @@ window.MathJax = {
 |0.00625|2.18e-11|15.9|4.17e-11|13.2|
 |0.003125|1.33e-12|16.4|4.74e-12|8.8|
 |<strong>order</strong>|<strong>3.99</strong>||<strong>4.02</strong>||</p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0012-09.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0012-09.png"></p>
 <p><em>Exercise 6. (a) Transmission through the smooth barrier; (b) plain Numerov converges with slope 4 without any correction.</em> </p>
 <p><strong>Answer.</strong> The fitted orders are 3.99 and 4.02: <strong>no correction is needed</strong> . Compare with the square barrier, where the uncorrected scheme was second order. For 𝐸= 8 the individual ratios scatter (98.6, 10.4, …) because the error is a sum of several ℎ<sup>4</sup> contributions of different sign that partly cancel at some ℎ ; the </p>
 <p>12 </p>
@@ -699,7 +699,7 @@ window.MathJax = {
 <p><strong>Question.</strong> Modify Problem 3 to integrate from −𝐿 to +𝐿 and require 𝜓𝑁 = 0 . For which 𝐿 does the bisection still converge to 𝐸0 ? Explain with fault no. 4. </p>
 <p><strong>Method.</strong> 𝜓0 = 0 , 𝜓1 = 10<sup>−10</sup> , Numerov from −𝐿 to +𝐿 with ℎ= 0.01 ; bisection on the sign of 𝐹(𝐸) = 𝜓𝑁(𝐸) in [0.3,0.7] (100 halvings). </p>
 <p><strong>Results.</strong> </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0014-04.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0014-04.png"></p>
 <!-- Start of picture text -->
 <p>L 𝐸0  (one-sided) |E₀ − 0.5| 𝑒 𝐿2/2<br>3 0.500391082888 3.9e-04 9.0e+01<br>4 0.500000490818 4.9e-07 3.0e+03<br>5 0.500000000038 3.8e-11 2.7e+05<br>6 0.499999999961 3.9e-11 6.6e+07<br>8 0.499999999961 3.9e-11 7.9e+13<br>10 0.499999999961 3.9e-11 5.2e+21<br>15 0.499999999961 3.9e-11 7.2e+48<br>20 0.499999999961 3.9e-11 7.2e+86<br>30 overflow (NaN) — —<br><!-- End of picture text --></p>
 <p><em>Exercise 7. (a) The eigenvalue from one-sided shooting reaches the two-sided accuracy for</em> 𝐿≥5 <em>. (b) The wavefunction at the converged energy,</em> 𝐿= 8 <em>: the right tail departs from</em> 𝑒<sup>−𝑥2/2</sup> <em>at</em> 𝑥≈6 <em>and grows exponentially.</em> </p>
@@ -833,7 +833,7 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0016-06.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0016-06.png"></p>
 <p>3 <em>Exercise 8. Energy shift divided by λ; the dotted lines are the first-order coefficients</em> 4 (2𝑛<sup>2</sup> + 2𝑛+ 1) <em>, the dashed line the</em> 3 21 <em>second-order result</em> − 𝜆 <em>for</em> 𝑛= 0 <em>.</em> 4 8 </p>
 <p><strong>Answer.</strong> </p>
 <p>16 </p>
@@ -864,7 +864,7 @@ window.MathJax = {
 <h2 id="exercise-9-finite-square-well"><strong>Exercise 9 — Finite square well</strong></h2>
 <p><strong>Question.</strong> Turn Problem 2 into a bound-state problem with 𝑉= −𝑉0 for |𝑥| &lt; 𝑎/2 , using the shooting/matching method of Problem 3 and the discontinuity correction of Problem 2; verify the evenstate condition 𝑞tan(𝑞𝑎/2) = 𝜅 . </p>
 <p><strong>Analytical scheme.</strong> With 𝐸&lt; 0 , 𝑞= √2(𝑉0 −|𝐸|) inside and 𝜅= √2|𝐸| outside, matching 𝜓′/𝜓 at 𝑥= 𝑎/2 gives </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0018-03.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0018-03.png"></p>
 <!-- Start of picture text -->
 <p>even:  𝑞tan 𝑞𝑎 = 𝜅,   odd:  −𝑞cot  𝑞𝑎 = 𝜅.<br>2 2<br><!-- End of picture text --></p>
 <p>With 𝑉0 = 10 , 𝑎= 2 : √2𝑉0 𝑎/2 = 4.47 , so there are ⌈4.47/(𝜋/2)⌉= 3 bound states (even, odd, even). They were found with a root finder ( <code>brentq</code> ) to 10<sup>−15</sup> . </p>
@@ -952,7 +952,7 @@ window.MathJax = {
 </tbody>
 </table>
 <p>18 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0019-00.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0019-00.png"></p>
 <p><em>Exercise 9. (a) The three bound states of the finite well (even–odd–even); note the exponential tails in the classically forbidden regions. (b) Only the corrected treatment of the discontinuities converges with fourth order.</em> </p>
 <p><strong>Answer.</strong> The method works and the exact even/odd conditions are verified. The behaviour seen for the barrier repeats exactly for the well: without the correction the energies converge only as ℎ<sup>2</sup> , with the correction as ℎ<sup>4</sup> (at ℎ= 0.003 the corrected scheme is 30 000–60 000 times more accurate). </p>
 <p>19 </p>
@@ -984,7 +984,7 @@ window.MathJax = {
 |12288|0.00098|3.39e-03|2.33e-10|
 |24576|0.00049|fails (no sign change)|9.31e-10|
 |49152|0.00024|fails|3.73e-09|</p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0020-08.png"></p>
+<p><img alt="" src="media/Numerov_Exercise_Solutions/Numerov_Exercise_Solutions.pdf-0020-08.png"></p>
 <p><em>Exercise 10. Error of</em> 𝐸0 <em>in single and double precision. Right branches: truncation (</em> ℎ<sup>4</sup> <em>); left branches: round-off (</em> ∝𝜖/ℎ<sup>2</sup> <em>). The two exact zeros of the single-precision run (triangles) are accidental.</em> </p>
 <p><strong>Answer.</strong> </p>
 <p>20 </p>

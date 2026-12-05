@@ -188,7 +188,7 @@ window.MathJax = {
 </li>
 </ul>
 <p>In regions where 𝐸&gt; 𝑉 (classically allowed) 𝑘<sup>2</sup> &gt; 0 and 𝜓 oscillates; where 𝐸&lt; 𝑉 (classically forbidden) 𝑘<sup>2</sup> &lt; 0 and 𝜓 grows or decays exponentially. This sign change is the source of most of the practical difficulties discussed below. </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0004-11.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0004-11.png"></p>
 <p><em>The three model potentials studied in this unit.</em> </p>
 <p><strong>Software.</strong> Python 3 with NumPy and Matplotlib; any Fortran 90 compiler (e.g. <code>gfortran</code> ). Compile and run each Fortran program with </p>
 <pre><code>gfortran -O2 -o p1 p1_free_particle.f90 &amp;&amp; ./p1
@@ -201,35 +201,35 @@ python3 plot_fortran_results.py      # plots the .dat files written by the Fortr
 <h2 id="part-i-the-numerov-method"><strong>Part I — The Numerov method</strong></h2>
 <h3 id="the-mathematical-problem"><strong>The mathematical problem</strong></h3>
 <p>Numerov’s method (Boris Numerov, 1924) integrates second-order linear ODEs <strong>without a firstderivative term</strong> , </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-03.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-03.png"></p>
 <!-- Start of picture text -->
 <p>𝑦″(𝑥) = −𝑔(𝑥) 𝑦(𝑥) + 𝑠(𝑥),<br><!-- End of picture text --></p>
 <p>which is exactly the structure of the one-dimensional (or radial) Schrödinger equation with 𝑔= 𝑘<sup>2</sup> , 𝑠= 0 . It is a three-point, two-step, <strong>fourth-order</strong> method that costs essentially the same as the simplest second-order finite-difference scheme. </p>
 <h3 id="derivation"><strong>Derivation</strong></h3>
 <p>Introduce a uniform grid 𝑥𝑛 = 𝑥0 + 𝑛ℎ and write 𝑦𝑛 = 𝑦(𝑥𝑛) . Taylor-expand forwards and backwards: </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-07.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-07.png"></p>
 <!-- Start of picture text -->
 <p>𝑦𝑛±1 = 𝑦𝑛 ± ℎ𝑦′𝑛 +  ℎ2 𝑦″𝑛 ±  ℎ3 𝑦‴𝑛 + ℎ4 𝑦𝑛(4) ± ℎ5 𝑦𝑛(5) + ℎ6 𝑦𝑛(6) + ⋯<br>2 6 24 120 720<br><!-- End of picture text --></p>
 <p>Adding the two expansions, <strong>all odd derivatives cancel</strong> : </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-09.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-09.png"></p>
 <!-- Start of picture text -->
 <p>𝑦𝑛+1 −2𝑦𝑛 + 𝑦𝑛−1 = ℎ 2 𝑦″𝑛 + ℎ4 𝑦𝑛(4) + ℎ6 𝑦𝑛(6) + 𝑂(ℎ8).<br>12 360<br> gives the ordinary second-order central difference. Numerov’s trick is to keep the<br> the fourth derivative by applying the same central difference to<br>𝑦𝑛(4) =  𝑦″ 𝑛+1 −2𝑦″ 𝑛 + 𝑦″ 𝑛−1 − ℎ2 𝑦𝑛(6) + 𝑂(ℎ4).<br>ℎ 2 12<br><!-- End of picture text --></p>
 <p>Truncating after ℎ<sup>2</sup> 𝑦″𝑛 gives the ordinary second-order central difference. Numerov’s trick is to keep the ℎ<sup>4</sup> term and <em>eliminate</em> the fourth derivative by applying the same central difference to 𝑦″ itself: </p>
 <p>Substituting this into the previous equation: </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-12.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-12.png"></p>
 <!-- Start of picture text -->
 <p>𝑦𝑛+1 −2𝑦𝑛 + 𝑦𝑛−1 = ℎ2 (𝑦″𝑛+1 + 10 𝑦″𝑛 + 𝑦″𝑛−1) − ℎ6  𝑦𝑛(6) + 𝑂(ℎ8).<br>12 240<br><!-- End of picture text --></p>
 <p>Now use the differential equation, 𝑦″ = −𝑔 𝑦 , at the three nodes. Collecting the unknown 𝑦𝑛+1 on the left gives the <strong>Numerov recursion</strong> : </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-14.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-14.png"></p>
 <!-- Start of picture text -->
 <p>12 12 12<br> 𝑦𝑛+1 (1 + ℎ2 𝑔𝑛+1) = 2 𝑦𝑛 (1 − 5ℎ2 𝑔𝑛) −𝑦𝑛−1 (1 + ℎ2 𝑔𝑛−1)<br><!-- End of picture text --></p>
 <p>With the abbreviation 𝑐𝑛 = 1 + ℎ<sup>2</sup> 𝑔𝑛/12 this is written compactly — and this is literally the line that appears in every code of this unit — </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-16.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0005-16.png"></p>
 <!-- Start of picture text -->
 <p>𝑦𝑛+1 =  (12 −10 𝑐𝑛) 𝑦𝑛 −𝑐𝑛−1 𝑦𝑛−1 .<br>𝑐𝑛+1<br><!-- End of picture text --></p>
 <p>The same formula run “backwards” (solve for 𝑦𝑛−1 ) integrates from right to left; this is used in Problems 2 and 3. </p>
 <p>5 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-00.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-00.png"></p>
 <p><em>Illustration of the Numerov stencil. Two known values (blue) and the potential at three points give the new value (orange). The weights 1–10–1 of the</em> 𝑘<sup>2</sup> 𝜓 <em>terms are what raise the accuracy from second to fourth order.</em> </p>
 <h3 id="physical-and-geometrical-interpretation"><strong>Physical and geometrical interpretation</strong></h3>
 <ul>
@@ -245,17 +245,17 @@ python3 plot_fortran_results.py      # plots the .dat files written by the Fortr
 </ul>
 <h3 id="error-of-the-method"><strong>Error of the method</strong></h3>
 <p><strong>Local truncation error.</strong> One step commits an error </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-08.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-08.png"></p>
 <!-- Start of picture text -->
 <p>𝜏= − ℎ6  𝜓 (6) (𝑥𝑛) + 𝑂(ℎ 8 ).<br>240<br><!-- End of picture text --></p>
 <p><strong>Global error.</strong> The local error is a defect in a <em>second-difference</em> equation. Dividing by ℎ<sup>2</sup> it acts like a spurious source of size 𝜏/ℎ<sup>2</sup> = 𝑂(ℎ<sup>4</sup> ) in 𝜓″ , which, integrated twice over a fixed interval, produces a global error </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-10.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-10.png"></p>
 <!-- Start of picture text -->
 <p>𝜀 global = 𝑂(ℎ 4 ).<br><!-- End of picture text --></p>
 <p>Halving ℎ therefore reduces the error by 2<sup>4</sup> = 16 . The observed ratio 16 is the fingerprint we look for in all convergence tables of this unit. </p>
 <p><strong>Starting-value error.</strong> An error 𝛿 in the second starting value 𝑦1 is equivalent to an error 𝛿/ℎ in the initial slope, which propagates to a global error 𝑂(𝛿/ℎ) . To keep fourth-order accuracy one needs 𝛿= 𝑂(ℎ<sup>5</sup> ) . A first-order Taylor start 𝑦1 = 𝑦0 + ℎ𝑦′0 has 𝛿= 𝑂(ℎ<sup>3</sup> ) and spoils the method down to 𝑂(ℎ<sup>2</sup> ) — demonstrated numerically in Problem 1. </p>
 <p><strong>Phase (dispersion) error.</strong> For constant 𝑘 the exact discrete solution is 𝑒<sup>±𝑖𝑘ℎ𝑥</sup> with </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-14.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0006-14.png"></p>
 <!-- Start of picture text -->
 <p>1 − 5 (𝑘ℎ) 2<br>12<br>cos(𝑘ℎℎ) =<br>480<br>1 + 1 (𝑘ℎ) 2  ⇒ 𝑘ℎ = 𝑘[1 +  (𝑘ℎ)4 + ⋯].<br>12<br><!-- End of picture text --></p>
 <p>6 </p>
@@ -332,20 +332,20 @@ python3 plot_fortran_results.py      # plots the .dat files written by the Fortr
 <h3 id="how-eigenvalues-are-found-the-shooting-idea"><strong>How eigenvalues are found: the shooting idea</strong></h3>
 <p>For a bound state the energy is unknown. We guess 𝐸 , integrate from one boundary where 𝜓 is known, and check whether the other boundary condition is satisfied. The miss distance is a continuous function of 𝐸 whose zeros are the eigenvalues. They are bracketed by a coarse scan and refined by bisection, which halves the uncertainty in each step and cannot fail once a sign change is found. </p>
 <p>7 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0008-00.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0008-00.png"></p>
 <p><em>The shooting method for a particle in a box: (a) trial solutions for three energies, (b) the end value</em> 𝜓(𝐿; 𝐸) <em>as a function of the trial energy; its zeros are the eigenvalues.</em> </p>
 <h3 id="generic-logic-chart-of-the-numerov-integrator"><strong>Generic logic chart of the Numerov integrator</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0008-03.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0008-03.png"></p>
 <p><em>Logic chart of the Numerov integrator used as a subroutine by all three programs.</em> </p>
 <h3 id="tools-for-verification-and-error-analysis-used-throughout"><strong>Tools for verification and error analysis used throughout</strong></h3>
 <p><strong>Normalisation</strong> with the composite Simpson rule (error 𝑂(ℎ<sup>4</sup> ) , consistent with Numerov): </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0008-07.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0008-07.png"></p>
 <!-- Start of picture text -->
 <p>𝑥𝑁 𝜓<br>|𝜓| 2 𝑑𝑥≈ ℎ .<br>∫ 3 + 2 ∑|𝜓𝑛| 2<br>𝑥0 [ |𝜓0| 2 + 4 odd  ∑|𝜓𝑛 𝑛| 2 even  𝑛 + |𝜓𝑁| 2 ],  𝜓← √∫|𝜓| 2 𝑑𝑥<br><!-- End of picture text --></p>
 <p><strong>Observed order of convergence.</strong> If 𝜀(ℎ) ≈𝐶ℎ<sup>𝑝</sup> then log𝜀= log𝐶+ 𝑝logℎ ; 𝑝 is obtained as the leastsquares slope of a log–log plot, or from two successive grids as 𝑝= log2[𝜀(ℎ)/𝜀(ℎ/2)] . </p>
 <p>8 </p>
 <p><strong>Richardson extrapolation.</strong> Knowing 𝑝= 4 , two calculations with steps ℎ and ℎ/2 are combined into an improved estimate </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0009-01.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0009-01.png"></p>
 <!-- Start of picture text -->
 <p>𝐸𝑅 =  24𝐸(ℎ/2) −𝐸(ℎ) =  16 𝐸(ℎ/2) −𝐸(ℎ) ,<br>2 4 −1 15<br><!-- End of picture text --></p>
 <p>which removes the leading ℎ<sup>4</sup> error term. </p>
@@ -354,13 +354,13 @@ python3 plot_fortran_results.py      # plots the .dat files written by the Fortr
 <h2 id="part-ii-problem-1-the-free-particle"><strong>Part II — Problem 1: The free particle</strong></h2>
 <h3 id="physics-and-analytical-solution"><strong>Physics and analytical solution</strong></h3>
 <p>For 𝑉(𝑥) = 0 the Schrödinger equation is 𝜓″ = −𝑘<sup>2</sup> 𝜓 with 𝑘= √2𝐸 . Its general solution is </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0010-03.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0010-03.png"></p>
 <!-- Start of picture text -->
 <p>𝜓(𝑥) = 𝐴𝑒 𝑖𝑘𝑥 + 𝐵𝑒 −𝑖𝑘𝑥 = 𝐶sin𝑘𝑥+ 𝐷cos𝑘𝑥,  𝐸=  𝑘2 .<br>2<br><!-- End of picture text --></p>
 <p>Two separate questions are studied. </p>
 <p><strong>Part A — the unbounded free particle (initial-value problem).</strong> With 𝜓(0) = 0 and a chosen 𝑘 the exact solution is 𝜓(𝑥) = sin𝑘𝑥 (amplitude fixed to 1). Such a state is <strong>not normalisable</strong> on the whole real line: ∫−∞∞ |𝜓|<sup>2</sup> 𝑑𝑥= ∞ . Continuum states are normalised either to a delta function, ⟨𝑘|𝑘′⟩= 𝛿(𝑘−𝑘′) , or by confining the particle to a large box. Part A therefore tests only the <em>accuracy</em> of the integration. </p>
 <p><strong>Part B — free particle in a box</strong> [0, 𝐿] <strong>(eigenvalue problem).</strong> Imposing 𝜓(0) = 𝜓(𝐿) = 0 (infinite walls) quantises 𝑘 : </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0010-07.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0010-07.png"></p>
 <!-- Start of picture text -->
 <p>𝑘𝑛 =  𝑛𝜋 ,  𝐸𝑛 =  𝑛2𝜋2  sin  𝑛𝜋𝑥 ,  𝑛= 1,2,3, …<br>𝐿 2𝐿 2 𝐿 𝐿<br>,  𝜓𝑛(𝑥) =  √2<br><!-- End of picture text --></p>
 <p>These functions are normalised, ∫𝜓0𝐿 𝑛<sup>2</sup> 𝑑𝑥= 1 , and orthogonal. We use 𝐿= 1 , so 𝐸1 = 𝜋<sup>2</sup> /2 = 4.934802200545 … </p>
@@ -376,13 +376,13 @@ python3 plot_fortran_results.py      # plots the .dat files written by the Fortr
 <p><strong>Part B.</strong> For a trial 𝐸 : 𝜓0 = 0 , 𝜓1 = 𝜂 (any small number — the scale is irrelevant), integrate to 𝑥𝑁 = 𝐿 . The eigenvalue condition is </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0010-13.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0010-13.png"></p>
 <!-- Start of picture text -->
 <p>𝐹(𝐸) ≡𝜓𝑁(𝐸) = 0.<br><!-- End of picture text --></p>
 <p>Scan 𝐸 to find a sign change of 𝐹 , refine by bisection to relative tolerance 10<sup>−13</sup> , integrate once more at the converged 𝐸 , normalise with Simpson, fix the arbitrary sign, and compare with the exact 𝜓𝑛 . </p>
 <p>10 </p>
 <h3 id="logic-chart"><strong>Logic chart</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0011-01.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0011-01.png"></p>
 <p><em>Logic chart of the free-particle program (Part B, eigenvalue search; Part A is the integrator of Part I called with exact or Taylor start values).</em> </p>
 <h3 id="python-3-code"><strong>Python 3 code</strong></h3>
 <p>File: <code>p1_free_particle.py</code> </p>
@@ -882,11 +882,11 @@ end program free_particle
 |3<br>44.413218892273|44.413219804902|2.1e-08|1.000000000000|5.4e-12|
 |4<br>78.956830080506|78.956835208715|6.5e-08|1.000000000000|4.3e-12|</p>
 <p>The overlap matrix ⟨𝜓𝑖|𝜓𝑗⟩ equals the identity to within 5 × 10<sup>−12</sup> : the numerical eigenfunctions are normalised and mutually orthogonal, as eigenfunctions of a Hermitian operator must be. The relative energy error grows like 𝑛<sup>4</sup> because the error constant contains 𝑘<sup>4</sup> ℎ<sup>4</sup> — higher states have shorter wavelengths and are resolved by fewer points. </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0017-05.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0017-05.png"></p>
 <p><em>Problem 1. (a) Numerov solution of the free particle compared with</em> 𝑠𝑖𝑛𝑘𝑥 <em>. (b) The first four normalised eigenfunctions in the box (dots) on top of the exact ones (grey).</em> </p>
 <p>17 </p>
 <h3 id="error-analysis-and-convergence"><strong>Error analysis and convergence</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0018-01.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0018-01.png"></p>
 <p><em>Problem 1, convergence. (a) Global error of the free-particle integration: slope 4 with the exact start, slope 2 with the Taylor start. (b) Relative error of</em> 𝐸1, 𝐸2,𝐸3 <em>in the box: slope 4 until the round-off floor near</em> 10<sup>−10</sup> <em>is reached.</em> </p>
 <p>Observations: </p>
 <ul>
@@ -903,35 +903,35 @@ end program free_particle
 <p>18 </p>
 <h2 id="part-iii-problem-2-the-square-potential-barrier"><strong>Part III — Problem 2: The square potential barrier</strong></h2>
 <h3 id="physics-and-analytical-solution_1"><strong>Physics and analytical solution</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-02.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-02.png"></p>
 <!-- Start of picture text -->
 <p>0 &lt; 𝑥&lt; 𝑎<br>𝑉(𝑥) = { 𝑉 0, 0, otherwise   𝑉0 = 5, 𝑎= 1.<br><!-- End of picture text --></p>
 <p>A particle of energy 𝐸&gt; 0 arrives from the left. The solution in the three regions is </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-04.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-04.png"></p>
 <!-- Start of picture text -->
 <p>𝐴𝑒 𝑖𝑘𝑥 + 𝐵𝑒 −𝑖𝑘𝑥 , 𝑥&lt; 0 ( incident  +  reflected )<br>𝐶𝑒 𝜅𝑥 + 𝐷𝑒 −𝜅𝑥 ,   𝑘= √2𝐸.<br>0 &lt; 𝑥&lt; 𝑎 (𝐸&lt; 𝑉0, 𝜅= √2(𝑉0 −𝐸))<br>𝜓(𝑥) = {𝐹𝑒 𝑖𝑘𝑥 , 𝑥&gt; 𝑎 ( transmitted only )<br>0  replace  𝜅→𝑖𝑞  with  𝑞= √2(𝐸−𝑉0)0)) . Continuity of  𝜓  and  𝜓′  at  𝑥= 0  and  𝑥= 𝑎<br>linear equations; eliminating  𝐵, 𝐶, 𝐷  yields the transmission and reflection coefficients<br>2sinh2(𝜅𝑎) −1<br>2  [1 + 𝑉 4𝐸(𝑉 0 0 −𝐸) ] , 𝐸&lt; 𝑉0 (tunnelling) 2<br>= = 1 −𝑇.<br>𝑇=  | 𝐴 𝐹 | −1   𝑅=  | 𝐵 𝐴 |<br>2sin2(𝑞𝑎)<br>{[1 + 4𝐸(𝐸−𝑉 𝑉0 0) ] , 𝐸&gt; 𝑉0<br><!-- End of picture text --></p>
 <p>For 𝐸&gt; 𝑉0 replace 𝜅→𝑖𝑞 with 𝑞= √2(𝐸−𝑉0)0)) . Continuity of 𝜓 and 𝜓′ at 𝑥= 0 and 𝑥= 𝑎 gives four linear equations; eliminating 𝐵, 𝐶, 𝐷 yields the transmission and reflection coefficients </p>
 <p>At 𝐸= 𝑉0 both formulas tend to 𝑇= (1 + 𝑉0𝑎<sup>2</sup> /2)<sup>−1</sup> . Above the barrier, <strong>transmission resonances</strong> 𝑇= 1 occur when 𝑞𝑎= 𝑛𝜋 , i.e. 𝐸= 𝑉0 + 𝑛<sup>2</sup> 𝜋<sup>2</sup> /2𝑎<sup>2</sup> ; the first one is 𝐸= 9.9348 . </p>
 <p><strong>Normalisation of a scattering state.</strong> 𝜓 is not square-integrable, so the normalisation is fixed by the <em>incident amplitude</em> ( 𝐴= 1 ) and the meaningful check is conservation of the probability current </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-08.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-08.png"></p>
 <!-- Start of picture text -->
 <p>𝑗= 1 (𝜓 ∗ 𝜓′ −𝜓𝜓 ∗′ ),  𝑗 inc = 𝑗 refl  + 𝑗 trans  ⇔ 𝑅+ 𝑇= 1.<br>2𝑖<br><!-- End of picture text --></p>
 <h3 id="numerical-scheme_1"><strong>Numerical scheme</strong></h3>
 <ul>
 <li><strong>Backward integration.</strong> Because the solution on the right contains only one wave, we fix 𝐹= 1 and start there: </li>
 </ul>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-11.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-11.png"></p>
 <!-- Start of picture text -->
 <p>𝜓𝑁 = 𝑒 𝑖𝑘𝑥𝑁 ,  𝜓𝑁−1 = 𝑒 𝑖𝑘𝑥𝑁−1  ( exact starting values ).<br><!-- End of picture text --></p>
 <p>The recursion is run backwards with <strong>complex</strong> arithmetic, </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-13.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-13.png"></p>
 <!-- Start of picture text -->
 <p>𝜓𝑗−1 =  (12 −10𝑐𝑗) 𝜓𝑗 −𝑐𝑗+1𝜓𝑗+1 ,  𝑗= 𝑁−1, … ,1.<br>𝑐𝑗−1<br><!-- End of picture text --></p>
 <p>No energy search is needed: every 𝐸&gt; 0 is allowed (continuous spectrum). </p>
 <ul>
 <li><strong>Extracting</strong> 𝐴 <strong>and</strong> 𝐵 <strong>.</strong> On the two leftmost nodes, which lie in the free region, </li>
 </ul>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-16.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0019-16.png"></p>
 <!-- Start of picture text -->
 <p>𝑒 −𝑖𝑘𝑥0 1<br>( 𝑒 𝑒 𝑖𝑘𝑥𝑖𝑘𝑥01 𝑒 −𝑖𝑘𝑥1) (𝐴 𝐵 ) = (𝜓 𝜓1 0),  𝑇= |𝐴| 2 , 𝑅=  |𝐵| |𝐴| 22 .<br><!-- End of picture text --></p>
 <ul>
@@ -949,13 +949,13 @@ end program free_particle
 <ol start="3">
 <li><em>corrected scheme</em> — aligned grid, plus (a) every stencil centred <strong>off</strong> an edge uses the onesided value of 𝑉 at a neighbouring edge node (the value on its own side), and (b) the stencil centred <strong>on</strong> an edge node 𝑥𝑒 receives the jump correction derived by repeating the Taylor expansion of Part I with one-sided derivatives: </li>
 </ol>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0020-01.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0020-01.png"></p>
 <!-- Start of picture text -->
 <p>𝛿= − ℎ3  [𝑘 2 ]𝑒 𝜓′(𝑥𝑒),  [𝑘 2 ]𝑒 = 𝑘 2 (𝑥𝑒 + ) −𝑘 2 (𝑥𝑒 − ),<br>12<br><!-- End of picture text --></p>
 <p>added to the right-hand side of the recursion. 𝜓′(𝑥𝑒) is needed only to 𝑂(ℎ<sup>2</sup> ) and is taken from the already computed side: 𝜓′(𝑥𝑒) ≈(−3𝜓𝑒 + 4𝜓𝑒+1 −𝜓𝑒+2)/2ℎ . </p>
 <p>Derivation of (b) in one line: with one-sided expansions, 𝜓𝑒+1 + 𝜓𝑒−1 −2𝜓𝑒 contains the term ℎ<sup>3</sup> ℎ<sup>3</sup> (𝜓‴+ −𝜓‴−) , whereas the Numerov combination with 𝑉<sup>‾</sup> = 𝑉0/2 reproduces only (𝜓‴+ −𝜓‴−) . 6 12 ℎ<sup>3</sup> ℎ<sup>3</sup> The difference [𝜓‴] = − [𝑘<sup>2</sup> ]𝜓′ is a local 𝑂(ℎ<sup>3</sup> ) error which, by the argument of Part I, would give a 12 12 global 𝑂(ℎ<sup>2</sup> ) error unless it is added back. </p>
 <h3 id="logic-chart_1"><strong>Logic chart</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0020-05.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0020-05.png"></p>
 <p><em>Logic chart of the barrier program (corrected scheme).</em> </p>
 <p>20 </p>
 <h3 id="python-3-code_1"><strong>Python 3 code</strong></h3>
@@ -1316,9 +1316,9 @@ end program square_barrier
 |15.0|0.9621790687|0.9621791216|5.3e-08|0.03782090|-2.7e-08|</p>
 <p>Tunnelling ( 𝐸&lt; 𝑉0 ) gives small but finite 𝑇 ; above the barrier 𝑇 oscillates and reaches 1 at the resonance 𝐸≈9.935 . </p>
 <p>25 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0026-00.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0026-00.png"></p>
 <p><em>Problem 2. Probability density for an incident wave of unit amplitude. For</em> 𝐸= 2 <em>(tunnelling) the standing-wave pattern on the left shows strong reflection and</em> |𝜓|<sup>2</sup> <em>decays exponentially inside the barrier; for</em> 𝐸= 8 <em>the wave passes almost freely. On the right</em> |𝜓|<sup>2</sup> = 𝑇 <em>is constant (pure travelling wave).</em> </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0026-02.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0026-02.png"></p>
 <p><em>Problem 2. (a) Numerical and analytical transmission coefficients. (b) Absolute error over the whole energy range at</em> ℎ= 0.01 <em>.</em> </p>
 <p><strong>An important lesson about the flux check.</strong> With the <em>uncorrected</em> schemes, 𝑅+ 𝑇−1 came out at the 10<sup>−14</sup> level for every ℎ , although 𝑇 itself was wrong by up to 10<sup>−4</sup> (e.g. aligned grid, ℎ= 0.01 , 𝐸= 4 : |𝛥𝑇| = 2.5 × 10<sup>−5</sup> , 𝑅+ 𝑇−1 = 5 × 10<sup>−14</sup> ). The reason: the three-term Numerov recursion with real coefficients conserves a discrete Wronskian <em>exactly</em> , so the discrete current is conserved whatever the discretisation error. 𝑅+ 𝑇= 1 <strong>is a necessary consistency check, not a measure of accuracy.</strong> Accuracy must be measured against the analytical 𝑇 or by grid refinement. (The corrected scheme couples four points at the two edge nodes and therefore conserves the current only to 𝑂(ℎ<sup>4</sup> ) , which is why 𝑅+ 𝑇−1 is of the same size as 𝛥𝑇 in the table above.) </p>
 <h3 id="error-analysis-and-convergence_1"><strong>Error analysis and convergence</strong></h3>
@@ -1410,17 +1410,17 @@ end program square_barrier
 </tbody>
 </table>
 <p>26 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0027-00.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0027-00.png"></p>
 <p><em>Problem 2, convergence of</em> 𝑇 <em>. A step in the potential reduces Numerov to second order whether or not the edge lies on a node; only the corrected treatment restores the fourth order (slope 4), until the round-off floor.</em> </p>
 <p>Conclusions: (i) a discontinuous potential is the most common way to lose the advertised accuracy of Numerov without noticing; (ii) simply placing the edge on a node and using 𝑉0/2 does <strong>not</strong> help; (iii) with the one-sided-potential rule and the ℎ<sup>3</sup> jump term the method is again fourth order, and at ℎ= 0.0125 it is about 600 times more accurate than the naive scheme. </p>
 <p>27 </p>
 <p><strong>Part IV — Problem 3: The quantum harmonic oscillator</strong> </p>
 <h3 id="physics-and-analytical-solution_2"><strong>Physics and analytical solution</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0028-02.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0028-02.png"></p>
 <!-- Start of picture text -->
 <p>𝑉(𝑥) = 1⁄2 𝑥 2 ,  𝜓″ = −(2𝐸−𝑥 2 ) 𝜓.<br><!-- End of picture text --></p>
 <p>Square-integrable solutions exist only for </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0028-04.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0028-04.png"></p>
 <!-- Start of picture text -->
 <p>1<br>𝐸𝑛 = 𝑛+ 1⁄2 ,  𝜓𝑛(𝑥) =  𝐻𝑛(𝑥) 𝑒 −𝑥2/2 ,  𝑛= 0,1,2, …<br>𝜋 1/4 √2 𝑛 𝑛!<br><!-- End of picture text --></p>
 <p>with Hermite polynomials 𝐻0 = 1 , 𝐻1 = 2𝑥 , 𝐻𝑛+1 = 2𝑥𝐻𝑛 −2𝑛𝐻𝑛−1 . Useful exact properties for verification: </p>
@@ -1453,7 +1453,7 @@ end program square_barrier
 <p><strong>Matching function.</strong> The two pieces must be proportional to each other. Instead of matching logarithmic derivatives (which has poles where 𝜓𝑚 = 0 ), we use the <strong>discrete Wronskian</strong> (Casoratian) </p>
 </li>
 </ul>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0028-15.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0028-15.png"></p>
 <!-- Start of picture text -->
 <p>𝐿 𝑅<br>𝐷(𝐸) = 𝜓𝑚+1𝜓𝑚𝑅 −𝜓𝑚𝐿 𝜓𝑚+1.<br><!-- End of picture text --></p>
 <p>Because 𝑢𝑗 = 𝑐𝑗𝜓𝑗 satisfies 𝑢𝑗+1 + 𝑢𝑗−1 = (12/𝑐𝑗 −10) 𝑢𝑗 , the quantity 𝑐𝑚𝑐𝑚+1𝐷 is independent of 𝑚 , and 𝐷= 0 holds <strong>exactly</strong> when the two discrete solutions coincide — i.e. at the eigenvalue of the discrete problem. 𝐷(𝐸) is smooth and has no poles, so a scan + bisection is robust. </p>
@@ -1461,10 +1461,10 @@ end program square_barrier
 <li>After convergence the pieces are glued at 𝑚 , normalised with Simpson, the nodes are counted to identify 𝑛 , and the sign is fixed. </li>
 </ul>
 <p>28 </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0029-00.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0029-00.png"></p>
 <p><em>The instability fault and its cure. (a) Shooting from the left only: an energy error of</em> 10<sup>−6</sup> <em>makes</em> 𝜓 <em>explode beyond the turning point. (b) Two-sided shooting at a trial energy that is not an eigenvalue: the two pieces meet with a kink at the matching node; the kink vanishes when</em> 𝐷(𝐸) = 0 <em>.</em> </p>
 <h3 id="logic-chart_2"><strong>Logic chart</strong></h3>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0029-03.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0029-03.png"></p>
 <p><em>Logic chart of the harmonic-oscillator program.</em> </p>
 <h3 id="python-3-code_2"><strong>Python 3 code</strong></h3>
 <p>File: <code>p3_harmonic_oscillator.py</code> </p>
@@ -1935,7 +1935,7 @@ end program harmonic_oscillator
 |4|4.499999994962|4.5|5.0e-09|1.000000000000|3.2e-08|2.250000|2.2500|
 |5|5.499999990976|5.5|9.0e-09|1.000000000000|1.3e-07|2.750000|2.7500|</p>
 <p>All checks pass: the energies agree with 𝑛+ 1⁄2 to 8–10 digits, every state is normalised, the largest deviation of the overlap matrix from the identity is 3 × 10<sup>−13</sup> , each state has the right number of nodes, and the virial theorem ⟨𝑉⟩= 𝐸𝑛/2 is satisfied to six printed digits. </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0036-04.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0036-04.png"></p>
 <p><em>Problem 3. (a) The normalised numerical eigenfunctions (lines) and the exact Hermite functions (dots), drawn at the height of their energy inside the potential. (b) Pointwise error; it is largest for the highest state and in the classically forbidden tails.</em> </p>
 <p>36 </p>
 <h3 id="error-analysis-and-convergence_2"><strong>Error analysis and convergence</strong></h3>
@@ -1963,12 +1963,12 @@ end program harmonic_oscillator
 <p>Higher states extend further ( 𝑥𝑡 = √2𝑛+ 1 ) and need a larger box. Rule: choose 𝐿 a few units beyond the outermost turning point of the highest state required. Beyond 𝐿≈6 the remaining error is the discretisation error of panel (a). </p>
 <p><strong>(c) Round-off error</strong> — visible as the floor in panel (a). </p>
 <p><strong>Richardson extrapolation</strong> for 𝐸4 : 𝐸(ℎ= 0.1) = 4.4999494339 , 𝐸(ℎ= 0.05) = 4.4999968479 , giving 𝐸𝑅 = 4.5000000088 (error 9 × 10<sup>−9</sup> instead of 3 × 10<sup>−6</sup> ). </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0037-10.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0037-10.png"></p>
 <p><em>Problem 3, convergence. (a) Error of</em> 𝐸0, 𝐸2,𝐸4 <em>versus step: slope 4 down to the round-off floor. (b) Error versus box halfwidth: the Gaussian decay of the boundary error.</em> </p>
 <p>37 </p>
 <h2 id="part-v-cross-check-of-the-fortran-and-python-implementations"><strong>Part V — Cross-check of the Fortran and Python implementations</strong></h2>
 <p>All three Fortran programs reproduce the Python tables digit for digit (the only differences are in the last digit of quantities at the round-off level, e.g. 1.2 × 10<sup>−12</sup> vs 1.5 × 10<sup>−12</sup> ). The Fortran programs write their data to <code>.dat</code> files; <code>plot_fortran_results.py</code> draws the following figure from them. </p>
-<p><img alt="" src="site/course/numerov/media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0038-02.png"></p>
+<p><img alt="" src="media/Numerov_Schrodinger_Course/Numerov_Schrodinger_Course.pdf-0038-02.png"></p>
 <p><em>Convergence plots produced from the Fortran output files. Left: Problem 1; centre: Problem 2 (three treatments of the discontinuity); right: Problem 3.</em> </p>
 <p>38 </p>
 <h2 id="part-vi-summary"><strong>Part VI — Summary</strong></h2>
