@@ -4,7 +4,7 @@ from __future__ import annotations
 import html, json, re, shutil
 from collections import defaultdict
 from pathlib import Path
-import fitz
+import pymupdf as fitz
 import mistune
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -362,7 +362,7 @@ async function runCell(button){{
    "        _figures.append(base64.b64encode(_b.getvalue()).decode('ascii'))",
    "    _plt.close('all')",
    "except ImportError: pass",
-   "json.dumps({'stdout':_stdout.getvalue(),'stderr':_stderr.getvalue(),'figures':_figures})"
+   "json.dumps({{'stdout':_stdout.getvalue(),'stderr':_stderr.getvalue(),'figures':_figures}})"
   ].join("\n");
   const raw=await p.runPythonAsync(pyProgram),data=JSON.parse(raw);out.replaceChildren();
   const message=(data.stdout||'')+(data.stderr||'');if(message)out.append(document.createTextNode(message));
