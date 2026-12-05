@@ -34,3 +34,4 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,'DM Sans',system
 @media(max-width:540px){.reader-top nav a:first-child{display:none}.reader-brand{font-size:9px}.reader-top nav{font-size:11px}.reader-shell{padding:14px 10px 35px}.markdown-content p,.markdown-content li{font-size:14px}.columns{gap:20px}.resource-list li{align-items:flex-start}.resource-list li span{max-width:70%}}
 
 .reader-toc{display:grid;gap:7px;margin-top:20px;max-height:48vh;overflow:auto}.reader-toc a{font-size:11px;line-height:1.45;color:#64747e;padding:5px 0;border-bottom:1px solid #edf0f2}.reader-toc a:hover{color:#287579}.reader-toc a:nth-child(n+2){padding-left:9px}
+.course-pdf-list{margin:0 0 18px;padding-left:18px;color:#52616a;font-size:13px}.course-pdf-list li{padding:4px 0}.course-pdf-list a{color:#94663e;font-weight:700}
