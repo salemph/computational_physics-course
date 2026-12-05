@@ -16,9 +16,9 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install jupytext nbconvert nbclient ipykernel numpy scipy matplotlib mistune pymupdf
+      - run: pip install jupytext nbconvert nbclient ipykernel numpy scipy matplotlib mistune pymupdf beautifulsoup4
       - name: Validate publisher syntax
-        run: python -m py_compile scripts/publish_lecture_courses.py scripts/publish_html_lessons.py scripts/publish_course_books.py
+        run: python -m py_compile scripts/publish_lecture_courses.py scripts/publish_html_lessons.py scripts/publish_course_books.py scripts/publish_course_navigation.py
       - name: Build and execute lessons
         run: python scripts/make_lessons.py
       - uses: actions/checkout@v4
@@ -31,6 +31,8 @@ jobs:
         run: python scripts/publish_course_books.py
       - name: Build standalone HTML lessons
         run: python scripts/publish_html_lessons.py
+      - name: Build OpenMC-style course navigation and individual lesson pages
+        run: python scripts/publish_course_navigation.py
       - name: Prune workspace only — keep reading on course pages
         working-directory: site
         run: |
