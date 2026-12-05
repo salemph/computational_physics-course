@@ -126,7 +126,7 @@ def main() -> None:
             target = code_destination / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(notebook, target)
-            number_match = re.match(r"^(\\d+)", notebook.stem)
+            number_match = re.match(r"^(\d+)", notebook.stem)
             lesson_number = int(number_match.group(1)) if number_match else len(notebook_items) + 1
             notebook_items.append({
                 "number": lesson_number,
