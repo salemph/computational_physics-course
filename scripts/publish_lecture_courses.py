@@ -139,7 +139,8 @@ def main() -> None:
                     notebook.stem.replace("-", " ").replace("_", " ").title(),
                 ),
                 "path": relative.as_posix(),
-                "url": f"{BASE}/lab/index.html?path={slug}/{relative.as_posix()}",
+                "notebook_url": f"{BASE}/lab/index.html?path={slug}/{relative.as_posix()}",
+                "url": f"{BASE}/course/{slug}/lessons/{notebook.stem}.html",
             })
 
         # Jupytext lesson sources and their Python engines must sit beside the
@@ -168,7 +169,7 @@ def main() -> None:
 
         course_page = f"{BASE}/course/{slug}.html"
         workspace_url = (
-            notebook_items[0]["url"]
+            notebook_items[0]["notebook_url"]
             if notebook_items else f"{BASE}/lab/index.html?path={slug}"
         )
         courses.append({
@@ -226,7 +227,7 @@ def main() -> None:
 <p>Vacuum boundaries: \\(\\psi(-a,\\mu>0)=0\\) and
 \\(\\psi(a,\\mu<0)=0\\). The notebook derives the collision estimator
 and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
-<a class="lesson-inline-link" href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb">Continue to Lesson 02 — Monte Carlo criticality ↗</a>
+<a class="lesson-inline-link" href="/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/02_mc_keff.html">Read Lesson 02 — Monte Carlo criticality ↗</a>
 </div></div>"""
         elif folder.name == "Numerov":
             graphic_top = (
@@ -376,7 +377,7 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
 {overview_detail}
 </section>
 <section class="lessons-section" id="lessons"><div class="section-heading"><span class="section-number">02</span><div><span class="section-kicker">LEARN BY DOING</span><h2>Interactive lessons</h2></div></div>
-<p class="section-description">Open a lesson in JupyterLite to read its explanations, edit Python cells and execute calculations in your browser.</p>
+<p class="section-description">Read the lesson directly on this page. Edit and run Python cells in your browser; JupyterLite remains available as an optional full workspace.</p>
 <div class="lesson-grid">{lesson_cards}</div>
 </section>
 <section class="materials-section" id="materials"><div class="section-heading"><span class="section-number">03</span><div><span class="section-kicker">COMPUTATIONAL RESOURCES</span><h2>Source material</h2></div></div>
