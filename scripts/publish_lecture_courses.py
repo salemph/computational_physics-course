@@ -34,10 +34,33 @@ COURSE_INFO = {
     ),
 }
 
-IGNORE = shutil.ignore_patterns(
-    ".git", ".github", ".DS_Store", "__pycache__", "*.pyc",
-    ".ipynb_checkpoints", "node_modules", ".venv", "venv",
-)
+SKIP_DIRS = {
+    ".git", ".github", "__pycache__", ".ipynb_checkpoints",
+    "node_modules", ".venv", "venv", "solutions", "solution",
+    "answers", "answer-keys", "untitled folder",
+}
+SKIP_SUFFIXES = {".pdf", ".docx", ".doc", ".zip", ".7z"}
+SKIP_NAME_PARTS = ("solution", "answer-key", "answer_key")
+
+
+def ignore_workspace(directory: str, names: list[str]) -> set[str]:
+    """Keep the browser workspace executable; never publish answer packs."""
+    ignored = set()
+    for name in names:
+        path = Path(directory) / name
+        lower = name.lower()
+        if name in SKIP_DIRS or lower.startswith("~$"):
+            ignored.add(name)
+        elif path.is_dir() and any(part in lower for part in SKIP_NAME_PARTS):
+            ignored.add(name)
+        elif path.is_file() and (
+            path.suffix.lower() in SKIP_SUFFIXES
+            or any(part in lower for part in SKIP_NAME_PARTS)
+            or lower.endswith(".pyc")
+            or name == ".DS_Store"
+        ):
+            ignored.add(name)
+    return ignored
 
 
 def slugify(name: str) -> str:
@@ -67,8 +90,16 @@ def main() -> None:
 
     courses = []
     for folder in sorted(p for p in SOURCE.iterdir() if p.is_dir() and p.name != "references"):
-        notebooks = sorted(p for p in folder.rglob("*.ipynb") if p.is_file())
-        code_dirs = sorted(p for p in folder.iterdir() if p.is_dir() and (p.name.endswith("_codes") or p.name == "lecture_codes"))
+        notebooks = sorted(
+            p for p in folder.rglob("*.ipynb")
+            if p.is_file()
+            and not any(part.lower() in SKIP_DIRS for part in p.relative_to(folder).parts)
+            and not any(part in p.name.lower() for part in SKIP_NAME_PARTS)
+        )
+        code_dirs = sorted(
+            p for p in folder.iterdir()
+            if p.is_dir() and (p.name.endswith("_codes") or p.name == "lecture_codes")
+        )
         if not notebooks and not code_dirs:
             continue
 
@@ -96,14 +127,35 @@ def main() -> None:
                 "url": f"{BASE}/lab/index.html?path={slug}/{relative.as_posix()}",
             })
 
+        # Jupytext lesson sources and their Python engines must sit beside the
+        # notebook in the Lite filesystem so ordinary imports work. The
+        # canonical MC engine remains under lecture_codes/code/mc and is copied
+        # byte-for-byte; it is never rewritten or patched for notebook use.
+        lesson_directories = sorted({p.parent for p in notebooks if p.parent.name == "lessons"})
+        for lesson_directory in lesson_directories:
+            target_directory = code_destination / lesson_directory.relative_to(folder)
+            target_directory.mkdir(parents=True, exist_ok=True)
+            for source_file in lesson_directory.glob("*.py"):
+                shutil.copy2(source_file, target_directory / source_file.name)
+            if folder.name == "MonteCarlo_Deterministic_Methodds":
+                engine_directory = folder / "lecture_codes" / "code" / "mc"
+                for dependency in ("mc_keff.py", "rng.py"):
+                    source_file = engine_directory / dependency
+                    if not source_file.is_file():
+                        raise SystemExit(f"Required Monte Carlo lesson dependency missing: {source_file}")
+                    shutil.copy2(source_file, target_directory / dependency)
+
         copied_code_dirs = []
         for code_dir in code_dirs:
             target = code_destination / code_dir.name
-            shutil.copytree(code_dir, target, ignore=IGNORE)
+            shutil.copytree(code_dir, target, ignore=ignore_workspace)
             copied_code_dirs.append(code_dir.name)
 
         course_page = f"{BASE}/course/{slug}.html"
-        workspace_url = f"{BASE}/lab/index.html?path={slug}"
+        workspace_url = (
+            notebook_items[0]["url"]
+            if notebook_items else f"{BASE}/lab/index.html?path={slug}"
+        )
         courses.append({
             "slug": slug,
             "title": title,
@@ -113,6 +165,34 @@ def main() -> None:
             "course_page": course_page,
             "workspace_url": workspace_url,
         })
+
+        if folder.name == "MonteCarlo_Deterministic_Methodds":
+            overview_heading = "Monte Carlo criticality of a bare slab"
+            overview_copy = (
+                "A one-group neutron transport eigenvalue problem in a homogeneous "
+                "bare slab. Follow the physical model, derive the collision estimator, "
+                "run the original Monte Carlo engine, and investigate leakage, source "
+                "convergence, statistical uncertainty and the limits of diffusion theory."
+            )
+            overview_detail = """<div class="lesson-excerpt">
+<div><span class="section-kicker">01 / PHYSICAL MODEL</span>
+<p>For a one-speed slab, the angular flux satisfies</p>
+<div class="lesson-equation">\\[\\mu\\frac{\\partial\\psi}{\\partial x}+\\Sigma_t\\psi
+=\\frac{1}{2}\\left(\\Sigma_s+\\frac{\\nu\\Sigma_f}{k}\\right)
+\\int_{-1}^{1}\\psi(x,\\mu')\\,d\\mu'.\\]</div>
+<p>Vacuum boundaries: \\(\\psi(-a,\\mu>0)=0\\) and
+\\(\\psi(a,\\mu<0)=0\\). The notebook derives the collision estimator
+and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
+<a class="lesson-inline-link" href="{esc(BASE)}/lab/index.html?path={esc(slug)}/lessons/02_mc_keff.ipynb">Continue to Lesson 02 — Monte Carlo criticality ↗</a>
+</div></div>"""
+        else:
+            overview_heading = "From mathematical model to numerical result."
+            overview_copy = (
+                "A focused workspace for studying the methods, implementing the algorithms, "
+                "and examining the numerical behaviour behind the physics. Move between "
+                "the lesson material and the computational environment as you work."
+            )
+            overview_detail = """<div class="method-strip"><div><span>01 / THEORY</span><strong>Understand the model</strong><p>Equations, assumptions and boundary conditions.</p></div><div><span>02 / METHOD</span><strong>Build the algorithm</strong><p>Discretisation and numerical implementation.</p></div><div><span>03 / COMPUTE</span><strong>Test the result</strong><p>Run code, inspect output and assess behaviour.</p></div></div>"""
 
         lesson_cards = "".join(
             f'<a class="lesson-card" href="{esc(item["url"])}"><span class="lesson-index">LESSON {index:02d}</span><strong>{esc(item["name"])}</strong><span class="lesson-path">{esc(item["path"])}</span><span class="lesson-arrow">↗</span></a>'
@@ -127,6 +207,8 @@ def main() -> None:
 <meta name="description" content="{esc(description)}">
 <title>{esc(title)} | Computational Physics</title>
 <link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/course-editorial.css">
+<script>window.MathJax = {{ tex: {{ inlineMath: [['\\\\(', '\\\\)']], displayMath: [['\\\\[', '\\\\]']] }}, svg: {{ fontCache: 'global' }} }};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script defer src="../assets/js/site.js"></script></head>
 <body class="course-editorial"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="nav"><a class="brand" href="{BASE}/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a>
@@ -140,7 +222,7 @@ def main() -> None:
 <div class="course-hero-actions"><a class="course-button primary" href="{esc(workspace_url)}">Open course workspace <span>↗</span></a><a class="course-text-link" href="{BASE}/course/">All courses <span>→</span></a></div>
 </div>
 <div class="hero-graphic" aria-label="Abstract numerical wave illustration">
-<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span><span>01 — 03</span></div>
+<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span><span>01 — {len(notebook_items):02d}</span></div>
 <div class="graphic-equation"><span class="eq-small">NUMERICAL METHOD</span><span class="eq-main">f(x + h)</span><span class="eq-rule"></span><span class="eq-main">f(x) &nbsp; f(x − h)</span></div>
 <svg class="wave-plot" viewBox="0 0 520 170" role="img" aria-label="Illustrative numerical curve on a coordinate grid">
 <defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern></defs>
@@ -151,9 +233,9 @@ def main() -> None:
 <section class="course-body">
 <aside class="course-rail"><div class="rail-sticky"><span class="rail-label">ON THIS PAGE</span><a href="#overview">Overview</a><a href="#lessons">Interactive lessons</a><a href="#materials">Source material</a><div class="rail-note"><span class="rail-dot"></span><span>Learn the mathematics.<br>Test the computation.</span></div></div></aside>
 <div class="course-main">
-<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">THE COURSE</span><h2>From mathematical model to numerical result.</h2></div></div>
-<p class="overview-copy">A focused workspace for studying the methods, implementing the algorithms, and examining the numerical behaviour behind the physics. Move between the lesson material and the computational environment as you work.</p>
-<div class="method-strip"><div><span>01 / THEORY</span><strong>Understand the model</strong><p>Equations, assumptions and boundary conditions.</p></div><div><span>02 / METHOD</span><strong>Build the algorithm</strong><p>Discretisation and numerical implementation.</p></div><div><span>03 / COMPUTE</span><strong>Test the result</strong><p>Run code, inspect output and assess behaviour.</p></div></div>
+<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">PHYSICAL MODEL</span><h2>{esc(overview_heading)}</h2></div></div>
+<p class="overview-copy">{esc(overview_copy)}</p>
+{overview_detail}
 </section>
 <section class="lessons-section" id="lessons"><div class="section-heading"><span class="section-number">02</span><div><span class="section-kicker">LEARN BY DOING</span><h2>Interactive lessons</h2></div></div>
 <p class="section-description">Open a lesson in JupyterLite to read its explanations, edit Python cells and execute calculations in your browser.</p>
