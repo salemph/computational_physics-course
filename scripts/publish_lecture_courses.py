@@ -58,6 +58,7 @@ def ignore_workspace(directory: str, names: list[str]) -> set[str]:
             or any(part in lower for part in SKIP_NAME_PARTS)
             or lower.endswith(".pyc")
             or name == ".DS_Store"
+            or bool(path.stat().st_mode & 0o111)
         ):
             ignored.add(name)
     return ignored
