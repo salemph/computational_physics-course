@@ -42,7 +42,7 @@ IGNORE = shutil.ignore_patterns(
 
 def slugify(name: str) -> str:
     name = name.replace("Methodds", "Methods")
-    name = re.sub(r"([a-z0-9])([A-Z])", r"\\1-\\2", name)
+    name = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", name)
     return re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
 
 
@@ -151,7 +151,7 @@ def main() -> None:
         shutil.rmtree(FILES_OUT / legacy, ignore_errors=True)
 
     catalog = {"schema_version": 3, "courses": courses}
-    previous_catalog.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    previous_catalog.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(courses)} courses to {previous_catalog}")
 
 
