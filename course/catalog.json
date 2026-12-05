@@ -7,6 +7,7 @@
       "description": "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
       "notebooks": [
         {
+          "number": 2,
           "name": "Monte Carlo criticality of a bare slab",
           "path": "lessons/02_mc_keff.ipynb",
           "url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb"
@@ -24,6 +25,7 @@
       "description": "Numerical integration of second-order differential equations, quantum bound states, scattering, convergence and stability.",
       "notebooks": [
         {
+          "number": 1,
           "name": "Numerov Method",
           "path": "lessons/numerov-method.ipynb",
           "url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb"
