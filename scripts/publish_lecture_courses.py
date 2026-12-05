@@ -228,6 +228,87 @@ def main() -> None:
 and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
 <a class="lesson-inline-link" href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb">Continue to Lesson 02 — Monte Carlo criticality ↗</a>
 </div></div>"""
+        elif folder.name == "Numerov":
+            graphic_top = (
+                f'<div class="graphic-top"><span>NUMEROV INTEGRATION · SECOND-ORDER ODE</span>'
+                f'<span>01 — {len(notebook_items):02d}</span></div>'
+            )
+            graphic_equation = (
+                '<div class="graphic-equation numerov-equation">'
+                '<span class="eq-small">THREE-POINT NUMEROV STENCIL</span>'
+                '<span class="eq-main">y_{n−1} &nbsp; · &nbsp; y_n &nbsp; · &nbsp; y_{n+1}</span>'
+                '<span class="eq-rule"></span>'
+                '<span class="eq-main">h² f_n y_n</span></div>'
+            )
+            graphic_svg = """<div class="wave-label">LOCAL GRID · RECURRENCE PROPAGATION</div>
+<svg class="wave-plot" viewBox="0 0 520 190" role="img" aria-label="Numerov three-point grid stencil with adjacent solution values and a propagated wavefunction">
+<defs><pattern id="numerov-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs>
+<rect width="520" height="190" fill="url(#numerov-grid)"/>
+<path d="M32 145H488M260 16V166" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+<path d="M50 118 C105 118 122 49 174 49 S242 138 290 138 S371 48 422 48 S465 92 490 92" fill="none" stroke="#a8d9d1" stroke-width="3"/>
+<path d="M174 49V157M260 96V157M346 116V157" stroke="#c58f60" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g fill="#f0bd88" stroke="#203b4c" stroke-width="2"><circle cx="174" cy="49" r="6"/><circle cx="260" cy="96" r="6"/><circle cx="346" cy="116" r="6"/></g>
+<g fill="#d9e5e1" font-family="sans-serif" font-size="12" text-anchor="middle"><text x="174" y="178">xₙ₋₁</text><text x="260" y="178">xₙ</text><text x="346" y="178">xₙ₊₁</text><text x="260" y="18">h</text></g>
+</svg>"""
+            graphic_caption = (
+                '<div class="graphic-caption"><span>LOCAL CURVATURE · STEPWISE PROPAGATION</span>'
+                '<span>FOURTH-ORDER GLOBAL ACCURACY</span></div>'
+            )
+            overview_heading = "Numerov integration of second-order differential equations"
+            overview_copy = (
+                "Numerov's method advances solutions of equations of the form "
+                "y''(x) = f(x)y(x) on a uniform grid. Its symmetric three-point "
+                "recurrence uses the local second-derivative structure to achieve "
+                "fourth-order accuracy, making it useful for radial Schrödinger "
+                "equations, bound states and scattering problems."
+            )
+            overview_detail = """<div class="lesson-excerpt numerov-excerpt">
+<div><span class="section-kicker">01 / THE RECURRENCE</span>
+<p>For y''(x) = f(x)y(x), the Numerov update is</p>
+<div class="lesson-equation">\\[y_{n+1}=\\frac{2y_n(1+\\frac{5h^2}{12}f_n)-y_{n-1}(1-\\frac{h^2}{12}f_{n-1})}{1-\\frac{h^2}{12}f_{n+1}}.\\]</div>
+<p>The method is built around three neighbouring grid values. The lesson connects the recurrence to its truncation error, initial-value propagation and quantum-mechanical applications.</p>
+<a class="lesson-inline-link" href="{notebook_items[0]['url'] if notebook_items else workspace_url}">Open the first Numerov lesson ↗</a>
+</div></div>"""
+        elif folder.name == "Special_Functions":
+            graphic_top = (
+                f'<div class="graphic-top"><span>ORTHOGONAL FUNCTIONS · OSCILLATORY SOLUTIONS</span>'
+                f'<span>01 — {len(notebook_items):02d}</span></div>'
+            )
+            graphic_equation = (
+                '<div class="graphic-equation special-equation">'
+                '<span class="eq-small">FAMILIES OF SPECIAL FUNCTIONS</span>'
+                '<span class="eq-main">Jₙ(x) &nbsp; Pₙ(x) &nbsp; Lₙ(x)</span>'
+                '<span class="eq-rule"></span>'
+                '<span class="eq-main">ODEs · ZEROS · ORTHOGONALITY</span></div>'
+            )
+            graphic_svg = """<div class="wave-label">ILLUSTRATIVE FUNCTION FAMILIES · NOT COMPUTED DATA</div>
+<svg class="wave-plot" viewBox="0 0 520 190" role="img" aria-label="Illustrative distinct oscillatory and polynomial function profiles">
+<defs><pattern id="special-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs>
+<rect width="520" height="190" fill="url(#special-grid)"/>
+<path d="M20 95H500M260 14V176" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+<path d="M20 95 C55 28 91 28 126 95 S197 162 232 95 S303 28 338 95 S409 162 444 95 S480 55 500 73" fill="none" stroke="#a8d9d1" stroke-width="2.8"/>
+<path d="M20 142 Q90 18 160 142 T300 142 T440 142 T520 142" fill="none" stroke="#d9b18c" stroke-width="2.4"/>
+<path d="M20 42 Q90 168 160 42 Q230 -5 300 42 Q370 168 440 42 Q480 5 520 22" fill="none" stroke="#8fb4d1" stroke-width="2.4"/>
+<g fill="#d9e5e1" font-family="sans-serif" font-size="11"><text x="452" y="82">Jₙ</text><text x="452" y="132">Pₙ</text><text x="452" y="27">Lₙ</text></g>
+</svg>"""
+            graphic_caption = (
+                '<div class="graphic-caption"><span>ZEROS · NODES · ASYMPTOTICS</span>'
+                '<span>BESSEL · LEGENDRE · LAGUERRE</span></div>'
+            )
+            overview_heading = "Special functions and their mathematical structure"
+            overview_copy = (
+                "A computational study of the functions that arise when physical "
+                "problems are separated in spherical, cylindrical and other coordinate "
+                "systems. Explore their defining differential equations, recurrence "
+                "relations, zeros, asymptotic behaviour and orthogonality."
+            )
+            overview_detail = """<div class="lesson-excerpt special-excerpt">
+<div><span class="section-kicker">01 / FUNCTION FAMILIES</span>
+<p>Different physical geometries lead to different special-function equations. For example, the Bessel equation is</p>
+<div class="lesson-equation">\\[x^2 y''+xy'+(x^2-\\nu^2)y=0,\\]</div>
+<p>while Legendre and associated Laguerre equations describe other separated problems. Their solutions are not interchangeable: each family has its own domain, parameters, recurrence relations and orthogonality properties.</p>
+<a class="lesson-inline-link" href="{notebook_items[0]['url'] if notebook_items else workspace_url}">Explore the function lessons ↗</a>
+</div></div>"""
         else:
             graphic_top = (
                 f'<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span>'
@@ -270,7 +351,7 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
 <script>window.MathJax = {{ tex: {{ inlineMath: [['\\\\(', '\\\\)']], displayMath: [['\\\\[', '\\\\]']] }}, svg: {{ fontCache: 'global' }} }};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script defer src="../assets/js/site.js"></script></head>
-<body class="course-editorial"><a class="skip" href="#main">Skip to content</a>
+<body class="course-editorial course-${slug}"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="nav"><a class="brand" href="{BASE}/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a>
 <button class="toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 <nav class="links" aria-label="Main navigation"><a href="{BASE}/course/">Courses</a><a href="{BASE}/lab/">JupyterLite</a><a href="{BASE}/">Home</a></nav></div></header>
