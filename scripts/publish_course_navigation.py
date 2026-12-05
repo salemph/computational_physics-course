@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Turn generated course books into OpenMC-style, per-lesson documentation sites."""
+from __future__ import annotations
+import re
+from pathlib import Path
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+COURSE = SITE / "course"
+BASE = "/computational_physics-course"
+
+def slugify(value):
+    value = re.sub(r"<[^>]+>", "", str(value))
+    value = re.sub(r"[^a-zA-Z0-9]+", "-", value).strip("-").lower()
+    return value or "lesson"
+
+def lesson_sections(main):
+    sections, current = [], None
+    for child in list(main.contents):
+        if isinstance(child, NavigableString) and not child.strip():
+            continue
+        if isinstance(child, Tag) and child.name == "h1":
+            continue
+        if isinstance(child, Tag) and child.name == "p" and "book-subtitle" in (child.get("class") or []):
+            continue
+        if isinstance(child, Tag) and child.name == "h2":
+            current = {"title": child.get_text(" ", strip=True), "nodes": [child]}
+            sections.append(current)
+        elif current is not None:
+            current["nodes"].append(child)
+    return sections
+
+def nav_html(sections, active, course_slug):
+    groups = []
+    for i, section in enumerate(sections, 1):
+        href = f"{BASE}/course/{course_slug}/{i:02d}-{slugify(section['title'])}.html"
+        cls = ' class="active"' if i == active else ""
+        groups.append(f'<li{cls}><a href="{href}"><span class="nav-number">{i:02d}</span>{section["title"]}</a></li>')
+    return '<aside class="course-sidebar"><a class="sidebar-home" href="' + BASE + '/course/' + course_slug + '.html">Course overview</a><div class="sidebar-label">COURSE CONTENTS</div><ol>' + "".join(groups) + '</ol></aside>'
+
+def add_shell_styles(soup):
+    style = soup.new_tag("style")
+    style.string = """
+    .book-layout{max-width:1680px;grid-template-columns:250px minmax(0,1fr) 235px;gap:34px;padding:28px 24px 90px}
+    .course-sidebar{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;border-right:1px solid var(--line);padding:8px 18px 20px 0}
+    .sidebar-home{display:block;color:#294b5c;text-decoration:none;font:700 13px Manrope,Arial,sans-serif;padding:8px 10px;margin-bottom:22px;border-radius:4px;background:#edf2ef}
+    .sidebar-label{font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:#967354;margin:0 0 12px 10px}
+    .course-sidebar ol{list-style:none;margin:0;padding:0}
+    .course-sidebar li{margin:2px 0}
+    .course-sidebar li a{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:4px;text-decoration:none;color:#5b7078;font:12px/1.5 Manrope,Arial,sans-serif}
+    .course-sidebar li a:hover{background:#f0f3ef;color:#24485a}
+    .course-sidebar li.active a{background:#e9efeb;color:#183c50;font-weight:700;border-left:3px solid #b17d52;padding-left:7px}
+    .nav-number{font:10px ui-monospace,monospace;color:#a17b59;padding-top:2px}
+    .lesson-pager{display:flex;justify-content:space-between;gap:20px;margin:58px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+    .lesson-pager a{max-width:48%;text-decoration:none;color:#31556a;font:13px/1.5 Manrope,Arial,sans-serif;padding:12px 15px;border:1px solid var(--line);border-radius:5px}
+    .lesson-pager a:hover{background:#f0f3ef}
+    .lesson-kicker{font:11px ui-monospace,monospace;letter-spacing:.12em;color:#9a7655;text-transform:uppercase;margin:0 0 12px}
+    .course-overview{display:grid;gap:12px;margin-top:32px}
+    .course-overview a{display:block;text-decoration:none;padding:18px 20px;border:1px solid var(--line);background:#fff;border-radius:5px;color:#25485a}
+    .course-overview a:hover{border-color:#b17d52;background:#f8faf7}
+    .course-overview strong{display:block;font:700 16px Manrope,Arial,sans-serif;margin-bottom:5px}
+    .course-overview span{font:12px/1.5 Manrope,Arial,sans-serif;color:#718087}
+    @media(max-width:1100px){.book-layout{grid-template-columns:210px minmax(0,1fr);gap:24px}.book-toc{display:none}}
+    @media(max-width:760px){.book-layout{display:block;padding:18px 15px 60px}.course-sidebar{position:relative;top:auto;max-height:260px;border:1px solid var(--line);padding:12px;margin-bottom:25px}.book-main{max-width:none}}
+    """
+    soup.head.append(style)
+
+def write_page(source_soup, outpath, title, subtitle, body_nodes, sidebar, toc_nodes, pager=None, overview=False):
+    soup = BeautifulSoup(str(source_soup), "html.parser")
+    main = soup.select_one(".book-main")
+    if not main:
+        return
+    main.clear()
+    kicker = soup.new_tag("p", attrs={"class":"lesson-kicker"})
+    kicker.string = "COURSE OVERVIEW" if overview else "LESSON"
+    main.append(kicker)
+    h1 = soup.new_tag("h1", attrs={"class":"book-title"})
+    h1.string = title
+    main.append(h1)
+    p = soup.new_tag("p", attrs={"class":"book-subtitle"})
+    p.string = subtitle
+    main.append(p)
+    if overview:
+        cards = soup.new_tag("div", attrs={"class":"course-overview"})
+        for idx, item in enumerate(body_nodes, 1):
+            a = soup.new_tag("a", href=item["href"])
+            strong = soup.new_tag("strong"); strong.string = f"{idx:02d} · {item['title']}"
+            span = soup.new_tag("span"); span.string = "Open lesson"
+            a.append(strong); a.append(span); cards.append(a)
+        main.append(cards)
+    else:
+        for node in body_nodes:
+            fragment = BeautifulSoup(str(node), "html.parser")
+            for element in list(fragment.contents):
+                main.append(element)
+        if pager:
+            nav = soup.new_tag("nav", attrs={"class":"lesson-pager"})
+            for label, href, side in pager:
+                if href:
+                    a = soup.new_tag("a", href=href)
+                    a.string = label
+                    nav.append(a)
+                else:
+                    span = soup.new_tag("span"); span.string = ""
+                    nav.append(span)
+            main.append(nav)
+    layout = soup.select_one(".book-layout")
+    old_sidebar = soup.select_one(".course-sidebar")
+    if old_sidebar: old_sidebar.decompose()
+    side_soup = BeautifulSoup(sidebar, "html.parser")
+    layout.insert(0, side_soup)
+    toc = soup.select_one(".book-toc")
+    if toc:
+        toc.clear()
+        h = soup.new_tag("h2"); h.string = "On this page"; toc.append(h)
+        if toc_nodes:
+            ol = soup.new_tag("ol")
+            for heading in toc_nodes:
+                li = soup.new_tag("li")
+                a = soup.new_tag("a", href="#" + heading["id"]); a.string = heading["label"]
+                li.append(a); ol.append(li)
+            toc.append(ol)
+        else:
+            small = soup.new_tag("p"); small.string = "No section headings"; toc.append(small)
+    add_shell_styles(soup)
+    soup.title.string = title + " | Computational Physics"
+    outpath.parent.mkdir(parents=True, exist_ok=True)
+    outpath.write_text(str(soup), encoding="utf-8")
+
+def build(path):
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    main = soup.select_one(".book-main")
+    if not main:
+        return
+    title_tag = main.select_one("h1.book-title")
+    subtitle_tag = main.select_one("p.book-subtitle")
+    course_title = title_tag.get_text(" ", strip=True) if title_tag else path.stem
+    subtitle = subtitle_tag.get_text(" ", strip=True) if subtitle_tag else ""
+    sections = lesson_sections(main)
+    if not sections:
+        return
+    slug = path.stem
+    folder = COURSE / slug
+    items = []
+    for i, section in enumerate(sections, 1):
+        filename = f"{i:02d}-{slugify(section['title'])}.html"
+        href = f"{BASE}/course/{slug}/{filename}"
+        items.append({"title": section["title"], "href": href, "filename": filename})
+    for i, section in enumerate(sections, 1):
+        toc = []
+        for node in section["nodes"]:
+            if isinstance(node, Tag) and re.fullmatch(r"h[2-6]", node.name or ""):
+                label = node.get_text(" ", strip=True)
+                ident = node.get("id") or slugify(label)
+                node["id"] = ident
+                toc.append({"id": ident, "label": label})
+        prev_href = items[i-2]["href"] if i > 1 else None
+        next_href = items[i]["href"] if i < len(items) else None
+        pager = []
+        if prev_href: pager.append((f"← Previous: {items[i-2]['title']}", prev_href, "prev"))
+        if next_href: pager.append((f"Next: {items[i]['title']} →", next_href, "next"))
+        sidebar = nav_html(items, i, slug)
+        write_page(soup, folder / items[i-1]["filename"], section["title"], subtitle, section["nodes"], sidebar, toc, pager)
+    overview_nodes = [{"title": x["title"], "href": x["href"]} for x in items]
+    sidebar = nav_html(items, 0, slug)
+    write_page(soup, path, course_title, subtitle, overview_nodes, sidebar, [], overview=True)
+    print(f"Built {len(items)} lesson pages for {slug}")
+
+def main():
+    for path in sorted(COURSE.glob("*.html")):
+        build(path)
+
+if __name__ == "__main__":
+    main()
