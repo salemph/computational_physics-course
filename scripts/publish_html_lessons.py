@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LECTURE, SITE = ROOT / "lecture", ROOT / "site"
 BASE = "/computational_physics-course"
 md = mistune.create_markdown(plugins=["table", "strikethrough"])
-MATH_RE = re.compile(r"(\\\\\[.*?\\\\\]|\\\\\(.*?\\\\\))", re.DOTALL)
+MATH_RE = re.compile(r"(\\\[.*?\\\]|\\\(.*?\\\))", re.DOTALL)
 
 def render_markdown(text):
     """Protect MathJax delimiters from Markdown backslash-escape rules."""
