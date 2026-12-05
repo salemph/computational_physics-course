@@ -1,0 +1,13 @@
+  subroutine set_material(name, nu, sf, sc, ss, st)
+    ! Sood, Forster & Parsons (2003), Tables 5 and 11 (one-group, cm^-1)
+    character(len=*), intent(in) :: name
+    real(dp), intent(out) :: nu, sf, sc, ss, st
+    st = 0.32640_dp
+    select case (trim(name))
+    case ('PUa') ; nu = 3.24_dp ; sf = 0.081600_dp ; sc = 0.019584_dp ; ss = 0.225216_dp
+    case ('PUb') ; nu = 2.84_dp ; sf = 0.081600_dp ; sc = 0.019584_dp ; ss = 0.225216_dp
+    case ('Ua')  ; nu = 2.70_dp ; sf = 0.065280_dp ; sc = 0.013056_dp ; ss = 0.248064_dp
+    case ('Ub')  ; nu = 2.797101_dp ; sf = 0.065280_dp ; sc = 0.013056_dp ; ss = 0.248064_dp
+    case default ; stop 'unknown material'
+    end select
+  end subroutine set_material
