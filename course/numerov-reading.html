@@ -12,7 +12,7 @@
 <script>
 window.addEventListener("DOMContentLoaded",()=>{(()=>{const source="https://raw.githubusercontent.com/salemph/computational_physics-course/main/PT724_drali/numerov-special-functions/vol1_numerov/docs/course/course.md";const target=document.getElementById('reading-content');const base=source.slice(0,source.lastIndexOf('/')+1);
 fetch(source).then(r=>{if(!r.ok)throw Error('Course text could not be loaded');return r.text()}).then(async md=>{
- md=md.replace(/^---[\\s\\S]*?---\\s*/,'');\n const blocks=[...md.matchAll(/\\{\\{CODE:(python|fortran):([^}]+)\\}\\}/g)];for(const block of blocks){try{const response=await fetch(new URL(block[2],base));if(response.ok){const code=await response.text();md=md.replace(block[0],'\\n\\n```'+block[1]+'\\n'+code+'\\n```\\n\\n');}else{md=md.replace(block[0],'[Source code file: '+block[2]+']');}}catch(_){md=md.replace(block[0],'[Source code file: '+block[2]+']');}}
+ md=md.replace(/^---[\\s\\S]*?---\\s*/,'');\n const blocks=[...md.matchAll(/\{\{CODE:(python|fortran):([^}]+)\}\}/g)];for(const block of blocks){try{const response=await fetch(new URL(block[2],base));if(response.ok){const code=await response.text();md=md.replace(block[0],'\n\n```'+block[1]+'\n'+code+'\n```\n\n');}else{md=md.replace(block[0],'[Source code file: '+block[2]+']');}}catch(_){md=md.replace(block[0],'[Source code file: '+block[2]+']');}}
  const renderer=new marked.Renderer();
  renderer.image=(href,title,text)=>'<figure class="document-figure"><img loading="lazy" src="'+new URL(href,base).href+'" alt="'+(text||'')+'">'+(text?'<figcaption>'+text+'</figcaption>':'')+'</figure>';
  renderer.link=(href,title,text)=>'<a href="'+new URL(href,base).href+'"'+(href.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+text+'</a>';
