@@ -5,7 +5,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head>
 <body class="reader-page"><header class="reader-top"><a class="reader-brand" href="/computational_physics-course/">∇ <span>COMPUTATIONAL PHYSICS</span></a><nav><a href="./">Course catalogue</a><a href="../lab/">JupyterLab</a><a href="./numerov.html">Course overview</a></nav></header>
-<div class="reader-shell"><aside class="reader-rail"><span class="reader-label">READING ROOM</span><h2>Numerov Worked Solutions</h2><p>Complete exercise solutions · explanations, tables and convergence</p><a class="reader-back" href="./numerov.html">← Course overview</a><a class="reader-back" href="../lab/">Open JupyterLab ↗</a><div class="reader-note">Equations are typeset in the browser. Use the contents panel inside the document to navigate sections.</div></aside>
+<div class="reader-shell"><aside class="reader-rail"><span class="reader-label">READING ROOM</span><h2>Numerov Worked Solutions</h2><p>Complete exercise solutions · explanations, tables and convergence</p><a class="reader-back" href="./numerov.html">← Course overview</a><a class="reader-back" href="../lab/">Open JupyterLab ↗</a><div class="reader-note">Equations are typeset in the browser. Navigate by section using the contents list below.</div><div id="reader-toc" class="reader-toc"></div></aside>
 <main class="reader-main"><div class="reader-toolbar"><div><span class="reader-label">DIGITAL COURSE TEXT</span><h1>Numerov Worked Solutions</h1></div><a class="download-link" href="/computational_physics-course/assets/downloads/Numerov_Exercise_Solutions.pdf" download>Download PDF ↓</a></div>
 <div id="reading-content" class="markdown-content"><div class="reader-loading">Loading the course text…</div></div>
 <div class="reader-footer"><a href="../lab/">Continue in JupyterLab →</a><a href="./">All courses</a></div></main></div>
@@ -18,7 +18,7 @@ fetch(source).then(r=>{if(!r.ok)throw Error('Course text could not be loaded');r
  renderer.link=(href,title,text)=>'<a href="'+new URL(href,base).href+'"'+(href.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+text+'</a>';
  const html=marked.parse(md,{renderer,gfm:true,breaks:false});
  target.innerHTML=html;
- const h=target.querySelectorAll('h1,h2,h3');h.forEach((node,i)=>{if(!node.id)node.id='section-'+i});
+ const h=target.querySelectorAll('h1,h2,h3');h.forEach((node,i)=>{if(!node.id)node.id='section-'+i});const toc=document.getElementById('reader-toc');target.querySelectorAll('h1,h2').forEach(node=>{const a=document.createElement('a');a.href='#'+node.id;a.textContent=node.textContent;toc.appendChild(a);});
  if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([target]);
  }).catch(e=>{target.innerHTML='<div class="notice">'+e.message+'. Please refresh the page.</div>';});
 })();});
