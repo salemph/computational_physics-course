@@ -122,7 +122,7 @@ def main() -> None:
             f'<a class="material-card" href="{BASE}/lab/index.html?path={slug}/{esc(name)}"><span class="material-icon">⌘</span><span><strong>{esc(name.replace("_", " "))}</strong><small>Browse files in the course workspace</small></span><span class="material-arrow">↗</span></a>'
             for name in copied_code_dirs
         ) or '<div class="empty-state">Computational source files will be linked here when they are organised for publication.</div>'
-        page = f\'''<!doctype html>
+        page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
 <title>{esc(title)} | Computational Physics</title>
@@ -164,7 +164,7 @@ def main() -> None:
 <div class="material-list">{code_cards}</div>
 <div class="workspace-band"><div><span class="section-kicker">YOUR COMPUTATIONAL WORKSPACE</span><strong>Continue in JupyterLite</strong><p>Open the course files, explore the available notebooks and work with the code.</p></div><a href="{esc(workspace_url)}">Launch workspace ↗</a></div>
 </section></div></section></main>
-<footer class="course-footer"><a href="{BASE}/">∇ &nbsp; COMPUTATIONAL PHYSICS</a><span>Mathematics · Numerical methods · Scientific computing</span><a href="{BASE}/course/">Explore all courses →</a></footer></body></html>\'''
+<footer class="course-footer"><a href="{BASE}/">∇ &nbsp; COMPUTATIONAL PHYSICS</a><span>Mathematics · Numerical methods · Scientific computing</span><a href="{BASE}/course/">Explore all courses →</a></footer></body></html>'''
         (COURSE_OUT / f"{slug}.html").write_text(page, encoding="utf-8")
         print(f"Published {folder.name}: {len(notebook_items)} notebooks, {len(copied_code_dirs)} code directories; no PDFs")
 
