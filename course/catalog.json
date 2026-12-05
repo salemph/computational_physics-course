@@ -1,28 +1,14 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "courses": [
     {
       "slug": "monte-carlo-deterministic-methods",
       "title": "Monte Carlo and Deterministic Methods",
-      "description": "Lecture notes, exercises and computational implementations of Monte Carlo and deterministic numerical methods.",
-      "pdfs": [
-        {
-          "name": "Exercises_Full_Solutions.pdf",
-          "path": "Exercises_Full_Solutions.pdf",
-          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Exercises_Full_Solutions.pdf",
-          "html_url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Exercises_Full_Solutions.html"
-        },
-        {
-          "name": "Monte_carlo_determinsistic_methods.pdf",
-          "path": "Monte_carlo_determinsistic_methods.pdf",
-          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Monte_carlo_determinsistic_methods.pdf",
-          "html_url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Monte_carlo_determinsistic_methods.html"
-        }
-      ],
+      "description": "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
+      "notebooks": [],
       "code_directories": [
         "lecture_codes"
       ],
-      "workspace_path": "monte-carlo-deterministic-methods",
       "course_page": "/computational_physics-course/course/monte-carlo-deterministic-methods.html",
       "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods"
     },
@@ -30,24 +16,16 @@
       "slug": "numerov",
       "title": "Numerov Method and Quantum Problems",
       "description": "Numerical integration of second-order differential equations, quantum bound states, scattering, convergence and stability.",
-      "pdfs": [
+      "notebooks": [
         {
-          "name": "Numerov_Exercise_Solutions.pdf",
-          "path": "Numerov_Exercise_Solutions.pdf",
-          "url": "/computational_physics-course/course/numerov/Numerov_Exercise_Solutions.pdf",
-          "html_url": "/computational_physics-course/course/numerov/Numerov_Exercise_Solutions.html"
-        },
-        {
-          "name": "Numerov_Schrodinger_Course.pdf",
-          "path": "Numerov_Schrodinger_Course.pdf",
-          "url": "/computational_physics-course/course/numerov/Numerov_Schrodinger_Course.pdf",
-          "html_url": "/computational_physics-course/course/numerov/Numerov_Schrodinger_Course.html"
+          "name": "Numerov Method",
+          "path": "lessons/numerov-method.ipynb",
+          "url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb"
         }
       ],
       "code_directories": [
         "Numerov_codes"
       ],
-      "workspace_path": "numerov",
       "course_page": "/computational_physics-course/course/numerov.html",
       "workspace_url": "/computational_physics-course/lab/index.html?path=numerov"
     },
@@ -55,18 +33,10 @@
       "slug": "special-functions",
       "title": "Special Functions in Mathematical Physics",
       "description": "Laguerre, Legendre, Bessel and spherical Bessel functions, with computational examples and applications in mathematical physics.",
-      "pdfs": [
-        {
-          "name": "Special_Functions.pdf",
-          "path": "Special_Functions.pdf",
-          "url": "/computational_physics-course/course/special-functions/Special_Functions.pdf",
-          "html_url": "/computational_physics-course/course/special-functions/Special_Functions.html"
-        }
-      ],
+      "notebooks": [],
       "code_directories": [
         "Special_Functions_codes"
       ],
-      "workspace_path": "special-functions",
       "course_page": "/computational_physics-course/course/special-functions.html",
       "workspace_url": "/computational_physics-course/lab/index.html?path=special-functions"
     }
