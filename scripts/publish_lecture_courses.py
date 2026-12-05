@@ -263,13 +263,14 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
                 "fourth-order accuracy, making it useful for radial Schrödinger "
                 "equations, bound states and scattering problems."
             )
-            overview_detail = f"""<div class="lesson-excerpt numerov-excerpt">
+            overview_detail = """<div class="lesson-excerpt numerov-excerpt">
 <div><span class="section-kicker">01 / THE RECURRENCE</span>
 <p>For y''(x) = f(x)y(x), the Numerov update is</p>
 <div class="lesson-equation">\\[y_{n+1}=\\frac{2y_n(1+\\frac{5h^2}{12}f_n)-y_{n-1}(1-\\frac{h^2}{12}f_{n-1})}{1-\\frac{h^2}{12}f_{n+1}}.\\]</div>
 <p>The method is built around three neighbouring grid values. The lesson connects the recurrence to its truncation error, initial-value propagation and quantum-mechanical applications.</p>
-<a class="lesson-inline-link" href="{notebook_items[0]['url'] if notebook_items else workspace_url}">Open the first Numerov lesson ↗</a>
+<a class="lesson-inline-link" href="LESSON_LINK">Open the first Numerov lesson ↗</a>
 </div></div>"""
+            overview_detail = overview_detail.replace("LESSON_LINK", notebook_items[0]["url"] if notebook_items else workspace_url)
         elif folder.name == "Special_Functions":
             graphic_top = (
                 f'<div class="graphic-top"><span>ORTHOGONAL FUNCTIONS · OSCILLATORY SOLUTIONS</span>'
@@ -303,13 +304,14 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
                 "systems. Explore their defining differential equations, recurrence "
                 "relations, zeros, asymptotic behaviour and orthogonality."
             )
-            overview_detail = f"""<div class="lesson-excerpt special-excerpt">
+            overview_detail = """<div class="lesson-excerpt special-excerpt">
 <div><span class="section-kicker">01 / FUNCTION FAMILIES</span>
 <p>Different physical geometries lead to different special-function equations. For example, the Bessel equation is</p>
 <div class="lesson-equation">\\[x^2 y''+xy'+(x^2-\\nu^2)y=0,\\]</div>
 <p>while Legendre and associated Laguerre equations describe other separated problems. Their solutions are not interchangeable: each family has its own domain, parameters, recurrence relations and orthogonality properties.</p>
-<a class="lesson-inline-link" href="{notebook_items[0]['url'] if notebook_items else workspace_url}">Explore the function lessons ↗</a>
+<a class="lesson-inline-link" href="LESSON_LINK">Explore the function lessons ↗</a>
 </div></div>"""
+            overview_detail = overview_detail.replace("LESSON_LINK", notebook_items[0]["url"] if notebook_items else workspace_url)
         else:
             graphic_top = (
                 f'<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span>'
