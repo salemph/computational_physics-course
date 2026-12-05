@@ -1,0 +1,20 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="SLBW resonance table σγ(E), σn(E), Doppler ψ(x,ξ)\non a log grid 4–50 eV", fillcolor="#fff4e8", color="#f47230"];
+  subgraph cluster_mc { label="Monte Carlo"; fontname="DejaVu Sans"; fontsize=10; color="#9DB4D3";
+    m1 [label="E = Es ; σt = σγ + σs,U + σd"];
+    m2 [label="ξ < σγ/σt : capture\nξ < (σγ+σs,U)/σt : E ← E(α+(1−α)ξ')\nelse (H) : E ← E ξ'", shape=box];
+    m3 [label="E < Ec ?  → escaped", shape=diamond, fillcolor="#ffffff"];
+    m1 -> m2 -> m3; m3 -> m1 [label=" no"];
+  }
+  subgraph cluster_det { label="Deterministic (recurrence in energy)"; fontname="DejaVu Sans"; fontsize=10; color="#9DB4D3";
+    d1 [label="i = 1, 2, … (E_i decreasing)"];
+    d2 [label="F_i = [S₁ + Σ_j (window integral of c_j F/E)] / (1 − ½ w_i Σ c_j/((1−α_j)E_i))\nuses only F_k, k < i"];
+    d3 [label="update cumulative integrals C_H, C_U"];
+    d1 -> d2 -> d3 -> d1;
+  }
+  z [label="p = escape fraction  |  p = 1 − ∫ σγ/σt F dE  |  NR / WR closed forms", fillcolor="#fff4e8", color="#f47230"];
+  a -> m1; a -> d1; m3 -> z [label=" yes"]; d3 -> z;
+}

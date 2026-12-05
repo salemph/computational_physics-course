@@ -2,27 +2,27 @@
   "schema_version": 2,
   "courses": [
     {
-      "slug": "mont-1-2arlo-deterministic-methods",
+      "slug": "monte-carlo-deterministic-methods",
       "title": "Monte Carlo and Deterministic Methods",
       "description": "Lecture notes, exercises and computational implementations of Monte Carlo and deterministic numerical methods.",
       "pdfs": [
         {
           "name": "Exercises_Full_Solutions.pdf",
           "path": "Exercises_Full_Solutions.pdf",
-          "url": "/computational_physics-course/course/mont-1-2arlo-deterministic-methods/Exercises_Full_Solutions.pdf"
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Exercises_Full_Solutions.pdf"
         },
         {
           "name": "Monte_carlo_determinsistic_methods.pdf",
           "path": "Monte_carlo_determinsistic_methods.pdf",
-          "url": "/computational_physics-course/course/mont-1-2arlo-deterministic-methods/Monte_carlo_determinsistic_methods.pdf"
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Monte_carlo_determinsistic_methods.pdf"
         }
       ],
       "code_directories": [
         "lecture_codes"
       ],
-      "workspace_path": "mont-1-2arlo-deterministic-methods",
-      "course_page": "/computational_physics-course/course/mont-1-2arlo-deterministic-methods.html",
-      "workspace_url": "/computational_physics-course/lab/index.html?path=mont-1-2arlo-deterministic-methods"
+      "workspace_path": "monte-carlo-deterministic-methods",
+      "course_page": "/computational_physics-course/course/monte-carlo-deterministic-methods.html",
+      "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods"
     },
     {
       "slug": "numerov",
@@ -66,4 +66,4 @@
       "workspace_url": "/computational_physics-course/lab/index.html?path=special-functions"
     }
   ]
-}\n
+}

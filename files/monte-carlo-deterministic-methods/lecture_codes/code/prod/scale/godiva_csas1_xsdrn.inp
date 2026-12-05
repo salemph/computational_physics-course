@@ -1,0 +1,32 @@
+=csas1
+Godiva 1-D spherical S_N (XSDRNPM) -- deterministic counterpart of godiva_csas6.inp
+' -----------------------------------------------------------------------------
+'  Problem B, Chapter 3/4.  Multigroup (252-group ENDF/B-VII.1) discrete-ordinates
+'  k_eff of the same sphere: compare with KENO-VI to separate method error from
+'  data error.  UNTESTED here.  [VERIFY the READ MODEL block syntax against the
+'  XSDRNPM chapter of the SCALE manual for your version.]
+' -----------------------------------------------------------------------------
+v7-252
+read composition
+  u-234  1  0  4.9184-4  293  end
+  u-235  1  0  4.4994-2  293  end
+  u-238  1  0  2.4984-3  293  end
+end composition
+read celldata
+  infhommedium 1  end           ' fast metal system: no resonance cell needed
+end celldata
+read model
+  Godiva sphere
+read parm
+  sn=16  icon=k  igm=252  ievt=1  ' S16 quadrature, k-eigenvalue calculation
+  epsilon=1e-6  ptc=1e-6
+end parm
+read geom
+  igeo=3  izm=1                 ' igeo=3: spherical geometry, 1 zone
+  zoneids 1 end zone
+  radius 0.0  8.7407 end radius
+  zonenumbers 1 end zonenumbers
+  intervals 100 end intervals   ' 100 spatial mesh intervals (refine to test convergence)
+end geom
+end model
+end

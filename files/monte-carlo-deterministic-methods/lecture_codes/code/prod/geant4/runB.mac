@@ -1,0 +1,7 @@
+# runB.mac -- Problem B: Godiva bare HEU sphere (fixed-source, first generation only)
+/control/verbose 1
+/run/verbose 1
+/nsrc/problem B
+/run/initialize
+/random/setSeeds 12345 67890
+/run/beamOn 5000000
