@@ -170,6 +170,15 @@ def render_pdf(course, slug):
                 output.append(f"<h3>{html.escape(first[:110])}</h3>")
             if raw.strip():
                 output.append(pdf_text_html(raw))
+                # Preserve the PDF layout for equations whose superscripts,
+                # matrices or alignment cannot be represented by plain text.
+                if re.search(r"[∫Σψμ∂νσλΔΩ±≤≥√παβγφθω∞]|\\b(k_eff|keff|eigenvalue)\\b", raw, re.I):
+                    folder = ASSET_OUT / slug / "equation-pages" / slugify(pdf.stem)
+                    folder.mkdir(parents=True, exist_ok=True)
+                    name = f"page-{page_no:03d}.png"
+                    page.get_pixmap(matrix=fitz.Matrix(1.2, 1.2), alpha=False).save(folder / name)
+                    url = f"{BASE}/assets/course-books/{slug}/equation-pages/{slugify(pdf.stem)}/{name}"
+                    output.append(f'<details class="source-page"><summary>View original PDF page {page_no} (equation layout)</summary><img loading="lazy" src="{url}" alt="Original PDF page {page_no}"></details>')
             else:
                 folder = ASSET_OUT / slug / "scanned-pages" / slugify(pdf.stem)
                 folder.mkdir(parents=True, exist_ok=True)
@@ -291,6 +300,7 @@ def build_page(course, slug, title, description):
 .book-main blockquote{{border-left:3px solid var(--accent);margin:22px 0;padding:4px 18px;background:#f1f3ee}}
 .book-main pre{{overflow:auto;background:#182f3d;color:#e9f0ed;padding:16px}}.book-main code{{font-family:ui-monospace,monospace;font-size:.9em}}
 .book-main mjx-container[display=true]{{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 0}}
+ .source-page{{margin:16px 0 26px;padding:10px 14px;background:#f0f3ef;border:1px solid var(--line)}}.source-page summary{{cursor:pointer;font:12px ui-monospace,monospace;color:#596e76}}.source-page img{{display:block;max-width:100%;height:auto;margin:14px auto}}
 .lecture-figure{{margin:26px auto 34px;text-align:center;max-width:100%}}.lecture-figure img{{max-width:100%;height:auto;max-height:680px;object-fit:contain;background:#fff}}.lecture-figure figcaption{{font:11px/1.5 ui-monospace,monospace;color:var(--muted);margin-top:8px}}
 .book-toc{{position:sticky;top:22px;max-height:calc(100vh - 44px);overflow:auto;border-left:1px solid var(--line);padding:8px 0 12px 20px}}
 .book-toc h2{{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 15px;color:#8a694e}}
