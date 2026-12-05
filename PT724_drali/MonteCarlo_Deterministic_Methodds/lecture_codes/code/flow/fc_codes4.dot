@@ -1,0 +1,39 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  rankdir=TB; nodesep=0.25; ranksep=0.22;
+  node [fontsize=10, width=2.3];
+  subgraph cluster_g { label="Geant4  (C++ program you write)"; fontsize=11; color="#257de0"; style=rounded;
+    g1 [label="main(): RunManager +\nDetector, Physics, Actions", fillcolor="#fff4e8", color="#f47230"];
+    g2 [label="/run/initialize\ngeometry + physics tables"];
+    g3 [label="/run/beamOn N\nloop over EVENTS"];
+    g4 [label="each event: TRACKS\nfrom a stack, moved in STEPS"];
+    g5 [label="SteppingAction: you score", fillcolor="#e9f8f4", color="#00b894"];
+    g6 [label="RunAction: normalise,\nwrite CSV / ROOT", fillcolor="#fff4e8", color="#f47230"];
+    g1->g2->g3->g4->g5->g6; }
+  subgraph cluster_m { label="MCNP6  (text input deck)"; fontsize=11; color="#257de0"; style=rounded;
+    m1 [label="mcnp6 i=deck\n(tasks N / mpirun)", fillcolor="#fff4e8", color="#f47230"];
+    m2 [label="read cells, surfaces,\nmaterials; load ACE data"];
+    m3 [label="SDEF source  or\nKCODE cycles"];
+    m4 [label="HISTORY: flight, surface\ncrossing, collision"];
+    m5 [label="tallies F1/F4/F5", fillcolor="#e9f8f4", color="#00b894"];
+    m6 [label="outp, runtpe, mctal\n+ 10 statistical checks", fillcolor="#fff4e8", color="#f47230"];
+    m1->m2->m3->m4->m5->m6; }
+  subgraph cluster_o { label="OpenMC  (Python builds the model)"; fontsize=11; color="#257de0"; style=rounded;
+    o1 [label="Python: Materials, Geometry,\nSettings, Tallies", fillcolor="#fff4e8", color="#f47230"];
+    o2 [label="export model.xml;\nload HDF5 data"];
+    o3 [label="openmc / model.run()\nloop over BATCHES"];
+    o4 [label="PARTICLES transported\n(threads + MPI)"];
+    o5 [label="filters x scores; k, entropy", fillcolor="#e9f8f4", color="#00b894"];
+    o6 [label="statepoint.h5 →\nopenmc.StatePoint", fillcolor="#fff4e8", color="#f47230"];
+    o1->o2->o3->o4->o5->o6; }
+  subgraph cluster_s { label="SCALE  (sequence of modules)"; fontsize=11; color="#257de0"; style=rounded;
+    s1 [label="input: =csas6 / =csas1 /\n=mavric  (or Fulcrum GUI)", fillcolor="#fff4e8", color="#f47230"];
+    s2 [label="scalerte: finds the\nsequence, calls modules"];
+    s3 [label="XSProc: number densities,\nresonance self-shielding"];
+    s4 [label="KENO-VI (MC k) | XSDRNPM (S_N)\n| Denovo→CADIS→Monaco"];
+    s5 [label="k, fluxes, mesh tallies", fillcolor="#e9f8f4", color="#00b894"];
+    s6 [label="input.out, plots\nin Fulcrum", fillcolor="#fff4e8", color="#f47230"];
+    s1->s2->s3->s4->s5->s6; }
+}

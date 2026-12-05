@@ -1,0 +1,12 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="Problem: (I − K)φ = b  or  Aφ = (1/k)Fφ", fillcolor="#fff4e8", color="#f47230"];
+  s [label="Source / power iteration\nφ⁽ⁿ⁺¹⁾ = Kφ⁽ⁿ⁾ + b  —  error ∝ ρⁿ, ρ = c or DR"];
+  w [label="Wielandt shift\n(A − F/k_e)φ⁽ⁿ⁺¹⁾ = (1/k⁽ⁿ⁾ − 1/k_e)Fφ⁽ⁿ⁾\nDR → (1/k₀−1/k_e)/(1/k₁−1/k_e)"];
+  d [label="DSA\nφ ← φ + diffusion correction\nρ ≤ 0.2247c"];
+  g [label="GMRES(m)\nArnoldi on span{r, Kr, K²r, …}\nminimise ‖b − (I−K)φ‖ ; restart after m"];
+  z [label="Converged? check ‖residual‖ AND estimated error δρ/(1−ρ)", fillcolor="#fff4e8", color="#f47230"];
+  a -> s; a -> w; a -> d; a -> g; s -> z; w -> z; d -> z; g -> z;
+}
