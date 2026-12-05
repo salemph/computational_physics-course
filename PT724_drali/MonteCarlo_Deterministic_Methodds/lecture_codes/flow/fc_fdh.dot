@@ -1,0 +1,11 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="Grid r_i = i h, i = 1..N, h = R_max/(N+1)\nu(0) = u(R_max) = 0", fillcolor="#fff4e8", color="#f47230"];
+  b [label="Tridiagonal H:  H_ii = 1/h² + l(l+1)/(2r_i²) − 1/r_i\nH_{i,i±1} = −1/(2h²)"];
+  c [label="Eigenvalues: Sturm-sequence bisection\n(count of negative pivots of H − λI)"];
+  d [label="Eigenvectors: inverse iteration\n(H − (E+ε)I) w = v ; normalise h Σ v² = 1"];
+  e [label="Verify: E_n vs −1/(2n²), ⟨u_n|u_m⟩ = δ_nm,\n‖u − u_exact‖ with Laguerre recurrence", fillcolor="#fff4e8", color="#f47230"];
+  a -> b -> c -> d -> e;
+}

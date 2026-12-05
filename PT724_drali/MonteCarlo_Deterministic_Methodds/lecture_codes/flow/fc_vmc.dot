@@ -1,0 +1,14 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="Choose trial ψ_α = e^{−αr}, step δ\nstart walker at r₀", fillcolor="#fff4e8", color="#f47230"];
+  b [label="Propose r' = r + δ(ξ − ½) per Cartesian axis"];
+  c [label="Ratio  A = |ψ(r')|² / |ψ(r)|² = e^{−2α(r'−r)}"];
+  d [label="ξ < A ?", shape=diamond, fillcolor="#ffffff"];
+  e [label="accept: r ← r'"];
+  f [label="after equilibration: record\nE_L(r) = −α²/2 + (α−1)/r"];
+  g [label="more steps?", shape=diamond, fillcolor="#ffffff"];
+  h [label="E(α) = ⟨E_L⟩ ; error by blocking\n(batch means), not by s/√n", fillcolor="#fff4e8", color="#f47230"];
+  a -> b -> c -> d; d -> e [label=" yes"]; d -> f [label=" no (keep r)"]; e -> f; f -> g; g -> b [label=" yes"]; g -> h [label=" no"];
+}

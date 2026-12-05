@@ -1,0 +1,25 @@
+=csas6
+Godiva bare HEU sphere (ICSBEP HEU-MET-FAST-001), KENO-VI continuous energy
+' -----------------------------------------------------------------------------
+'  Problem B, Chapter 3.  SCALE 6.2/6.3 CSAS6 sequence.  UNTESTED here.
+'  composition entry:  nuclide  mixture  0  atom-density(b^-1 cm^-1)  T(K)  end
+'  gen = total generations, npg = neutrons per generation, nsk = skipped gens
+' -----------------------------------------------------------------------------
+ce_v7.1
+read composition
+  u-234  1  0  4.9184-4  293  end
+  u-235  1  0  4.4994-2  293  end
+  u-238  1  0  2.4984-3  293  end
+end composition
+read parameter
+  gen=350  npg=10000  nsk=50  htm=no
+  fdn=yes                        ' print fission densities (source-shape check)
+end parameter
+read geometry
+global unit 1
+  sphere 1 8.7407                ' R = 8.7407 cm  [VERIFY vs ICSBEP; IRDFF-II: 8.7404]
+  media 1 1 1                    ' mixture 1, bias id 1, region inside sphere 1
+  boundary 1
+end geometry
+end data
+end

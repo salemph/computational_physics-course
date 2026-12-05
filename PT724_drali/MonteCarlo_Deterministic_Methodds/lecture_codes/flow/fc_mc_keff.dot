@@ -1,0 +1,30 @@
+digraph G { 
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  start [label="Read geometry, Σ, ν, N, n_inactive, n_active\nSeed RNG; sample N source sites uniformly", fillcolor="#fff4e8", color="#f47230"];
+  gen   [label="New generation g:  k_sum = 0, fission bank = ∅"];
+  hist  [label="Take next site; sample isotropic Ω\n(μ = 2ξ−1, φ = 2πξ)"];
+  fly   [label="Free flight  s = −ln ξ / Σt\nd_b = distance to boundary"];
+  leak  [label="s ≥ d_b ?", shape=diamond, fillcolor="#ffffff"];
+  coll  [label="Move to collision point\nk_sum += νΣf/Σt   (collision estimator)\nflux tally += 1/Σt"];
+  type  [label="ξ < Σs/Σt : scatter\nξ < (Σs+Σf)/Σt : fission\nelse : capture", shape=diamond, fillcolor="#ffffff"];
+  fis   [label="Bank int(ν/k_prev + ξ) sites\nat the collision point"];
+  more  [label="more histories?", shape=diamond, fillcolor="#ffffff"];
+  endg  [label="k_g = k_sum/N ; Shannon entropy H_g\nResample bank → N sites"];
+  conv  [label="g < n_inactive + n_active ?", shape=diamond, fillcolor="#ffffff"];
+  out   [label="k = mean of active k_g ; σ = s/√n_active\n(check H_g plateau before first active g)", fillcolor="#fff4e8", color="#f47230"];
+  start -> gen -> hist -> fly -> leak;
+  leak -> more [label=" yes (leak)"];
+  leak -> coll [label=" no"];
+  coll -> type;
+  type -> fly [label=" scatter: sample new Ω", constraint=false];
+  type -> fis [label=" fission"];
+  type -> more [label=" capture"];
+  fis -> more;
+  more -> hist [label=" yes"];
+  more -> endg [label=" no"];
+  endg -> conv;
+  conv -> gen [label=" yes"];
+  conv -> out [label=" no"];
+}
