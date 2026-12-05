@@ -6,7 +6,7 @@
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script defer src="../assets/js/site.js"></script></head>
-<body class="course-editorial"><a class="skip" href="#main">Skip to content</a>
+<body class="course-editorial course-$numerov"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="nav"><a class="brand" href="/computational_physics-course/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a>
 <button class="toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 <nav class="links" aria-label="Main navigation"><a href="/computational_physics-course/course/">Courses</a><a href="/computational_physics-course/lab/">JupyterLite</a><a href="/computational_physics-course/">Home</a></nav></div></header>
@@ -18,20 +18,32 @@
 <div class="course-hero-actions"><a class="course-button primary" href="/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb">Open course workspace <span>↗</span></a><a class="course-text-link" href="/computational_physics-course/course/">All courses <span>→</span></a></div>
 </div>
 <div class="hero-graphic" aria-label="Course-specific scientific illustration">
-<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span><span>01 — 01</span></div>
-<div class="graphic-equation"><span class="eq-small">NUMERICAL METHOD</span><span class="eq-main">f(x + h)</span><span class="eq-rule"></span><span class="eq-main">f(x) &nbsp; f(x − h)</span></div>
-<svg class="wave-plot" viewBox="0 0 520 170" role="img" aria-label="Illustrative numerical curve on a coordinate grid">
-<defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern></defs>
-<rect width="520" height="170" fill="url(#plot-grid)"/><path d="M0 86 C38 18 72 18 112 86 S186 154 224 86 S300 18 336 86 S410 154 448 86 S492 28 520 66" fill="none" stroke="#9bd8d0" stroke-width="3"/><path d="M0 86 H520 M260 0 V170" stroke="rgba(255,255,255,.32)" stroke-dasharray="4 6" fill="none"/>
+<div class="graphic-top"><span>NUMEROV INTEGRATION · SECOND-ORDER ODE</span><span>01 — 01</span></div>
+<div class="graphic-equation numerov-equation"><span class="eq-small">THREE-POINT NUMEROV STENCIL</span><span class="eq-main">y_{n−1} &nbsp; · &nbsp; y_n &nbsp; · &nbsp; y_{n+1}</span><span class="eq-rule"></span><span class="eq-main">h² f_n y_n</span></div>
+<div class="wave-label">LOCAL GRID · RECURRENCE PROPAGATION</div>
+<svg class="wave-plot" viewBox="0 0 520 190" role="img" aria-label="Numerov three-point grid stencil with adjacent solution values and a propagated wavefunction">
+<defs><pattern id="numerov-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs>
+<rect width="520" height="190" fill="url(#numerov-grid)"/>
+<path d="M32 145H488M260 16V166" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+<path d="M50 118 C105 118 122 49 174 49 S242 138 290 138 S371 48 422 48 S465 92 490 92" fill="none" stroke="#a8d9d1" stroke-width="3"/>
+<path d="M174 49V157M260 96V157M346 116V157" stroke="#c58f60" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g fill="#f0bd88" stroke="#203b4c" stroke-width="2"><circle cx="174" cy="49" r="6"/><circle cx="260" cy="96" r="6"/><circle cx="346" cy="116" r="6"/></g>
+<g fill="#d9e5e1" font-family="sans-serif" font-size="12" text-anchor="middle"><text x="174" y="178">xₙ₋₁</text><text x="260" y="178">xₙ</text><text x="346" y="178">xₙ₊₁</text><text x="260" y="18">h</text></g>
 </svg>
-<div class="graphic-caption"><span>DISCRETISATION</span><span>MODEL → ALGORITHM → RESULT</span></div>
+<div class="graphic-caption"><span>LOCAL CURVATURE · STEPWISE PROPAGATION</span><span>FOURTH-ORDER GLOBAL ACCURACY</span></div>
 </div></div></section>
 <section class="course-body">
 <aside class="course-rail"><div class="rail-sticky"><span class="rail-label">ON THIS PAGE</span><a href="#overview">Overview</a><a href="#lessons">Interactive lessons</a><a href="#materials">Source material</a><div class="rail-note"><span class="rail-dot"></span><span>Learn the mathematics.<br>Test the computation.</span></div></div></aside>
 <div class="course-main">
-<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">PHYSICAL MODEL</span><h2>From mathematical model to numerical result.</h2></div></div>
-<p class="overview-copy">A focused workspace for studying the methods, implementing the algorithms, and examining the numerical behaviour behind the physics. Move between the lesson material and the computational environment as you work.</p>
-<div class="method-strip"><div><span>01 / THEORY</span><strong>Understand the model</strong><p>Equations, assumptions and boundary conditions.</p></div><div><span>02 / METHOD</span><strong>Build the algorithm</strong><p>Discretisation and numerical implementation.</p></div><div><span>03 / COMPUTE</span><strong>Test the result</strong><p>Run code, inspect output and assess behaviour.</p></div></div>
+<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">PHYSICAL MODEL</span><h2>Numerov integration of second-order differential equations</h2></div></div>
+<p class="overview-copy">Numerov's method advances solutions of equations of the form y''(x) = f(x)y(x) on a uniform grid. Its symmetric three-point recurrence uses the local second-derivative structure to achieve fourth-order accuracy, making it useful for radial Schrödinger equations, bound states and scattering problems.</p>
+<div class="lesson-excerpt numerov-excerpt">
+<div><span class="section-kicker">01 / THE RECURRENCE</span>
+<p>For y''(x) = f(x)y(x), the Numerov update is</p>
+<div class="lesson-equation">\[y_{n+1}=\frac{2y_n(1+\frac{5h^2}{12}f_n)-y_{n-1}(1-\frac{h^2}{12}f_{n-1})}{1-\frac{h^2}{12}f_{n+1}}.\]</div>
+<p>The method is built around three neighbouring grid values. The lesson connects the recurrence to its truncation error, initial-value propagation and quantum-mechanical applications.</p>
+<a class="lesson-inline-link" href="{notebook_items[0]['url'] if notebook_items else workspace_url}">Open the first Numerov lesson ↗</a>
+</div></div>
 </section>
 <section class="lessons-section" id="lessons"><div class="section-heading"><span class="section-number">02</span><div><span class="section-kicker">LEARN BY DOING</span><h2>Interactive lessons</h2></div></div>
 <p class="section-description">Open a lesson in JupyterLite to read its explanations, edit Python cells and execute calculations in your browser.</p>

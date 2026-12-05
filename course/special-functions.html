@@ -6,7 +6,7 @@
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script defer src="../assets/js/site.js"></script></head>
-<body class="course-editorial"><a class="skip" href="#main">Skip to content</a>
+<body class="course-editorial course-$special-functions"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="nav"><a class="brand" href="/computational_physics-course/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a>
 <button class="toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 <nav class="links" aria-label="Main navigation"><a href="/computational_physics-course/course/">Courses</a><a href="/computational_physics-course/lab/">JupyterLite</a><a href="/computational_physics-course/">Home</a></nav></div></header>
@@ -18,20 +18,32 @@
 <div class="course-hero-actions"><a class="course-button primary" href="/computational_physics-course/lab/index.html?path=special-functions">Open course workspace <span>↗</span></a><a class="course-text-link" href="/computational_physics-course/course/">All courses <span>→</span></a></div>
 </div>
 <div class="hero-graphic" aria-label="Course-specific scientific illustration">
-<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span><span>01 — 00</span></div>
-<div class="graphic-equation"><span class="eq-small">NUMERICAL METHOD</span><span class="eq-main">f(x + h)</span><span class="eq-rule"></span><span class="eq-main">f(x) &nbsp; f(x − h)</span></div>
-<svg class="wave-plot" viewBox="0 0 520 170" role="img" aria-label="Illustrative numerical curve on a coordinate grid">
-<defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern></defs>
-<rect width="520" height="170" fill="url(#plot-grid)"/><path d="M0 86 C38 18 72 18 112 86 S186 154 224 86 S300 18 336 86 S410 154 448 86 S492 28 520 66" fill="none" stroke="#9bd8d0" stroke-width="3"/><path d="M0 86 H520 M260 0 V170" stroke="rgba(255,255,255,.32)" stroke-dasharray="4 6" fill="none"/>
+<div class="graphic-top"><span>ORTHOGONAL FUNCTIONS · OSCILLATORY SOLUTIONS</span><span>01 — 00</span></div>
+<div class="graphic-equation special-equation"><span class="eq-small">FAMILIES OF SPECIAL FUNCTIONS</span><span class="eq-main">Jₙ(x) &nbsp; Pₙ(x) &nbsp; Lₙ(x)</span><span class="eq-rule"></span><span class="eq-main">ODEs · ZEROS · ORTHOGONALITY</span></div>
+<div class="wave-label">ILLUSTRATIVE FUNCTION FAMILIES · NOT COMPUTED DATA</div>
+<svg class="wave-plot" viewBox="0 0 520 190" role="img" aria-label="Illustrative distinct oscillatory and polynomial function profiles">
+<defs><pattern id="special-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs>
+<rect width="520" height="190" fill="url(#special-grid)"/>
+<path d="M20 95H500M260 14V176" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+<path d="M20 95 C55 28 91 28 126 95 S197 162 232 95 S303 28 338 95 S409 162 444 95 S480 55 500 73" fill="none" stroke="#a8d9d1" stroke-width="2.8"/>
+<path d="M20 142 Q90 18 160 142 T300 142 T440 142 T520 142" fill="none" stroke="#d9b18c" stroke-width="2.4"/>
+<path d="M20 42 Q90 168 160 42 Q230 -5 300 42 Q370 168 440 42 Q480 5 520 22" fill="none" stroke="#8fb4d1" stroke-width="2.4"/>
+<g fill="#d9e5e1" font-family="sans-serif" font-size="11"><text x="452" y="82">Jₙ</text><text x="452" y="132">Pₙ</text><text x="452" y="27">Lₙ</text></g>
 </svg>
-<div class="graphic-caption"><span>DISCRETISATION</span><span>MODEL → ALGORITHM → RESULT</span></div>
+<div class="graphic-caption"><span>ZEROS · NODES · ASYMPTOTICS</span><span>BESSEL · LEGENDRE · LAGUERRE</span></div>
 </div></div></section>
 <section class="course-body">
 <aside class="course-rail"><div class="rail-sticky"><span class="rail-label">ON THIS PAGE</span><a href="#overview">Overview</a><a href="#lessons">Interactive lessons</a><a href="#materials">Source material</a><div class="rail-note"><span class="rail-dot"></span><span>Learn the mathematics.<br>Test the computation.</span></div></div></aside>
 <div class="course-main">
-<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">PHYSICAL MODEL</span><h2>From mathematical model to numerical result.</h2></div></div>
-<p class="overview-copy">A focused workspace for studying the methods, implementing the algorithms, and examining the numerical behaviour behind the physics. Move between the lesson material and the computational environment as you work.</p>
-<div class="method-strip"><div><span>01 / THEORY</span><strong>Understand the model</strong><p>Equations, assumptions and boundary conditions.</p></div><div><span>02 / METHOD</span><strong>Build the algorithm</strong><p>Discretisation and numerical implementation.</p></div><div><span>03 / COMPUTE</span><strong>Test the result</strong><p>Run code, inspect output and assess behaviour.</p></div></div>
+<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">PHYSICAL MODEL</span><h2>Special functions and their mathematical structure</h2></div></div>
+<p class="overview-copy">A computational study of the functions that arise when physical problems are separated in spherical, cylindrical and other coordinate systems. Explore their defining differential equations, recurrence relations, zeros, asymptotic behaviour and orthogonality.</p>
+<div class="lesson-excerpt special-excerpt">
+<div><span class="section-kicker">01 / FUNCTION FAMILIES</span>
+<p>Different physical geometries lead to different special-function equations. For example, the Bessel equation is</p>
+<div class="lesson-equation">\[x^2 y''+xy'+(x^2-\nu^2)y=0,\]</div>
+<p>while Legendre and associated Laguerre equations describe other separated problems. Their solutions are not interchangeable: each family has its own domain, parameters, recurrence relations and orthogonality properties.</p>
+<a class="lesson-inline-link" href="{notebook_items[0]['url'] if notebook_items else workspace_url}">Explore the function lessons ↗</a>
+</div></div>
 </section>
 <section class="lessons-section" id="lessons"><div class="section-heading"><span class="section-number">02</span><div><span class="section-kicker">LEARN BY DOING</span><h2>Interactive lessons</h2></div></div>
 <p class="section-description">Open a lesson in JupyterLite to read its explanations, edit Python cells and execute calculations in your browser.</p>
