@@ -34,8 +34,12 @@ jobs:
         run: |
           git -C site fetch origin gh-pages
           git -C site reset --hard origin/gh-pages
+      - name: Install PDF conversion dependencies
+        run: python -m pip install --upgrade pymupdf4llm Markdown
       - name: Publish PDFs and code workspaces
         run: python scripts/publish_lecture_courses.py
+      - name: Convert PDFs into HTML reading pages
+        run: python scripts/convert_course_pdfs.py
       - name: Publish website and JupyterLite files
         working-directory: site
         run: |
@@ -45,6 +49,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Course materials are already up to date."
           else
-            git commit -m "Publish lecture PDFs and JupyterLite course files"
+            git commit -m "Publish HTML lectures, PDFs and JupyterLite course files"
             git push origin gh-pages
           fi
