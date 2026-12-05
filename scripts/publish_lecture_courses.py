@@ -126,7 +126,10 @@ def main() -> None:
             target = code_destination / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(notebook, target)
+            number_match = re.match(r"^(\\d+)", notebook.stem)
+            lesson_number = int(number_match.group(1)) if number_match else len(notebook_items) + 1
             notebook_items.append({
+                "number": lesson_number,
                 "name": LESSON_TITLES.get(
                     notebook.stem,
                     notebook.stem.replace("-", " ").replace("_", " ").title(),
@@ -248,8 +251,8 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
             overview_detail = """<div class="method-strip"><div><span>01 / THEORY</span><strong>Understand the model</strong><p>Equations, assumptions and boundary conditions.</p></div><div><span>02 / METHOD</span><strong>Build the algorithm</strong><p>Discretisation and numerical implementation.</p></div><div><span>03 / COMPUTE</span><strong>Test the result</strong><p>Run code, inspect output and assess behaviour.</p></div></div>"""
 
         lesson_cards = "".join(
-            f'<a class="lesson-card" href="{esc(item["url"])}"><span class="lesson-index">LESSON {index:02d}</span><strong>{esc(item["name"])}</strong><span class="lesson-path">{esc(item["path"])}</span><span class="lesson-arrow">↗</span></a>'
-            for index, item in enumerate(notebook_items, 1)
+            f'<a class="lesson-card" href="{esc(item["url"])}"><span class="lesson-index">LESSON {item["number"]:02d}</span><strong>{esc(item["name"])}</strong><span class="lesson-path">{esc(item["path"])}</span><span class="lesson-arrow">↗</span></a>'
+            for item in notebook_items
         ) or '<div class="empty-state">Interactive lessons are being prepared. The course structure will appear here as source material is converted and checked.</div>'
         code_cards = "".join(
             f'<a class="material-card" href="{BASE}/lab/index.html?path={slug}/{esc(name)}"><span class="material-icon">⌘</span><span><strong>{esc(name.replace("_", " "))}</strong><small>Browse files in the course workspace</small></span><span class="material-arrow">↗</span></a>'
