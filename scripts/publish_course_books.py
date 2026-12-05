@@ -163,11 +163,11 @@ def render_pdf(course, slug):
             headings = outline.get(page_no, [])
             if headings:
                 for level, label in headings:
-                    h = min(5, max(2, level + 1))
+                    h = min(5, max(3, level + 2))
                     output.append(f"<h{h}>{html.escape(label)}</h{h}>")
             else:
                 first = next((x.strip() for x in raw.splitlines() if x.strip()), f"Page {page_no}")
-                output.append(f"<h2>{html.escape(first[:110])}</h2>")
+                output.append(f"<h3>{html.escape(first[:110])}</h3>")
             if raw.strip():
                 output.append(pdf_text_html(raw))
             else:
