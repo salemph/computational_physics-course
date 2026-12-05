@@ -115,11 +115,6 @@ def main() -> None:
         })
 
         lesson_cards = "".join(
-            f'<li><a href="{esc(item["url"])}">{esc(item["name"])} <span aria-hidden="true">↗</span></a><span>Interactive JupyterLite lesson · {esc(item["path"])}</span></li>'
-            for item in notebook_items
-        ) or "<li>Interactive lessons are being prepared for this course.</li>"
-        code_list = "".join(f"<li>{esc(name)}</li>" for name in copied_code_dirs) or "<li>Course code will be added alongside the lessons.</li>"
-        lesson_cards = "".join(
             f'<a class="lesson-card" href="{esc(item["url"])}"><span class="lesson-index">LESSON {index:02d}</span><strong>{esc(item["name"])}</strong><span class="lesson-path">{esc(item["path"])}</span><span class="lesson-arrow">↗</span></a>'
             for index, item in enumerate(notebook_items, 1)
         ) or '<div class="empty-state">Interactive lessons are being prepared. The course structure will appear here as source material is converted and checked.</div>'
