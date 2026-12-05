@@ -29,25 +29,25 @@ engine to Sood, Forster &amp; Parsons (2003), Tables 5 and 11.</p>
 unchanged from `mc_keff.py`; its random-number generator is `rng.py`.</p>
 <h2>1. Physical model</h2>
 <p>A one-speed neutron population moves in a homogeneous bare slab
-(-a &lt; x &lt; a). Scattering and fission are isotropic; both boundaries are
+\(-a < x < a\). Scattering and fission are isotropic; both boundaries are
 vacuum. The one-group eigenvalue transport equation is</p>
-<p>[
+<p>\[
 \mu\frac{\partial\psi}{\partial x}+\Sigma_t\psi
 =\frac{1}{2}\left(\Sigma_s+\frac{\nu\Sigma_f}{k}\right)
-\int_{-1}^{1}\psi(x,\mu'),d\mu'.
-]</p>
+\int_{-1}^{1}\psi(x,\mu')\,d\mu'.
+\]</p>
 <p>The incoming angular flux vanishes at each surface:
-[
-\psi(-a,\mu&gt;0)=0,\qquad \psi(a,\mu&lt;0)=0.
-]</p>
+\[
+\psi(-a,\mu>0)=0,\qquad \psi(a,\mu<0)=0.
+\]</p>
 <p>The material data define
-[
+\[
 \Sigma_a=\Sigma_c+\Sigma_f,\qquad
 c=\frac{\Sigma_s+\nu\Sigma_f}{\Sigma_t},\qquad
 k_\infty=\frac{\nu\Sigma_f}{\Sigma_a}.
-]</p>
-<p>Here (c) is the expected number of secondary neutrons per collision in
-this analog model, while (k_\infty) is the infinite-medium multiplication
+\]</p>
+<p>Here \(c\) is the expected number of secondary neutrons per collision in
+this analog model, while \(k_\infty\) is the infinite-medium multiplication
 factor. Leakage reduces the multiplication in a finite bare slab.</p>
 </section><section class="cell"><header>PYTHON · CELL 01<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 1">import math
 import matplotlib.pyplot as plt
@@ -63,28 +63,28 @@ a_crit = 2.256751  # course benchmark half-thickness [cm]
 print(f&quot;Sigma_a       = {Sigma_a:.6f} cm^-1&quot;)
 print(f&quot;c             = {c:.6f}&quot;)
 print(f&quot;k_infinity    = {k_inf:.6f}&quot;)
-print(f&quot;a * Sigma_t   = {a_crit * m[&#x27;st&#x27;]:.4f} mean free paths&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><p><strong>Interpretation.</strong> The supplied PUb data give (c=1.4) and
-(k_\infty\approx2.29). Yet the half-thickness is only about 0.74
+print(f&quot;a * Sigma_t   = {a_crit * m[&#x27;st&#x27;]:.4f} mean free paths&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><p><strong>Interpretation.</strong> The supplied PUb data give \(c=1.4\) and
+\(k_\infty\approx2.29\). Yet the half-thickness is only about 0.74
 total-collision mean free paths. Leakage is therefore important: this is
 a transport problem, and the diffusion approximation must be examined
 rather than assumed to be accurate.</p>
 <h2>2. Algorithm — power iteration on the fission source</h2>
 <p>For each generation, the engine:</p>
 <ol>
-<li>Starts from (N) source sites in the slab.</li>
-<li>Samples a free-flight distance (s=-\ln\xi/\Sigma_t).</li>
+<li>Starts from \(N\) source sites in the slab.</li>
+<li>Samples a free-flight distance \(s=-\ln\xi/\Sigma_t\).</li>
 <li>Records leakage if the sampled flight crosses a vacuum boundary.</li>
 <li>At a collision, samples scattering, fission or capture.</li>
-<li>Creates fission sites using the current estimate of (k).</li>
-<li>Resamples the fission bank to (N) sites and repeats.</li>
+<li>Creates fission sites using the current estimate of \(k\).</li>
+<li>Resamples the fission bank to \(N\) sites and repeats.</li>
 </ol>
 <p>The collision estimator follows from the collision density
-(\Sigma_t\phi):
-[
+\(\Sigma_t\phi\):
+\[
 \nu\Sigma_f\phi
-=\frac{\nu\Sigma_f}{\Sigma_t},(\Sigma_t\phi).
-]
-Thus each collision contributes (\nu\Sigma_f/\Sigma_t) to the
+=\frac{\nu\Sigma_f}{\Sigma_t}\,(\Sigma_t\phi).
+\]
+Thus each collision contributes \(\nu\Sigma_f/\Sigma_t\) to the
 generation estimate. The implementation and random-number consumption
 order remain in the original Python engine and its Fortran counterpart.</p>
 </section><section class="cell"><header>PYTHON · CELL 02<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 2">N = 2_000
@@ -98,9 +98,9 @@ k, sd, ks, Hs, flux = run(
 
 print(f&quot;k_eff = {k:.6f} +/- {sd:.6f}&quot;)
 print(&quot;Reference criticality target: k_eff = 1&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>3. Exercise — locate the critical half-thickness</h2>
-<p>Change the half-thickness (a). A thicker slab generally leaks less and
+<p>Change the half-thickness \(a\). A thicker slab generally leaks less and
 therefore has a larger multiplication factor. The task is to locate the
-point where (k_{\mathrm{eff}}) crosses unity, accounting for statistical
+point where \(k_{\mathrm{eff}}\) crosses unity, accounting for statistical
 uncertainty.</p>
 </section><section class="cell"><header>PYTHON · CELL 03<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 3">thicknesses = [1.5, 2.0, a_crit, 2.5, 3.0]
 results = []
@@ -127,7 +127,7 @@ plt.grid(alpha=0.25)
 plt.legend()
 plt.show()</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>4. Exercise — statistical convergence</h2>
 <p>For independent histories, the familiar Monte Carlo scaling is
-(\sigma\propto N^{-1/2}). Doubling the number of histories does not
+\(\sigma\propto N^{-1/2}\). Doubling the number of histories does not
 halve the uncertainty: a factor of 100 in histories is needed for a
 factor of 10 in standard error, all else equal.</p>
 </section><section class="cell"><header>PYTHON · CELL 04<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 4">for histories in [500, 2_000, 8_000]:
@@ -137,10 +137,10 @@ factor of 10 in standard error, all else equal.</p>
     )
     print(f&quot;N={histories:&gt;6}   reported generation-based sigma={sigma:.6f}&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>5. Exercise — source convergence and Shannon entropy</h2>
 <p>The source entropy is
-[
+\[
 H=-\sum_i p_i\log_2p_i,
-]
-where (p_i) is the fraction of source sites in spatial bin (i).
+\]
+where \(p_i\) is the fraction of source sites in spatial bin \(i\).
 Compare a uniform initial source with a source concentrated near the
 right-hand surface. The entropy history is a diagnostic; it is not by
 itself proof that the fission source has converged.</p>
@@ -201,13 +201,13 @@ print(f&quot;Engine reported sigma       = {sigma_engine:.6f}&quot;)
 print(f&quot;Naive active-generation SE = {sigma_naive:.6f}&quot;)
 print(f&quot;Batch-means SE (size {batch_size}) = {sigma_batch:.6f}&quot;)
 print(f&quot;Number of complete batches = {len(batch_means)}&quot;)</textarea><pre class="output">Run this cell to see its output.</pre></section><section class="prose"><h2>7. Exercise — where does diffusion theory break down?</h2>
-<p>For isotropic scattering, (\Sigma_{tr}=\Sigma_t), so the diffusion
-coefficient is (D=1/(3\Sigma_t)). A simple bare-slab estimate uses
-(d=0.7104/\Sigma_{tr}), (B=\pi/[2(a+d)]), and
-[
+<p>For isotropic scattering, \(\Sigma_{tr}=\Sigma_t\), so the diffusion
+coefficient is \(D=1/(3\Sigma_t)\). A simple bare-slab estimate uses
+\(d=0.7104/\Sigma_{tr}\), \(B=\pi/[2(a+d)]\), and
+\[
 k_{\mathrm{diff}}=
 \frac{k_\infty}{1+B^2D/\Sigma_a}.
-]</p>
+\]</p>
 <p>This is an approximate diffusion-model prediction. Compare it with the
 Monte Carlo transport calculation as the slab thickness changes.</p>
 </section><section class="cell"><header>PYTHON · CELL 07<button onclick="runCell(this)">Run cell ▶</button></header><textarea spellcheck="false" aria-label="Editable Python cell 7">D = 1.0 / (3.0 * m[&quot;st&quot;])
