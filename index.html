@@ -1,72 +1,108 @@
-<!DOCTYPE html>
-<!--
-  Copyright (c) Jupyter Development Team.
-  Distributed under the terms of the Modified BSD License.
--->
-<!--
-  This is the root document for _your_ JupyterLite. Thanks for viewing your source!
-     ___ __   __ _______ __   __ _______ _______ ______   ___     ___ _______ _______
-    |   |  | |  |       |  | |  |       |       |    _ | |   |   |   |       |       |
-    |   |  | |  |    _  |  |_|  |_     _|    ___|   | || |   |   |   |_     _|    ___|
-    |   |  |_|  |   |_| |       | |   | |   |___|   |_||_|   |   |   | |   | |   |___
- ___|   |       |    ___|_     _| |   | |    ___|    __  |   |___|   | |   | |    ___|
-|       |       |   |     |   |   |   | |   |___|   |  | |       |   | |   | |   |___
-|_______|_______|___|     |___|   |___| |_______|___|  |_|_______|___| |___| |_______|
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="Computational Physics — academic course resources, numerical methods, scientific computing and an interactive browser-based laboratory.">
+  <title>Computational Physics | Academic & Research Laboratory</title>
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="./" aria-label="Computational Physics home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3.5 35.5 12.4v15.2L20 36.5 4.5 27.6V12.4L20 3.5Z"/><path d="m4.8 12.7 15.2 8.8 15.2-8.8M20 21.5v14.2M12.4 8l15.2 8.8v8.8L12.4 16.8V8Z"/></svg></span>
+        <span class="brand-copy"><strong>COMPUTATIONAL PHYSICS</strong><small>ACADEMIC &amp; RESEARCH LABORATORY</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#methods">Methods</a>
+        <a href="#laboratory">Virtual laboratory</a>
+        <a href="https://github.com/salemph/computational_physics-course" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="./lab/">Launch laboratory <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
 
-Code: https://github.com/jupyterlite/jupyterlite
-Demo: https://jupyterlite.rtfd.io/en/latest/try
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THEORY · COMPUTATION · DISCOVERY</div>
+        <h1>Understand the physics.<br><em>Compute the impossible.</em></h1>
+        <p class="hero-lead">A focused environment for learning computational physics, exploring numerical methods, and turning mathematical models into working simulations.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="./lab/">Enter the virtual laboratory <span aria-hidden="true">↗</span></a>
+          <a class="text-link light-link" href="#overview">Explore the course <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-foot"><span>01 / ACADEMIC WORKSPACE</span><span>NUMERICAL METHODS &amp; SCIENTIFIC COMPUTING</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-label label-top">FIG. 01 <span>COMPUTATIONAL FIELD</span></div>
+        <svg class="field-art" viewBox="0 0 560 480" role="presentation">
+          <defs><radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4bd72" stop-opacity=".95"/><stop offset=".2" stop-color="#e89b58" stop-opacity=".45"/><stop offset="1" stop-color="#e89b58" stop-opacity="0"/></radialGradient><linearGradient id="wave" x1="0" x2="1"><stop stop-color="#8ed4d0" stop-opacity="0"/><stop offset=".5" stop-color="#8ed4d0"/><stop offset="1" stop-color="#8ed4d0" stop-opacity="0"/></linearGradient></defs>
+          <g fill="none" stroke="#8ed4d0" stroke-opacity=".28"><ellipse cx="282" cy="238" rx="230" ry="82" transform="rotate(-28 282 238)"/><ellipse cx="282" cy="238" rx="230" ry="82" transform="rotate(28 282 238)"/><ellipse cx="282" cy="238" rx="230" ry="82"/><path d="M52 238h460M282 8v460M120 76l324 324M444 76 120 400"/></g>
+          <circle cx="282" cy="238" r="130" fill="url(#core)"/><circle cx="282" cy="238" r="8" fill="#f4bd72"/>
+          <g fill="none" stroke="url(#wave)" stroke-width="1.5"><path d="M32 238c70-120 120-120 190 0s120 120 190 0 110-120 150 0"/><path d="M32 238c70 120 120 120 190 0s120-120 190 0 110 120 150 0"/></g>
+          <g fill="#f4bd72"><circle cx="112" cy="145" r="4"/><circle cx="452" cy="328" r="4"/><circle cx="385" cy="95" r="3"/></g>
+          <g fill="#d8e5e4" font-family="monospace" font-size="10" opacity=".75"><text x="28" y="28">∇²ψ + k²ψ = 0</text><text x="408" y="448">NUMERICAL MODEL</text></g>
+        </svg>
+        <div class="visual-label label-bottom"><span class="live-dot"></span> MODEL SPACE <span>01—04</span></div>
+      </div>
+    </section>
 
-# FILES
+    <section class="intro-section section-pad" id="overview">
+      <div class="section-kicker">01 <span>THE WORKSPACE</span></div>
+      <div class="intro-content">
+        <div><h2>From mathematical foundations<br>to computational insight.</h2></div>
+        <div class="intro-copy"><p>Computational physics connects physical theory with numerical algorithms and scientific programming. This site brings course learning and browser-based experimentation into one accessible workspace.</p><p>Study the ideas, inspect computational approaches, and use the interactive laboratory to experiment with code directly in your browser.</p></div>
+      </div>
+      <div class="pathway-grid">
+        <article class="path-card"><div class="card-index">01 / LEARN</div><div class="path-icon">∫</div><h3>Academic foundations</h3><p>Build intuition for the mathematical and physical ideas behind computational models.</p><a href="#methods" class="card-link">Explore the topics <span>→</span></a></article>
+        <article class="path-card"><div class="card-index">02 / COMPUTE</div><div class="path-icon">⌘</div><h3>Numerical methods</h3><p>Understand how discretisation, approximation and algorithms make problems solvable.</p><a href="#methods" class="card-link">View methods <span>→</span></a></article>
+        <article class="path-card featured-card"><div class="card-index">03 / EXPERIMENT</div><div class="path-icon">↗</div><h3>Virtual laboratory</h3><p>Open the live JupyterLite environment and work with Python notebooks in your browser.</p><a href="./lab/" class="card-link">Launch JupyterLite <span>→</span></a></article>
+      </div>
+    </section>
 
-Your JupyterLite is structured like this:
+    <section class="methods-section section-pad" id="methods">
+      <div class="section-kicker">02 <span>COMPUTATIONAL TOOLKIT</span></div>
+      <div class="methods-heading"><h2>Physics, expressed<br><em>as computation.</em></h2><p>Core ideas and techniques that shape computational approaches to physical systems.</p></div>
+      <div class="method-list">
+        <div class="method-row"><span class="method-no">01</span><div><h3>Numerical analysis</h3><p>Errors, convergence, stability and approximation.</p></div><span class="method-symbol">ε → 0</span></div>
+        <div class="method-row"><span class="method-no">02</span><div><h3>Linear algebra &amp; eigenproblems</h3><p>Matrix methods, eigenvalues and physical operators.</p></div><span class="method-symbol">Av = λv</span></div>
+        <div class="method-row"><span class="method-no">03</span><div><h3>Differential equations</h3><p>Numerical treatment of ordinary and partial differential equations.</p></div><span class="method-symbol">∂u / ∂t</span></div>
+        <div class="method-row"><span class="method-no">04</span><div><h3>Simulation &amp; modelling</h3><p>Computational experiments, model behaviour and visualisation.</p></div><span class="method-symbol">x(t) → f(x)</span></div>
+      </div>
+    </section>
 
-    index.html             <---- you are here
-    {:app}/                <---- currently-known: `lab` (semi-required) and `notebook`
-      index.html
-      extensions/
-        {:org}/{:package}/ <---|
-        {:package}/        <---+- federated extensions
-          schema/
-          package.json
-    # TBD
-    files/                 <----- also need to populate `api/contents/`!
-    static/                <----- might save duplication
-      {:app}
+    <section class="lab-section section-pad" id="laboratory">
+      <div class="lab-panel">
+        <div class="lab-copy"><div class="section-kicker light-kicker">03 <span>INTERACTIVE ENVIRONMENT</span></div><h2>Your laboratory.<br><em>Right in the browser.</em></h2><p>Launch the JupyterLite workspace to access a Python-based computational environment without installing a local development stack. Open notebooks, run code and explore scientific computing interactively.</p><a class="button button-accent" href="./lab/">Open virtual laboratory <span aria-hidden="true">↗</span></a><div class="lab-note"><span class="live-dot"></span> BROWSER-BASED · PYTHON KERNEL</div></div>
+        <div class="terminal-card" aria-label="Illustrative Python code"><div class="terminal-top"><span class="terminal-dots"><i></i><i></i><i></i></span><span>numerical_experiment.py</span><span>PYTHON</span></div><pre><span class="code-muted"># A computational experiment</span>
+<span class="code-purple">import</span> numpy <span class="code-purple">as</span> np
+<span class="code-purple">import</span> matplotlib.pyplot <span class="code-purple">as</span> plt
 
--->
-<html>
-  <head>
-    <!--
-      # jupyter-config-data
+x = np.linspace(<span class="code-number">0</span>, <span class="code-number">2</span> * np.pi, <span class="code-number">400</span>)
+psi = np.sin(x) * np.exp(-x / <span class="code-number">8</span>)
 
-      The JSON in `jupyter-lite.json` is the last that will be loaded by most
-      child `index.html` pages, and every field can be overridden.
+fig, ax = plt.subplots()
+ax.plot(x, psi, lw=<span class="code-number">2</span>)
+ax.set_xlabel(<span class="code-string">"Position"</span>)
+ax.set_ylabel(<span class="code-string">"Amplitude"</span>)
+plt.show()</pre><div class="terminal-status"><span><i></i> READY TO EXPLORE</span><span>01 / 01</span></div></div>
+      </div>
+    </section>
 
-      See the recognized schema as described in the documentation:
-
-      - https://jupyterlite.rtfd.io/en/latest/reference/schema.html
-
-      Notes
-        - fields that...
-          - are relative paths values
-            - will have the parent directory of _this_ file appended, accounting
-              for "magic" hosts which redirect to `{:path}index.html` to `{:path}`,
-              with or without a slash
-        - some fields, such as `federated_extensions` will be _added together_
-    -->
-    <script id="jupyter-config-data" type="application/json" data-jupyter-lite-root=".">
-      {}
-    </script>
-    <!--
-      # jupyter-lite-root
-
-      The source of truth for relative path locations. The `.` means _this_
-      is the root, and will redirect to the `appUrl` defined in
-      `.jupyter-lite/#jupyter-config-data`.
-    -->
-    <script type="module">
-      await import('./config-utils.js');
-    </script>
-    <!-- that's it, there shouldn't be anything below here in head! -->
-  </head>
+    <section class="closing section-pad">
+      <div><div class="section-kicker">04 <span>CONTINUE EXPLORING</span></div><h2>Think deeply.<br><em>Calculate precisely.</em></h2></div>
+      <a class="button button-dark" href="https://github.com/salemph/computational_physics-course" target="_blank" rel="noopener">View source on GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="./">COMPUTATIONAL PHYSICS</a><span>Academic &amp; Research Laboratory</span><span>© <span id="year">2026</span> · Built for scientific exploration</span></footer>
+</body>
 </html>
