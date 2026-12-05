@@ -1,56 +1,43 @@
 name: Publish interactive lecture courses
-
 on:
   push:
     branches: [main]
-    paths:
-      - "lecture/**"
-      - "scripts/publish_lecture_courses.py"
-      - ".github/workflows/publish-course-catalog.yml"
+    paths: ["lecture/**", "scripts/**", ".github/workflows/publish-course-catalog.yml"]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: lecture-course-publish
-  cancel-in-progress: false
+permissions: { contents: write }
+concurrency: { group: lecture-course-publish, cancel-in-progress: false }
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out course source
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Check out GitHub Pages branch
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: site
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Refresh Pages branch
-        run: |
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install jupytext nbconvert nbclient ipykernel numpy scipy matplotlib
+      - name: Build and execute lessons
+        run: python scripts/make_lessons.py
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, path: site, token: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: |
           git -C site fetch origin gh-pages
           git -C site reset --hard origin/gh-pages
-      - name: Publish interactive notebooks and code
-        run: python scripts/publish_lecture_courses.py
-      - name: Remove legacy published PDF and converted HTML resources
+      - run: python scripts/publish_lecture_courses.py
+      - name: Prune workspace only — keep reading on course pages
         working-directory: site
         run: |
-          rm -rf course/numerov course/special-functions course/monte-carlo-methods
-          find course -type f -iname '*.pdf' -delete
-          find course -type f -iname '*.html' ! -name 'index.html' ! -name 'numerov.html' ! -name 'special-functions.html' ! -name 'monte-carlo-deterministic-methods.html' -delete
-      - name: Publish website and JupyterLite files
+          find files -type f \( -iname '*.pdf' -o -iname '*.docx' -o -iname '*.zip' -o -name '~$*' -o -name '.DS_Store' \) -delete
+          find files -type d \( -iname '*solution*' -o -name '__pycache__' -o -name '.ipynb_checkpoints' -o -iname 'untitled folder' \) -prune -exec rm -rf {} +
+          rm -f .DS_Store
+      - name: Commit
         working-directory: site
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A course files
-          if git diff --cached --quiet; then
-            echo "Course materials are already up to date."
-          else
-            git commit -m "Publish interactive lessons and JupyterLite course files"
+          git add -A
+          if git diff --cached --quiet; then echo "Up to date."; else
+            git commit -m "Publish lessons and course pages"
             git push origin gh-pages
           fi
