@@ -19,6 +19,10 @@ COURSE_OUT = SITE / "course"
 FILES_OUT = SITE / "files"
 BASE = "/computational_physics-course"
 
+LESSON_TITLES = {
+    "02_mc_keff": "Monte Carlo criticality of a bare slab",
+}
+
 COURSE_INFO = {
     "Numerov": (
         "Numerov Method and Quantum Problems",
@@ -123,7 +127,10 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(notebook, target)
             notebook_items.append({
-                "name": notebook.stem.replace("-", " ").replace("_", " ").title(),
+                "name": LESSON_TITLES.get(
+                    notebook.stem,
+                    notebook.stem.replace("-", " ").replace("_", " ").title(),
+                ),
                 "path": relative.as_posix(),
                 "url": f"{BASE}/lab/index.html?path={slug}/{relative.as_posix()}",
             })
@@ -168,6 +175,34 @@ def main() -> None:
         })
 
         if folder.name == "MonteCarlo_Deterministic_Methodds":
+            graphic_top = (
+                f'<div class="graphic-top"><span>NEUTRON TRANSPORT · BARE SLAB</span>'
+                f'<span>01 — {len(notebook_items):02d}</span></div>'
+            )
+            graphic_equation = (
+                '<div class="graphic-equation"><span class="eq-small">COLLISION ESTIMATOR</span>'
+                '<span class="eq-main">\\(k=\\frac{1}{N}\\sum_c'
+                '\\frac{\\nu\\Sigma_f}{\\Sigma_t}\\)</span></div>'
+            )
+            graphic_svg = """<div class="wave-label">SCHEMATIC NEUTRON HISTORIES · COLLISION SITES</div>
+<svg class="wave-plot" viewBox="0 0 520 190" role="img" aria-label="Schematic neutron histories and collision sites between vacuum slab boundaries">
+<defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.13)"/></pattern></defs>
+<rect width="520" height="190" fill="url(#plot-grid)"/>
+<path d="M38 12V168M482 12V168" stroke="#c58f60" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M38 30L92 50L151 28L205 68L260 52L321 92L382 68L445 105L482 92" fill="none" stroke="#9bd8d0" stroke-width="2.5"/>
+<path d="M38 72L90 92L146 70L205 112L264 96L322 130L382 110L438 145L482 132" fill="none" stroke="#8fb4d1" stroke-width="2.5"/>
+<path d="M38 118L93 104L151 132L207 108L264 145L322 122L380 155L440 128L482 148" fill="none" stroke="#d9b18c" stroke-width="2.5"/>
+<g fill="#f0bd88" stroke="#203b4c" stroke-width="1.5">
+<circle cx="92" cy="50" r="4"/><circle cx="205" cy="68" r="4"/><circle cx="321" cy="92" r="4"/>
+<circle cx="90" cy="92" r="4"/><circle cx="205" cy="112" r="4"/><circle cx="382" cy="110" r="4"/>
+<circle cx="151" cy="132" r="4"/><circle cx="264" cy="145" r="4"/><circle cx="440" cy="128" r="4"/>
+</g>
+<g fill="#b8c9ca" font-family="sans-serif" font-size="10"><text x="24" y="183">−a</text><text x="254" y="183">x</text><text x="478" y="183">+a</text></g>
+</svg>"""
+            graphic_caption = (
+                '<div class="graphic-caption"><span>FLIGHT · COLLISION · LEAKAGE</span>'
+                '<span>SCHEMATIC, NOT MONTE CARLO DATA</span></div>'
+            )
             overview_heading = "Monte Carlo criticality of a bare slab"
             overview_copy = (
                 "A one-group neutron transport eigenvalue problem in a homogeneous "
@@ -187,6 +222,23 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
 <a class="lesson-inline-link" href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb">Continue to Lesson 02 — Monte Carlo criticality ↗</a>
 </div></div>"""
         else:
+            graphic_top = (
+                f'<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span>'
+                f'<span>01 — {len(notebook_items):02d}</span></div>'
+            )
+            graphic_equation = (
+                '<div class="graphic-equation"><span class="eq-small">NUMERICAL METHOD</span>'
+                '<span class="eq-main">f(x + h)</span><span class="eq-rule"></span>'
+                '<span class="eq-main">f(x) &nbsp; f(x − h)</span></div>'
+            )
+            graphic_svg = """<svg class="wave-plot" viewBox="0 0 520 170" role="img" aria-label="Illustrative numerical curve on a coordinate grid">
+<defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern></defs>
+<rect width="520" height="170" fill="url(#plot-grid)"/><path d="M0 86 C38 18 72 18 112 86 S186 154 224 86 S300 18 336 86 S410 154 448 86 S492 28 520 66" fill="none" stroke="#9bd8d0" stroke-width="3"/><path d="M0 86 H520 M260 0 V170" stroke="rgba(255,255,255,.32)" stroke-dasharray="4 6" fill="none"/>
+</svg>"""
+            graphic_caption = (
+                '<div class="graphic-caption"><span>DISCRETISATION</span>'
+                '<span>MODEL → ALGORITHM → RESULT</span></div>'
+            )
             overview_heading = "From mathematical model to numerical result."
             overview_copy = (
                 "A focused workspace for studying the methods, implementing the algorithms, "
@@ -222,14 +274,11 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
 <h1>{esc(title)}</h1><p class="course-intro">{esc(description)}</p>
 <div class="course-hero-actions"><a class="course-button primary" href="{esc(workspace_url)}">Open course workspace <span>↗</span></a><a class="course-text-link" href="{BASE}/course/">All courses <span>→</span></a></div>
 </div>
-<div class="hero-graphic" aria-label="Abstract numerical wave illustration">
-<div class="graphic-top"><span>COMPUTATIONAL NOTEBOOK</span><span>01 — {len(notebook_items):02d}</span></div>
-<div class="graphic-equation"><span class="eq-small">NUMERICAL METHOD</span><span class="eq-main">f(x + h)</span><span class="eq-rule"></span><span class="eq-main">f(x) &nbsp; f(x − h)</span></div>
-<svg class="wave-plot" viewBox="0 0 520 170" role="img" aria-label="Illustrative numerical curve on a coordinate grid">
-<defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern></defs>
-<rect width="520" height="170" fill="url(#plot-grid)"/><path d="M0 86 C38 18 72 18 112 86 S186 154 224 86 S300 18 336 86 S410 154 448 86 S492 28 520 66" fill="none" stroke="#9bd8d0" stroke-width="3"/><path d="M0 86 H520 M260 0 V170" stroke="rgba(255,255,255,.32)" stroke-dasharray="4 6" fill="none"/>
-</svg>
-<div class="graphic-caption"><span>DISCRETISATION</span><span>MODEL → ALGORITHM → RESULT</span></div>
+<div class="hero-graphic" aria-label="Course-specific scientific illustration">
+{graphic_top}
+{graphic_equation}
+{graphic_svg}
+{graphic_caption}
 </div></div></section>
 <section class="course-body">
 <aside class="course-rail"><div class="rail-sticky"><span class="rail-label">ON THIS PAGE</span><a href="#overview">Overview</a><a href="#lessons">Interactive lessons</a><a href="#materials">Source material</a><div class="rail-note"><span class="rail-dot"></span><span>Learn the mathematics.<br>Test the computation.</span></div></div></aside>
