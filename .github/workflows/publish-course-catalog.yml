@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: course-catalogue-publish
+  cancel-in-progress: false
+
 jobs:
   build-catalogue:
     runs-on: ubuntu-latest
@@ -33,6 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin gh-pages
           git add course/catalog.json
           if git diff --cached --quiet; then
             echo "Catalogue is already up to date."
