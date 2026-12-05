@@ -92,3 +92,44 @@
 .lesson-equation mjx-container{margin:0!important}
 .lesson-inline-link{display:inline-flex;margin-top:12px;color:#9a6841;font-size:12px;font-weight:800}
 .lesson-inline-link:hover{text-decoration:underline}
+
+/* Course identities: each scientific subject gets its own visual language. */
+.course-numerov .course-hero{
+  background:#17283f;
+}
+.course-numerov .course-hero:before{
+  background:radial-gradient(circle at 84% 16%,rgba(111,151,214,.2),transparent 35%),
+    linear-gradient(115deg,transparent 48%,rgba(255,255,255,.025) 48.2%,transparent 48.5%);
+}
+.course-numerov .course-overline,
+.course-numerov .eq-small,
+.course-numerov .section-kicker,
+.course-numerov .section-number,
+.course-numerov .lesson-index{color:#91aee0}
+.course-numerov .course-button.primary{background:#91aee0;color:#17283f}
+.course-numerov .hero-graphic{background:linear-gradient(145deg,#263e5d,#1c3049);border-color:rgba(145,174,224,.28)}
+.course-numerov .graphic-caption{color:#a9bddc}
+.course-numerov .numerov-equation .eq-main{font-size:clamp(17px,2vw,26px);letter-spacing:0}
+.course-numerov .lesson-excerpt{border-left:3px solid #7898cc}
+
+.course-special-functions .course-hero{
+  background:#202b3b;
+}
+.course-special-functions .course-hero:before{
+  background:radial-gradient(circle at 84% 16%,rgba(174,139,190,.2),transparent 35%),
+    linear-gradient(115deg,transparent 48%,rgba(255,255,255,.025) 48.2%,transparent 48.5%);
+}
+.course-special-functions .course-overline,
+.course-special-functions .eq-small,
+.course-special-functions .section-kicker,
+.course-special-functions .section-number,
+.course-special-functions .lesson-index{color:#c5a5ce}
+.course-special-functions .course-button.primary{background:#c5a5ce;color:#29283b}
+.course-special-functions .hero-graphic{background:linear-gradient(145deg,#3b354f,#292d43);border-color:rgba(197,165,206,.28)}
+.course-special-functions .graphic-caption{color:#c6b8d0}
+.course-special-functions .special-equation .eq-main{font-size:clamp(18px,2.2vw,29px);letter-spacing:.015em}
+.course-special-functions .lesson-excerpt{border-left:3px solid #ad8fba}
+
+.course-monte-carlo .course-hero{background:#142838}
+.course-monte-carlo .hero-graphic{background:linear-gradient(145deg,#203b4c,#1a3141)}
+
