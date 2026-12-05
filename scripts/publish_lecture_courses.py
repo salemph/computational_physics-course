@@ -262,7 +262,7 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
                 "fourth-order accuracy, making it useful for radial Schrödinger "
                 "equations, bound states and scattering problems."
             )
-            overview_detail = """<div class="lesson-excerpt numerov-excerpt">
+            overview_detail = f"""<div class="lesson-excerpt numerov-excerpt">
 <div><span class="section-kicker">01 / THE RECURRENCE</span>
 <p>For y''(x) = f(x)y(x), the Numerov update is</p>
 <div class="lesson-equation">\\[y_{n+1}=\\frac{2y_n(1+\\frac{5h^2}{12}f_n)-y_{n-1}(1-\\frac{h^2}{12}f_{n-1})}{1-\\frac{h^2}{12}f_{n+1}}.\\]</div>
@@ -302,7 +302,7 @@ and tests the criticality condition \\(k_{\\mathrm{eff}}\\approx1\\).</p>
                 "systems. Explore their defining differential equations, recurrence "
                 "relations, zeros, asymptotic behaviour and orthogonality."
             )
-            overview_detail = """<div class="lesson-excerpt special-excerpt">
+            overview_detail = f"""<div class="lesson-excerpt special-excerpt">
 <div><span class="section-kicker">01 / FUNCTION FAMILIES</span>
 <p>Different physical geometries lead to different special-function equations. For example, the Bessel equation is</p>
 <div class="lesson-equation">\\[x^2 y''+xy'+(x^2-\\nu^2)y=0,\\]</div>
