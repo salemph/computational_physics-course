@@ -16,19 +16,48 @@ def slugify(value):
     return value or "lesson"
 
 def lesson_sections(main):
-    sections, current = [], None
-    for child in list(main.contents):
-        if isinstance(child, NavigableString) and not child.strip():
-            continue
-        if isinstance(child, Tag) and child.name == "h1":
-            continue
-        if isinstance(child, Tag) and child.name == "p" and "book-subtitle" in (child.get("class") or []):
-            continue
-        if isinstance(child, Tag) and child.name == "h2":
-            current = {"title": child.get_text(" ", strip=True), "nodes": [child]}
-            sections.append(current)
-        elif current is not None:
-            current["nodes"].append(child)
+    sections = []
+    theory = main.select_one("#lecture-theory")
+    if theory:
+        headings = theory.find_all(["h2", "h3"])
+        # Authored manuscripts usually use h2 for chapters. PDF-derived books
+        # use h3 for the PDF's outline entries, with one wrapper h2 for the file.
+        h2s = [h for h in headings if h.name == "h2" and h.get_text(" ", strip=True).lower() != "lecture theory"]
+        h3s = [h for h in headings if h.name == "h3"]
+        if len(h2s) >= 2:
+            chosen = h2s
+        elif len(h3s) >= 2:
+            chosen = h3s
+        else:
+            chosen = h2s or h3s
+        for heading in chosen:
+            nodes = [heading]
+            current = heading
+            while True:
+                current = current.find_next_sibling()
+                if current is None:
+                    break
+                if current.name in ("h2", "h3") and current in chosen:
+                    break
+                nodes.append(current)
+            sections.append({"title": heading.get_text(" ", strip=True), "nodes": nodes})
+    # Notebook-based lessons are separate lessons after the theory chapters.
+    notebooks = main.select_one("#interactive-lessons")
+    if notebooks:
+        for heading in notebooks.find_all("h3"):
+            nodes = [heading]
+            current = heading
+            while True:
+                current = current.find_next_sibling()
+                if current is None or (current.name in ("h2", "h3") and current is not heading):
+                    break
+                nodes.append(current)
+            sections.append({"title": heading.get_text(" ", strip=True), "nodes": nodes})
+    # Keep the source-code collection accessible as a final dedicated lesson.
+    library = main.select_one("#python-library")
+    if library:
+        nodes = list(library.contents)
+        sections.append({"title": "Interactive Python code library", "nodes": nodes})
     return sections
 
 def nav_html(sections, active, course_slug):
