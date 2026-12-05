@@ -24,23 +24,44 @@ def lesson_sections(main):
         # use h3 for the PDF's outline entries, with one wrapper h2 for the file.
         h2s = [h for h in headings if h.name == "h2" and h.get_text(" ", strip=True).lower() != "lecture theory"]
         h3s = [h for h in headings if h.name == "h3"]
+        # Authored Markdown courses have a real hierarchy: each source part starts
+        # with an h2 (the source h1 shifted by one level). Use those chapter
+        # boundaries. PDF extraction, however, may have no outline at all; its
+        # fallback h3 headings are merely the first line of each PDF page and
+        # must NEVER become lesson titles.
         if len(h2s) >= 2:
             chosen = h2s
-        elif len(h3s) >= 2:
-            chosen = h3s
         else:
-            chosen = h2s or h3s
-        for heading in chosen:
-            nodes = [heading]
-            current = heading
-            while True:
-                current = current.find_next_sibling()
-                if current is None:
-                    break
-                if current.name in ("h2", "h3") and current in chosen:
-                    break
-                nodes.append(current)
-            sections.append({"title": heading.get_text(" ", strip=True), "nodes": nodes})
+            chapter_pattern = re.compile(
+                r"^(?:part\\s+\\d+|chapter\\s+\\d+|appendix\\s+[a-z0-9]+)\\b",
+                re.I,
+            )
+            chosen = [
+                h for h in h3s
+                if chapter_pattern.match(h.get_text(" ", strip=True))
+            ]
+            # If the PDF has no reliable chapter markers, keep it as one
+            # coherent reading lesson rather than manufacturing page-sized
+            # pseudo-lessons from arbitrary text/code lines.
+            if not chosen:
+                chosen = []
+        if chosen:
+            for heading in chosen:
+                nodes = [heading]
+                current = heading
+                while True:
+                    current = current.find_next_sibling()
+                    if current is None:
+                        break
+                    if current.name in ("h2", "h3") and current in chosen:
+                        break
+                    nodes.append(current)
+                sections.append({"title": heading.get_text(" ", strip=True), "nodes": nodes})
+        elif theory.find(["p", "figure", "table", "pre", "img"]):
+            sections.append({
+                "title": "Lecture theory",
+                "nodes": list(theory.contents),
+            })
     # Notebook-based lessons are separate lessons after the theory chapters.
     notebooks = main.select_one("#interactive-lessons")
     if notebooks:
