@@ -14,8 +14,8 @@ window.addEventListener("DOMContentLoaded",()=>{(()=>{const source="https://raw.
 fetch(source).then(r=>{if(!r.ok)throw Error('Course text could not be loaded');return r.text()}).then(async md=>{
  md=md.replace(/^---[\\s\\S]*?---\\s*/,'');\n const blocks=[...md.matchAll(/\{\{CODE:(python|fortran):([^}]+)\}\}/g)];for(const block of blocks){try{const response=await fetch(new URL(block[2],base));if(response.ok){const code=await response.text();md=md.replace(block[0],'\n\n```'+block[1]+'\n'+code+'\n```\n\n');}else{md=md.replace(block[0],'[Source code file: '+block[2]+']');}}catch(_){md=md.replace(block[0],'[Source code file: '+block[2]+']');}}
  const renderer=new marked.Renderer();
- renderer.image=(href,title,text)=>'<figure class="document-figure"><img loading="lazy" src="'+new URL(href,base).href+'" alt="'+(text||'')+'">'+(text?'<figcaption>'+text+'</figcaption>':'')+'</figure>';
- renderer.link=(href,title,text)=>'<a href="'+new URL(href,base).href+'"'+(href.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+text+'</a>';
+ renderer.image=(token)=>{const href=typeof token==='string'?token:token.href;const alt=typeof token==='string'?'':(token.text||'');return '<figure class="document-figure"><img loading="lazy" src="'+new URL(href,base).href+'" alt="'+alt.replace(/"/g,'&quot;')+'">'+(alt?'<figcaption>'+alt+'</figcaption>':'')+'</figure>';};
+ renderer.link=(token)=>{const href=typeof token==='string'?token:token.href;const label=typeof token==='string'?'':(token.text||'');const url=href.startsWith('#')?href:new URL(href,base).href;return '<a href="'+url+'"'+(href.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+label+'</a>';};
  const html=marked.parse(md,{renderer,gfm:true,breaks:false});
  target.innerHTML=html;
  const h=target.querySelectorAll('h1,h2,h3');h.forEach((node,i)=>{if(!node.id)node.id='section-'+i});const toc=document.getElementById('reader-toc');target.querySelectorAll('h1,h2').forEach(node=>{const a=document.createElement('a');a.href='#'+node.id;a.textContent=node.textContent;toc.appendChild(a);});
