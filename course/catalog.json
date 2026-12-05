@@ -9,12 +9,14 @@
         {
           "name": "Exercises_Full_Solutions.pdf",
           "path": "Exercises_Full_Solutions.pdf",
-          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Exercises_Full_Solutions.pdf"
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Exercises_Full_Solutions.pdf",
+          "html_url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Exercises_Full_Solutions.html"
         },
         {
           "name": "Monte_carlo_determinsistic_methods.pdf",
           "path": "Monte_carlo_determinsistic_methods.pdf",
-          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Monte_carlo_determinsistic_methods.pdf"
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Monte_carlo_determinsistic_methods.pdf",
+          "html_url": "/computational_physics-course/course/monte-carlo-deterministic-methods/Monte_carlo_determinsistic_methods.html"
         }
       ],
       "code_directories": [
@@ -32,12 +34,14 @@
         {
           "name": "Numerov_Exercise_Solutions.pdf",
           "path": "Numerov_Exercise_Solutions.pdf",
-          "url": "/computational_physics-course/course/numerov/Numerov_Exercise_Solutions.pdf"
+          "url": "/computational_physics-course/course/numerov/Numerov_Exercise_Solutions.pdf",
+          "html_url": "/computational_physics-course/course/numerov/Numerov_Exercise_Solutions.html"
         },
         {
           "name": "Numerov_Schrodinger_Course.pdf",
           "path": "Numerov_Schrodinger_Course.pdf",
-          "url": "/computational_physics-course/course/numerov/Numerov_Schrodinger_Course.pdf"
+          "url": "/computational_physics-course/course/numerov/Numerov_Schrodinger_Course.pdf",
+          "html_url": "/computational_physics-course/course/numerov/Numerov_Schrodinger_Course.html"
         }
       ],
       "code_directories": [
@@ -55,7 +59,8 @@
         {
           "name": "Special_Functions.pdf",
           "path": "Special_Functions.pdf",
-          "url": "/computational_physics-course/course/special-functions/Special_Functions.pdf"
+          "url": "/computational_physics-course/course/special-functions/Special_Functions.pdf",
+          "html_url": "/computational_physics-course/course/special-functions/Special_Functions.html"
         }
       ],
       "code_directories": [
