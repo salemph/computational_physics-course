@@ -5,7 +5,13 @@
       "slug": "monte-carlo-deterministic-methods",
       "title": "Monte Carlo and Deterministic Methods",
       "description": "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
-      "notebooks": [],
+      "notebooks": [
+        {
+          "name": "02 Mc Keff",
+          "path": "lessons/02_mc_keff.ipynb",
+          "url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb"
+        }
+      ],
       "code_directories": [
         "lecture_codes"
       ],
