@@ -1,4 +1,4 @@
-name: Publish lecture courses
+name: Publish interactive lecture courses
 
 on:
   push:
@@ -6,7 +6,6 @@ on:
     paths:
       - "lecture/**"
       - "scripts/publish_lecture_courses.py"
-      - "scripts/convert_course_pdfs.py"
       - ".github/workflows/publish-course-catalog.yml"
   workflow_dispatch:
 
@@ -35,12 +34,14 @@ jobs:
         run: |
           git -C site fetch origin gh-pages
           git -C site reset --hard origin/gh-pages
-      - name: Install PDF conversion dependencies
-        run: python -m pip install --upgrade pymupdf4llm Markdown
-      - name: Publish PDFs and code workspaces
+      - name: Publish interactive notebooks and code
         run: python scripts/publish_lecture_courses.py
-      - name: Convert PDFs into HTML reading pages
-        run: python scripts/convert_course_pdfs.py
+      - name: Remove legacy published PDF and converted HTML resources
+        working-directory: site
+        run: |
+          rm -rf course/numerov course/special-functions course/monte-carlo-methods
+          find course -type f -iname '*.pdf' -delete
+          find course -type f -iname '*.html' ! -name 'index.html' ! -name 'numerov.html' ! -name 'special-functions.html' ! -name 'monte-carlo-deterministic-methods.html' -delete
       - name: Publish website and JupyterLite files
         working-directory: site
         run: |
@@ -50,6 +51,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Course materials are already up to date."
           else
-            git commit -m "Publish HTML lectures, PDFs and JupyterLite course files"
+            git commit -m "Publish interactive lessons and JupyterLite course files"
             git push origin gh-pages
           fi
