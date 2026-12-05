@@ -109,7 +109,7 @@ try:
         _figures.append(base64.b64encode(_b.getvalue()).decode('ascii'))
     _plt.close('all')
 except ImportError: pass
-json.dumps({'stdout':_stdout.getvalue(),'stderr':_stderr.getvalue(),'figures':_figures})
+json.dumps({{'stdout':_stdout.getvalue(),'stderr':_stderr.getvalue(),'figures':_figures}})
 \`);
   const data=JSON.parse(raw);out.replaceChildren();
   const message=(data.stdout||'')+(data.stderr||'');
