@@ -6,6 +6,7 @@ on:
     paths:
       - "lecture/**"
       - "scripts/publish_lecture_courses.py"
+      - "scripts/convert_course_pdfs.py"
       - ".github/workflows/publish-course-catalog.yml"
   workflow_dispatch:
 
