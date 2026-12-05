@@ -17,7 +17,7 @@ fetch(base+'course/catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new
   if(Array.isArray(course.modules)&&course.modules.length){const details=el('details','course-modules');details.append(el('summary','',course.modules.length+' learning modules'));const list=el('ul','');course.modules.forEach(m=>{const li=el('li','');li.append(el('strong','',m.title||'Module'));if(m.description)li.append(document.createTextNode(' — '+m.description));list.append(li);});details.append(list);card.append(details);}
   const actions=el('div','course-actions');
   if(course.course_page){const a=el('a','', 'Course material →');a.href=course.course_page;actions.append(a);}
-  if(course.workspace_path){const a=el('a','', 'Open notebooks ↗');a.href=base+'lab/index.html?path='+encodeURIComponent(course.workspace_path);actions.append(a);}
+  if(course.workspace_path){const a=el('a','', 'Open Python workspace ↗');a.href=base+'lab/index.html?path='+encodeURIComponent(course.workspace_path);actions.append(a);}
   else if(course.workspace_url){const a=el('a','', 'Open JupyterLab ↗');a.href=course.workspace_url;actions.append(a);}
   card.append(actions);target.append(card);
  });
