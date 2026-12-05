@@ -16,7 +16,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install jupytext nbconvert nbclient ipykernel numpy scipy matplotlib
+      - run: pip install jupytext nbconvert nbclient ipykernel numpy scipy matplotlib mistune
       - name: Build and execute lessons
         run: python scripts/make_lessons.py
       - uses: actions/checkout@v4
@@ -25,6 +25,8 @@ jobs:
           git -C site fetch origin gh-pages
           git -C site reset --hard origin/gh-pages
       - run: python scripts/publish_lecture_courses.py
+      - name: Build standalone HTML lessons
+        run: python scripts/publish_html_lessons.py
       - name: Prune workspace only — keep reading on course pages
         working-directory: site
         run: |
