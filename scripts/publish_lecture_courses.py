@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Publish course PDFs to the website and source code to the JupyterLite file tree.
+"""Publish interactive course notebooks and source code to GitHub Pages.
 
-Source layout:
-  lecture/<Course>/*.pdf
-  lecture/<Course>/<code-directory>/**
-
-No per-course metadata files are required. The course folders are the source of truth.
+PDFs remain in the source repository for authoring/reference, but are never
+copied to the public Pages branch. Each course folder is discovered from
+lecture/<course>/; notebooks are copied into the JupyterLite content tree.
 """
 from __future__ import annotations
 
@@ -32,7 +30,7 @@ COURSE_INFO = {
     ),
     "MonteCarlo_Deterministic_Methodds": (
         "Monte Carlo and Deterministic Methods",
-        "Lecture notes, exercises and computational implementations of Monte Carlo and deterministic numerical methods.",
+        "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
     ),
 }
 
@@ -44,9 +42,8 @@ IGNORE = shutil.ignore_patterns(
 
 def slugify(name: str) -> str:
     name = name.replace("Methodds", "Methods")
-    name = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", name)
-    name = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
-    return name
+    name = re.sub(r"([a-z0-9])([A-Z])", r"\\1-\\2", name)
+    return re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
 
 
 def esc(value: str) -> str:
@@ -70,34 +67,33 @@ def main() -> None:
 
     courses = []
     for folder in sorted(p for p in SOURCE.iterdir() if p.is_dir() and p.name != "references"):
-        pdfs = sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() == ".pdf")
+        notebooks = sorted(p for p in folder.rglob("*.ipynb") if p.is_file())
         code_dirs = sorted(p for p in folder.iterdir() if p.is_dir() and (p.name.endswith("_codes") or p.name == "lecture_codes"))
-        if not pdfs and not code_dirs:
+        if not notebooks and not code_dirs:
             continue
 
         slug = slugify(folder.name)
         title, description = COURSE_INFO.get(
-            folder.name, (re.sub(r"[_-]+", " ", folder.name).title(), "Course notes and computational resources.")
+            folder.name, (re.sub(r"[_-]+", " ", folder.name).title(), "Interactive course lessons and computational resources.")
         )
 
-        # Replace generated outputs for this course, preventing stale files after source changes.
-        pdf_destination = COURSE_OUT / slug
+        course_destination = COURSE_OUT / slug
         code_destination = FILES_OUT / slug
-        shutil.rmtree(pdf_destination, ignore_errors=True)
+        shutil.rmtree(course_destination, ignore_errors=True)
         shutil.rmtree(code_destination, ignore_errors=True)
-        pdf_destination.mkdir(parents=True, exist_ok=True)
+        course_destination.mkdir(parents=True, exist_ok=True)
         code_destination.mkdir(parents=True, exist_ok=True)
 
-        published_pdfs = []
-        for pdf in pdfs:
-            relative = pdf.relative_to(folder)
-            target = pdf_destination / relative
+        notebook_items = []
+        for notebook in notebooks:
+            relative = notebook.relative_to(folder)
+            target = code_destination / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(pdf, target)
-            published_pdfs.append({
-                "name": pdf.name,
+            shutil.copy2(notebook, target)
+            notebook_items.append({
+                "name": notebook.stem.replace("-", " ").replace("_", " ").title(),
                 "path": relative.as_posix(),
-                "url": f"{BASE}/course/{slug}/{relative.as_posix()}",
+                "url": f"{BASE}/lab/index.html?path={slug}/{relative.as_posix()}",
             })
 
         copied_code_dirs = []
@@ -106,31 +102,23 @@ def main() -> None:
             shutil.copytree(code_dir, target, ignore=IGNORE)
             copied_code_dirs.append(code_dir.name)
 
-        workspace_path = slug if copied_code_dirs else ""
         course_page = f"{BASE}/course/{slug}.html"
-        workspace_url = (
-            f"{BASE}/lab/index.html?path={slug}" if workspace_path else ""
-        )
+        workspace_url = f"{BASE}/lab/index.html?path={slug}"
         courses.append({
             "slug": slug,
             "title": title,
             "description": description,
-            "pdfs": published_pdfs,
+            "notebooks": notebook_items,
             "code_directories": copied_code_dirs,
-            "workspace_path": workspace_path,
             "course_page": course_page,
             "workspace_url": workspace_url,
         })
 
-        pdf_links = "".join(
-            f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener">{esc(item["name"])}</a><span>PDF · {esc(item["path"])}</span></li>'
-            for item in published_pdfs
-        ) or "<li>PDF materials will be published here.</li>"
-        workspace_block = (
-            f'<a class="btn" href="{esc(workspace_url)}">Open course code in JupyterLite ↗</a>'
-            if workspace_url else "<p>Code workspace is not available for this course yet.</p>"
-        )
-        code_list = "".join(f"<li>{esc(name)}</li>" for name in copied_code_dirs) or "<li>No code directory detected.</li>"
+        lesson_cards = "".join(
+            f'<li><a href="{esc(item["url"])}">{esc(item["name"])} <span aria-hidden="true">↗</span></a><span>Interactive JupyterLite lesson · {esc(item["path"])}</span></li>'
+            for item in notebook_items
+        ) or "<li>Interactive lessons are being prepared for this course.</li>"
+        code_list = "".join(f"<li>{esc(name)}</li>" for name in copied_code_dirs) or "<li>Course code will be added alongside the lessons.</li>"
         page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Computational Physics</title>
@@ -139,19 +127,19 @@ def main() -> None:
 <header class="header"><div class="nav"><a class="brand" href="{BASE}/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a>
 <button class="toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 <nav class="links" aria-label="Main navigation"><a href="{BASE}/course/">Courses</a><a href="{BASE}/lab/">JupyterLite</a><a href="{BASE}/">Home</a></nav></div></header>
-<main id="main"><section class="hero"><div class="kicker">COMPUTATIONAL PHYSICS · COURSE MATERIAL</div>
-<h1>{esc(title)}</h1><p>{esc(description)}</p><div class="actions">{workspace_block}</div></section>
-<section class="wrap"><div class="section-kicker">01 / COURSE DOCUMENTS</div><h2 class="section-title">Lecture notes and exercises.</h2>
-<p class="lead">Select a PDF to read it directly in your browser or download it using the PDF viewer controls.</p>
-<ul class="resource-list">{pdf_links}</ul></section>
-<section class="wrap" style="padding-top:0"><div class="section-kicker">02 / COMPUTATIONAL MATERIAL</div><h2 class="section-title">Code workspace.</h2>
-<p class="lead">The course source files are copied into the JupyterLite workspace. Open the course folder to browse Python, Fortran, data files and figures available for this course.</p>
-<ul class="resource-list">{code_list}</ul><div class="actions">{workspace_block}</div></section>
+<main id="main"><section class="hero"><div class="kicker">COMPUTATIONAL PHYSICS · INTERACTIVE COURSE</div>
+<h1>{esc(title)}</h1><p>{esc(description)}</p>
+<div class="actions"><a class="btn" href="{esc(workspace_url)}">Open course workspace ↗</a></div></section>
+<section class="wrap"><div class="section-kicker">01 / INTERACTIVE LESSONS</div><h2 class="section-title">Learn, edit, and run.</h2>
+<p class="lead">Lessons open in JupyterLite. Explanations, equations, Python code cells and computed outputs are part of the notebook; edit a cell and run it in your browser.</p>
+<ul class="resource-list">{lesson_cards}</ul></section>
+<section class="wrap" style="padding-top:0"><div class="section-kicker">02 / SOURCE CODE</div><h2 class="section-title">Computational material.</h2>
+<p class="lead">Supporting source files are available in the course workspace. Python notebooks run in the browser; other languages may require a separate runtime.</p>
+<ul class="resource-list">{code_list}</ul><div class="actions"><a class="btn" href="{esc(workspace_url)}">Browse course files in JupyterLite ↗</a></div></section>
 </main><footer class="footer"><a href="{BASE}/">COMPUTATIONAL PHYSICS</a><span>Academic course &amp; scientific computing resources</span><span>© 2026</span></footer></body></html>'''
         (COURSE_OUT / f"{slug}.html").write_text(page, encoding="utf-8")
-        print(f"Published {folder.name}: {len(published_pdfs)} PDFs, {len(copied_code_dirs)} code directories")
+        print(f"Published {folder.name}: {len(notebook_items)} notebooks, {len(copied_code_dirs)} code directories; no PDFs")
 
-    # Remove old generated course pages and workspaces that are no longer in lecture/.
     current_slugs = {course["slug"] for course in courses}
     for old_slug in old_slugs:
         if old_slug and old_slug not in current_slugs:
@@ -159,13 +147,11 @@ def main() -> None:
             shutil.rmtree(COURSE_OUT / old_slug, ignore_errors=True)
             shutil.rmtree(FILES_OUT / old_slug, ignore_errors=True)
 
-    # Remove obsolete flat code copies from the previous PT724_drali publishing layout.
     for legacy in ("Numerov_codes", "Numerov_exercise_codes", "Special_Functions_codes", "numerov-special-functions"):
         shutil.rmtree(FILES_OUT / legacy, ignore_errors=True)
 
-    catalog = {"schema_version": 2, "courses": courses}
-    previous_catalog.parent.mkdir(parents=True, exist_ok=True)
-    previous_catalog.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    catalog = {"schema_version": 3, "courses": courses}
+    previous_catalog.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     print(f"Wrote {len(courses)} courses to {previous_catalog}")
 
 
