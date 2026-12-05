@@ -44,7 +44,7 @@ IGNORE = shutil.ignore_patterns(
 
 def slugify(name: str) -> str:
     name = name.replace("Methodds", "Methods")
-    name = re.sub(r"([a-z0-9])([A-Z])", r"\\1-\\2", name)
+    name = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", name)
     name = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
     return name
 
@@ -165,7 +165,7 @@ def main() -> None:
 
     catalog = {"schema_version": 2, "courses": courses}
     previous_catalog.parent.mkdir(parents=True, exist_ok=True)
-    previous_catalog.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    previous_catalog.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(courses)} courses to {previous_catalog}")
 
 
