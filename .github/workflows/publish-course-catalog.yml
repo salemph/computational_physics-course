@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "courses/**/course.json"
+      - "PT724_drali/*.pdf"
+      - "PT724_drali/numerov-special-functions/vol1_numerov/docs/**"
+      - "PT724_drali/numerov-special-functions/vol2_special_functions/docs/**"
       - "scripts/build_course_catalog.py"
       - ".github/workflows/publish-course-catalog.yml"
   workflow_dispatch:
@@ -30,15 +33,24 @@ jobs:
           ref: gh-pages
           path: site
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh Pages branch
+        run: |
+          git -C site fetch origin gh-pages
+          git -C site reset --hard origin/gh-pages
       - name: Generate catalogue
         run: python scripts/build_course_catalog.py --source courses --output site/course/catalog.json
+      - name: Copy downloadable course PDFs
+        run: |
+          mkdir -p site/assets/downloads
+          cp PT724_drali/Numerov_Schrodinger_Course.pdf site/assets/downloads/
+          cp PT724_drali/Numerov_Exercise_Solutions.pdf site/assets/downloads/
+          cp PT724_drali/Special_Functions_Numerov_Course.pdf site/assets/downloads/
       - name: Publish catalogue
         working-directory: site
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin gh-pages
-          git add course/catalog.json
+          git add course/catalog.json assets/downloads/
           if git diff --cached --quiet; then
             echo "Catalogue is already up to date."
           else

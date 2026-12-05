@@ -11,7 +11,7 @@
     "Bessel functions",
     "Quantum mechanics"
   ],
-  "workspace_path": "numerov-special-functions/vol2_special_functions",
+  "workspace_path": "numerov-special-functions/vol2_special_functions/python",
   "modules": [
     {
       "title": "Laguerre polynomials and hydrogenic states",
