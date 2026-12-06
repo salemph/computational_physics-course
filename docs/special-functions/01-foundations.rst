@@ -17,11 +17,9 @@ Functions* (Olver et al. 2010), which continues Abramowitz & Stegun
 (1964).
 
 .. figure:: media/image1.png
-   :width: 5.83333in
 
-   Separation of variables leads from the Schrödinger equation to the    four families of this course.
+   Separation of variables leads from the Schrödinger equation to the    four families of this course.  Sturm–Liouville structure
 
-Sturm–Liouville structure
 -------------------------
 
 All four ordinary differential equations are of Sturm–Liouville form
@@ -105,16 +103,9 @@ so (Gautschi 1967; DLMF §3.6):
   with a known value or sum.
 
 .. figure:: media/image2.png
-   :width: 5.83333in
 
-   Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.
+   Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.  .. figure:: media/image3.png    :width: 3.20833in     Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.  Gaussian quadrature
 
-.. figure:: media/image3.png
-   :width: 3.20833in
-
-   Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.
-
-Gaussian quadrature
 -------------------
 
 The zeros of orthogonal polynomials are the nodes of Gaussian
@@ -130,11 +121,9 @@ integrands — a property we use both as a verification and as an example
 of error analysis.
 
 .. figure:: media/image4.png
-   :width: 2.625in
 
-   Logic chart of the Gauss-rule generator.
+   Logic chart of the Gauss-rule generator.  Numerov near a regular singular point: the Frobenius start and the start fault
 
-Numerov near a regular singular point: the Frobenius start and the start fault
 ------------------------------------------------------------------------------
 
 Near :math:`r = 0` the solutions of the normal-form equations behave
@@ -200,11 +189,9 @@ order is restored in every case. This “start fault and its cure” is the
 central numerical lesson of this course; each chapter demonstrates it.
 
 .. figure:: media/image5.png
-   :width: 5.83333in
 
-   (a) Regular and irregular solutions for :math:`m = 0`. (b) Relative    defect of the Numerov stencil applied to the exact solution near the    origin: for :math:`\sqrt{r}J_{m}` it does not decrease with :math:`h`    (curves for :math:`h = 0.02` and :math:`0.005` coincide), for the    analytic :math:`rj_{1}` it is tiny. (c) The cure: Frobenius series up    to a fixed :math:`r_{s}`, Numerov beyond.
+   (a) Regular and irregular solutions for :math:`m = 0`. (b) Relative    defect of the Numerov stencil applied to the exact solution near the    origin: for :math:`\sqrt{r}J_{m}` it does not decrease with :math:`h`    (curves for :math:`h = 0.02` and :math:`0.005` coincide), for the    analytic :math:`rj_{1}` it is tiny. (c) The cure: Frobenius series up    to a fixed :math:`r_{s}`, Numerov beyond.  Verification and error-analysis toolkit
 
-Verification and error-analysis toolkit
 ---------------------------------------
 
 Each program applies the following checks, which the student should

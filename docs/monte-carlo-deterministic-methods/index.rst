@@ -1,17 +1,15 @@
 Monte Carlo and Deterministic Methods
 =====================================
 
-Monte Carlo and Deterministic Methods for Neutron Transport and Quantum Eigenproblems.
-
 .. toctree::
    :maxdepth: 1
-   :caption: Course Contents
+   :caption: Contents:
 
    00-foundations
-   01-monte-carlo
-   02-deterministic
-   03-recurrence
-   04-resonance
+   01-mc-fixed-source
+   02-mc-keff
+   03-sn-transport
+   04-diffusion
    05-recursive-iterative
    06-convergence
    07-production-codes

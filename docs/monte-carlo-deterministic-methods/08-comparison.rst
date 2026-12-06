@@ -80,11 +80,9 @@ included):
 +--------------------+-------------------------+-------------------------------+--------+
 
 .. figure:: media/image39.png
-   :width: 3.61667in
 
-   Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.
+   Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.  To match the :math:`S_{16}` accuracy of :math:`2 \times 10^{- 7}` Monte
 
-To match the :math:`S_{16}` accuracy of :math:`2 \times 10^{- 7}` Monte
 Carlo would need
 :math:`\left( 3.3 \times 10^{- 4}/2 \times 10^{- 7} \right)^{2} \approx 3 \times 10^{6}`
 times more histories — about two months on one core. **In one dimension,

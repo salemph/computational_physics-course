@@ -125,13 +125,9 @@ Logic chart
 -----------
 
 .. figure:: media/image8.png
-   :width: 3.20833in
 
-   Logic chart of the barrier program (corrected scheme).
+   Logic chart of the barrier program (corrected scheme).  .. _python-3-code-1:  Python 3 code
 
-.. _python-3-code-1:
-
-Python 3 code
 -------------
 
 File: ``p2_square_barrier.py``
@@ -545,16 +541,9 @@ the barrier :math:`T` oscillates and reaches 1 at the resonance
 :math:`E \approx 9.935`.
 
 .. figure:: media/image9.png
-   :width: 5.25in
 
-   Problem 2. Probability density for an incident wave of unit    amplitude. For :math:`E = 2` (tunnelling) the standing-wave pattern    on the left shows strong reflection and :math:`|\psi|^{2}` decays    exponentially inside the barrier; for :math:`E = 8` the wave passes    almost freely. On the right :math:`|\psi|^{2} = T` is constant (pure    travelling wave).
+   Problem 2. Probability density for an incident wave of unit    amplitude. For :math:`E = 2` (tunnelling) the standing-wave pattern    on the left shows strong reflection and :math:`|\psi|^{2}` decays    exponentially inside the barrier; for :math:`E = 8` the wave passes    almost freely. On the right :math:`|\psi|^{2} = T` is constant (pure    travelling wave).  .. figure:: media/image10.png    :width: 5.83333in     Problem 2. (a) Numerical and analytical transmission coefficients.    (b) Absolute error over the whole energy range at :math:`h = 0.01`.  **An important lesson about the flux check.** With the *uncorrected*
 
-.. figure:: media/image10.png
-   :width: 5.83333in
-
-   Problem 2. (a) Numerical and analytical transmission coefficients.    (b) Absolute error over the whole energy range at :math:`h = 0.01`.
-
-**An important lesson about the flux check.** With the *uncorrected*
 schemes, :math:`R + T - 1` came out at the :math:`10^{- 14}` level for
 every :math:`h`, although :math:`T` itself was wrong by up to
 :math:`10^{- 4}` (e.g. aligned grid, :math:`h = 0.01`, :math:`E = 4`:
@@ -598,11 +587,9 @@ Error analysis and convergence
 +-----------+--------------+-----------+-------------+--------------+-----------+-------------+
 
 .. figure:: media/image11.png
-   :width: 5.83333in
 
-   Problem 2, convergence of :math:`T`. A step in the potential reduces    Numerov to second order whether or not the edge lies on a node; only    the corrected treatment restores the fourth order (slope 4), until    the round-off floor.
+   Problem 2, convergence of :math:`T`. A step in the potential reduces    Numerov to second order whether or not the edge lies on a node; only    the corrected treatment restores the fourth order (slope 4), until    the round-off floor.  Conclusions: (i) a discontinuous potential is the most common way to
 
-Conclusions: (i) a discontinuous potential is the most common way to
 lose the advertised accuracy of Numerov without noticing; (ii) simply
 placing the edge on a node and using :math:`V_{0}/2` does **not** help;
 (iii) with the one-sided-potential rule and the :math:`h^{3}` jump term

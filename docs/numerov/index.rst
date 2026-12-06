@@ -1,11 +1,9 @@
 Numerov Method and Quantum Problems
 ===================================
 
-The Numerov Method for the One-Dimensional Schrödinger Equation.
-
 .. toctree::
    :maxdepth: 1
-   :caption: Lecture Notes
+   :caption: Contents:
 
    00-introduction
    01-the-numerov-method

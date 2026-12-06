@@ -54,11 +54,9 @@ The same formula run “backwards” (solve for :math:`y_{n - 1}`)
 integrates from right to left; this is used in Problems 2 and 3.
 
 .. figure:: media/image2.png
-   :width: 5.83333in
 
-   Illustration of the Numerov stencil. Two known values (blue) and the    potential at three points give the new value (orange). The weights    1–10–1 of the :math:`k^{2}\psi` terms are what raise the accuracy    from second to fourth order.
+   Illustration of the Numerov stencil. Two known values (blue) and the    potential at three points give the new value (orange). The weights    1–10–1 of the :math:`k^{2}\psi` terms are what raise the accuracy    from second to fourth order.  Physical and geometrical interpretation
 
-Physical and geometrical interpretation
 ---------------------------------------
 
 - The left-hand side :math:`y_{n + 1} - 2y_{n} + y_{n - 1}` measures the
@@ -178,19 +176,15 @@ bracketed by a coarse scan and refined by bisection, which halves the
 uncertainty in each step and cannot fail once a sign change is found.
 
 .. figure:: media/image3.png
-   :width: 5.83333in
 
-   The shooting method for a particle in a box: (a) trial solutions for    three energies, (b) the end value :math:`\psi(L;E)` as a function of    the trial energy; its zeros are the eigenvalues.
+   The shooting method for a particle in a box: (a) trial solutions for    three energies, (b) the end value :math:`\psi(L;E)` as a function of    the trial energy; its zeros are the eigenvalues.  Generic logic chart of the Numerov integrator
 
-Generic logic chart of the Numerov integrator
 ---------------------------------------------
 
 .. figure:: media/image4.png
-   :width: 3.46528in
 
-   Logic chart of the Numerov integrator used as a subroutine by all    three programs.
+   Logic chart of the Numerov integrator used as a subroutine by all    three programs.  Tools for verification and error analysis used throughout
 
-Tools for verification and error analysis used throughout
 ---------------------------------------------------------
 
 **Normalisation** with the composite Simpson rule (error

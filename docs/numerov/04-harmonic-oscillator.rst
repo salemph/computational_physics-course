@@ -67,23 +67,15 @@ Numerical scheme
   fixed.
 
 .. figure:: media/image12.png
-   :width: 5.83333in
 
-   The instability fault and its cure. (a) Shooting from the left only:    an energy error of :math:`10^{- 6}` makes :math:`\psi` explode beyond    the turning point. (b) Two-sided shooting at a trial energy that is    not an eigenvalue: the two pieces meet with a kink at the matching    node; the kink vanishes when :math:`D(E) = 0`.
+   The instability fault and its cure. (a) Shooting from the left only:    an energy error of :math:`10^{- 6}` makes :math:`\psi` explode beyond    the turning point. (b) Two-sided shooting at a trial energy that is    not an eigenvalue: the two pieces meet with a kink at the matching    node; the kink vanishes when :math:`D(E) = 0`.  .. _logic-chart-2:  Logic chart
 
-.. _logic-chart-2:
-
-Logic chart
 -----------
 
 .. figure:: media/image13.png
-   :width: 3.20833in
 
-   Logic chart of the harmonic-oscillator program.
+   Logic chart of the harmonic-oscillator program.  .. _python-3-code-2:  Python 3 code
 
-.. _python-3-code-2:
-
-Python 3 code
 -------------
 
 File: ``p3_harmonic_oscillator.py``
@@ -609,13 +601,9 @@ the right number of nodes, and the virial theorem
 :math:`\langle V\rangle = E_{n}/2` is satisfied to six printed digits.
 
 .. figure:: media/image14.png
-   :width: 5.83333in
 
-   Problem 3. (a) The normalised numerical eigenfunctions (lines) and    the exact Hermite functions (dots), drawn at the height of their    energy inside the potential. (b) Pointwise error; it is largest for    the highest state and in the classically forbidden tails.
+   Problem 3. (a) The normalised numerical eigenfunctions (lines) and    the exact Hermite functions (dots), drawn at the height of their    energy inside the potential. (b) Pointwise error; it is largest for    the highest state and in the classically forbidden tails.  .. _error-analysis-and-convergence-2:  Error analysis and convergence
 
-.. _error-analysis-and-convergence-2:
-
-Error analysis and convergence
 ------------------------------
 
 Three error sources are separated.
@@ -678,6 +666,5 @@ giving :math:`E_{R} = 4.5000000088` (error :math:`9 \times 10^{- 9}`
 instead of :math:`3 \times 10^{- 6}`).
 
 .. figure:: media/image15.png
-   :width: 5.83333in
 
    Problem 3, convergence. (a) Error of :math:`E_{0},E_{2},E_{4}` versus    step: slope 4 down to the round-off floor. (b) Error versus box    half-width: the Gaussian decay of the boundary error.

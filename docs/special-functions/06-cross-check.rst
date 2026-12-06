@@ -19,11 +19,9 @@ The Fortran programs write their convergence data to ``ch1_f_conv.dat``
 figure.
 
 .. figure:: media/image25.png
-   :width: 5.83333in
 
-   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.
+   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions** (worth knowing for
 
-**Pitfalls met while writing the Fortran versions** (worth knowing for
 any Fortran work):
 
 - Fortran is case-insensitive: a variable ``dP`` silently shadows the

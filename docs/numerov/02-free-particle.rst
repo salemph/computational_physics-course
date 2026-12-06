@@ -58,11 +58,9 @@ Logic chart
 -----------
 
 .. figure:: media/image5.png
-   :width: 3.20833in
 
-   Logic chart of the free-particle program (Part B, eigenvalue search;    Part A is the integrator of Part I called with exact or Taylor start    values).
+   Logic chart of the free-particle program (Part B, eigenvalue search;    Part A is the integrator of Part I called with exact or Taylor start    values).  Python 3 code
 
-Python 3 code
 -------------
 
 File: ``p1_free_particle.py``
@@ -542,22 +540,15 @@ of a Hermitian operator must be. The relative energy error grows like
 higher states have shorter wavelengths and are resolved by fewer points.
 
 .. figure:: media/image6.png
-   :width: 5.83333in
 
-   Problem 1. (a) Numerov solution of the free particle compared with    :math:`sinkx`. (b) The first four normalised eigenfunctions in the    box (dots) on top of the exact ones (grey).
+   Problem 1. (a) Numerov solution of the free particle compared with    :math:`sinkx`. (b) The first four normalised eigenfunctions in the    box (dots) on top of the exact ones (grey).  Error analysis and convergence
 
-Error analysis and convergence
 ------------------------------
 
 .. figure:: media/image7.png
-   :width: 5.83333in
 
-   Problem 1, convergence. (a) Global error of the free-particle    integration: slope 4 with the exact start, slope 2 with the Taylor    start. (b) Relative error of :math:`E_{1},E_{2},E_{3}` in the box:    slope 4 until the round-off floor near :math:`10^{- 10}` is reached.
+   Problem 1, convergence. (a) Global error of the free-particle    integration: slope 4 with the exact start, slope 2 with the Taylor    start. (b) Relative error of :math:`E_{1},E_{2},E_{3}` in the box:    slope 4 until the round-off floor near :math:`10^{- 10}` is reached.  Observations:  - The eigenvalue errors fall with fitted orders 3.90, 4.00, 4.00 for   :math:`n = 1,2,3`.
 
-Observations:
-
-- The eigenvalue errors fall with fitted orders 3.90, 4.00, 4.00 for
-  :math:`n = 1,2,3`.
 - For :math:`E_{1}` the error stops decreasing below
   :math:`h \approx 3 \times 10^{- 3}` and then grows slightly: this is
   the **round-off floor** (fault no. 8).

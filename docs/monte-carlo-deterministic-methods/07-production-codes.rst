@@ -120,11 +120,9 @@ your stepping action is called. When the stack is empty the event ends;
 when all events are done, your run action writes the results.
 
 .. figure:: media/image34.png
-   :width: 4.2in
 
-   How Geant4 processes a calculation: run, event, track and step, with    the user hooks.
+   How Geant4 processes a calculation: run, event, track and step, with    the user hooks.  **Typical commands in a macro.** ``/run/initialize`` (build geometry and
 
-**Typical commands in a macro.** ``/run/initialize`` (build geometry and
 physics), ``/run/beamOn 1000000`` (start), ``/random/setSeeds 1 2``
 (reproducibility), ``/vis/open`` … (visualisation),
 ``/control/execute file.mac``. Our application adds
@@ -178,11 +176,9 @@ cycle are the source of the next, inactive cycles are skipped, and
 :math:`k` is averaged over the active ones.
 
 .. figure:: media/image35.png
-   :width: 3.85in
 
-   How MCNP processes a calculation.
+   How MCNP processes a calculation.  **How to read the output.** Check, in this order: (1) warnings and fatal
 
-**How to read the output.** Check, in this order: (1) warnings and fatal
 errors at the top; (2) for ``KCODE``, the Shannon entropy and the final
 :math:`k_{eff}` with its confidence intervals; (3) for each tally, the
 **ten statistical checks** (relative error, VOV, figure-of-merit
@@ -258,11 +254,9 @@ tally. Results are written to ``statepoint.N.h5`` and read back in
 Python.
 
 .. figure:: media/image36.png
-   :width: 3.61667in
 
-   How OpenMC processes a calculation.
+   How OpenMC processes a calculation.  **How to run our model.** ``python3 build_models.py godiva --run``
 
-**How to run our model.** ``python3 build_models.py godiva --run``
 builds the model, runs OpenMC and prints the detector table (Section
 7.2).
 
@@ -320,11 +314,9 @@ build importance maps, then runs Monaco). Results go to ``input.out``,
 with additional data files for plotting in Fulcrum.
 
 .. figure:: media/image37.png
-   :width: 3.85in
 
-   How SCALE processes a calculation: the runtime driver, XSProc and the    transport modules.
+   How SCALE processes a calculation: the runtime driver, XSProc and the    transport modules.  7.0.5 Which code for which task — and how they relate to our small codes
 
-7.0.5 Which code for which task — and how they relate to our small codes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 +-----------------+------------------+------------------------------------+
@@ -398,11 +390,9 @@ detectors are in vacuum. Physics content: fast fission chain,
 Ua-1-0-SP of Chapters 1–2 is a “one-group Godiva”.
 
 .. figure:: media/image38.png
-   :width: 5.54167in
 
-   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).
+   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).  **Status of the inputs.** None of the four production codes could be run
 
-**Status of the inputs.** None of the four production codes could be run
 in the authoring environment (MCNP and SCALE are licence-controlled;
 Geant4 and OpenMC, with their nuclear data, were not installed). The
 inputs below are complete and annotated but **untested**; they are to be

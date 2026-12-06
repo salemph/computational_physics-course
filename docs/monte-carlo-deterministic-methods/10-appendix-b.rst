@@ -54,6 +54,5 @@ numerov_h.f90) give identical eigenvalues to 10 digits; at
 naive start at the same cost.
 
 .. figure:: media/image40.png
-   :width: 3.61667in
 
    Numerov for hydrogen: the singular start degrades a fourth-order    method to second order.

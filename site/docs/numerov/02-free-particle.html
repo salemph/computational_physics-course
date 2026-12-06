@@ -1,0 +1,1277 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part II — Problem 1: The free particle &mdash; Computational Physics Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_pyodide.css?v=44b09f4a" />
+
+  
+    <link rel="canonical" href="https://salemph.github.io/computational_physics-course/numerov/02-free-particle.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="https://cdn.jsdelivr.net/pyodide/v314.0.2/full/pyodide.js"></script>
+      <script src="../_static/sphinx_pyodide.js?v=818ec6f5"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Part III — Problem 2: The square potential barrier" href="03-square-barrier.html" />
+    <link rel="prev" title="Part I — The Numerov method" href="01-the-numerov-method.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Computational Physics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Courses:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Numerov Method and Quantum Problems</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="00-introduction.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-introduction.html#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-the-numerov-method.html">Part I — The Numerov method</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#the-mathematical-problem">The mathematical problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#derivation">Derivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#error-of-the-method">Error of the method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#strengths-and-faults-limitations-of-the-numerov-method">Strengths and faults (limitations) of the Numerov method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#how-eigenvalues-are-found-the-shooting-idea">How eigenvalues are found: the shooting idea</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Part II — Problem 1: The free particle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">Part II — Problem 1: The free particle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-3-code">Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03-square-barrier.html">Part III — Problem 2: The square potential barrier</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-square-barrier.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-square-barrier.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-square-barrier.html#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-square-barrier.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-square-barrier.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-square-barrier.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04-harmonic-oscillator.html">Part IV — Problem 3: The quantum harmonic oscillator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-harmonic-oscillator.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-harmonic-oscillator.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-harmonic-oscillator.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-harmonic-oscillator.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05-cross-check.html">Part V — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-summary.html">Part VI — Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-exercises.html">Part VII — Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../monte-carlo-deterministic-methods/index.html">Monte Carlo and Deterministic Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-foundations.html">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-foundations.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-foundations.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#part-0-foundations-in-brief">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-part-0">References for Part 0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-1-monte-carlo-methods">Chapter 1 — Monte Carlo Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#a-theory-and-illustration">1.1 (a) Theory and illustration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#monte-carlo-as-statistical-estimation">1.1.1 Monte Carlo as statistical estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#sampling">1.1.2 Sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#neutron-transport-as-a-random-walk">1.1.3 Neutron transport as a random walk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-numerical-schemes">1.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#e-verification">1.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations">1.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a">1.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-1">References for Chapter 1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-2-deterministic-methods-and-their-solutions">Chapter 2 — Deterministic Methods and Their Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#a-theory-and-illustration-the-family-of-deterministic-solvers">2.1 (a) Theory and illustration: the family of deterministic solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#legendre-expansion-p-n-and-diffusion">2.2.1 Legendre expansion, <span class="math notranslate nohighlight">\(P_{N}\)</span> and diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#discrete-ordinates-and-gauss-quadrature">2.2.2 Discrete ordinates and Gauss quadrature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#diamond-difference">2.2.3 Diamond difference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration">2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#collision-probabilities">2.2.5 Collision probabilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#transport-eigenfunctions-cases-method">2.2.6 Transport eigenfunctions (Case’s method)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#hydrogen-as-a-matrix-eigenproblem">2.2.7 Hydrogen as a matrix eigenproblem</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-numerical-schemes-1">2.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#e-verification-1">2.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-1">2.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-1">2.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-2">References for Chapter 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-3-recurrence-relations-in-both-methods">Chapter 3 — Recurrence Relations in Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#a-theory-and-illustration-1">3.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#b-analytical-schemes">3.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-numerical-schemes-2">3.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#d-codes-python-3-and-fortran-90">3.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#e-verification-2">3.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-2">3.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-2">3.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-3">References for Chapter 3</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-4-resonance-absorption-and-self-shielding-by-both-methods">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#a-theory-and-illustration-2">4.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#b-analytical-schemes-1">4.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-numerical-schemes-3">4.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#d-codes-python-3-and-fortran-90-3">4.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#e-verification-3">4.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-3">4.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-3">4.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-4">References for Chapter 4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#a-theory-and-illustration-3">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#b-analytical-schemes-2">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-numerical-schemes-4">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#d-codes-python-3-and-fortran-90-4">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#e-verification-4">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-4">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-4">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-6-convergence-theory-for-both-families">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#a-theory-and-illustration-4">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#b-analytical-schemes-3">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-numerical-schemes-5">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-5">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-5">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#the-two-problems">3.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#openmc-python-api-14">3.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#mcnp6-18">3.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#geant4-15">3.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#scale-19">3.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#what-the-runs-must-reproduce-a-verification-checklist">3.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#pitfalls-specific-to-production-codes">3.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#exercises-solutions-in-appendix-a">3.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#appendix-a-worked-solutions-to-the-exercises">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#appendix-b-the-numerov-method-for-the-hydrogen-atom">Appendix B — The Numerov Method for the Hydrogen Atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-mc-fixed-source.html#bibliography">Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#part-0-foundations-in-brief">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-part-0">References for Part 0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-1-monte-carlo-methods">Chapter 1 — Monte Carlo Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#a-theory-and-illustration">1.1 (a) Theory and illustration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#monte-carlo-as-statistical-estimation">1.1.1 Monte Carlo as statistical estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#sampling">1.1.2 Sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#neutron-transport-as-a-random-walk">1.1.3 Neutron transport as a random walk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-numerical-schemes">1.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#e-verification">1.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations">1.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#h-exercises-solutions-in-appendix-a">1.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-1">References for Chapter 1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-2-deterministic-methods-and-their-solutions">Chapter 2 — Deterministic Methods and Their Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#a-theory-and-illustration-the-family-of-deterministic-solvers">2.1 (a) Theory and illustration: the family of deterministic solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#legendre-expansion-p-n-and-diffusion">2.2.1 Legendre expansion, <span class="math notranslate nohighlight">\(P_{N}\)</span> and diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#discrete-ordinates-and-gauss-quadrature">2.2.2 Discrete ordinates and Gauss quadrature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#diamond-difference">2.2.3 Diamond difference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration">2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#collision-probabilities">2.2.5 Collision probabilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#transport-eigenfunctions-cases-method">2.2.6 Transport eigenfunctions (Case’s method)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#hydrogen-as-a-matrix-eigenproblem">2.2.7 Hydrogen as a matrix eigenproblem</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-numerical-schemes-1">2.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#e-verification-1">2.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-1">2.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#h-exercises-solutions-in-appendix-a-1">2.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-2">References for Chapter 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-3-recurrence-relations-in-both-methods">Chapter 3 — Recurrence Relations in Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#a-theory-and-illustration-1">3.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#b-analytical-schemes">3.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-numerical-schemes-2">3.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#d-codes-python-3-and-fortran-90">3.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#e-verification-2">3.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-2">3.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#h-exercises-solutions-in-appendix-a-2">3.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-3">References for Chapter 3</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-4-resonance-absorption-and-self-shielding-by-both-methods">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#a-theory-and-illustration-2">4.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#b-analytical-schemes-1">4.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-numerical-schemes-3">4.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#d-codes-python-3-and-fortran-90-3">4.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#e-verification-3">4.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-3">4.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#h-exercises-solutions-in-appendix-a-3">4.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-4">References for Chapter 4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#a-theory-and-illustration-3">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#b-analytical-schemes-2">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-numerical-schemes-4">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#d-codes-python-3-and-fortran-90-4">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#e-verification-4">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-4">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#h-exercises-solutions-in-appendix-a-4">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-6-convergence-theory-for-both-families">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#a-theory-and-illustration-4">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#b-analytical-schemes-3">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-numerical-schemes-5">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-5">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#h-exercises-solutions-in-appendix-a-5">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#getting-to-know-the-four-codes-an-introduction-for-beginners">7.0 Getting to know the four codes — an introduction for beginners</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#geant4">7.0.1 Geant4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#mcnp6">7.0.2 MCNP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#openmc">7.0.3 OpenMC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#scale">7.0.4 SCALE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#the-two-problems">7.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#openmc-python-api-14">7.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#mcnp6-18">7.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#geant4-15">7.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#scale-19">7.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#what-the-runs-must-reproduce-a-verification-checklist">7.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#pitfalls-specific-to-production-codes">7.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#exercises-solutions-in-appendix-a">7.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#appendix-a-worked-solutions-to-the-exercises">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#appendix-b-the-numerov-method-for-the-hydrogen-atom">Appendix B — The Numerov Method for the Hydrogen Atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/02-mc-keff.html#bibliography">Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/03-sn-transport.html">Chapter 3 — Recurrence Relations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/04-diffusion.html">Chapter 4 — Resonance Absorption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#a-theory-and-illustration">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#b-analytical-schemes">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#c-numerical-schemes">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#d-codes-python-3-and-fortran-90">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#e-verification">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#g-known-faults-and-pitfalls-with-demonstrations">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#h-exercises-solutions-in-appendix-a">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/05-recursive-iterative.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#a-theory-and-illustration">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#b-analytical-schemes">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#c-numerical-schemes">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#g-known-faults-and-pitfalls-with-demonstrations">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#h-exercises-solutions-in-appendix-a">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/06-convergence.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#getting-to-know-the-four-codes-an-introduction-for-beginners">7.0 Getting to know the four codes — an introduction for beginners</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#geant4">7.0.1 Geant4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#mcnp6">7.0.2 MCNP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#openmc">7.0.3 OpenMC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#scale">7.0.4 SCALE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#the-two-problems">7.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#openmc-python-api-14">7.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#mcnp6-18">7.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#geant4-15">7.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#scale-19">7.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#what-the-runs-must-reproduce-a-verification-checklist">7.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#pitfalls-specific-to-production-codes">7.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#exercises-solutions-in-appendix-a">7.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/07-production-codes.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/08-comparison.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/09-appendix-a.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/10-appendix-b.html">Appendix B — The Numerov Method for the Hydrogen Atom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/11-appendix-c.html">Appendix C — Program Listings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/11-appendix-c.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/11-appendix-c.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/11-appendix-c.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/11-appendix-c.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/12-bibliography.html">Bibliography</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../special-functions/index.html">Special Functions in Mathematical Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html#how-to-use-this-course">How to use this course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-foundations.html">Part 0 — Common foundations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#what-a-special-function-is">What a “special function” is</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#liouville-normal-form-the-bridge-to-numerov">Liouville normal form — the bridge to Numerov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#three-term-recurrences-and-their-stability">Three-term recurrences and their stability</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#how-to-use-this-course">How to use this course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#part-0-common-foundations">Part 0 — Common foundations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#what-a-special-function-is">What a “special function” is</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#liouville-normal-form-the-bridge-to-numerov">Liouville normal form — the bridge to Numerov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#three-term-recurrences-and-their-stability">Three-term recurrences and their stability</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-1-laguerre-polynomials-and-the-hydrogen-atom">Chapter 1 — Laguerre polynomials and the hydrogen atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function">1.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme">1.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart">1.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code">1.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification">1.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises">1.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-2-legendre-functions-and-the-angular-schrodinger-equation">Chapter 2 — Legendre functions and the angular Schrödinger equation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function-1">2.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme-1">2.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart-1">2.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code-1">2.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification-1">2.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises-1">2.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-3-cylindrical-bessel-functions-and-the-circular-well">Chapter 3 — Cylindrical Bessel functions and the circular well</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function-2">3.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme-2">3.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart-2">3.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code-2">3.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification-2">3.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises-2">3.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-4-spherical-bessel-functions-and-the-spherical-well">Chapter 4 — Spherical Bessel functions and the spherical well</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function-3">4.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme-3">4.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart-3">4.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#python-3-code">4.5 Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code-3">4.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification-3">4.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises-3">4.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-5-cross-check-of-the-fortran-and-python-implementations">Chapter 5 — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/02-legendre-functions.html">Legendre Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/03-bessel-functions.html">Bessel Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/04-spherical-bessel-functions.html">Spherical Bessel Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/06-cross-check.html">Chapter 5 — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/07-summary.html">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/08-references.html">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Computational Physics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Numerov Method and Quantum Problems</a></li>
+      <li class="breadcrumb-item active">Part II — Problem 1: The free particle</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/numerov/02-free-particle.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="part-ii-problem-1-the-free-particle">
+<h1>Part II — Problem 1: The free particle<a class="headerlink" href="#part-ii-problem-1-the-free-particle" title="Link to this heading"></a></h1>
+<section id="physics-and-analytical-solution">
+<h2>Physics and analytical solution<a class="headerlink" href="#physics-and-analytical-solution" title="Link to this heading"></a></h2>
+<p>For <span class="math notranslate nohighlight">\(V(x) = 0\)</span> the Schrödinger equation is
+<span class="math notranslate nohighlight">\(\psi'' = - k^{2}\psi\)</span> with <span class="math notranslate nohighlight">\(k = \sqrt{2E}\)</span>. Its general
+solution is</p>
+<div class="math notranslate nohighlight">
+\[\psi(x) = Ae^{ikx} + Be^{- ikx} = C\sin kx + D\cos kx,\quad\quad E = \frac{k^{2}}{2}.\]</div>
+<p>Two separate questions are studied.</p>
+<p><strong>Part A — the unbounded free particle (initial-value problem).</strong> With
+<span class="math notranslate nohighlight">\(\psi(0) = 0\)</span> and a chosen <span class="math notranslate nohighlight">\(k\)</span> the exact solution is
+<span class="math notranslate nohighlight">\(\psi(x) = sinkx\)</span> (amplitude fixed to 1). Such a state is <strong>not
+normalisable</strong> on the whole real line:
+<span class="math notranslate nohighlight">\(\int_{- \infty}^{\infty}|\psi|^{2}dx = \infty\)</span>. Continuum states
+are normalised either to a delta function,
+<span class="math notranslate nohighlight">\(\langle k|k'\rangle = \delta(k - k')\)</span>, or by confining the
+particle to a large box. Part A therefore tests only the <em>accuracy</em> of
+the integration.</p>
+<p><strong>Part B — free particle in a box</strong> <span class="math notranslate nohighlight">\(\lbrack 0,L\rbrack\)</span>
+<strong>(eigenvalue problem).</strong> Imposing <span class="math notranslate nohighlight">\(\psi(0) = \psi(L) = 0\)</span>
+(infinite walls) quantises <span class="math notranslate nohighlight">\(k\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[k_{n} = \frac{n\pi}{L},\quad\quad E_{n} = \frac{n^{2}\pi^{2}}{2L^{2}},\quad\quad\psi_{n}(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L},\quad\quad n = 1,2,3,\ldots\]</div>
+<p>These functions are normalised, <span class="math notranslate nohighlight">\(\int_{0}^{L}\psi_{n}^{2}dx = 1\)</span>,
+and orthogonal. We use <span class="math notranslate nohighlight">\(L = 1\)</span>, so
+<span class="math notranslate nohighlight">\(E_{1} = \pi^{2}/2 = 4.934802200545\ldots\)</span></p>
+</section>
+<section id="numerical-scheme">
+<h2>Numerical scheme<a class="headerlink" href="#numerical-scheme" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Grid: <span class="math notranslate nohighlight">\(x_{j} = jh\)</span>, <span class="math notranslate nohighlight">\(h = L/N\)</span>, <span class="math notranslate nohighlight">\(j = 0,\ldots,N\)</span>;
+<span class="math notranslate nohighlight">\(k_{j}^{2} = 2E\)</span> (constant).</p></li>
+<li><p><strong>Part A.</strong> Starting values <span class="math notranslate nohighlight">\(\psi_{0} = 0\)</span> and either the exact
+<span class="math notranslate nohighlight">\(\psi_{1} = sinkh\)</span> or the Taylor approximation
+<span class="math notranslate nohighlight">\(\psi_{1} = kh\)</span> (error <span class="math notranslate nohighlight">\(k^{3}h^{3}/6\)</span>). Integrate forward
+to <span class="math notranslate nohighlight">\(X = 10\)</span> and record
+<span class="math notranslate nohighlight">\(\max_{j}\left| \psi_{j} - sinkx_{j} \right|\)</span> for
+<span class="math notranslate nohighlight">\(N = 25\ldots 3200\)</span>.</p></li>
+<li><p><strong>Part B.</strong> For a trial <span class="math notranslate nohighlight">\(E\)</span>: <span class="math notranslate nohighlight">\(\psi_{0} = 0\)</span>,
+<span class="math notranslate nohighlight">\(\psi_{1} = \eta\)</span> (any small number — the scale is irrelevant),
+integrate to <span class="math notranslate nohighlight">\(x_{N} = L\)</span>. The eigenvalue condition is</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[F(E) \equiv \psi_{N}(E) = 0.\]</div>
+<ul class="simple">
+<li><p>Scan <span class="math notranslate nohighlight">\(E\)</span> to find a sign change of <span class="math notranslate nohighlight">\(F\)</span>, refine by bisection
+to relative tolerance <span class="math notranslate nohighlight">\(10^{- 13}\)</span>, integrate once more at the
+converged <span class="math notranslate nohighlight">\(E\)</span>, normalise with Simpson, fix the arbitrary sign,
+and compare with the exact <span class="math notranslate nohighlight">\(\psi_{n}\)</span>.</p></li>
+</ul>
+</section>
+<section id="logic-chart">
+<h2>Logic chart<a class="headerlink" href="#logic-chart" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id6">
+<img alt="../_images/image5.png" src="../_images/image5.png" />
+<figcaption>
+<p><span class="caption-text">Logic chart of the free-particle program (Part B, eigenvalue search;    Part A is the integrator of Part I called with exact or Taylor start    values).  Python 3 code</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<hr class="docutils" />
+<p>File: <code class="docutils literal notranslate"><span class="pre">p1_free_particle.py</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Problem 1 -- FREE PARTICLE solved with the Numerov method</span>
+<span class="sd">==========================================================</span>
+<span class="sd">Units: hbar = m = 1  -&gt;  psi''(x) = -k^2(x) psi(x),  k^2(x) = 2 [E - V(x)],  V = 0</span>
+
+<span class="sd">Part A  (initial-value problem, unbounded free particle)</span>
+<span class="sd">        psi(0) = 0, energy E = k^2/2 given  -&gt;  exact solution psi(x) = sin(kx).</span>
+<span class="sd">        We integrate with Numerov and measure the global error vs. step h.</span>
+<span class="sd">        We also show the "starting-value fault": using a Taylor start</span>
+<span class="sd">        psi(h) = k h (instead of the exact sin(kh)) degrades the global order.</span>
+
+<span class="sd">Part B  (free particle confined to a box [0, L] -- hard walls)</span>
+<span class="sd">        A free particle is NOT normalisable on the whole real line (plane waves),</span>
+<span class="sd">        so to perform a normalisation check we confine it:</span>
+<span class="sd">        psi(0) = psi(L) = 0,  E_n = n^2 pi^2 / (2 L^2),  psi_n = sqrt(2/L) sin(n pi x / L).</span>
+<span class="sd">        Eigenvalues are found by shooting + bisection, eigenfunctions are</span>
+<span class="sd">        normalised with Simpson's rule and compared with the analytic ones.</span>
+
+<span class="sd">Outputs: printed tables + figures  p1_wavefunctions.png, p1_convergence.png</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">C</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#2a78d6"</span><span class="p">,</span> <span class="s2">"#eb6834"</span><span class="p">,</span> <span class="s2">"#1baf7a"</span><span class="p">,</span> <span class="s2">"#eda100"</span><span class="p">,</span> <span class="s2">"#e87ba4"</span><span class="p">]</span>   <span class="c1"># fixed series colours</span>
+
+
+<span class="c1"># ---------------------------------------------------------------- Numerov core</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">numerov</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="n">psi0</span><span class="p">,</span> <span class="n">psi1</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Integrate psi'' = -k2(x) psi on a uniform grid.</span>
+<span class="sd">    k2   : array of k^2 at every grid point</span>
+<span class="sd">    psi0, psi1 : two starting values</span>
+<span class="sd">    Returns psi on the whole grid.</span>
+<span class="sd">      psi_{n+1} (1 + h^2 k2_{n+1}/12) = 2 psi_n (1 - 5 h^2 k2_n/12)</span>
+<span class="sd">                                       - psi_{n-1} (1 + h^2 k2_{n-1}/12)</span>
+<span class="sd">    """</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">k2</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">k2</span> <span class="o">/</span> <span class="mf">12.0</span>                 <span class="c1"># Numerov weights</span>
+    <span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">result_type</span><span class="p">(</span><span class="n">psi0</span><span class="p">,</span> <span class="n">psi1</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+    <span class="n">psi</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">psi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">psi0</span><span class="p">,</span> <span class="n">psi1</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">psi</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="mf">12.0</span> <span class="o">-</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="o">*</span> <span class="n">psi</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">psi</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">psi</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">simpson</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Composite Simpson rule (needs an even number of intervals)."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Simpson needs an even number of intervals"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">/</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+
+<span class="c1"># ---------------------------------------------------------------- Part A</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">part_A</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">exact_start</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">X</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">k2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>                        <span class="c1"># V = 0</span>
+    <span class="n">psi1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">if</span> <span class="n">exact_start</span> <span class="k">else</span> <span class="n">k</span> <span class="o">*</span> <span class="n">h</span>     <span class="c1"># starting value</span>
+    <span class="n">psi</span> <span class="o">=</span> <span class="n">numerov</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">psi1</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">psi</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">x</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">err</span>
+
+
+<span class="c1"># ---------------------------------------------------------------- Part B</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">shoot_box</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">L</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">k2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">E</span><span class="p">)</span>
+    <span class="n">psi</span> <span class="o">=</span> <span class="n">numerov</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1e-3</span> <span class="o">*</span> <span class="n">h</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>                <span class="c1"># psi(0)=0, small slope</span>
+    <span class="k">return</span> <span class="n">psi</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">box_eigen</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-13</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""n-th eigenvalue (n = 1,2,..): bracket by scanning psi(L), then bisection."""</span>
+    <span class="n">Eexact</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">L</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mf">2.0</span>
+    <span class="c1"># bracket: scan an interval around the estimate (generic scan works too)</span>
+    <span class="n">Ea</span><span class="p">,</span> <span class="n">Eb</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">Eexact</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">Eexact</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">Ea</span><span class="p">,</span> <span class="n">Eb</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">shoot_box</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">N</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">E</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">])</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">f</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># pick the root closest to the estimate (the n-th one)</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">i</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">Eexact</span><span class="p">))]</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">fa</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">grid</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="k">while</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">tol</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)):</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+        <span class="n">fm</span> <span class="o">=</span> <span class="n">shoot_box</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">N</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">fm</span><span class="p">)</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">fa</span><span class="p">):</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">fa</span> <span class="o">=</span> <span class="n">m</span><span class="p">,</span> <span class="n">fm</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">m</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">psi</span> <span class="o">=</span> <span class="n">shoot_box</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">L</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="n">psi</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">simpson</span><span class="p">(</span><span class="n">psi</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>               <span class="c1"># NORMALISATION</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">exact</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="n">L</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="n">L</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">psi</span><span class="p">,</span> <span class="n">exact</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">psi</span> <span class="o">=</span> <span class="o">-</span><span class="n">psi</span>                                     <span class="c1"># fix arbitrary sign</span>
+    <span class="k">return</span> <span class="n">E</span><span class="p">,</span> <span class="n">Eexact</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">exact</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">slope</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">e</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"PART A : free particle, psi(0)=0, k = 2, exact solution sin(kx)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+    <span class="n">Ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">1600</span><span class="p">,</span> <span class="mi">3200</span><span class="p">]</span>
+    <span class="n">hA</span><span class="p">,</span> <span class="n">eA</span><span class="p">,</span> <span class="n">eT</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'N'</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'h'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'err(exact start)'</span><span class="si">:</span><span class="s2">&gt;18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'ratio'</span><span class="si">:</span><span class="s2">&gt;7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'err(Taylor start)'</span><span class="si">:</span><span class="s2">&gt;18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'ratio'</span><span class="si">:</span><span class="s2">&gt;7</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">N</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">Ns</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">e1</span> <span class="o">=</span> <span class="n">part_A</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">N</span><span class="p">,</span> <span class="n">exact_start</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">e2</span> <span class="o">=</span> <span class="n">part_A</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="n">N</span><span class="p">,</span> <span class="n">exact_start</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">r1</span> <span class="o">=</span> <span class="n">eA</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">e1</span> <span class="k">if</span> <span class="n">eA</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">r2</span> <span class="o">=</span> <span class="n">eT</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">e2</span> <span class="k">if</span> <span class="n">eT</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">hA</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">10.0</span> <span class="o">/</span> <span class="n">N</span><span class="p">);</span> <span class="n">eA</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e1</span><span class="p">);</span> <span class="n">eT</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e2</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">6d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="mf">10.0</span><span class="o">/</span><span class="n">N</span><span class="si">:</span><span class="s2">10.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e1</span><span class="si">:</span><span class="s2">18.3e</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r1</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e2</span><span class="si">:</span><span class="s2">18.3e</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"observed order (exact start)  p = </span><span class="si">{</span><span class="n">slope</span><span class="p">(</span><span class="n">hA</span><span class="p">,</span><span class="w"> </span><span class="n">eA</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">   (theory 4)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"observed order (Taylor start) p = </span><span class="si">{</span><span class="n">slope</span><span class="p">(</span><span class="n">hA</span><span class="p">,</span><span class="w"> </span><span class="n">eT</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">   (theory 2: start error O(h^3) / h)"</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"PART B : free particle in a box L = 1  (E_n = n^2 pi^2 / 2)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'n'</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'E_numerov'</span><span class="si">:</span><span class="s2">&gt;18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'E_exact'</span><span class="si">:</span><span class="s2">&gt;18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'rel.err'</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'norm'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'max|psi-exact|'</span><span class="si">:</span><span class="s2">&gt;15</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="n">E</span><span class="p">,</span> <span class="n">Ex</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">ex</span> <span class="o">=</span> <span class="n">box_eigen</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+        <span class="n">states</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">ex</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">E</span><span class="si">:</span><span class="s2">18.12f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">Ex</span><span class="si">:</span><span class="s2">18.12f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">E</span><span class="o">-</span><span class="n">Ex</span><span class="p">)</span><span class="o">/</span><span class="n">Ex</span><span class="si">:</span><span class="s2">11.3e</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">simpson</span><span class="p">(</span><span class="n">psi</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">14.12f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">psi</span><span class="o">-</span><span class="n">ex</span><span class="p">))</span><span class="si">:</span><span class="s2">15.3e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># orthogonality check</span>
+    <span class="n">O</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">simpson</span><span class="p">(</span><span class="n">states</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">states</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">states</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+                  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"overlap matrix &lt;psi_i|psi_j&gt;  (should be identity):"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array2string</span><span class="p">(</span><span class="n">O</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">suppress_small</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">formatter</span><span class="o">=</span><span class="p">{</span><span class="s1">'float'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2"> .1e</span><span class="si">}</span><span class="s2">"</span><span class="p">}))</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Convergence of the eigenvalues in the box:"</span><span class="p">)</span>
+    <span class="n">NsB</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">1280</span><span class="p">]</span>
+    <span class="n">hB</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">N</span> <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">NsB</span><span class="p">]</span>
+    <span class="n">errB</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">errB</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">NsB</span><span class="p">:</span>
+            <span class="n">E</span><span class="p">,</span> <span class="n">Ex</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">box_eigen</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="n">N</span><span class="p">)</span>
+            <span class="n">errB</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">E</span> <span class="o">-</span> <span class="n">Ex</span><span class="p">)</span> <span class="o">/</span> <span class="n">Ex</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  n=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">: rel. errors"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errB</span><span class="p">[</span><span class="n">n</span><span class="p">]),</span>
+              <span class="sa">f</span><span class="s2">"-&gt; order </span><span class="si">{</span><span class="n">slope</span><span class="p">(</span><span class="n">hB</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="n">errB</span><span class="p">[</span><span class="n">n</span><span class="p">][:</span><span class="mi">5</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Richardson extrapolation of E_1 (error ~ h^4)</span>
+    <span class="n">E_h</span> <span class="o">=</span> <span class="n">box_eigen</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">40</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">E_h2</span> <span class="o">=</span> <span class="n">box_eigen</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">80</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">E_R</span> <span class="o">=</span> <span class="p">(</span><span class="mi">16</span> <span class="o">*</span> <span class="n">E_h2</span> <span class="o">-</span> <span class="n">E_h</span><span class="p">)</span> <span class="o">/</span> <span class="mi">15</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Richardson (n=1): E(h)=</span><span class="si">{</span><span class="n">E_h</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2"> E(h/2)=</span><span class="si">{</span><span class="n">E_h2</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"E_R=</span><span class="si">{</span><span class="n">E_R</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">  exact=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="mi">2</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">  err_R=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">E_R</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># ------------------------------------------------------------ figures</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">part_A</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">xe</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xe</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">xe</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exact  sin(kx)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[::</span><span class="mi">3</span><span class="p">],</span> <span class="n">psi</span><span class="p">[::</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">C</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Numerov (N=100)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\psi(x)$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"(a) Free particle, k = 2"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)):</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">psi</span><span class="p">,</span> <span class="n">ex</span> <span class="o">=</span> <span class="n">states</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+        <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">ex</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[::</span><span class="mi">8</span><span class="p">],</span> <span class="n">psi</span><span class="p">[::</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mf">3.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"n=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\psi_n(x)$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"(b) Free particle in a box (normalised)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower center"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="p">:</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">);</span> <span class="n">a</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">.25</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"p1_wavefunctions.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">170</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">hA</span><span class="p">,</span> <span class="n">eA</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">C</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exact start  sin(kh)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">hA</span><span class="p">,</span> <span class="n">eT</span><span class="p">,</span> <span class="s2">"s-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">C</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Taylor start  kh"</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">hA</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">eA</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\propto h^4$"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">eT</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span> <span class="o">/</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\propto h^2$"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"step h"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"max $|\psi-\psi_</span><span class="si">{exact}</span><span class="s2">|$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"(a) Global error, free particle"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)):</span>
+        <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">hB</span><span class="p">,</span> <span class="n">errB</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"E_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">hb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">hB</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">hb</span><span class="p">,</span> <span class="n">errB</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">hb</span> <span class="o">/</span> <span class="n">hb</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\propto h^4$"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"step h"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"relative error of $E_n$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"(b) Eigenvalue convergence, box"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="p">:</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">);</span> <span class="n">a</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">.25</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">"both"</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"p1_convergence.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">170</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">figures written: p1_wavefunctions.png, p1_convergence.png"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="fortran-90-code">
+<h2>Fortran 90 code<a class="headerlink" href="#fortran-90-code" title="Link to this heading"></a></h2>
+<p>File: <code class="docutils literal notranslate"><span class="pre">p1_free_particle.f90</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>!=======================================================================
+! Problem 1 -- FREE PARTICLE solved with the Numerov method (Fortran 90)
+! Units hbar = m = 1 :  psi'' = -k^2 psi ,  k^2 = 2(E - V),  V = 0
+!
+! Part A : initial-value problem psi(0)=0, k=2  -&gt; exact psi = sin(kx)
+!          global error vs h, exact start vs Taylor start psi(h)=kh
+! Part B : free particle in a box [0,L], psi(0)=psi(L)=0
+!          shooting + bisection, Simpson normalisation, comparison with
+!          sqrt(2/L) sin(n pi x/L), convergence of E_n,  Richardson
+! Output : screen tables + p1_partA.dat, p1_partB.dat, p1_states.dat
+! Compile: gfortran -O2 -o p1 p1_free_particle.f90 &amp;&amp; ./p1
+!=======================================================================
+module numerov_tools
+  implicit none
+  integer, parameter :: dp = kind(1.0d0)
+  real(dp), parameter :: pi = 3.141592653589793238_dp
+contains
+  !---------------------------------------------------------------
+  ! Numerov recursion, forward direction, real wavefunction
+  ! psi(n+1) c(n+1) = (12 - 10 c(n)) psi(n) - c(n-1) psi(n-1),
+  ! c = 1 + h^2 k2 / 12
+  !---------------------------------------------------------------
+  subroutine numerov(k2, psi, h, n)
+    integer,  intent(in)    :: n
+    real(dp), intent(in)    :: k2(0:n), h
+    real(dp), intent(inout) :: psi(0:n)       ! psi(0), psi(1) given on entry
+    real(dp) :: c(0:n)
+    integer  :: i
+    c = 1.0_dp + h*h*k2/12.0_dp
+    do i = 1, n-1
+       psi(i+1) = ((12.0_dp - 10.0_dp*c(i))*psi(i) - c(i-1)*psi(i-1)) / c(i+1)
+    end do
+  end subroutine numerov
+
+  !---------------------------------------------------------------
+  ! composite Simpson rule on 0..n (n even)
+  !---------------------------------------------------------------
+  function simpson(y, h, n) result(s)
+    integer,  intent(in) :: n
+    real(dp), intent(in) :: y(0:n), h
+    real(dp) :: s
+    s = h/3.0_dp*( y(0) + y(n) + 4.0_dp*sum(y(1:n-1:2)) + 2.0_dp*sum(y(2:n-2:2)) )
+  end function simpson
+
+  !---------------------------------------------------------------
+  ! least-squares slope of log(e) vs log(h)  -&gt; observed order
+  !---------------------------------------------------------------
+  function order(h, e, m) result(p)
+    integer,  intent(in) :: m
+    real(dp), intent(in) :: h(m), e(m)
+    real(dp) :: p, lx(m), ly(m)
+    lx = log(h); ly = log(e)
+    p = (m*sum(lx*ly) - sum(lx)*sum(ly)) / (m*sum(lx*lx) - sum(lx)**2)
+  end function order
+end module numerov_tools
+
+module box_problem
+  use numerov_tools
+  implicit none
+contains
+  ! value of psi(L) for trial energy E
+  function shoot_box(E, L, n) result(f)
+    real(dp), intent(in) :: E, L
+    integer,  intent(in) :: n
+    real(dp) :: f, h, k2(0:n), psi(0:n)
+    h = L/n
+    k2 = 2.0_dp*E
+    psi(0) = 0.0_dp; psi(1) = 1.0d-3*h
+    call numerov(k2, psi, h, n)
+    f = psi(n)
+  end function shoot_box
+
+  ! n-th eigenvalue + normalised eigenfunction
+  subroutine box_eigen(nst, L, n, E, psi)
+    integer,  intent(in)  :: nst, n
+    real(dp), intent(in)  :: L
+    real(dp), intent(out) :: E, psi(0:n)
+    real(dp) :: Eex, Ea, Eb, a, b, fa, fb, fm, m, best, h, k2(0:n)
+    integer  :: i, nscan = 200
+    Eex = (nst*pi/L)**2/2.0_dp
+    Ea = 0.5_dp*Eex*(1.0_dp - 1.0_dp/nst) + 1.0d-3
+    Eb = Eex*(1.0_dp + 1.0_dp/nst)
+    best = huge(1.0_dp)
+    fa = shoot_box(Ea, L, n)
+    do i = 1, nscan                      ! bracket: sign change nearest Eex
+       b  = Ea + (Eb - Ea)*i/nscan
+       fb = shoot_box(b, L, n)
+       a  = Ea + (Eb - Ea)*(i-1)/nscan
+       if (sign(1.0_dp,fa) /= sign(1.0_dp,fb)) then
+          if (abs(a - Eex) &lt; best) then
+             best = abs(a - Eex); E = a
+          end if
+       end if
+       fa = fb
+    end do
+    a = E; b = E + (Eb - Ea)/nscan; fa = shoot_box(a, L, n)
+    do while (b - a &gt; 1.0d-13*max(1.0_dp, abs(a)))      ! bisection
+       m = 0.5_dp*(a + b); fm = shoot_box(m, L, n)
+       if (sign(1.0_dp,fm) == sign(1.0_dp,fa)) then
+          a = m; fa = fm
+       else
+          b = m
+       end if
+    end do
+    E = 0.5_dp*(a + b)
+    h = L/n; k2 = 2.0_dp*E
+    psi(0) = 0.0_dp; psi(1) = 1.0d-3*h
+    call numerov(k2, psi, h, n)
+    psi = psi/sqrt(simpson(psi**2, h, n))               ! normalisation
+    if (sum(psi*sin(nst*pi*[(i*h, i=0,n)]/L)) &lt; 0.0_dp) psi = -psi
+  end subroutine box_eigen
+end module box_problem
+
+program free_particle
+  use numerov_tools
+  use box_problem
+  implicit none
+  integer, parameter :: nA = 8, nB = 7
+  integer  :: NsA(nA) = [25, 50, 100, 200, 400, 800, 1600, 3200]
+  integer  :: NsB(nB) = [20, 40, 80, 160, 320, 640, 1280]
+  real(dp) :: hA(nA), eA(nA), eT(nA), hB(nB), eB(3, nB)
+  real(dp), allocatable :: x(:), psi(:), k2(:), ex(:), st(:,:)
+  real(dp) :: k, X0, h, E, Eex, Eh, Eh2, ER
+  integer  :: i, j, ng, s
+  character(len=*), parameter :: fmtA = '(i6,f10.5,es18.3,f8.2,es18.3,f8.2)'
+
+  !------------------------------ PART A
+  k = 2.0_dp; X0 = 10.0_dp
+  print '(a)', repeat('=',70)
+  print '(a)', 'PART A : free particle, psi(0)=0, k = 2, exact solution sin(kx)'
+  print '(a)', repeat('=',70)
+  print '(a6,a10,a18,a8,a18,a8)', 'N', 'h', 'err(exact start)', 'ratio', 'err(Taylor start)', 'ratio'
+  open(10, file='p1_partA.dat', status='replace')
+  do i = 1, nA
+     ng = NsA(i); h = X0/ng
+     allocate(x(0:ng), psi(0:ng), k2(0:ng))
+     x = [(j*h, j=0,ng)]; k2 = k*k
+     psi(0) = 0.0_dp; psi(1) = sin(k*h)        ! exact start
+     call numerov(k2, psi, h, ng)
+     eA(i) = maxval(abs(psi - sin(k*x)))
+     psi(0) = 0.0_dp; psi(1) = k*h             ! Taylor start
+     call numerov(k2, psi, h, ng)
+     eT(i) = maxval(abs(psi - sin(k*x)))
+     hA(i) = h
+     if (i == 1) then
+        print fmtA, ng, h, eA(i), 0.0, eT(i), 0.0
+     else
+        print fmtA, ng, h, eA(i), eA(i-1)/eA(i), eT(i), eT(i-1)/eT(i)
+     end if
+     write(10,'(3es16.7)') h, eA(i), eT(i)
+     deallocate(x, psi, k2)
+  end do
+  close(10)
+  print '(a,f6.2,a)', 'observed order (exact start)  p = ', order(hA, eA, nA), '  (theory 4)'
+  print '(a,f6.2,a)', 'observed order (Taylor start) p = ', order(hA, eT, nA), '  (theory 2)'
+
+  !------------------------------ PART B
+  print '(/a)', repeat('=',70)
+  print '(a)', 'PART B : free particle in a box L = 1  (E_n = n^2 pi^2 / 2)'
+  print '(a)', repeat('=',70)
+  print '(a3,a18,a18,a11,a16,a15)', 'n', 'E_numerov', 'E_exact', 'rel.err', 'norm', 'max|psi-ex|'
+  ng = 200; h = 1.0_dp/ng
+  allocate(x(0:ng), psi(0:ng), ex(0:ng), st(0:ng,4))
+  x = [(j*h, j=0,ng)]
+  do s = 1, 4
+     call box_eigen(s, 1.0_dp, ng, E, psi)
+     Eex = (s*pi)**2/2.0_dp
+     ex  = sqrt(2.0_dp)*sin(s*pi*x)
+     st(:,s) = psi
+     print '(i3,2f18.12,es11.3,f16.12,es15.3)', s, E, Eex, abs(E-Eex)/Eex, &amp;
+          simpson(psi**2,h,ng), maxval(abs(psi-ex))
+  end do
+  print '(a)', 'overlap matrix &lt;psi_i|psi_j&gt;  (should be identity):'
+  do i = 1, 4
+     write(*,'(4es11.2)') (simpson(st(:,i)*st(:,j),h,ng), j=1,4)
+  end do
+  open(11, file='p1_states.dat', status='replace')
+  do j = 0, ng
+     write(11,'(5es16.7)') x(j), st(j,1:4)
+  end do
+  close(11)
+  deallocate(x, psi, ex, st)
+
+  print '(/a)', 'Convergence of the eigenvalues in the box:'
+  open(12, file='p1_partB.dat', status='replace')
+  do i = 1, nB
+     ng = NsB(i); hB(i) = 1.0_dp/ng
+     allocate(psi(0:ng))
+     do s = 1, 3
+        call box_eigen(s, 1.0_dp, ng, E, psi)
+        Eex = (s*pi)**2/2.0_dp
+        eB(s,i) = abs(E-Eex)/Eex
+     end do
+     write(12,'(4es16.7)') hB(i), eB(:,i)
+     deallocate(psi)
+  end do
+  close(12)
+  do s = 1, 3
+     write(*,'(a,i1,a,7es10.2,a,f5.2)') '  n=', s, ': ', eB(s,:), ' -&gt; order', order(hB(1:5), eB(s,1:5), 5)
+  end do
+
+  ! Richardson extrapolation (error ~ h^4 -&gt; weight 16/15, -1/15)
+  allocate(psi(0:80))
+  call box_eigen(1, 1.0_dp, 40, Eh, psi(0:40))
+  call box_eigen(1, 1.0_dp, 80, Eh2, psi)
+  ER = (16.0_dp*Eh2 - Eh)/15.0_dp
+  print '(/a,f15.12,a,f15.12,a,f15.12,a,es9.2)', 'Richardson n=1: E(h)=', Eh, ' E(h/2)=', Eh2, &amp;
+       ' E_R=', ER, ' err=', abs(ER - pi**2/2)
+end program free_particle
+</pre></div>
+</div>
+</section>
+<section id="results-normalisation-and-verification">
+<h2>Results, normalisation and verification<a class="headerlink" href="#results-normalisation-and-verification" title="Link to this heading"></a></h2>
+<p><strong>Part A — accuracy of the integration (</strong><span class="math notranslate nohighlight">\(k = 2\)</span><strong>,</strong>
+<span class="math notranslate nohighlight">\(X = 10\)</span><strong>, i.e. about 3 wavelengths).</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>N</strong></p></th>
+<th class="head"><p><strong>h</strong></p></th>
+<th class="head"><p><strong>error (exact
+start)</strong></p></th>
+<th class="head"><p><strong>ratio</strong></p></th>
+<th class="head"><p><strong>error (Taylor
+start)</strong></p></th>
+<th class="head"><p><strong>ratio</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>25</p></td>
+<td><p>0.400</p></td>
+<td><p>1.55e-02</p></td>
+<td><p>—</p></td>
+<td><p>1.14e-01</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>50</p></td>
+<td><p>0.200</p></td>
+<td><p>1.01e-03</p></td>
+<td><p>15.4</p></td>
+<td><p>2.71e-02</p></td>
+<td><p>4.2</p></td>
+</tr>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>0.100</p></td>
+<td><p>6.29e-05</p></td>
+<td><p>16.1</p></td>
+<td><p>6.69e-03</p></td>
+<td><p>4.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>200</p></td>
+<td><p>0.050</p></td>
+<td><p>3.92e-06</p></td>
+<td><p>16.0</p></td>
+<td><p>1.67e-03</p></td>
+<td><p>4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>0.025</p></td>
+<td><p>2.46e-07</p></td>
+<td><p>16.0</p></td>
+<td><p>4.17e-04</p></td>
+<td><p>4.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>800</p></td>
+<td><p>0.0125</p></td>
+<td><p>1.53e-08</p></td>
+<td><p>16.0</p></td>
+<td><p>1.04e-04</p></td>
+<td><p>4.0</p></td>
+</tr>
+<tr class="row-even"><td><p>1600</p></td>
+<td><p>0.00625</p></td>
+<td><p>9.50e-10</p></td>
+<td><p>16.1</p></td>
+<td><p>2.60e-05</p></td>
+<td><p>4.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>3200</p></td>
+<td><p>0.00313</p></td>
+<td><p>5.40e-11</p></td>
+<td><p>17.6</p></td>
+<td><p>6.51e-06</p></td>
+<td><p>4.0</p></td>
+</tr>
+</tbody>
+</table>
+<p>Fitted orders: <span class="math notranslate nohighlight">\(p = 4.01\)</span> with the exact start, <span class="math notranslate nohighlight">\(p = 2.01\)</span>
+with the Taylor start — exactly as predicted by the starting-value
+analysis of Part I (fault no. 2).</p>
+<p><strong>Part B — box of length</strong> <span class="math notranslate nohighlight">\(L = 1\)</span><strong>,</strong> <span class="math notranslate nohighlight">\(N = 200\)</span>
+<strong>(</strong><span class="math notranslate nohighlight">\(h = 0.005\)</span><strong>).</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>n</strong></p></th>
+<th class="head"><p><strong>Eₙ Numerov</strong></p></th>
+<th class="head"><p><strong>Eₙ exact</strong></p></th>
+<th class="head"><p><strong>rel.
+error</strong></p></th>
+<th class="head"><p><strong>∫ψ²dx</strong></p></th>
+<th class="head"><p><strong>max|ψ −
+ψₑₓ|</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>4.934802199274</p></td>
+<td><p>4.934802200545</p></td>
+<td><p>2.6e-10</p></td>
+<td><p>1.000000000000</p></td>
+<td><p>1.6e-11</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>19.739208722038</p></td>
+<td><p>19.739208802179</p></td>
+<td><p>4.1e-09</p></td>
+<td><p>1.000000000000</p></td>
+<td><p>1.3e-11</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>44.413218892273</p></td>
+<td><p>44.413219804902</p></td>
+<td><p>2.1e-08</p></td>
+<td><p>1.000000000000</p></td>
+<td><p>5.4e-12</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>78.956830080506</p></td>
+<td><p>78.956835208715</p></td>
+<td><p>6.5e-08</p></td>
+<td><p>1.000000000000</p></td>
+<td><p>4.3e-12</p></td>
+</tr>
+</tbody>
+</table>
+<p>The overlap matrix <span class="math notranslate nohighlight">\(\langle\psi_{i}|\psi_{j}\rangle\)</span> equals the
+identity to within <span class="math notranslate nohighlight">\(5 \times 10^{- 12}\)</span>: the numerical
+eigenfunctions are normalised and mutually orthogonal, as eigenfunctions
+of a Hermitian operator must be. The relative energy error grows like
+<span class="math notranslate nohighlight">\(n^{4}\)</span> because the error constant contains <span class="math notranslate nohighlight">\(k^{4}h^{4}\)</span> —
+higher states have shorter wavelengths and are resolved by fewer points.</p>
+<figure class="align-default" id="id7">
+<img alt="../_images/image6.png" src="../_images/image6.png" />
+<figcaption>
+<p><span class="caption-text">Problem 1. (a) Numerov solution of the free particle compared with    <span class="math notranslate nohighlight">\(sinkx\)</span>. (b) The first four normalised eigenfunctions in the    box (dots) on top of the exact ones (grey).  Error analysis and convergence</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<hr class="docutils" />
+<figure class="align-default" id="id8">
+<img alt="../_images/image7.png" src="../_images/image7.png" />
+<figcaption>
+<p><span class="caption-text">Problem 1, convergence. (a) Global error of the free-particle    integration: slope 4 with the exact start, slope 2 with the Taylor    start. (b) Relative error of <span class="math notranslate nohighlight">\(E_{1},E_{2},E_{3}\)</span> in the box:    slope 4 until the round-off floor near <span class="math notranslate nohighlight">\(10^{- 10}\)</span> is reached.  Observations:  - The eigenvalue errors fall with fitted orders 3.90, 4.00, 4.00 for   <span class="math notranslate nohighlight">\(n = 1,2,3\)</span>.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(E_{1}\)</span> the error stops decreasing below
+<span class="math notranslate nohighlight">\(h \approx 3 \times 10^{- 3}\)</span> and then grows slightly: this is
+the <strong>round-off floor</strong> (fault no. 8).</p></li>
+<li><p><strong>Richardson extrapolation</strong> from <span class="math notranslate nohighlight">\(N = 40\)</span> and <span class="math notranslate nohighlight">\(N = 80\)</span>:
+<span class="math notranslate nohighlight">\(E(h) = 4.934801417973\)</span>, <span class="math notranslate nohighlight">\(E(h/2) = 4.934802151642\)</span> give
+<span class="math notranslate nohighlight">\(E_{R} = 4.934802200554\)</span>, error <span class="math notranslate nohighlight">\(9 \times 10^{- 12}\)</span> —
+better than a direct calculation with 16 times more points.</p></li>
+</ul>
+</section>
+</section>
+<section id="id1">
+<h1>Part II — Problem 1: The free particle<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>Physics and analytical solution<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>For <span class="math notranslate nohighlight">\(V = 0\)</span> the Schrödinger equation is <span class="math notranslate nohighlight">\(\psi'' = -k^2 \psi\)</span>. Its general solution is <span class="math notranslate nohighlight">\(\psi(x) = A e^{ikx} + B e^{-ikx}\)</span>.</p>
+</section>
+<section id="id3">
+<h2>Numerical scheme<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>For the unbounded free particle (Part A), we integrate with Numerov and measure the global error vs. step <span class="math notranslate nohighlight">\(h\)</span>. For the particle in a box (Part B), we impose <span class="math notranslate nohighlight">\(\psi(0) = \psi(L) = 0\)</span> and use shooting + bisection to find the eigenvalues.</p>
+</section>
+<section id="python-3-code">
+<h2>Python 3 code<a class="headerlink" href="#python-3-code" title="Link to this heading"></a></h2>
+<p>Here is the actual interactive Python code for this problem. You can edit it and click <strong>Run</strong> to see the results directly in your browser.</p>
+<div class="admonition note" id="pyodide-enable-banner">
+  <p class="admonition-title">Note</p>
+  <p>
+This page includes interactive Python code blocks powered by <a href="https://webassembly.org/">WebAssembly</a>,
+<a href="https://pyodide.org/">Pyodide</a>, and <a href="https://github.com/rlskoeser/sphinx-pyodide">sphinx-pyodide</a>.
+Pregenerated static output is displayed until interaction is enabled.
+</p>
+  <button class="pyodide-enable-button" id="pyodide-enable-button">▶ Enable Interactive</button>
+</div>
+<noscript>
+  <div class="pyodide-noscript-banner">
+This page contains interactive Python code blocks
+that require JavaScript; please enable for interaction.
+</div>
+</noscript>
+    <div class="pyodide-block" id="pyodide-block-2cf4f1aa">
+    <script type="application/json" class="deps">{"packages": ["numpy matplotlib"]}</script>
+    
+    <div class="highlight" contenteditable="true" spellcheck="false"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Numerov core</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">numerov</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="n">psi0</span><span class="p">,</span> <span class="n">psi1</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">k2</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">k2</span> <span class="o">/</span> <span class="mf">12.0</span>
+    <span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">psi</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">psi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">psi0</span><span class="p">,</span> <span class="n">psi1</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">psi</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="mf">12.0</span> <span class="o">-</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="o">*</span> <span class="n">psi</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">psi</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">psi</span>
+
+<span class="c1"># Part A: Free particle</span>
+<span class="n">k</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">X</span> <span class="o">=</span> <span class="mf">10.0</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">X</span> <span class="o">/</span> <span class="n">N</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">k2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+
+<span class="n">psi</span> <span class="o">=</span> <span class="n">numerov</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">h</span><span class="p">),</span> <span class="n">h</span><span class="p">)</span>
+<span class="n">exact</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">exact</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exact sin(kx)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[::</span><span class="mi">4</span><span class="p">],</span> <span class="n">psi</span><span class="p">[::</span><span class="mi">4</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2a78d6"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Numerov"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\psi(x)$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+
+    <pre class="pyodide-output"></pre>
+    <div class="pyodide-status"><button class="pyodide-run-button">▶ Run</button></div>
+    </div></section>
+<section id="id4">
+<h2>Fortran 90 code<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>The equivalent Fortran 90 code is available in the attached course materials.
+<em>(You can use `.. literalinclude:: ../../lecture/Numerov/Numerov_codes/fortran/p1_free_particle.f90` here if you want to display the raw file).</em></p>
+</section>
+<section id="id5">
+<h2>Results, normalisation and verification<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>The global error drops by a factor of 16 every time <span class="math notranslate nohighlight">\(h\)</span> is halved, confirming the <span class="math notranslate nohighlight">\(O(h^4)\)</span> order. With a Taylor start instead of an exact start, the error only drops by a factor of 4 (order <span class="math notranslate nohighlight">\(O(h^2)\)</span>).</p>
+</section>
+<section id="error-analysis-and-convergence">
+<h2>Error analysis and convergence<a class="headerlink" href="#error-analysis-and-convergence" title="Link to this heading"></a></h2>
+<p>Richardson extrapolation from two grids provides an extra two digits of accuracy. For the box, the relative energy error grows like <span class="math notranslate nohighlight">\(n^2\)</span> because higher states have shorter wavelengths and are resolved by fewer points.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="01-the-numerov-method.html" class="btn btn-neutral float-left" title="Part I — The Numerov method" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="03-square-barrier.html" class="btn btn-neutral float-right" title="Part III — Problem 2: The square potential barrier" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Mohamed Salem.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -53,11 +53,9 @@ eigen-components of :math:`M` by something that removes them:
 +------------+------------+-------------------------------------------+-------------------------------------------------------------------------------------------+
 
 .. figure:: media/image30.png
-   :width: 4.08333in
 
-   Iteration schemes as recursions, and the convergence test that must    accompany them.
+   Iteration schemes as recursions, and the convergence test that must    accompany them.  **Markov chains as recursions.** The Metropolis walker of Chapter 1 is a
 
-**Markov chains as recursions.** The Metropolis walker of Chapter 1 is a
 recursion
 :math:`\mathbf{r}^{(n + 1)}\mathcal{= M}\left( \mathbf{r}^{(n)},\xi_{n} \right)`
 whose transition kernel :math:`\mathcal{K}` has the target
@@ -186,11 +184,9 @@ against power iteration.* The power-iteration count grows like
 :math:`1/(1 - DR)`; the Wielandt count hardly changes.
 
 .. figure:: media/image31.png
-   :width: 3.61667in
 
-   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.
+   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.  **Within-group solvers** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
 
-**Within-group solvers** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
 source):
 
 +-------------+----------+--------------------+----------------+--------------------+--------------+
@@ -239,11 +235,9 @@ optimum here.
 +----------------------+---------+---------+---------+-------+-------+-------+-------+-------+-------+
 
 .. figure:: media/image32.png
-   :width: 3.61667in
 
-   Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).
+   Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).  At :math:`\delta = 1`, :math:`N = 10^{5}`: naive error
 
-At :math:`\delta = 1`, :math:`N = 10^{5}`: naive error
 :math:`2.9 \times 10^{- 4}`, :math:`\tau_{int} = 10.2`,
 :math:`N_{eff} = 4882`, corrected error :math:`1.30 \times 10^{- 3}` —
 consistent with the blocking plateau of Chapter 1.

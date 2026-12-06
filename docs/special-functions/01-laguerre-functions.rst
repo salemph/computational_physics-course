@@ -82,11 +82,9 @@ Functions* (Olver et al. 2010), which continues Abramowitz & Stegun
 (1964).
 
 .. figure:: media/rId21.png
-   :width: 5.83333in
 
-   Separation of variables leads from the Schrödinger equation to the    four families of this course.
+   Separation of variables leads from the Schrödinger equation to the    four families of this course.  Sturm–Liouville structure
 
-Sturm–Liouville structure
 -------------------------
 
 All four ordinary differential equations are of Sturm–Liouville form
@@ -171,16 +169,9 @@ so (Gautschi 1967; DLMF §3.6):
   with a known value or sum.
 
 .. figure:: media/rId27.png
-   :width: 5.83333in
 
-   Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.
+   Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.  .. figure:: media/rId30.png    :width: 3.20833in     Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.  Gaussian quadrature
 
-.. figure:: media/rId30.png
-   :width: 3.20833in
-
-   Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.
-
-Gaussian quadrature
 -------------------
 
 The zeros of orthogonal polynomials are the nodes of Gaussian
@@ -196,11 +187,9 @@ integrands — a property we use both as a verification and as an example
 of error analysis.
 
 .. figure:: media/rId34.png
-   :width: 2.625in
 
-   Logic chart of the Gauss-rule generator.
+   Logic chart of the Gauss-rule generator.  Numerov near a regular singular point: the Frobenius start and the start fault
 
-Numerov near a regular singular point: the Frobenius start and the start fault
 ------------------------------------------------------------------------------
 
 Near :math:`r = 0` the solutions of the normal-form equations behave
@@ -266,11 +255,9 @@ order is restored in every case. This “start fault and its cure” is the
 central numerical lesson of this course; each chapter demonstrates it.
 
 .. figure:: media/rId38.png
-   :width: 5.83333in
 
-   (a) Regular and irregular solutions for :math:`m = 0`. (b) Relative    defect of the Numerov stencil applied to the exact solution near the    origin: for :math:`\sqrt{r}J_{m}` it does not decrease with :math:`h`    (curves for :math:`h = 0.02` and :math:`0.005` coincide), for the    analytic :math:`rj_{1}` it is tiny. (c) The cure: Frobenius series up    to a fixed :math:`r_{s}`, Numerov beyond.
+   (a) Regular and irregular solutions for :math:`m = 0`. (b) Relative    defect of the Numerov stencil applied to the exact solution near the    origin: for :math:`\sqrt{r}J_{m}` it does not decrease with :math:`h`    (curves for :math:`h = 0.02` and :math:`0.005` coincide), for the    analytic :math:`rj_{1}` it is tiny. (c) The cure: Frobenius series up    to a fixed :math:`r_{s}`, Numerov beyond.  Verification and error-analysis toolkit
 
-Verification and error-analysis toolkit
 ---------------------------------------
 
 Each program applies the following checks, which the student should
@@ -345,11 +332,9 @@ al. 2013, §18.3):
   they are the nodes of Gauss–Laguerre quadrature.
 
 .. figure:: media/rId44.png
-   :width: 5.83333in
 
-   Laguerre polynomials and the orthonormal Laguerre functions    :math:`e^{- x/2}L_{n}(x)`.
+   Laguerre polynomials and the orthonormal Laguerre functions    :math:`e^{- x/2}L_{n}(x)`.  1.2 The physics: hydrogen atom
 
-1.2 The physics: hydrogen atom
 ------------------------------
 
 For :math:`V = - Z/r` the separation
@@ -422,11 +407,9 @@ Exact expectation values used for verification:
 ---------------
 
 .. figure:: media/rId50.png
-   :width: 3.38333in
 
-   Logic chart of the hydrogen program (Part B). Part A follows the    generic charts of Part 0.
+   Logic chart of the hydrogen program (Part B). Part A follows the    generic charts of Part 0.  1.5 Python 3 code
 
-1.5 Python 3 code
 -----------------
 
 File: ``ch1_laguerre_hydrogen.py``
@@ -1099,21 +1082,15 @@ Coulomb problem is reproduced. States of equal :math:`l` are orthogonal
 (below :math:`10^{- 9}`), and the virial theorem holds to 7 digits.
 
 .. figure:: media/rId56.png
-   :width: 5.83333in
 
-   (a) Radial probability densities :math:`u_{nl}^{2}` (lines: Numerov;    dots: exact functions built from the Laguerre recurrence). (b)    Pointwise error at :math:`h = 0.01`.
+   (a) Radial probability densities :math:`u_{nl}^{2}` (lines: Numerov;    dots: exact functions built from the Laguerre recurrence). (b)    Pointwise error at :math:`h = 0.01`.  1.8 Error analysis and convergence
 
-1.8 Error analysis and convergence
 ----------------------------------
 
 .. figure:: media/rId60.png
-   :width: 5.83333in
 
-   (a) :math:`L_{30}^{(1)}`: the explicit sum loses all accuracy for    :math:`x \gtrsim 15`, the recurrence stays at round-off level. (b)    Gauss–Laguerre quadrature: exponential convergence for the entire    function :math:`\cos x`, slower for :math:`1/(1 + x)` (pole at    :math:`x = - 1`), and only algebraic (:math:`\propto n^{- 1.5}`) for    :math:`\sqrt{x}`, whose derivative is singular at the end point.
+   (a) :math:`L_{30}^{(1)}`: the explicit sum loses all accuracy for    :math:`x \gtrsim 15`, the recurrence stays at round-off level. (b)    Gauss–Laguerre quadrature: exponential convergence for the entire    function :math:`\cos x`, slower for :math:`1/(1 + x)` (pole at    :math:`x = - 1`), and only algebraic (:math:`\propto n^{- 1.5}`) for    :math:`\sqrt{x}`, whose derivative is singular at the end point.  **Discretisation error and the start (Part B).**  +-----------+----------+-------------+----------+-------------+----------+-------------+
 
-**Discretisation error and the start (Part B).**
-
-+-----------+----------+-------------+----------+-------------+----------+-------------+
 | **h**     | **1s     | **1s        | **2p     | **2p        | **3d     | **3d        |
 |           | naive**  | Frobenius** | naive**  | Frobenius** | naive**  | Frobenius** |
 +===========+==========+=============+==========+=============+==========+=============+
@@ -1131,11 +1108,9 @@ Coulomb problem is reproduced. States of equal :math:`l` are orthogonal
 +-----------+----------+-------------+----------+-------------+----------+-------------+
 
 .. figure:: media/rId63.png
-   :width: 4.2in
 
-   Hydrogen: convergence of the energy for the naive and the Frobenius    start.
+   Hydrogen: convergence of the energy for the naive and the Frobenius    start.  Interpretation (Part 0): :math:`u` is analytic, so the stencil itself is
 
-Interpretation (Part 0): :math:`u` is analytic, so the stencil itself is
 fine; but the naive start sets :math:`c_{0}u_{0} = 0` although
 :math:`\lim_{r \rightarrow 0}k^{2}u = 2Zu'(0) \neq 0` for :math:`l = 0`
 and :math:`= - l(l + 1)\, u''(0)/2 \neq 0` for :math:`l = 1`. The
@@ -1244,11 +1219,9 @@ No factorials appear, so arbitrarily large :math:`l,m` can be handled
 :math:`m \gtrsim 150`).
 
 .. figure:: media/rId69.png
-   :width: 5.83333in
 
-   Legendre polynomials and orthonormal associated Legendre functions.
+   Legendre polynomials and orthonormal associated Legendre functions.  2.2 The physics: the angular equation
 
-2.2 The physics: the angular equation
 -------------------------------------
 
 For any central potential, :math:`\psi = R(r)\Theta(\theta)e^{im\phi}`
@@ -1305,13 +1278,9 @@ weights
 ---------------
 
 .. figure:: media/rId75.png
-   :width: 2.91667in
 
-   Logic chart of the angular-equation program.
+   Logic chart of the angular-equation program.  .. _python-3-code-1:  2.5 Python 3 code
 
-.. _python-3-code-1:
-
-2.5 Python 3 code
 -----------------
 
 File: ``ch2_legendre_rotor.py``
@@ -1952,21 +1921,15 @@ Orthogonality for :math:`m = 1`: :math:`7 \times 10^{- 10}`; parity
 :math:`( - 1)^{l + m}` satisfied to :math:`8 \times 10^{- 12}`.
 
 .. figure:: media/rId81.png
-   :width: 5.83333in
 
-   (a) Numerov solutions :math:`u(\theta)` and the exact    :math:`\sqrt{\sin\theta}\,{\bar{P}}_{l}^{m}\left( \cos\theta \right)`.    (b) Polar diagrams of    :math:`\left| {\bar{P}}_{l}^{m}\left( \cos\theta \right) \right|^{2}`    (the familiar orbital shapes).
+   (a) Numerov solutions :math:`u(\theta)` and the exact    :math:`\sqrt{\sin\theta}\,{\bar{P}}_{l}^{m}\left( \cos\theta \right)`.    (b) Polar diagrams of    :math:`\left| {\bar{P}}_{l}^{m}\left( \cos\theta \right) \right|^{2}`    (the familiar orbital shapes).  .. _error-analysis-and-convergence-1:  2.8 Error analysis and convergence
 
-.. _error-analysis-and-convergence-1:
-
-2.8 Error analysis and convergence
 ----------------------------------
 
 .. figure:: media/rId85.png
-   :width: 5.83333in
 
-   (a) :math:`P_{40}(x)`: the explicit sum loses accuracy away from    :math:`x = 0`, the Bonnet recurrence does not. (b) Gauss–Legendre    converges exponentially for :math:`e^{x}` (machine precision with 8    nodes) and for the Runge function    :math:`1/\left( 1 + 25x^{2} \right)` (more slowly, because of the    poles at :math:`\pm i/5`), algebraically for :math:`|x|^{3}`; the    trapezoid rule converges only as :math:`n^{- 2}`.
+   (a) :math:`P_{40}(x)`: the explicit sum loses accuracy away from    :math:`x = 0`, the Bonnet recurrence does not. (b) Gauss–Legendre    converges exponentially for :math:`e^{x}` (machine precision with 8    nodes) and for the Runge function    :math:`1/\left( 1 + 25x^{2} \right)` (more slowly, because of the    poles at :math:`\pm i/5`), algebraically for :math:`|x|^{3}`; the    trapezoid rule converges only as :math:`n^{- 2}`.  +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
 
-+-----------+---------+----------+-----------+----------+-----------+----------+-----------+
 | **N**     | **h**   | **m=0    | **m=0     | **m=1    | **m=1     | **m=2    | **m=2     |
 |           |         | first    | θ_s=0.4** | first    | θ_s=0.4** | first    | θ_s=0.4** |
 |           |         | nodes**  |           | nodes**  |           | nodes**  |           |
@@ -1989,11 +1952,9 @@ Orthogonality for :math:`m = 1`: :math:`7 \times 10^{- 10}`; parity
 +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
 
 .. figure:: media/rId88.png
-   :width: 4.2in
 
-   The start fault in the angular equation: with the start at the first    grid nodes the order is :math:`\min(4,2m)` — no convergence at all    for :math:`m = 0`; the Frobenius start at fixed :math:`\theta_{s}`    gives order 4 for every :math:`m`.
+   The start fault in the angular equation: with the start at the first    grid nodes the order is :math:`\min(4,2m)` — no convergence at all    for :math:`m = 0`; the Frobenius start at fixed :math:`\theta_{s}`    gives order 4 for every :math:`m`.  This table is the clearest illustration of the start fault of Part 0:
 
-This table is the clearest illustration of the start fault of Part 0:
 for :math:`m = 0` the error is :math:`1.7 \times 10^{- 2}` *whatever the
 step* — a calculation that looks perfectly converged in :math:`h` and is
 wrong in the second digit. Only a comparison with the exact result or a
@@ -2087,11 +2048,9 @@ Arfken et al. 2013, ch. 14):
   :math:`\int_{0}^{1}J_{n}\left( j_{n,s}r \right)J_{n}\left( j_{n,s'}r \right)\, r\, dr = \frac{1}{2}J_{n + 1}\left( j_{n,s} \right)^{2}\,\delta_{ss'}`.
 
 .. figure:: media/rId94.png
-   :width: 5.83333in
 
-   :math:`J_{n}` with its first zeros, and the singular second solution    :math:`Y_{n}`.
+   :math:`J_{n}` with its first zeros, and the singular second solution    :math:`Y_{n}`.  3.2 The physics: circular infinite well
 
-3.2 The physics: circular infinite well
 ---------------------------------------
 
 A particle confined to a disc of radius :math:`a = 1` (a “quantum
@@ -2147,13 +2106,9 @@ from Part A.
 ---------------
 
 .. figure:: media/rId100.png
-   :width: 3.20833in
 
-   Logic chart common to Chapters 3 and 4 (Part B).
+   Logic chart common to Chapters 3 and 4 (Part B).  .. _python-3-code-2:  3.5 Python 3 code
 
-.. _python-3-code-2:
-
-3.5 Python 3 code
 -----------------
 
 File: ``ch3_bessel_circular.py``
@@ -2776,21 +2731,15 @@ Orthogonality of the :math:`m = 0` states: :math:`7.5 \times 10^{- 10}`.
 state — a nice check of the formula.)
 
 .. figure:: media/rId106.png
-   :width: 5.83333in
 
-   (a) Radial functions :math:`R(r)` (lines) and the exact    :math:`\sqrt{2}J_{m}(jr)/\left| J_{m + 1}(j) \right|` (dots). (b)    Probability density of the real standing wave    :math:`J_{1}\left( j_{1,2}r \right)\cos\phi`.
+   (a) Radial functions :math:`R(r)` (lines) and the exact    :math:`\sqrt{2}J_{m}(jr)/\left| J_{m + 1}(j) \right|` (dots). (b)    Probability density of the real standing wave    :math:`J_{1}\left( j_{1,2}r \right)\cos\phi`.  .. _error-analysis-and-convergence-2:  3.8 Error analysis and convergence
 
-.. _error-analysis-and-convergence-2:
-
-3.8 Error analysis and convergence
 ----------------------------------
 
 .. figure:: media/rId110.png
-   :width: 5.83333in
 
-   (a) The power series for :math:`J_{0}` loses accuracy like    :math:`e^{x}`. (b) Forward recurrence explodes for :math:`n > x`;    Miller’s backward recurrence does not. (c) Convergence of Miller’s    algorithm with the start index :math:`M` and of the trapezoid rule    with the number of panels :math:`K` for :math:`J_{5}(10)`: both    geometric; the trapezoid rule reaches machine precision with    :math:`K \approx 20`.
+   (a) The power series for :math:`J_{0}` loses accuracy like    :math:`e^{x}`. (b) Forward recurrence explodes for :math:`n > x`;    Miller’s backward recurrence does not. (c) Convergence of Miller’s    algorithm with the start index :math:`M` and of the trapezoid rule    with the number of panels :math:`K` for :math:`J_{5}(10)`: both    geometric; the trapezoid rule reaches machine precision with    :math:`K \approx 20`.  +-----------+----------+-----------+----------+-----------+----------+-----------+
 
-+-----------+----------+-----------+----------+-----------+----------+-----------+
 | **N**     | **m=0    | **m=0     | **m=1    | **m=1     | **m=2    | **m=2     |
 |           | first    | r_s=1/8** | first    | r_s=1/8** | first    | r_s=1/8** |
 |           | nodes**  |           | nodes**  |           | nodes**  |           |
@@ -2813,11 +2762,9 @@ state — a nice check of the formula.)
 +-----------+----------+-----------+----------+-----------+----------+-----------+
 
 .. figure:: media/rId113.png
-   :width: 4.2in
 
-   The start fault for the circular well: identical behaviour to the    angular equation (order :math:`\min(4,2m)`), cured by the Frobenius    start at a fixed radius.
+   The start fault for the circular well: identical behaviour to the    angular equation (order :math:`\min(4,2m)`), cured by the Frobenius    start at a fixed radius.  At :math:`N = 20` the :math:`m = 1` entry with :math:`r_{s} = 1/8`
 
-At :math:`N = 20` the :math:`m = 1` entry with :math:`r_{s} = 1/8`
 (:math:`4.4 \times 10^{- 7}`) is accidentally small (errors of opposite
 sign cancel); the asymptotic :math:`h^{4}` behaviour starts at
 :math:`N = 40`. **Richardson** (:math:`m = 0`):
@@ -2894,11 +2841,9 @@ Messiah 1961, App. B.6):
   interlace and determine the spectrum of the spherical well.
 
 .. figure:: media/rId119.png
-   :width: 5.83333in
 
-   :math:`j_{l}` with its first zeros, and the singular :math:`y_{l}`.
+   :math:`j_{l}` with its first zeros, and the singular :math:`y_{l}`.  4.2 The physics: spherical infinite well
 
-4.2 The physics: spherical infinite well
 ----------------------------------------
 
 For :math:`V = 0` inside a sphere of radius 1 and an infinite wall at
@@ -3595,21 +3540,15 @@ quadrature of :math:`j_{l}^{2}`.) Orthogonality between states of equal
 :math:`l`: :math:`1.5 \times 10^{- 11}`.
 
 .. figure:: media/rId128.png
-   :width: 5.83333in
 
-   (a) Numerov :math:`u(r)` (lines) vs    :math:`\sqrt{2}\, r\, j_{l}(zr)/\left| j_{l + 1}(z) \right|` (dots).    (b) Level scheme of the spherical well — the ordering behind the    nuclear shell model.
+   (a) Numerov :math:`u(r)` (lines) vs    :math:`\sqrt{2}\, r\, j_{l}(zr)/\left| j_{l + 1}(z) \right|` (dots).    (b) Level scheme of the spherical well — the ordering behind the    nuclear shell model.  .. _error-analysis-and-convergence-3:  4.8 Error analysis and convergence
 
-.. _error-analysis-and-convergence-3:
-
-4.8 Error analysis and convergence
 ----------------------------------
 
 .. figure:: media/rId132.png
-   :width: 5.83333in
 
-   (a) :math:`j_{l}(1)`: the upward recurrence loses about one digit per    step of :math:`l` once :math:`l > x`; Miller does not. (b)    :math:`j_{3}(x)` from its closed trigonometric form: relative error    grows like :math:`x^{- 7}` for small :math:`x` (the result is    :math:`\sim x^{3}`, the terms :math:`\sim x^{- 4}`).
+   (a) :math:`j_{l}(1)`: the upward recurrence loses about one digit per    step of :math:`l` once :math:`l > x`; Miller does not. (b)    :math:`j_{3}(x)` from its closed trigonometric form: relative error    grows like :math:`x^{- 7}` for small :math:`x` (the result is    :math:`\sim x^{3}`, the terms :math:`\sim x^{- 4}`).  +-----------+----------+-------------+----------+-------------+----------+-------------+
 
-+-----------+----------+-------------+----------+-------------+----------+-------------+
 | **N**     | **l=0    | **l=0       | **l=1    | **l=1       | **l=2    | **l=2       |
 |           | naive**  | Frobenius** | naive**  | Frobenius** | naive**  | Frobenius** |
 +===========+==========+=============+==========+=============+==========+=============+
@@ -3631,14 +3570,9 @@ quadrature of :math:`j_{l}^{2}`.) Orthogonality between states of equal
 +-----------+----------+-------------+----------+-------------+----------+-------------+
 
 .. figure:: media/rId135.png
-   :width: 4.2in
 
-   Spherical well: because :math:`u = rR` is analytic, Frobenius values    at the first nodes are enough; only the naive start for :math:`l = 1`    (where :math:`\lim_{r \rightarrow 0}k^{2}u \neq 0`) loses one order.
+   Spherical well: because :math:`u = rR` is analytic, Frobenius values    at the first nodes are enough; only the naive start for :math:`l = 1`    (where :math:`\lim_{r \rightarrow 0}k^{2}u \neq 0`) loses one order.  Observations:  - For :math:`l = 0` the naive and Frobenius starts coincide: with   :math:`u_{0} = 0` the second start value only fixes the scale.
 
-Observations:
-
-- For :math:`l = 0` the naive and Frobenius starts coincide: with
-  :math:`u_{0} = 0` the second start value only fixes the scale.
 - The :math:`l = 0` error stops decreasing at
   :math:`\approx 3 \times 10^{- 10}` and then grows: this is the
   **round-off floor** :math:`\sim \epsilon N^{2}` already met in
@@ -3714,11 +3648,9 @@ The Fortran programs write their convergence data to ``ch1_f_conv.dat``
 figure.
 
 .. figure:: media/rId141.png
-   :width: 5.83333in
 
-   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.
+   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions** (worth knowing for
 
-**Pitfalls met while writing the Fortran versions** (worth knowing for
 any Fortran work):
 
 - Fortran is case-insensitive: a variable ``dP`` silently shadows the

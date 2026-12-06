@@ -9,6 +9,5 @@ round-off level, e.g. :math:`1.2 \times 10^{- 12}` vs
 from them.
 
 .. figure:: media/image16.png
-   :width: 5.83333in
 
    Convergence plots produced from the Fortran output files. Left:    Problem 1; centre: Problem 2 (three treatments of the discontinuity);    right: Problem 3.

@@ -1,0 +1,892 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why? &mdash; Computational Physics Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://salemph.github.io/computational_physics-course/monte-carlo-deterministic-methods/08-comparison.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Appendix A — Worked Solutions to the Exercises" href="09-appendix-a.html" />
+    <link rel="prev" title="Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE" href="07-production-codes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Computational Physics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Courses:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../numerov/index.html">Numerov Method and Quantum Problems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-introduction.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-introduction.html#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-the-numerov-method.html">Part I — The Numerov method</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-the-numerov-method.html#the-mathematical-problem">The mathematical problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-the-numerov-method.html#derivation">Derivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-the-numerov-method.html#error-of-the-method">Error of the method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-the-numerov-method.html#strengths-and-faults-limitations-of-the-numerov-method">Strengths and faults (limitations) of the Numerov method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-the-numerov-method.html#how-eigenvalues-are-found-the-shooting-idea">How eigenvalues are found: the shooting idea</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html">Part II — Problem 1: The free particle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/03-square-barrier.html">Part III — Problem 2: The square potential barrier</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/03-square-barrier.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/03-square-barrier.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/03-square-barrier.html#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/03-square-barrier.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/03-square-barrier.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/03-square-barrier.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/04-harmonic-oscillator.html">Part IV — Problem 3: The quantum harmonic oscillator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/04-harmonic-oscillator.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/04-harmonic-oscillator.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/04-harmonic-oscillator.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/04-harmonic-oscillator.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/05-cross-check.html">Part V — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/06-summary.html">Part VI — Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/07-exercises.html">Part VII — Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/08-references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Monte Carlo and Deterministic Methods</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="00-foundations.html">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-foundations.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-foundations.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#part-0-foundations-in-brief">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-part-0">References for Part 0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-1-monte-carlo-methods">Chapter 1 — Monte Carlo Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#a-theory-and-illustration">1.1 (a) Theory and illustration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#monte-carlo-as-statistical-estimation">1.1.1 Monte Carlo as statistical estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#sampling">1.1.2 Sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#neutron-transport-as-a-random-walk">1.1.3 Neutron transport as a random walk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-numerical-schemes">1.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#e-verification">1.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations">1.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a">1.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-1">References for Chapter 1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-2-deterministic-methods-and-their-solutions">Chapter 2 — Deterministic Methods and Their Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#a-theory-and-illustration-the-family-of-deterministic-solvers">2.1 (a) Theory and illustration: the family of deterministic solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#legendre-expansion-p-n-and-diffusion">2.2.1 Legendre expansion, <span class="math notranslate nohighlight">\(P_{N}\)</span> and diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#discrete-ordinates-and-gauss-quadrature">2.2.2 Discrete ordinates and Gauss quadrature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#diamond-difference">2.2.3 Diamond difference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration">2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#collision-probabilities">2.2.5 Collision probabilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#transport-eigenfunctions-cases-method">2.2.6 Transport eigenfunctions (Case’s method)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="01-mc-fixed-source.html#hydrogen-as-a-matrix-eigenproblem">2.2.7 Hydrogen as a matrix eigenproblem</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-numerical-schemes-1">2.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#e-verification-1">2.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-1">2.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-1">2.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-2">References for Chapter 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-3-recurrence-relations-in-both-methods">Chapter 3 — Recurrence Relations in Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#a-theory-and-illustration-1">3.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#b-analytical-schemes">3.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-numerical-schemes-2">3.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#d-codes-python-3-and-fortran-90">3.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#e-verification-2">3.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-2">3.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-2">3.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-3">References for Chapter 3</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-4-resonance-absorption-and-self-shielding-by-both-methods">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#a-theory-and-illustration-2">4.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#b-analytical-schemes-1">4.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-numerical-schemes-3">4.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#d-codes-python-3-and-fortran-90-3">4.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#e-verification-3">4.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-3">4.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-3">4.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-4">References for Chapter 4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#a-theory-and-illustration-3">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#b-analytical-schemes-2">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-numerical-schemes-4">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#d-codes-python-3-and-fortran-90-4">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#e-verification-4">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-4">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-4">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-6-convergence-theory-for-both-families">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#a-theory-and-illustration-4">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#b-analytical-schemes-3">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-numerical-schemes-5">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#g-known-faults-and-pitfalls-with-demonstrations-5">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#h-exercises-solutions-in-appendix-a-5">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#the-two-problems">3.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#openmc-python-api-14">3.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#mcnp6-18">3.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#geant4-15">3.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#scale-19">3.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#what-the-runs-must-reproduce-a-verification-checklist">3.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#pitfalls-specific-to-production-codes">3.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#exercises-solutions-in-appendix-a">3.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#appendix-a-worked-solutions-to-the-exercises">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#appendix-b-the-numerov-method-for-the-hydrogen-atom">Appendix B — The Numerov Method for the Hydrogen Atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-mc-fixed-source.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-mc-fixed-source.html#bibliography">Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#part-0-foundations-in-brief">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-part-0">References for Part 0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-1-monte-carlo-methods">Chapter 1 — Monte Carlo Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#a-theory-and-illustration">1.1 (a) Theory and illustration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#monte-carlo-as-statistical-estimation">1.1.1 Monte Carlo as statistical estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#sampling">1.1.2 Sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#neutron-transport-as-a-random-walk">1.1.3 Neutron transport as a random walk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-numerical-schemes">1.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#e-verification">1.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations">1.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#h-exercises-solutions-in-appendix-a">1.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-1">References for Chapter 1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-2-deterministic-methods-and-their-solutions">Chapter 2 — Deterministic Methods and Their Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#a-theory-and-illustration-the-family-of-deterministic-solvers">2.1 (a) Theory and illustration: the family of deterministic solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#legendre-expansion-p-n-and-diffusion">2.2.1 Legendre expansion, <span class="math notranslate nohighlight">\(P_{N}\)</span> and diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#discrete-ordinates-and-gauss-quadrature">2.2.2 Discrete ordinates and Gauss quadrature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#diamond-difference">2.2.3 Diamond difference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration">2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#collision-probabilities">2.2.5 Collision probabilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#transport-eigenfunctions-cases-method">2.2.6 Transport eigenfunctions (Case’s method)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#hydrogen-as-a-matrix-eigenproblem">2.2.7 Hydrogen as a matrix eigenproblem</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-numerical-schemes-1">2.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#e-verification-1">2.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-1">2.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#h-exercises-solutions-in-appendix-a-1">2.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-2">References for Chapter 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-3-recurrence-relations-in-both-methods">Chapter 3 — Recurrence Relations in Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#a-theory-and-illustration-1">3.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#b-analytical-schemes">3.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-numerical-schemes-2">3.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#d-codes-python-3-and-fortran-90">3.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#e-verification-2">3.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-2">3.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#h-exercises-solutions-in-appendix-a-2">3.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-3">References for Chapter 3</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-4-resonance-absorption-and-self-shielding-by-both-methods">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#a-theory-and-illustration-2">4.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#b-analytical-schemes-1">4.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-numerical-schemes-3">4.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#d-codes-python-3-and-fortran-90-3">4.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#e-verification-3">4.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-3">4.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#h-exercises-solutions-in-appendix-a-3">4.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-4">References for Chapter 4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#a-theory-and-illustration-3">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#b-analytical-schemes-2">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-numerical-schemes-4">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#d-codes-python-3-and-fortran-90-4">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#e-verification-4">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-4">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#h-exercises-solutions-in-appendix-a-4">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-6-convergence-theory-for-both-families">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#a-theory-and-illustration-4">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#b-analytical-schemes-3">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-numerical-schemes-5">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#g-known-faults-and-pitfalls-with-demonstrations-5">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#h-exercises-solutions-in-appendix-a-5">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#getting-to-know-the-four-codes-an-introduction-for-beginners">7.0 Getting to know the four codes — an introduction for beginners</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#geant4">7.0.1 Geant4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#mcnp6">7.0.2 MCNP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#openmc">7.0.3 OpenMC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="02-mc-keff.html#scale">7.0.4 SCALE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#the-two-problems">7.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#openmc-python-api-14">7.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#mcnp6-18">7.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#geant4-15">7.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#scale-19">7.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#what-the-runs-must-reproduce-a-verification-checklist">7.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#pitfalls-specific-to-production-codes">7.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#exercises-solutions-in-appendix-a">7.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#appendix-a-worked-solutions-to-the-exercises">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#appendix-b-the-numerov-method-for-the-hydrogen-atom">Appendix B — The Numerov Method for the Hydrogen Atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-mc-keff.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-mc-keff.html#bibliography">Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-sn-transport.html">Chapter 3 — Recurrence Relations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-diffusion.html">Chapter 4 — Resonance Absorption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-recursive-iterative.html">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#a-theory-and-illustration">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#b-analytical-schemes">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#c-numerical-schemes">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#d-codes-python-3-and-fortran-90">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#e-verification">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#g-known-faults-and-pitfalls-with-demonstrations">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#h-exercises-solutions-in-appendix-a">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-recursive-iterative.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-convergence.html">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#a-theory-and-illustration">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#b-analytical-schemes">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#c-numerical-schemes">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#g-known-faults-and-pitfalls-with-demonstrations">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#h-exercises-solutions-in-appendix-a">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-convergence.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="07-production-codes.html">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#getting-to-know-the-four-codes-an-introduction-for-beginners">7.0 Getting to know the four codes — an introduction for beginners</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="07-production-codes.html#geant4">7.0.1 Geant4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="07-production-codes.html#mcnp6">7.0.2 MCNP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="07-production-codes.html#openmc">7.0.3 OpenMC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="07-production-codes.html#scale">7.0.4 SCALE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#the-two-problems">7.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#openmc-python-api-14">7.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#mcnp6-18">7.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#geant4-15">7.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#scale-19">7.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#what-the-runs-must-reproduce-a-verification-checklist">7.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#pitfalls-specific-to-production-codes">7.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#exercises-solutions-in-appendix-a">7.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-production-codes.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09-appendix-a.html">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-appendix-a.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="10-appendix-b.html">Appendix B — The Numerov Method for the Hydrogen Atom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-appendix-c.html">Appendix C — Program Listings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-appendix-c.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-appendix-c.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-appendix-c.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-appendix-c.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-bibliography.html">Bibliography</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../special-functions/index.html">Special Functions in Mathematical Physics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html#how-to-use-this-course">How to use this course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-foundations.html">Part 0 — Common foundations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#what-a-special-function-is">What a “special function” is</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#liouville-normal-form-the-bridge-to-numerov">Liouville normal form — the bridge to Numerov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#three-term-recurrences-and-their-stability">Three-term recurrences and their stability</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#how-to-use-this-course">How to use this course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#part-0-common-foundations">Part 0 — Common foundations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#what-a-special-function-is">What a “special function” is</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#liouville-normal-form-the-bridge-to-numerov">Liouville normal form — the bridge to Numerov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#three-term-recurrences-and-their-stability">Three-term recurrences and their stability</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-1-laguerre-polynomials-and-the-hydrogen-atom">Chapter 1 — Laguerre polynomials and the hydrogen atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function">1.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme">1.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart">1.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code">1.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification">1.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises">1.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-2-legendre-functions-and-the-angular-schrodinger-equation">Chapter 2 — Legendre functions and the angular Schrödinger equation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function-1">2.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme-1">2.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart-1">2.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code-1">2.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification-1">2.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises-1">2.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-3-cylindrical-bessel-functions-and-the-circular-well">Chapter 3 — Cylindrical Bessel functions and the circular well</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function-2">3.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme-2">3.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart-2">3.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code-2">3.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification-2">3.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises-2">3.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-4-spherical-bessel-functions-and-the-spherical-well">Chapter 4 — Spherical Bessel functions and the spherical well</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#the-function-3">4.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#analytical-scheme-3">4.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#logic-chart-3">4.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#python-3-code">4.5 Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#fortran-2008-code-3">4.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#results-normalisation-and-verification-3">4.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#exercises-3">4.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#chapter-5-cross-check-of-the-fortran-and-python-implementations">Chapter 5 — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/01-laguerre-functions.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/02-legendre-functions.html">Legendre Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/03-bessel-functions.html">Bessel Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/04-spherical-bessel-functions.html">Spherical Bessel Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/06-cross-check.html">Chapter 5 — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/07-summary.html">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/08-references.html">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Computational Physics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Monte Carlo and Deterministic Methods</a></li>
+      <li class="breadcrumb-item active">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/monte-carlo-deterministic-methods/08-comparison.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why">
+<h1>Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?<a class="headerlink" href="#chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why" title="Link to this heading"></a></h1>
+<blockquote>
+<div><p><strong>In simple words.</strong> Which method is better? Neither in general.
+Deterministic methods are fast and noise-free when the problem is
+small or smooth enough to chop into pieces; Monte Carlo is the method
+of choice when the geometry or the physics is too complicated to chop
+up faithfully. The best modern tools use both together.</p>
+</div></blockquote>
+<section id="the-question-is-badly-posed-until-the-problem-is-specified">
+<h2>8.1 The question is badly posed — until the problem is specified<a class="headerlink" href="#the-question-is-badly-posed-until-the-problem-is-specified" title="Link to this heading"></a></h2>
+<p>Both families solve the same equation (0.1) and need the same nuclear
+data. They differ in <em>what they approximate</em> and therefore in <em>how their
+errors behave</em>. The evidence of Chapters 1 and 2 allows a quantitative
+answer.</p>
+</section>
+<section id="accuracy-two-kinds-of-error">
+<h2>8.2 Accuracy: two kinds of error<a class="headerlink" href="#accuracy-two-kinds-of-error" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p><strong>Deterministic (</strong><span class="math notranslate nohighlight">\(S_{N}\)</span><strong>,
+diffusion, CP)</strong></p></th>
+<th class="head"><p><strong>Monte Carlo</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Error type</p></td>
+<td><p>systematic: truncation in angle, space, energy</p></td>
+<td><p>statistical:
+<span class="math notranslate nohighlight">\(\sigma \propto N^{- 1/2}\)</span>;
+no truncation in angle, space or
+energy (continuous-energy codes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Convergence</p></td>
+<td><p><span class="math notranslate nohighlight">\(O\left( h^{p} \right)\)</span>,
+<span class="math notranslate nohighlight">\(O\left( N^{- q} \right)\)</span>: we measured
+<span class="math notranslate nohighlight">\(p = 2.00\)</span> (diamond difference), angular
+<span class="math notranslate nohighlight">\(N^{- 2.1}\)</span> (Gauss–Legendre) or much
+faster (double-Gauss)</p></td>
+<td><p><span class="math notranslate nohighlight">\(N^{- 0.493}\)</span> measured,
+<span class="math notranslate nohighlight">\(N^{- 1/2}\)</span> theory, in
+<em>any</em> dimension</p></td>
+</tr>
+<tr class="row-even"><td><p>Error estimate</p></td>
+<td><p>requires mesh / quadrature refinement
+(Richardson)</p></td>
+<td><p>comes free with every tally, <em>if</em>
+histories are independent
+(Pitfall 2 of Ch. 1 shows when it
+is not)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Characteristic
+failure</p></td>
+<td><p>ray effects, negative fluxes, model error
+(diffusion: 5–11% in <span class="math notranslate nohighlight">\(k\)</span> for our small
+systems)</p></td>
+<td><p>undersampling of rare events,
+unconverged source,
+under-estimated σ</p></td>
+</tr>
+<tr class="row-even"><td><p>What you get</p></td>
+<td><p>the whole
+<span class="math notranslate nohighlight">\(\psi\left( \mathbf{r},\Omega,E \right)\)</span></p></td>
+<td><p>only the quantities tallied</p></td>
+</tr>
+</tbody>
+</table>
+<p>A deterministic result is <em>biased but noiseless</em>; a Monte Carlo result
+is <em>unbiased but noisy</em>. The deterministic bias can be made as small as
+desired by refinement, but it is easy to forget to check; the Monte
+Carlo noise can be made as small as desired by more histories, but local
+tallies converge far more slowly than global ones.</p>
+</section>
+<section id="cost-a-measured-comparison">
+<h2>8.3 Cost: a measured comparison<a class="headerlink" href="#cost-a-measured-comparison" title="Link to this heading"></a></h2>
+<p>For Ua-1-0-SL (one group, one dimension) we measured wall-clock time
+against the error in <span class="math notranslate nohighlight">\(k\)</span> for the Fortran codes (process start-up
+included):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
+<th class="head"><p><strong>settings</strong></p></th>
+<th class="head"><p><strong>error in</strong> <span class="math notranslate nohighlight">\(k\)</span></p></th>
+<th class="head"><p><strong>time
+(s)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Monte Carlo</p></td>
+<td><p><span class="math notranslate nohighlight">\(N = 1000\)</span> × 200
+active</p></td>
+<td><p><span class="math notranslate nohighlight">\(2.2 \times 10^{- 3}\)</span>
+(1σ)</p></td>
+<td><p>0.031</p></td>
+</tr>
+<tr class="row-odd"><td><p>Monte Carlo</p></td>
+<td><p><span class="math notranslate nohighlight">\(N = 64\, 000\)</span> ×
+200 active</p></td>
+<td><p><span class="math notranslate nohighlight">\(3.3 \times 10^{- 4}\)</span>
+(1σ)</p></td>
+<td><p>1.76</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{8}\)</span>-DG,
+40 cells</p></td>
+<td></td>
+<td><div class="math notranslate nohighlight">
+\[8.0 \times 10^{- 5}\]</div>
+</td>
+<td><p>0.003</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S_{16}\)</span>-DG,
+320 cells</p></td>
+<td></td>
+<td><div class="math notranslate nohighlight">
+\[1.9 \times 10^{- 7}\]</div>
+</td>
+<td><p>0.033</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{32}\)</span>-DG,
+640 cells</p></td>
+<td></td>
+<td><div class="math notranslate nohighlight">
+\[5 \times 10^{- 8}\]</div>
+</td>
+<td><p>0.13</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id1">
+<img alt="monte-carlo-deterministic-methods/media/image39.png" src="monte-carlo-deterministic-methods/media/image39.png" />
+<figcaption>
+<p><span class="caption-text">Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.  To match the <span class="math notranslate nohighlight">\(S_{16}\)</span> accuracy of <span class="math notranslate nohighlight">\(2 \times 10^{- 7}\)</span> Monte</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Carlo would need
+<span class="math notranslate nohighlight">\(\left( 3.3 \times 10^{- 4}/2 \times 10^{- 7} \right)^{2} \approx 3 \times 10^{6}\)</span>
+times more histories — about two months on one core. <strong>In one dimension,
+with one group, deterministic methods win by six or more orders of
+magnitude.</strong></p>
+<p>Why does the picture reverse in real reactor and shielding problems?
+Count unknowns. A 3-D <span class="math notranslate nohighlight">\(S_{N}\)</span> calculation with <span class="math notranslate nohighlight">\(10^{7}\)</span>
+cells, 300 groups and <span class="math notranslate nohighlight">\(S_{16}\)</span> (288 directions) carries
+<span class="math notranslate nohighlight">\(\sim 10^{12}\)</span> angular-flux unknowns, plus memory and meshing of
+every pin and detector; the deterministic cost grows with the <em>size of
+phase space</em>, whatever the question. The Monte Carlo cost depends on the
+<em>question</em>: an integral quantity such as <span class="math notranslate nohighlight">\(k_{eff}\)</span> to
+<span class="math notranslate nohighlight">\(10^{- 4}\)</span> needs <span class="math notranslate nohighlight">\(\sim 10^{8}\)</span> histories regardless of
+geometric detail, in continuous energy and exact geometry. The
+cross-over in favour of Monte Carlo occurs when geometric complexity,
+continuous-energy physics or the need to avoid any discretisation
+dominates — which is the case for most criticality-safety and many
+detector problems.</p>
+</section>
+<section id="where-each-wins">
+<h2>8.4 Where each wins<a class="headerlink" href="#where-each-wins" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Situation</strong></p></th>
+<th class="head"><p><strong>Preferred</strong></p></th>
+<th class="head"><p><strong>Reason (evidence in
+these notes)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1-D/2-D lattice cells,
+many cases, sensitivity
+studies</p></td>
+<td><p>deterministic (CP, MOC,
+<span class="math notranslate nohighlight">\(S_{N}\)</span>)</p></td>
+<td><p>noiseless, fast, whole
+solution; Table 2.3,
+Section 8.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Full-core design with
+feedback and depletion</p></td>
+<td><p>deterministic (nodal
+diffusion) with
+lattice-code cross
+sections</p></td>
+<td><p>speed; small statistical
+noise would corrupt
+feedback</p></td>
+</tr>
+<tr class="row-even"><td><p>Criticality safety,
+benchmark analysis
+(Godiva)</p></td>
+<td><p>Monte Carlo</p></td>
+<td><p>exact geometry,
+continuous energy;
+Chapter 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Small systems, voids,
+streaming, strong
+absorbers</p></td>
+<td><p>Monte Carlo or high-order
+transport — <strong>not
+diffusion</strong></p></td>
+<td><p>diffusion 5–11% low/high
+in <span class="math notranslate nohighlight">\(k\)</span> (Table 2.3),
+Table 2.1</p></td>
+</tr>
+<tr class="row-even"><td><p>Localised sources in
+weakly scattering media</p></td>
+<td><p>Monte Carlo (or
+<span class="math notranslate nohighlight">\(S_{N}\)</span> with
+first-collision source)</p></td>
+<td><p>ray effects (Pitfall 3 of
+Ch. 2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deep penetration,
+detectors far behind
+shields</p></td>
+<td><p><strong>hybrid</strong> (deterministic
+adjoint + Monte Carlo)</p></td>
+<td><p>analog FOM falls by
+<span class="math notranslate nohighlight">\(&gt; 10^{3}\)</span> between
+2 and 10 mfp (Table 1.3)</p></td>
+</tr>
+<tr class="row-even"><td><p>Whole-field quantities
+(flux maps, adjoints,
+perturbations)</p></td>
+<td><p>deterministic</p></td>
+<td><p>MC gives only what is
+tallied</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ground states
+(hydrogen: 1 dimension
+after separation)</p></td>
+<td><p>deterministic</p></td>
+<td><p>FD/Numerov reach
+<span class="math notranslate nohighlight">\(10^{- 10}\)</span> in
+milliseconds</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum many-body
+ground states</p></td>
+<td><p>Monte Carlo (VMC, DMC)</p></td>
+<td><p>the dimension
+<span class="math notranslate nohighlight">\(3N_{e}\)</span> makes
+grids impossible; error
+<span class="math notranslate nohighlight">\(\propto N^{- 1/2}\)</span>
+in any dimension</p></td>
+</tr>
+<tr class="row-odd"><td><p>Resonance
+self-shielding, many
+temperatures and
+dilutions</p></td>
+<td><p>deterministic tables
+(Bondarenko, NR/WR) for
+production; Monte Carlo or
+fine-group slowing down
+for reference</p></td>
+<td><p>both exact methods agree
+within 1.2σ, NR fails by
+10% at low dilution
+(Table 4.1)</p></td>
+</tr>
+<tr class="row-even"><td><p>Within-group problems
+with
+<span class="math notranslate nohighlight">\(c \rightarrow 1\)</span></p></td>
+<td><p>deterministic with DSA or
+Krylov acceleration</p></td>
+<td><p>SI 9005 sweeps, GMRES
+414, DSA 10 (Table 5.2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Large, loosely coupled
+cores (DR → 1)</p></td>
+<td><p>either, but accelerated:
+Wielandt / CMFD</p></td>
+<td><p>585 → 28 outer iterations
+(Table 5.1); MC local
+error bars 7.8× too small
+(Ch. 1)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The two families compute the same mathematics.</strong> Chapter 3 showed it
+most directly: Monte Carlo sampled the Neumann series of collisions term
+by term, the collision-probability recurrence summed the same terms, and
+both agreed with the <span class="math notranslate nohighlight">\(S_{N}\)</span> transmission to six digits. Chapter 4
+did the same for resonance absorption: analog Monte Carlo and the
+deterministic slowing-down recurrence agree to within statistics in all
+eighteen cases. The differences between the families are therefore not
+in <em>what</em> they compute but in <em>how the error behaves</em> — discretisation
+(Chapter 6, Table 6.3) against statistics (Table 6.2).</p>
+</section>
+<section id="hybrid-methods-the-modern-answer">
+<h2>8.5 Hybrid methods: the modern answer<a class="headerlink" href="#hybrid-methods-the-modern-answer" title="Link to this heading"></a></h2>
+<p>The two families are complementary, and the most powerful production
+schemes combine them.</p>
+<ul class="simple">
+<li><p><strong>CADIS / FW-CADIS</strong> [13]: a coarse deterministic <em>adjoint</em> solution
+<span class="math notranslate nohighlight">\(\phi^{\dagger}\)</span> gives the importance of every region of phase
+space to the detector. The Monte Carlo source is biased in proportion
+to <span class="math notranslate nohighlight">\(\phi^{\dagger}q\)</span> and weight windows are set to
+<span class="math notranslate nohighlight">\(\propto 1/\phi^{\dagger}\)</span>. In the zero-variance limit every
+particle contributes the same score (compare the zero-variance
+property of VMC, Eq. 1.8). Our MAVRIC input for Problem A is exactly
+this scheme.</p></li>
+<li><p><strong>Acceleration of Monte Carlo criticality calculations</strong> with
+coarse-mesh deterministic (CMFD) solutions to converge the fission
+source faster — the cure for Pitfall 1 of Chapter 1.</p></li>
+<li><p><strong>Deterministic codes with Monte Carlo cross sections</strong>: lattice
+calculations by Monte Carlo provide homogenised group constants for
+nodal diffusion.</p></li>
+</ul>
+</section>
+<section id="verdict">
+<h2>8.6 Verdict<a class="headerlink" href="#verdict" title="Link to this heading"></a></h2>
+<p>Neither method is “better”. Deterministic methods are better when phase
+space is small or smooth enough to mesh, when the whole solution or many
+solutions are needed, and when noise is unacceptable; Monte Carlo is
+better when the geometry or the energy dependence is too complex to
+discretise faithfully, when a few integral answers are wanted, and when
+the dimension is high. The decisive practical advantage of Monte Carlo
+is that it has <strong>no discretisation error to verify</strong> — its remaining
+errors (statistics, source convergence, data) are diagnosable with the
+tools of Chapter 1. The decisive advantage of deterministic methods is
+<strong>efficiency and completeness</strong> — at the price of discretisation errors
+that must be measured by refinement, as in Chapter 2. A well-trained
+analyst uses each to check the other: the same Godiva sphere by KENO-VI
+and XSDRNPM, the same slab by Monte Carlo and <span class="math notranslate nohighlight">\(S_{N}\)</span> (Tables 1.1
+and 2.3) — and, for the hardest problems, uses them together.</p>
+</section>
+<section id="references-for-chapter-8">
+<h2>References for Chapter 8<a class="headerlink" href="#references-for-chapter-8" title="Link to this heading"></a></h2>
+<p>[1] Lewis &amp; Miller (1984), Chs. 3, 7. [2] Kalos &amp; Whitlock (2008), Ch.
+6, Sec. 8.1. [8] Adams &amp; Larsen (2002). [11] Brown (2006). [13] Wagner &amp;
+Haghighat (1998).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="07-production-codes.html" class="btn btn-neutral float-left" title="Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="09-appendix-a.html" class="btn btn-neutral float-right" title="Appendix A — Worked Solutions to the Exercises" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Mohamed Salem.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

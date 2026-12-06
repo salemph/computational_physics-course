@@ -151,11 +151,9 @@ and second order but *oscillates* (negative at one cell, zero at four) —
 the negative-flux pitfall of Chapter 2.
 
 .. figure:: media/image33.png
-   :width: 3.73333in
 
-   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.
+   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  **Do Monte Carlo error bars mean what they say?** (1000 replicas each;
 
-**Do Monte Carlo error bars mean what they say?** (1000 replicas each;
 Fortran and Python identical):
 
 +------------------+-----------+-------------------------------------------+-------------------------------------------+-----------+----------+--------------+

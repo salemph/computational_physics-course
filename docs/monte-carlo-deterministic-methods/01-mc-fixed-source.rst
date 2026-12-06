@@ -521,11 +521,9 @@ problems with known answers. The one-group benchmarks of Sood, Forster
 and Parsons [7] give *exact* transport answers and are used throughout.
 
 .. figure:: media/rId22.png
-   :width: 5.13333in
 
-   What each family discretises: a deterministic method fixes a mesh and    a set of directions; Monte Carlo samples positions and directions at    random.
+   What each family discretises: a deterministic method fixes a mesh and    a set of directions; Monte Carlo samples positions and directions at    random.  0.3 Minimal quantum mechanics: the hydrogen atom
 
-0.3 Minimal quantum mechanics: the hydrogen atom
 ------------------------------------------------
 
 The Schrödinger equation is an eigenvalue problem of the same
@@ -563,11 +561,9 @@ radial functions,
 1 and 2.
 
 .. figure:: media/rId26.png
-   :width: 4.08333in
 
-   The Coulomb potential, the effective potential for :math:`l = 1` and    the first four bound levels of hydrogen.
+   The Coulomb potential, the effective potential for :math:`l = 1` and    the first four bound levels of hydrogen.  The hydrogen atom is used here as the *quantum* verification problem:
 
-The hydrogen atom is used here as the *quantum* verification problem:
 Monte Carlo attacks it through the variational principle (Chapter 1) and
 deterministic methods through matrix eigenvalue problems (Chapter 2).
 
@@ -663,11 +659,9 @@ convert the random walks into estimates:
   [1, Sec. 7-7], [4].
 
 .. figure:: media/rId34.png
-   :width: 4.66667in
 
-   Analog Monte Carlo in a slab: each history is a random sequence of    free flights (straight lines) and collisions (dots) that ends in    transmission, reflection or absorption.
+   Analog Monte Carlo in a slab: each history is a random sequence of    free flights (straight lines) and collisions (dots) that ends in    transmission, reflection or absorption.  1.1.4 The :math:`k`-eigenvalue and power iteration
 
-1.1.4 The :math:`k`-eigenvalue and power iteration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Writing (0.1) as :math:`L\psi = \frac{1}{k}F\psi`, with :math:`L` the
@@ -693,16 +687,9 @@ needed and (ii) how strongly successive generations are correlated
 shape, because it is a ratio of integrals [11].
 
 .. figure:: media/rId38.png
-   :width: 3.85in
 
-   Power iteration: an arbitrary starting source loses its higher    harmonics generation by generation and settles into the fundamental    mode (schematic, dominance ratio 0.6).
+   Power iteration: an arbitrary starting source loses its higher    harmonics generation by generation and settles into the fundamental    mode (schematic, dominance ratio 0.6).  .. figure:: media/rId41.png    :width: 4.2in     Analog Monte Carlo :math:`k`-eigenvalue algorithm as implemented in    mc_keff.py / mc_keff.f90.  1.2 (b) Analytical scheme
 
-.. figure:: media/rId41.png
-   :width: 4.2in
-
-   Analog Monte Carlo :math:`k`-eigenvalue algorithm as implemented in    mc_keff.py / mc_keff.f90.
-
-1.2 (b) Analytical scheme
 -------------------------
 
 **Expected value of the collision estimator.** Let
@@ -771,11 +758,9 @@ through a slab and scores transmission and reflection, in analog or
 survival-biasing mode. The variational code (vmc_h) is shown below.
 
 .. figure:: media/rId47.png
-   :width: 3.03333in
 
-   Variational Monte Carlo (Metropolis) algorithm as implemented in    vmc_h.py / vmc_h.f90.
+   Variational Monte Carlo (Metropolis) algorithm as implemented in    vmc_h.py / vmc_h.f90.  1.4 (d) Codes — Python 3 and Fortran 90
 
-1.4 (d) Codes — Python 3 and Fortran 90
 ---------------------------------------
 
 Four programs, each in both languages (full listings in Appendix C):
@@ -911,11 +896,9 @@ al. give transport flux ratios only for the slabs, which are checked
 with :math:`S_{N}` in Chapter 2.
 
 .. figure:: media/rId52.png
-   :width: 3.61667in
 
-   Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo    against diffusion theory. Diffusion predicts :math:`k = 0.952` for    this exactly critical sphere.
+   Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo    against diffusion theory. Diffusion predicts :math:`k = 0.952` for    this exactly critical sphere.  **Hydrogen.** VMC gives :math:`E(1.0) = - 0.500000` with zero variance,
 
-**Hydrogen.** VMC gives :math:`E(1.0) = - 0.500000` with zero variance,
 and every other :math:`\alpha` lies above :math:`- 1/2` and on the exact
 curve :math:`\alpha^{2}/2 - \alpha` within error bars (Table 1.2).
 
@@ -935,11 +918,9 @@ curve :math:`\alpha^{2}/2 - \alpha` within error bars (Table 1.2).
 parentheses.*
 
 .. figure:: media/rId55.png
-   :width: 5.36667in
 
-   Left: VMC energy versus the variational parameter, with the exact    curve; right: variance of the local energy, which vanishes at the    exact eigenfunction.
+   Left: VMC energy versus the variational parameter, with the exact    curve; right: variance of the local energy, which vanishes at the    exact eigenfunction.  1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence
 
-1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence
 -----------------------------------------------------------------------------------
 
 **Normalisation.** Monte Carlo tallies are normalised *per source
@@ -1002,11 +983,9 @@ error over 20 independent seeds for the pure-absorber transmission
 estimator is itself unbiased here because histories are independent.
 
 .. figure:: media/rId59.png
-   :width: 3.61667in
 
-   Observed versus theoretical order of convergence for Monte Carlo.
+   Observed versus theoretical order of convergence for Monte Carlo.  **Efficiency (FOM).** Table 1.3 shows the effect of survival biasing
 
-**Efficiency (FOM).** Table 1.3 shows the effect of survival biasing
 with Russian roulette (:math:`w_{low} = 0.1`, :math:`w_{s} = 0.5`;
 :math:`10^{6}` histories, Fortran).
 
@@ -1045,11 +1024,9 @@ is to monitor :math:`H_{g}`, not just :math:`k_{g}`, and to start from a
 source spread over all fissile material [11].
 
 .. figure:: media/rId63.png
-   :width: 5.36667in
 
-   Pitfall: :math:`k_{g}` converges long before the source distribution;    the Shannon entropy reveals it.
+   Pitfall: :math:`k_{g}` converges long before the source distribution;    the Shannon entropy reveals it.  **Pitfall 2 — correlated generations make error bars too small.** The
 
-**Pitfall 2 — correlated generations make error bars too small.** The
 textbook error :math:`s/\sqrt{n_{active}}` assumes independent
 generations; power iteration correlates them. We ran 30 independent
 replicas of the 60 cm slab (:math:`N = 500`, 60 inactive, 200 active)
@@ -1081,11 +1058,9 @@ plateaus at :math:`2.8 \times 10^{- 3}` — **14 times larger**. Always
 analyse the error as a function of block size and quote the plateau.
 
 .. figure:: media/rId66.png
-   :width: 3.61667in
 
-   Pitfall: naive error versus blocked error for correlated Metropolis    samples.
+   Pitfall: naive error versus blocked error for correlated Metropolis    samples.  **Pitfall 4 — a bad random-number generator.** Kalos and Whitlock’s
 
-**Pitfall 4 — a bad random-number generator.** Kalos and Whitlock’s
 example generator
 :math:`x_{n + 1} = \left( 2^{18} + 1 \right)x_{n} + 1\ mod\ 2^{35}` [2,
 Eq. 9.22, Sec. 9.3.2] puts all consecutive pairs on two lines (figure
@@ -1097,11 +1072,9 @@ calculation that uses consecutive pairs (direction cosines!) would be
 badly wrong.
 
 .. figure:: media/rId69.png
-   :width: 4.2in
 
-   Pitfall: consecutive pairs from a good and a bad linear congruential    generator.
+   Pitfall: consecutive pairs from a good and a bad linear congruential    generator.  **Further pitfalls (discussed in the exercises).** (i) Point detectors
 
-**Further pitfalls (discussed in the exercises).** (i) Point detectors
 inside or next to scattering media have infinite variance unless an
 exclusion sphere is used; (ii) a tally with a few huge scores (heavy
 tail) can look converged while being biased — check the variance of the
@@ -1242,11 +1215,9 @@ consistent with weighted nodal schemes [10], and Krylov methods are
 alternatives.
 
 .. figure:: media/rId76.png
-   :width: 4.08333in
 
-   Logic of a discrete-ordinates :math:`k`-eigenvalue solver: outer    power iteration, inner source iteration, sweeps, optional DSA    (sn_slab.py / sn_slab.f90).
+   Logic of a discrete-ordinates :math:`k`-eigenvalue solver: outer    power iteration, inner source iteration, sweeps, optional DSA    (sn_slab.py / sn_slab.f90).  2.2 (b) Analytical schemes and derivations
 
-2.2 (b) Analytical schemes and derivations
 ------------------------------------------
 
 2.2.1 Legendre expansion, :math:`P_{N}` and diffusion
@@ -1331,11 +1302,9 @@ and the **diamond-difference** closure
 and the mirror image for :math:`\mu_{n} < 0` [1, Eqs. 3-42, 3-43].
 
 .. figure:: media/rId82.png
-   :width: 5.13333in
 
-   Left: the eight :math:`S_{8}` Gauss–Legendre directions; right: the    diamond-difference cell, in which the cell-average flux is the mean    of the two edge fluxes.
+   Left: the eight :math:`S_{8}` Gauss–Legendre directions; right: the    diamond-difference cell, in which the cell-average flux is the mean    of the two edge fluxes.  The scheme is second-order accurate and conserves particles, but for a
 
-The scheme is second-order accurate and conserves particles, but for a
 source-free cell it predicts
 :math:`\psi_{out}/\psi_{in} = (1 - \tau/2\mu)/(1 + \tau/2\mu)`,
 :math:`\tau = \Sigma_{t}\Delta`, which is **negative** when
@@ -1460,13 +1429,9 @@ orthogonal in the discrete inner product :math:`h\sum_{i}^{}u_{i}v_{i}`
   solver (Python).
 
 .. figure:: media/rId91.png
-   :width: 2.8in
 
-   Finite-difference hydrogen eigen-solver (fd_hydrogen.py /    fd_hydrogen.f90).
+   Finite-difference hydrogen eigen-solver (fd_hydrogen.py /    fd_hydrogen.f90).  .. _d-codes-python-3-and-fortran-90-1:  2.4 (d) Codes — Python 3 and Fortran 90
 
-.. _d-codes-python-3-and-fortran-90-1:
-
-2.4 (d) Codes — Python 3 and Fortran 90
 ---------------------------------------
 
 +---------------+----------------+-----------------+---------------------+
@@ -1587,11 +1552,9 @@ off-diagonal overlap :math:`6 \times 10^{- 14}` (Fortran) and
 for :math:`n \leq 3`.
 
 .. figure:: media/rId96.png
-   :width: 5.36667in
 
-   Left: observed second-order convergence of the FD hydrogen    eigenvalues; right: FD eigenfunctions against the exact Laguerre    solutions (Eq. 0.5).
+   Left: observed second-order convergence of the FD hydrogen    eigenvalues; right: FD eigenfunctions against the exact Laguerre    solutions (Eq. 0.5).  2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence
 
-2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence
 ----------------------------------------------------------------------------
 
 **Normalisation.** In a :math:`k`-problem the eigenfunction is defined
@@ -1618,11 +1581,9 @@ spectrum gives :math:`k_{1}/k_{0} = 0.412`: the power iteration gains a
 factor 2.4 per outer iteration.
 
 .. figure:: media/rId100.png
-   :width: 5.36667in
 
-   Left: second-order convergence of the finite-volume diffusion    eigenvalue to the exact diffusion eigenvalue; right: the first three    diffusion eigenfunctions of a large Ua slab.
+   Left: second-order convergence of the finite-volume diffusion    eigenvalue to the exact diffusion eigenvalue; right: the first three    diffusion eigenfunctions of a large Ua slab.  **Angular convergence.** With Gauss–Legendre quadrature the :math:`k`
 
-**Angular convergence.** With Gauss–Legendre quadrature the :math:`k`
 error of PUb-1-0-SL falls only as :math:`N^{- 2.10}` — the
 vacuum-boundary discontinuity at :math:`\mu = 0`. Double-Gauss
 quadrature reaches :math:`5 \times 10^{- 7}` at :math:`S_{8}` and
@@ -1631,11 +1592,9 @@ error of 1600 cells dominates. Gauss–Legendre :math:`S_{128}` is less
 accurate than double-Gauss :math:`S_{16}`.
 
 .. figure:: media/rId103.png
-   :width: 3.61667in
 
-   Angular convergence: full-range versus half-range (double-Gauss)    quadrature.
+   Angular convergence: full-range versus half-range (double-Gauss)    quadrature.  **Spatial convergence.** For Ua-1-0-SL with :math:`S_{16}` double-Gauss,
 
-**Spatial convergence.** For Ua-1-0-SL with :math:`S_{16}` double-Gauss,
 the observed order from three successive meshes,
 :math:`p = \log_{2}\frac{k_{h} - k_{h/2}}{k_{h/2} - k_{h/4}}`, is
 **1.995, 2.000, 2.000, 1.999, 2.002** for :math:`h` from 0.57 to 0.009
@@ -1644,11 +1603,9 @@ extrapolation gives :math:`k = 1.00000075`; the remaining
 :math:`7.5 \times 10^{- 7}` is the angular error of :math:`S_{16}`.
 
 .. figure:: media/rId106.png
-   :width: 3.61667in
 
-   Spatial convergence of diamond difference: observed order 2.00.
+   Spatial convergence of diamond difference: observed order 2.00.  **Diffusion** converges as :math:`h^{- 2.000}` to its own exact
 
-**Diffusion** converges as :math:`h^{- 2.000}` to its own exact
 eigenvalue (0.9072213 for Ua-1-0-SL, :math:`B = 0.336947`
 cm\ :math:`^{- 1}`). The convergence is to the *wrong* answer, 9% below
 the transport value: a perfect illustration of **verification** (solving
@@ -1668,11 +1625,9 @@ slab and vacuum boundaries damp the worst modes — and the iteration
 count drops from 10 876 to 10 at :math:`c = 0.999`.
 
 .. figure:: media/rId109.png
-   :width: 5.36667in
 
-   Source iteration and DSA: measured spectral radii and iteration    counts against Fourier theory, Eqs. (2.9)–(2.10).
+   Source iteration and DSA: measured spectral radii and iteration    counts against Fourier theory, Eqs. (2.9)–(2.10).  **Error estimate for an iteration.** If successive iterates differ by
 
-**Error estimate for an iteration.** If successive iterates differ by
 :math:`\delta^{\ell}` and the spectral radius is :math:`\rho`, the
 remaining error is about :math:`\delta^{\ell}\rho/(1 - \rho)`. At
 :math:`c = 0.999` a stopping test :math:`\delta < 10^{- 8}` leaves an
@@ -1700,11 +1655,9 @@ second-order accuracy) or switch to linear-discontinuous or
 step-characteristic schemes [1, Sec. 3-3].
 
 .. figure:: media/rId113.png
-   :width: 3.61667in
 
-   Pitfall: the diamond-difference transmission factor becomes negative    in optically thick cells.
+   Pitfall: the diamond-difference transmission factor becomes negative    in optically thick cells.  **Pitfall 3 — ray effects** [12], [1, Sec. 4-6]. A small isotropic
 
-**Pitfall 3 — ray effects** [12], [1, Sec. 4-6]. A small isotropic
 source in a 20 cm × 20 cm pure absorber (:math:`\Sigma = 0.05`
 cm\ :math:`^{- 1}`), computed with a 2-D :math:`S_{N}` sweep (Python,
 illustrative): with 32 directions the flux on a circle of radius 7 cm,
@@ -1717,11 +1670,9 @@ a first-collision source computed by ray tracing (our beam solver), or
 Monte Carlo.
 
 .. figure:: media/rId116.png
-   :width: 5.71667in
 
-   Pitfall: ray effects in 2-D :math:`S_{N}` (log₁₀ scalar flux and flux    on a circle).
+   Pitfall: ray effects in 2-D :math:`S_{N}` (log₁₀ scalar flux and flux    on a circle).  **Pitfall 4 — an inconsistent acceleration can diverge.** Our DSA uses a
 
-**Pitfall 4 — an inconsistent acceleration can diverge.** Our DSA uses a
 cell-centred diffusion discretisation that is *not* consistent with
 diamond difference. At :math:`c = 0.999` it works for thin cells (ρ =
 0.197 at :math:`\Delta x = 0.1` mfp; 0.109 at 0.5 mfp), degrades at 1
@@ -2037,11 +1988,9 @@ the deterministic column.) The sum of the CP terms through
 solution are the same answer.
 
 .. figure:: media/rId127.png
-   :width: 5.54167in
 
-   Left: transmission by collision order, Monte Carlo against the    deterministic recurrence; right: partial sums converging to the total    transmission.
+   Left: transmission by collision order, Monte Carlo against the    deterministic recurrence; right: partial sums converging to the total    transmission.  3.6 (f) Normalisation, eigen-structure, error and convergence
 
-3.6 (f) Normalisation, eigen-structure, error and convergence
 -------------------------------------------------------------
 
 **The eigenvalue of the Neumann recurrence.** The ratio
@@ -2062,11 +2011,9 @@ accurate to :math:`10^{- 16}` at all three arguments. Backward at
 (:math:`< 10^{- 9}`), exactly as the multiplier :math:`n/x` predicts.
 
 .. figure:: media/rId131.png
-   :width: 3.85in
 
-   Stability of the :math:`E_{n}` recurrence: the direction of recursion    decides the error.
+   Stability of the :math:`E_{n}` recurrence: the direction of recursion    decides the error.  **Normalisation.** In the Neumann comparison both columns are per
 
-**Normalisation.** In the Neumann comparison both columns are per
 incident neutron; the Monte Carlo tally of order :math:`n` is a
 Bernoulli score with variance :math:`T_{n}\left( 1 - T_{n} \right)/N`,
 the error bars in the table.
@@ -2256,14 +2203,9 @@ neutrons only lose energy.
 -------------------------
 
 .. figure:: media/rId141.png
-   :width: 4.55in
 
-   Monte Carlo and deterministic schemes for resonance absorption    (resonance.py / resonance.f90).
+   Monte Carlo and deterministic schemes for resonance absorption    (resonance.py / resonance.f90).  - **Cross-section table:** 25 001 points,   :math:`\Delta u = 1.0 \times 10^{- 4}` (about 37 points across the   resonance width); :math:`\psi` by the trapezoid rule with 4001 points   over :math:`\pm 12/\xi`.
 
-- **Cross-section table:** 25 001 points,
-  :math:`\Delta u = 1.0 \times 10^{- 4}` (about 37 points across the
-  resonance width); :math:`\psi` by the trapezoid rule with 4001 points
-  over :math:`\pm 12/\xi`.
 - **Monte Carlo:** analog collision-by-collision slowing down, one
   random number for the collision type and one for the outgoing energy.
 - **Deterministic:** the recurrence (4.7), then
@@ -2337,13 +2279,9 @@ to 0.02%, while the peak capture cross section falls from 22 309 b to 7
 078 b and 4 301 b.
 
 .. figure:: media/rId146.png
-   :width: 3.61667in
 
-   Doppler broadening of the 6.67 eV capture resonance.
+   Doppler broadening of the 6.67 eV capture resonance.  .. _f-normalisation-eigen-structure-error-and-convergence-1:  4.6 (f) Normalisation, eigen-structure, error and convergence
 
-.. _f-normalisation-eigen-structure-error-and-convergence-1:
-
-4.6 (f) Normalisation, eigen-structure, error and convergence
 -------------------------------------------------------------
 
 **Normalisation.** All results are per source neutron; :math:`p` is a
@@ -2356,11 +2294,9 @@ flux depression: deep and wide at :math:`\sigma_{d} = 10` b, almost
 absent at 1000 b.
 
 .. figure:: media/rId150.png
-   :width: 3.61667in
 
-   Energy self-shielding: the collision density in the resonance at    three dilutions.
+   Energy self-shielding: the collision density in the resonance at    three dilutions.  **Which approximation, when.** The figure and Table 4.1 reproduce the
 
-**Which approximation, when.** The figure and Table 4.1 reproduce the
 textbook rule [3, Ch. 8 §II]. For the low-lying 6.67 eV resonance the
 practical width at low dilution is far larger than the energy lost in a
 collision with U-238, so **WR is accurate** (error ≤ 0.0002 in :math:`p`
@@ -2370,11 +2306,9 @@ makes the resonance effectively narrow. For high-lying, narrow
 resonances the ranking reverses.
 
 .. figure:: media/rId153.png
-   :width: 3.73333in
 
-   Absorption probability :math:`1 - p` against dilution at 300 K: Monte    Carlo, deterministic, NR and WR.
+   Absorption probability :math:`1 - p` against dilution at 300 K: Monte    Carlo, deterministic, NR and WR.  **Doppler coefficient.** Raising :math:`T` from 300 to 1000 K lowers
 
-**Doppler coefficient.** Raising :math:`T` from 300 to 1000 K lowers
 :math:`p` at every dilution (e.g. 0.91537 → 0.90676 at 100 b): the
 broadened resonance is less self-shielded and absorbs more. This is the
 physical origin of the prompt negative fuel-temperature coefficient [3,
@@ -2388,11 +2322,9 @@ background), which is why the high-:math:`\sigma_{0}` values still
 differ with temperature.
 
 .. figure:: media/rId156.png
-   :width: 3.61667in
 
-   Bondarenko self-shielding curves for the 4–10 eV group at three    temperatures.
+   Bondarenko self-shielding curves for the 4–10 eV group at three    temperatures.  **Convergence.** Deterministic: second-order trapezoid in lethargy,
 
-**Convergence.** Deterministic: second-order trapezoid in lethargy,
 already converged to :math:`10^{- 6}`. Monte Carlo: :math:`N^{- 1/2}`,
 :math:`\sigma(p) = 1.6`–:math:`4.2 \times 10^{- 4}` for :math:`10^{6}`
 histories.
@@ -2510,11 +2442,9 @@ eigen-components of :math:`M` by something that removes them:
 +--------------+--------------+-------------------------------------------+-------------------------------------------------------------------------------------------+
 
 .. figure:: media/rId164.png
-   :width: 4.08333in
 
-   Iteration schemes as recursions, and the convergence test that must    accompany them.
+   Iteration schemes as recursions, and the convergence test that must    accompany them.  **Markov chains as recursions.** The Metropolis walker of Chapter 1 is a
 
-**Markov chains as recursions.** The Metropolis walker of Chapter 1 is a
 recursion
 :math:`\mathbf{r}^{(n + 1)} = \mathcal{M}\left( \mathbf{r}^{(n)},\xi_{n} \right)`
 whose transition kernel :math:`\mathcal{K}` has the target
@@ -2643,11 +2573,9 @@ against power iteration.* The power-iteration count grows like
 :math:`1/(1 - DR)`; the Wielandt count hardly changes.
 
 .. figure:: media/rId171.png
-   :width: 3.61667in
 
-   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.
+   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.  **Within-group solvers** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
 
-**Within-group solvers** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
 source):
 
 +-----------+----------+--------------------+-------------+--------------------+--------------+
@@ -2696,11 +2624,9 @@ optimum here.
 +--------------------+---------+---------+---------+-------+-------+-------+-------+-------+-------+
 
 .. figure:: media/rId175.png
-   :width: 3.61667in
 
-   Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).
+   Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).  At :math:`\delta = 1`, :math:`N = 10^{5}`: naive error
 
-At :math:`\delta = 1`, :math:`N = 10^{5}`: naive error
 :math:`2.9 \times 10^{- 4}`, :math:`\tau_{int} = 10.2`,
 :math:`N_{eff} = 4882`, corrected error :math:`1.30 \times 10^{- 3}` —
 consistent with the blocking plateau of Chapter 1.
@@ -2908,11 +2834,9 @@ and second order but *oscillates* (negative at one cell, zero at four) —
 the negative-flux pitfall of Chapter 2.
 
 .. figure:: media/rId186.png
-   :width: 3.73333in
 
-   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.
+   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  **Do Monte Carlo error bars mean what they say?** (1000 replicas each;
 
-**Do Monte Carlo error bars mean what they say?** (1000 replicas each;
 Fortran and Python identical):
 
 +------------------+-----------+-----------------------------------------+-----------------------------------------+-----------+----------+--------------+
@@ -3108,11 +3032,9 @@ detectors are in vacuum. Physics content: fast fission chain,
 Ua-1-0-SP of Chapters 1–2 is a “one-group Godiva”.
 
 .. figure:: media/rId195.png
-   :width: 5.54167in
 
-   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).
+   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).  **Status of the inputs.** None of the four production codes could be run
 
-**Status of the inputs.** None of the four production codes could be run
 in the authoring environment (MCNP and SCALE are licence-controlled;
 Geant4 and OpenMC, with their nuclear data, were not installed). The
 inputs below are complete and annotated but **untested**; they are to be
@@ -3795,11 +3717,9 @@ included):
 +--------------------+----------------------+-----------------------------+--------------+
 
 .. figure:: media/rId210.png
-   :width: 3.61667in
 
-   Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.
+   Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.  To match the :math:`S_{16}` accuracy of :math:`2 \times 10^{- 7}` Monte
 
-To match the :math:`S_{16}` accuracy of :math:`2 \times 10^{- 7}` Monte
 Carlo would need
 :math:`\left( 3.3 \times 10^{- 4}/2 \times 10^{- 7} \right)^{2} \approx 3 \times 10^{6}`
 times more histories — about two months on one core. **In one dimension,
@@ -4447,11 +4367,9 @@ numerov_h.f90) give identical eigenvalues to 10 digits; at
 naive start at the same cost.
 
 .. figure:: media/rId227.png
-   :width: 3.61667in
 
-   Numerov for hydrogen: the singular start degrades a fourth-order    method to second order.
+   Numerov for hydrogen: the singular start degrades a fourth-order    method to second order.  Appendix C — Program Listings
 
-Appendix C — Program Listings
 =============================
 
 All programs are distributed in the accompanying archive

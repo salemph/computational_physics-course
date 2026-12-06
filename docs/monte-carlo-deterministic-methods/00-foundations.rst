@@ -87,11 +87,9 @@ problems with known answers. The one-group benchmarks of Sood, Forster
 and Parsons [7] give *exact* transport answers and are used throughout.
 
 .. figure:: media/image1.png
-   :width: 5.13333in
 
-   What each family discretises: a deterministic method fixes a mesh and    a set of directions; Monte Carlo samples positions and directions at    random.     0.3 Minimal quantum mechanics: the hydrogen atom ------------------------------------------------
+   What each family discretises: a deterministic method fixes a mesh and    a set of directions; Monte Carlo samples positions and directions at    random.     0.3 Minimal quantum mechanics: the hydrogen atom ------------------------------------------------  The Schrödinger equation is an eigenvalue problem of the same
 
-The Schrödinger equation is an eigenvalue problem of the same
 mathematical type as the reactor :math:`k`-problem: a self-adjoint
 operator, a discrete spectrum, orthogonal eigenfunctions. For hydrogen,
 separating :math:`\psi_{nlm} = R_{nl}(r)Y_{l}^{m}(\theta,\varphi)` and
@@ -126,11 +124,9 @@ radial functions,
 1 and 2.
 
 .. figure:: media/image2.png
-   :width: 4.08333in
 
-   The Coulomb potential, the effective potential for :math:`l = 1` and    the first four bound levels of hydrogen.
+   The Coulomb potential, the effective potential for :math:`l = 1` and    the first four bound levels of hydrogen.  The hydrogen atom is used here as the *quantum* verification problem:
 
-The hydrogen atom is used here as the *quantum* verification problem:
 Monte Carlo attacks it through the variational principle (Chapter 1) and
 deterministic methods through matrix eigenvalue problems (Chapter 2).
 
