@@ -123,23 +123,26 @@ def main() -> None:
         code_destination.mkdir(parents=True, exist_ok=True)
 
         notebook_items = []
+        
+        # 1. Copy actual notebooks to site/files
         for notebook in notebooks:
             relative = notebook.relative_to(folder)
             target = code_destination / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(notebook, target)
-            number_match = re.match(r"^(\d+)", notebook.stem)
-            lesson_number = int(number_match.group(1)) if number_match else len(notebook_items) + 1
-            notebook_items.append({
-                "number": lesson_number,
-                "name": LESSON_TITLES.get(
-                    notebook.stem,
-                    notebook.stem.replace("-", " ").replace("_", " ").title(),
-                ),
-                "path": relative.as_posix(),
-                "notebook_url": f"{BASE}/lab/index.html?path={slug}/{relative.as_posix()}",
-                "url": f"{BASE}/course/{slug}/lessons/{notebook.stem}.html",
-            })
+
+        # 2. Build the cards from your course.json manifest (so all 4 show up)
+        manifest_path = ROOT / "courses" / slug / "course.json"
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text())
+            for item in manifest.get("lessons", []):
+                notebook_items.append({
+                    "number": item["number"],
+                    "name": item["title"],
+                    "path": item["file"],
+                    "notebook_url": f"{BASE}/lab/index.html?path={slug}/{item['file']}",
+                    "url": f"{slug}/{item['file']}", # Flattened URL, no /lessons/
+                })
 
         # Jupytext lesson sources and their Python engines must sit beside the
         # notebook in the Lite filesystem so ordinary imports work. The

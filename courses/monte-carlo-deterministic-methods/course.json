@@ -5,6 +5,9 @@
   "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods",
   "workspace_path": "monte-carlo-deterministic-methods",
   "lessons": [
-    { "number": 1, "title": "Monte Carlo criticality of a bare slab", "file": "01-monte-carlo-criticality-of-a-bare-slab.html" }
+    { "number": 1, "title": "MC Fixed Source", "file": "01_mc_fixed_source.html" },
+    { "number": 2, "title": "MC K-Effective", "file": "02_mc_keff.html" },
+    { "number": 3, "title": "SN Transport", "file": "03_sn_transport.html" },
+    { "number": 4, "title": "Diffusion", "file": "04_diffusion.html" }
   ]
 }
