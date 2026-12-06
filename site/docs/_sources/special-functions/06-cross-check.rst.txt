@@ -20,17 +20,20 @@ figure.
 
 .. figure:: media/image25.png
 
-   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions
-
-** (worth knowing for
+\* (worth knowing for
 
 any Fortran work):
 
 - Fortran is case-insensitive: a variable ``dP`` silently shadows the
+
   kind parameter ``dp``, and ``N`` and ``n``, ``Ex`` and ``ex`` are the
+
   same name. All three occurred and were caught by the compiler.
 - Array constructors cannot be indexed directly (``[1,2,3](i)`` is
+
   illegal) — use a named array.
 - The rounding of :math:`r_{s}/h = 12.5` differs between Python’s
+
   ``round`` (to even: 12) and Fortran’s ``nint`` (away from zero: 13);
+
   the Python codes use ``int(x + 0.5)`` to match.
