@@ -31,10 +31,13 @@ jobs:
       - name: Build Sphinx Documentation
         run: sphinx-build -b html docs site/docs
         
+      - name: Create .nojekyll
+        run: touch site/.nojekyll
+        
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/docs
+          path: site
 
   deploy:
     needs: build

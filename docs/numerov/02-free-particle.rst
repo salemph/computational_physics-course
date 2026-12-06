@@ -49,7 +49,8 @@ Here is the actual interactive Python code for this problem. You can edit it and
    plt.ylabel("Psi(x)")
    plt.legend()
    plt.tight_layout()
-
+  
+   
 Results, normalisation and verification
 ---------------------------------------
 .. list-table:: Part A — accuracy of the integration
