@@ -2,23 +2,23 @@
   "schema_version": 3,
   "courses": [
     {
-      "slug": "monte-carlo-deterministic-methods",
-      "title": "Monte Carlo and Deterministic Methods",
-      "description": "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
+      "slug": "monte-carlo-deterministic-methodds",
+      "title": "Montecarlo Deterministic Methodds",
+      "description": "Interactive course lessons and computational resources.",
       "notebooks": [
         {
           "number": 2,
           "name": "Monte Carlo criticality of a bare slab",
           "path": "lessons/02_mc_keff.ipynb",
-          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb",
-          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/02_mc_keff.html"
+          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methodds/lessons/02_mc_keff.ipynb",
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methodds/lessons/02_mc_keff.html"
         }
       ],
       "code_directories": [
         "lecture_codes"
       ],
-      "course_page": "/computational_physics-course/course/monte-carlo-deterministic-methods.html",
-      "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb"
+      "course_page": "/computational_physics-course/course/monte-carlo-deterministic-methodds.html",
+      "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methodds/lessons/02_mc_keff.ipynb"
     },
     {
       "slug": "numerov",
