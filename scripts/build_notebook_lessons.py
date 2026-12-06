@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Convert Jupyter Notebooks into interactive pages, with fallbacks for missing ones."""
+"""Convert PDF chapters + Python code into interactive course pages."""
 import json
 import re
 import subprocess
+import fitz  # PyMuPDF
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -12,7 +13,6 @@ SITE = ROOT / "site"
 COURSE_OUT = SITE / "course"
 MANIFESTS = ROOT / "courses"
 
-# Note the relative paths are now ../../ instead of ../../../
 HTML_TEMPLATE = """
 <!doctype html>
 <html lang="en">
@@ -37,17 +37,19 @@ HTML_TEMPLATE = """
     .lesson-sidebar {{ position: sticky; top: 100px; align-self: start; }}
     .lesson-content {{ min-width: 0; }}
     .lesson-content img {{ max-width: 100%; height: auto; border-radius: 6px; }}
-    .jupyter-wrapper {{ overflow-x: auto; }}
-    .jp-InputPrompt, .jp-OutputPrompt {{ display: none !important; }}
+    
+    /* PDF Text Styling */
+    .pdf-text {{ font-size: 16px; line-height: 1.8; color: #25485a; margin-bottom: 48px; }}
+    .pdf-text p {{ margin-bottom: 16px; }}
+    
+    /* Code Blocks */
+    .code-header {{ background: #183c50; color: #fff; padding: 12px 16px; border-radius: 6px 6px 0 0; font-family: monospace; font-size: 14px; display: flex; justify-content: space-between; align-items: center; margin-top: 40px; }}
     
     .attachments {{ margin-top: 64px; padding-top: 32px; border-top: 2px dashed #e3e8e4; }}
     .attachments h3 {{ font-size: 20px; color: #183c50; margin-bottom: 16px; }}
-    .attachments p {{ font-size: 14px; color: #5b7078; margin-bottom: 24px; }}
     .file-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }}
     .file-card {{ display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #f8faf7; border: 1px solid #e3e8e4; border-radius: 6px; text-decoration: none; color: #183c50; font-weight: 500; }}
     .file-card:hover {{ border-color: #b17d52; background: #fff; }}
-    .coming-soon {{ background: #f4ede6; padding: 32px; border-radius: 6px; color: #183c50; border: 1px solid #e3e8e4; }}
-    .coming-soon h2 {{ margin-top: 0; font-size: 24px; }}
   </style>
 </head>
 <body>
@@ -76,6 +78,30 @@ HTML_TEMPLATE = """
 </html>
 """
 
+def extract_pdf_chapter(pdf_path, start_marker, end_marker):
+    """Extract text from PDF and format as paragraphs."""
+    try:
+        doc = fitz.open(pdf_path)
+        full_text = "\n".join(page.get_text() for page in doc)
+        
+        start_idx = full_text.find(start_marker)
+        if start_idx == -1:
+            return "<p>Chapter text not found in PDF.</p>"
+            
+        end_idx = full_text.find(end_marker, start_idx + len(start_marker))
+        if end_idx == -1:
+            end_idx = len(full_text)
+            
+        chapter_text = full_text[start_idx:end_idx]
+        
+        # Split by double newlines to make paragraphs
+        paragraphs = chapter_text.split('\n\n')
+        html_text = "".join(f"<p>{p.strip().replace(chr(10), ' ')}</p>" for p in paragraphs if p.strip())
+        
+        return f'<div class="pdf-text">{html_text}</div>'
+    except Exception as e:
+        return f"<p>Error reading PDF: {e}</p>"
+
 def build_notebook_pages():
     if not MANIFESTS.is_dir(): return
 
@@ -93,25 +119,25 @@ def build_notebook_pages():
         lessons_dir = source_folder / "lessons"
         notebooks = sorted(lessons_dir.glob("*.ipynb")) if lessons_dir.is_dir() else []
 
-        # FLATTENED PATH: no /lessons/ folder anymore
         out_dir = COURSE_OUT / slug 
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        # Build Sidebar
         sidebar_html = ""
         for item in data.get("lessons", []):
             sidebar_html += f'<li><a href="{item["file"]}"><span class="nav-number">{item["number"]:02d}</span> {item["title"]}</a></li>'
 
-        # Build Attachments (PDFs and Codes)
+        # Attachments
         attachments_html = ""
         pdfs = list(source_folder.glob("*.pdf"))
-        code_dirs = sorted([d for d in source_folder.iterdir() if d.is_dir() and (d.name.endswith("_codes") or d.name == "lecture_codes")])
-        if pdfs or code_dirs:
-            attachments_html += '<div class="attachments"><h3>📦 Attached Course Materials</h3><p>Download the full PDFs and raw code files for this course.</p><div class="file-grid">'
+        main_pdf = None
+        for pdf in pdfs:
+            if "Monte_carlo" in pdf.name or "Numerov_Schrodinger" in pdf.name:
+                main_pdf = pdf
+        
+        if pdfs:
+            attachments_html += '<div class="attachments"><h3>📄 Full PDF Lecture Notes</h3><div class="file-grid">'
             for pdf in pdfs:
                 attachments_html += f'<a class="file-card" href="../../files/{slug}/{pdf.name}" target="_blank">📄 {pdf.name}</a>'
-            for cdir in code_dirs:
-                attachments_html += f'<a class="file-card" href="../../files/{slug}/{cdir.name}/" target="_blank">📁 {cdir.name.replace("_", " ").title()}</a>'
             attachments_html += '</div></div>'
 
         # 1. Process Actual Notebooks
@@ -125,7 +151,8 @@ def build_notebook_pages():
 
             html_file = nb.with_suffix(".html")
             soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
-            content_soup = BeautifulSoup(str(soup.body), "html.parser")
+            body_html = str(soup.body) if soup.body else str(soup)
+            content_soup = BeautifulSoup(body_html, "html.parser")
             
             for block in content_soup.select(".highlight-python pre, .highlight-pycon pre"):
                 code_text = block.text
@@ -136,7 +163,6 @@ def build_notebook_pages():
                 new_pre.append(new_code)
                 block.parent.replace_with(new_pre)
 
-            # Match with JSON
             lesson_file = f"{nb.stem}.html"
             for item in data.get("lessons", []):
                 if item["title"].lower() in nb.stem.lower() or nb.stem.lower() in item["file"]:
@@ -152,25 +178,42 @@ def build_notebook_pages():
                 attachments=attachments_html
             )
             (out_dir / lesson_file).write_text(page_html, encoding="utf-8")
-            print(f"  -> Saved: {lesson_file}")
+            print(f"  -> Saved Notebook: {lesson_file}")
             html_file.unlink()
 
-        # 2. Process Missing Lessons (Create Fallback Pages)
-        for item in data.get("lessons", []):
+        # 2. Process Missing Lessons (Extract from PDF + Add Python Code)
+        for i, item in enumerate(data.get("lessons", [])):
             if item["file"] not in generated_files:
-                print(f"  -> Creating fallback page: {item['file']}")
-                fallback_content = f"""
-                <div class="coming-soon">
-                    <h2>{item['title']} — Interactive Notebook Pending</h2>
-                    <p>This chapter is part of the lecture notes, but the interactive Jupyter Notebook (.ipynb) has not been created for it yet.</p>
-                    <p>You can still read the full theory and download the Python/Fortran code using the links below.</p>
-                </div>
-                """
+                print(f"  -> Building from PDF & Code: {item['title']}")
+                
+                content = ""
+                
+                # Part A: Extract PDF Text
+                if main_pdf:
+                    start_marker = item["title"].split("—")[-1].strip() if "—" in item["title"] else item["title"]
+                    next_title = data["lessons"][i+1]["title"] if i+1 < len(data["lessons"]) else "Appendix A"
+                    end_marker = next_title.split("—")[-1].strip() if "—" in next_title else next_title
+                    content += extract_pdf_chapter(main_pdf, start_marker, end_marker)
+                
+                # Part B: Append Python Code
+                code_dirs = sorted([d for d in source_folder.iterdir() if d.is_dir() and (d.name.endswith("_codes") or d.name == "lecture_codes")])
+                if code_dirs:
+                    content += '<h3 style="margin-top:60px; color:#183c50; border-bottom:2px solid #e3e8e4; padding-bottom:10px;">💻 Interactive Python Scripts</h3>'
+                    for cdir in code_dirs:
+                        for py in cdir.rglob("*.py"):
+                            try:
+                                code_text = py.read_text(encoding="utf-8")
+                                code_text = code_text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                                content += f'<div class="code-header"><strong>{py.name}</strong><span>▶ Run Python</span></div>'
+                                content += f'<pre><code class="language-python">{code_text}</code></pre>'
+                            except Exception:
+                                pass
+
                 page_html = HTML_TEMPLATE.format(
                     title=item["title"],
                     slug=slug,
                     sidebar_links=sidebar_html,
-                    content=fallback_content,
+                    content=content,
                     attachments=attachments_html
                 )
                 (out_dir / item["file"]).write_text(page_html, encoding="utf-8")

@@ -1,10 +1,12 @@
 Computational Physics
 =====================
 
+Welcome to the interactive course notes.
+
 .. toctree::
    :maxdepth: 2
-   :caption: Courses
+   :caption: Courses:
 
    numerov/index
-   special-functions/index
    monte-carlo-deterministic-methods/index
+   special-functions/index

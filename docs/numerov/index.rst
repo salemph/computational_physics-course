@@ -1,10 +1,18 @@
 Numerov Method and Quantum Problems
 ===================================
 
-.. toctree::
-   :numbered:
-   :maxdepth: 1
+The Numerov Method for the One-Dimensional Schrödinger Equation.
 
-   01-the-numerov-recurrence
-   02-bound-states
-   03-scattering-problems
+.. toctree::
+   :maxdepth: 1
+   :caption: Lecture Notes
+
+   00-introduction
+   01-the-numerov-method
+   02-free-particle
+   03-square-barrier
+   04-harmonic-oscillator
+   05-cross-check
+   06-summary
+   07-exercises
+   08-references

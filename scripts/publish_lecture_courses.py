@@ -44,7 +44,7 @@ SKIP_DIRS = {
     "node_modules", ".venv", "venv", "solutions", "solution",
     "answers", "answer-keys", "untitled folder",
 }
-SKIP_SUFFIXES = {".pdf", ".docx", ".doc", ".zip", ".7z"}
+SKIP_SUFFIXES = {".docx", ".doc", ".zip", ".7z"}
 SKIP_NAME_PARTS = ("solution", "answer-key", "answer_key")
 
 
