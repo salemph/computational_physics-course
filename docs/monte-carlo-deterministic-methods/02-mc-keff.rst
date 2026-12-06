@@ -2631,7 +2631,6 @@ orthogonal in the discrete inner product :math:`h\sum_{i}^{}u_{i}v_{i}`
 — the discrete image of [5, Eq. 4.90]. The Numerov alternative, of order
 :math:`h^{4}`, is in Appendix B.
 
-.. _c-numerical-schemes-1:
 
 2.3 (c) Numerical schemes
 -------------------------
@@ -3003,7 +3002,6 @@ case-insensitive, so ``N`` (quadrature order) and ``n`` (loop index),
 ``B`` (buckling) and ``b`` (matrix diagonal), ``E`` and ``e`` all clash
 — the compiler reported each conflict, and the variables were renamed.
 
-.. _e-verification-1:
 
 2.5 (e) Verification
 --------------------
@@ -3335,7 +3333,6 @@ remaining error is about :math:`\delta^{\ell}\rho/(1 - \rho)`. At
 error of :math:`\approx 10^{- 5}` — false convergence, unless
 :math:`\rho` is monitored.
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-1:
 
 2.7 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -3536,7 +3533,6 @@ iteration converges like :math:`c^{n}` — painfully slowly for
 directions meet a small source. (6) Converging to *a* number is not
 converging to the *right* number: check the model too.
 
-.. _h-exercises-solutions-in-appendix-a-1:
 
 2.8 (h) Exercises (solutions in Appendix A)
 -------------------------------------------
@@ -3618,7 +3614,6 @@ recurrences. Whether a recurrence is *stable* decides whether the result
 is right. This chapter collects the recurrences of Chapters 1–2, adds
 the ones they relied on silently, and tests the stability of each.
 
-.. _a-theory-and-illustration-1:
 
 3.1 (a) Theory and illustration
 -------------------------------
@@ -4012,7 +4007,6 @@ recurrence, and :math:`\rho < 1` is the condition for the series — and
 for source iteration, which sums it — to converge (compare
 :math:`\rho_{SI} = c` in an infinite medium, Eq. 2.9).
 
-.. _c-numerical-schemes-2:
 
 3.3 (c) Numerical schemes
 -------------------------
@@ -4042,7 +4036,6 @@ for source iteration, which sums it — to converge (compare
 
    :math:`P_{i \rightarrow R} = \left\lbrack E_{3}\left( t_{i} \right) - E_{3}\left( t_{i} + \tau \right) \right\rbrack/(2\tau)`.
 
-.. _d-codes-python-3-and-fortran-90-2:
 
 3.4 (d) Codes — Python 3 and Fortran 90
 ---------------------------------------
@@ -4079,7 +4072,6 @@ tables, and the skip-ahead result
 :math:`x_{1000} = 78\, 021\, 279\, 959\, 517` and
 :math:`x_{10^{12}} = 28\, 772\, 838\, 068\, 541`.
 
-.. _e-verification-2:
 
 3.5 (e) Verification
 --------------------
@@ -4294,7 +4286,6 @@ incident neutron; the Monte Carlo tally of order :math:`n` is a
 Bernoulli score with variance :math:`T_{n}\left( 1 - T_{n} \right)/N`,
 the error bars in the table.
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-2:
 
 3.7 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -4335,7 +4326,6 @@ series of collisions is the same mathematics in both families: Monte
 Carlo samples it term by term, deterministic methods sum it by matrix
 recurrence; its convergence ratio is an eigenvalue.
 
-.. _h-exercises-solutions-in-appendix-a-2:
 
 3.8 (h) Exercises (solutions in Appendix A)
 -------------------------------------------
@@ -4402,7 +4392,6 @@ slowing-down equation on a fine energy grid or use the classical narrow-
 and wide-resonance approximations that underlie multigroup cross
 sections [3, Ch. 8].
 
-.. _a-theory-and-illustration-2:
 
 4.1 (a) Theory and illustration
 -------------------------------
@@ -4450,7 +4439,6 @@ absorber atom) measures how much moderator scattering accompanies each
 absorber. Source: neutrons born at 50 eV; a neutron that slows below 4
 eV has escaped.
 
-.. _b-analytical-schemes-1:
 
 4.2 (b) Analytical schemes
 --------------------------
@@ -4501,7 +4489,6 @@ first-collision source from the 50 eV neutrons. Equation (4.7) is a
 *recurrence in energy* (Chapter 3): no iteration is needed, because
 neutrons only lose energy.
 
-.. _c-numerical-schemes-3:
 
 4.3 (c) Numerical schemes
 -------------------------
@@ -4518,7 +4505,6 @@ neutrons only lose energy.
   :math:`p = 1 - \int\left( \sigma_{\gamma}/\sigma_{t} \right)F\, dE`.
 - *NR, WR:* Eqs. (4.4)–(4.5) by the trapezoid rule in lethargy.
 
-.. _d-codes-python-3-and-fortran-90-3:
 
 4.4 (d) Codes — Python 3 and Fortran 90
 ---------------------------------------
@@ -4531,7 +4517,6 @@ both print :math:`p_{MC} = 0.91467 \pm 0.00088`,
 :math:`p_{det} = 0.91537`, :math:`p_{NR} = 0.91373`,
 :math:`p_{WR} = 0.91540`.
 
-.. _e-verification-3:
 
 4.5 (e) Verification
 --------------------
@@ -4884,7 +4869,6 @@ already converged to :math:`10^{- 6}`. Monte Carlo: :math:`N^{- 1/2}`,
 :math:`\sigma(p) = 1.6`–:math:`4.2 \times 10^{- 4}` for :math:`10^{6}`
 histories.
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-3:
 
 4.7 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -4923,7 +4907,6 @@ so :math:`p` decreases with temperature — a negative feedback. (5)
 Multigroup codes import all this through Bondarenko self-shielding
 tables.
 
-.. _h-exercises-solutions-in-appendix-a-3:
 
 4.8 (h) Exercises (solutions in Appendix A)
 -------------------------------------------
@@ -4991,7 +4974,6 @@ recursion :math:`x^{(n + 1)} = \mathcal{M}\left( x^{(n)} \right)`,
 derives its convergence rate from the eigenvalues of
 :math:`\mathcal{M}`, and shows how to accelerate it.
 
-.. _a-theory-and-illustration-3:
 
 5.1 (a) Theory and illustration
 -------------------------------
@@ -5166,7 +5148,6 @@ measures how many steps make one independent sample. It is the Monte
 Carlo counterpart of :math:`1/(1 - \rho)` for a deterministic iteration,
 and it explains the blocking plateau of Chapter 1.
 
-.. _b-analytical-schemes-2:
 
 5.2 (b) Analytical schemes
 --------------------------
@@ -5202,7 +5183,6 @@ solved with Givens rotations (21). Each iteration costs one sweep —
 exactly like source iteration — but the residual is minimised over the
 whole Krylov space rather than following the dominant eigenvector.
 
-.. _c-numerical-schemes-4:
 
 5.3 (c) Numerical schemes
 -------------------------
@@ -5235,7 +5215,6 @@ whole Krylov space rather than following the dominant eigenvector.
 
   (stop the sum at :math:`t \geq 6\tau_{int}`) (24).
 
-.. _d-codes-python-3-and-fortran-90-4:
 
 5.4 (d) Codes — Python 3 and Fortran 90
 ---------------------------------------
@@ -5281,7 +5260,6 @@ printed values (e.g. Wielandt 86/10 iterations at :math:`a = 30` cm,
 :math:`\phi_{mid} = 875.926700`; :math:`\tau_{int} = 10.24` at
 :math:`\delta = 1`).
 
-.. _e-verification-4:
 
 5.5 (e) Verification
 --------------------
@@ -5644,7 +5622,6 @@ optimum here.
 :math:`N_{eff} = 4882`, corrected error :math:`1.30 \times 10^{- 3}` —
 consistent with the blocking plateau of Chapter 1.
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-4:
 
 5.7 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -5677,7 +5654,6 @@ just the acceptance.
 report the integrated autocorrelation time :math:`\tau_{int}`; a high
 acceptance ratio is not a sign of efficiency.
 
-.. _h-exercises-solutions-in-appendix-a-4:
 
 5.8 (h) Exercises (solutions in Appendix A)
 -------------------------------------------
@@ -5733,7 +5709,6 @@ the two assumptions that are most often violated in practice:
 *stability* of a discretisation and *validity of the error bar* of a
 Monte Carlo tally.
 
-.. _a-theory-and-illustration-4:
 
 6.1 (a) Theory and illustration
 -------------------------------
@@ -5948,7 +5923,6 @@ the relative error and the relative variance of the variance; an error
 bar is trustworthy only if :math:`R \lesssim 0.05`–:math:`0.1`,
 :math:`VOV < 0.1`, and both fall as :math:`1/N`.
 
-.. _b-analytical-schemes-3:
 
 6.2 (b) Analytical schemes
 --------------------------
@@ -5986,7 +5960,6 @@ contains :math:`G` with probability 0.683 and
 many independent replicas is the most direct test of a Monte Carlo error
 bar.
 
-.. _c-numerical-schemes-5:
 
 6.3 (c) Numerical schemes
 -------------------------
@@ -7058,7 +7031,6 @@ Richardson value is :math:`1.4 \times 10^{- 7}` — inside the GCI band.
 \*Table 6.3 — Every convergence claim in the notes, theory against
 measurement.\*
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-5:
 
 6.6 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -7093,7 +7065,6 @@ well-sampled tallies (68%/95% coverage) and dishonest for rare events
 (4) Converging is not validating: a converged diffusion answer can be 9%
 wrong.
 
-.. _h-exercises-solutions-in-appendix-a-5:
 
 6.7 (h) Exercises (solutions in Appendix A)
 -------------------------------------------

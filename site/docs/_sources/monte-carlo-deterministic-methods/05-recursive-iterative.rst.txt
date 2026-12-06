@@ -27,7 +27,6 @@ recursion :math:`x^{(n + 1)}\mathcal{= M}\left( x^{(n)} \right)`,
 derives its convergence rate from the eigenvalues of
 :math:`\mathcal{M}`, and shows how to accelerate it.
 
-.. _a-theory-and-illustration-3:
 
 5.1 (a) Theory and illustration
 -------------------------------
@@ -202,7 +201,6 @@ measures how many steps make one independent sample. It is the Monte
 Carlo counterpart of :math:`1/(1 - \rho)` for a deterministic iteration,
 and it explains the blocking plateau of Chapter 1.
 
-.. _b-analytical-schemes-2:
 
 5.2 (b) Analytical schemes
 --------------------------
@@ -238,7 +236,6 @@ solved with Givens rotations (21). Each iteration costs one sweep —
 exactly like source iteration — but the residual is minimised over the
 whole Krylov space rather than following the dominant eigenvector.
 
-.. _c-numerical-schemes-4:
 
 5.3 (c) Numerical schemes
 -------------------------
@@ -271,7 +268,6 @@ whole Krylov space rather than following the dominant eigenvector.
 
   (stop the sum at :math:`t \geq 6\tau_{int}`) (24).
 
-.. _d-codes-python-3-and-fortran-90-4:
 
 5.4 (d) Codes — Python 3 and Fortran 90
 ---------------------------------------
@@ -317,7 +313,6 @@ printed values (e.g. Wielandt 86/10 iterations at :math:`a = 30` cm,
 :math:`\phi_{mid} = 875.926700`; :math:`\tau_{int} = 10.24` at
 :math:`\delta = 1`).
 
-.. _e-verification-4:
 
 5.5 (e) Verification
 --------------------
@@ -680,7 +675,6 @@ optimum here.
 :math:`N_{eff} = 4882`, corrected error :math:`1.30 \times 10^{- 3}` —
 consistent with the blocking plateau of Chapter 1.
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-4:
 
 5.7 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -713,7 +707,6 @@ just the acceptance.
 report the integrated autocorrelation time :math:`\tau_{int}`; a high
 acceptance ratio is not a sign of efficiency.
 
-.. _h-exercises-solutions-in-appendix-a-4:
 
 5.8 (h) Exercises (solutions in Appendix A)
 -------------------------------------------

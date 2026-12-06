@@ -37,4 +37,5 @@ source_suffix = {
     '.md': 'markdown',
 }
 
+# Silence harmless duplicate label warnings
 suppress_warnings = ['autosectionlabel.*', 'ref.duplicate']

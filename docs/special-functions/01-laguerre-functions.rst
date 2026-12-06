@@ -730,8 +730,8 @@ like :math:`r^{s}`, where :math:`s` solves the indicial equation:
 +----------------------------+------------+
 
 
-*Frobenius start.* Inserting :math:`u = r^{s}\sum_{k}^{}a_{k}r^{k}`
-into the equation gives a recurrence for the :math:`a_{k}`; with 25–40
+*Frobenius start.* Inserting :math:`u = r^{s}\sum_{k}^{}a{k}r^{k}`
+into the equation gives a recurrence for the :math:`a{k}`; with 25–40
 terms the series is accurate to machine precision for small :math:`r`.
 The series values provide the starting values that Numerov needs (fault
 no. 2 of the first course).
@@ -781,7 +781,7 @@ mechanisms produce an :math:`h`-independent :math:`\delta`:
 *The cure* is simple: evaluate the Frobenius series on
 :math:`\left\lbrack 0,r_{s} \right\rbrack` for a *fixed* :math:`r_{s}`
 (independent of :math:`h`; we use :math:`r_{s} = 1/8`,
-:math:`\theta_{s} = 0.4` or :math:`r_{s} = 0.25`) and start Numerov from
+:math:`\theta{s} = 0.4` or :math:`r_{s} = 0.25`) and start Numerov from
 there. The solution is then smooth on the Numerov interval and fourth
 order is restored in every case. This “start fault and its cure” is the
 central numerical lesson of this course; each chapter demonstrates it.
@@ -998,7 +998,7 @@ al. 2013, §18.3):
   :math:`L_{n}^{(\alpha)}(x) = \sum_{k = 0}^{n}( - 1)^{k}\binom{n + \alpha}{n - k}\frac{x^{k}}{k!}`.
 - Orthogonality on :math:`\lbrack 0,\infty)`:
 
-  :math:`\int_{0}^{\infty}x^{\alpha}e^{- x}L_{m}^{(\alpha)}L_{n}^{(\alpha)}\, dx = \frac{\Gamma(n + \alpha + 1)}{n!}\,\delta_{mn}`.
+  :math:`\int_{0}^{\infty}x^{\alpha}e^{- x}L_{m}^{(\alpha)}L_{n}^{(\alpha)}\, dx = \frac{\Gamma(n + \alpha + 1)}{n!}\,\delta{mn}`.
 - Three-term recurrence:
 
   :math:`(n + 1)L_{n + 1}^{(\alpha)} = (2n + 1 + \alpha - x)L_{n}^{(\alpha)} - (n + \alpha)L_{n - 1}^{(\alpha)}`,
@@ -1071,11 +1071,11 @@ Exact expectation values used for verification:
 - :math:`k_{j}^{2} = 2E + 2/r_{j} - l(l + 1)/r_{j}^{2}`,
 
   :math:`c_{j} = 1 + h^{2}k_{j}^{2}/12`.
-- *Frobenius start*: :math:`u = r^{l + 1}\sum_{k}^{}a_{k}r^{k}` with
+- *Frobenius start*: :math:`u = r^{l + 1}\sum_{k}^{}a{k}r^{k}` with
 
-  :math:`a_{0} = 1`, :math:`a_{1} = - 2/(2l + 2)`,
+  :math:`a{0} = 1`, :math:`a{1} = - 2/(2l + 2)`,
 
-.. math:: k(k + 2l + 1)\, a_{k} = - 2a_{k - 1} - 2E\, a_{k - 2},
+.. math:: k(k + 2l + 1)\, a{k} = - 2a{k - 1} - 2E\, a{k - 2},
 
 - evaluated on all nodes :math:`r_{j} \leq r_{s} + h`,
 
@@ -1416,7 +1416,7 @@ File: ``ch1_laguerre_hydrogen.py``
 
        ax(1).legend(frameon=False, fontsize=8)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch1_functions.png", dpi=170)
 
@@ -1438,7 +1438,7 @@ File: ``ch1_laguerre_hydrogen.py``
 
        ax(1).legend(frameon=False, fontsize=8)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch1_partA_errors.png", dpi=170)
 
@@ -1458,7 +1458,7 @@ File: ``ch1_laguerre_hydrogen.py``
 
    def frobenius(r, l, E, nterm=40):
 
-       """u(r) = r^{l+1} sum a_k r^k,  a_k k(k+2l+1) = -2 a_{k-1} - 2E a_{k-2}"""
+       """u(r) = r^{l+1} sum ak r^k,  ak k(k+2l+1) = -2 a{k-1} - 2E a{k-2}"""
 
        a = [1.0, -2.0 / (2 \* l + 2)]
 
@@ -1709,7 +1709,7 @@ File: ``ch1_laguerre_hydrogen.py``
 
        ax(1).legend(frameon=False, fontsize=8, ncol=4)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch1_hydrogen.png", dpi=170)
 
@@ -1915,7 +1915,7 @@ File: ``ch1_laguerre_hydrogen.f90``
 
      end function u_exact
 
-     ! Frobenius series  u = r^{l+1} sum a_k r^k
+     ! Frobenius series  u = r^{l+1} sum ak r^k
 
      real(dp) function frob(r, l, E)
 
@@ -2978,7 +2978,7 @@ DLMF, mpmath and SciPy). Main properties (DLMF §14.7, §14.10, §14.17,
   :math:`P_{l}'(x) = l\,\left\lbrack xP_{l} - P_{l - 1} \right\rbrack/\left( x^{2} - 1 \right)`.
 - Orthogonality:
 
-  :math:`\int_{- 1}^{1}P_{l}^{m}P_{l'}^{m}\, dx = \frac{2}{2l + 1}\frac{(l + m)!}{(l - m)!}\,\delta_{ll'}`.
+  :math:`\int_{- 1}^{1}P_{l}^{m}P_{l'}^{m}\, dx = \frac{2}{2l + 1}\frac{(l + m)!}{(l - m)!}\,\delta{ll'}`.
 - Explicit sum:
 
   :math:`P_{l}(x) = 2^{- l}\sum_{k}^{}( - 1)^{k}\binom{l}{k}\binom{2l - 2k}{l}x^{l - 2k}`.
@@ -2998,7 +2998,7 @@ DLMF, mpmath and SciPy). Main properties (DLMF §14.7, §14.10, §14.17,
 *Overflow-free normalised recurrence* (used in both codes): with
 :math:`s = \sqrt{1 - x^{2}}`,
 
-.. math:: {\bar{P}}_{0}^{0} = \frac{1}{\sqrt{2}},\quad{\bar{P}}_{m}^{m} = - \sqrt{\frac{2m + 1}{2m}}\, s\,{\bar{P}}_{m - 1}^{m - 1},\quad{\bar{P}}_{m + 1}^{m} = \sqrt{2m + 3}\, x\,{\bar{P}}_{m}^{m},\quad{\bar{P}}_{l}^{m} = a_{l}\left( x{\bar{P}}_{l - 1}^{m} - \frac{{\bar{P}}_{l - 2}^{m}}{a_{l - 1}} \right),\ a_{l} = \sqrt{\frac{4l^{2} - 1}{l^{2} - m^{2}}}.
+.. math:: {\bar{P}}_{0}^{0} = \frac{1}{\sqrt{2}},\quad{\bar{P}}_{m}^{m} = - \sqrt{\frac{2m + 1}{2m}}\, s\,{\bar{P}}_{m - 1}^{m - 1},\quad{\bar{P}}_{m + 1}^{m} = \sqrt{2m + 3}\, x\,{\bar{P}}_{m}^{m},\quad{\bar{P}}_{l}^{m} = a{l}\left( x{\bar{P}}_{l - 1}^{m} - \frac{{\bar{P}}_{l - 2}^{m}}{a{l - 1}} \right),\ a{l} = \sqrt{\frac{4l^{2} - 1}{l^{2} - m^{2}}}.
 
 No factorials appear, so arbitrarily large :math:`l,m` can be handled
 (the textbook form starts with :math:`(2m - 1)!!`, which overflows for
@@ -3037,18 +3037,18 @@ weights
 
 .. math:: u'' + \left\lbrack \lambda + \frac{1}{4} + \frac{\frac{1}{4} - m^{2}}{\sin^{2}\theta} \right\rbrack u = 0,\quad\quad u \sim \theta^{m + 1/2}\ (\theta \rightarrow 0),\quad\quad\int_{0}^{\pi}u^{2}\, d\theta = \int_{0}^{\pi}\Theta^{2}\sin\theta\, d\theta.
 
-- Grid :math:`\theta_{j} = j\pi/N`, :math:`N` even;
+- Grid :math:`\theta{j} = j\pi/N`, :math:`N` even;
 
   :math:`c_{j} = 1 + h^{2}k_{j}^{2}/12`.
 - Frobenius series
 
-  :math:`u = \theta^{m + 1/2}\sum_{k}^{}a_{k}\theta^{2k}` with
+  :math:`u = \theta^{m + 1/2}\sum_{k}^{}a{k}\theta^{2k}` with
 
   :math:`1/\sin^{2}\theta = \sum_{j}^{}b_{j}\theta^{2j - 2}`
 
   (:math:`b = 1,\frac{1}{3},\frac{1}{15},\frac{2}{189},\frac{1}{675},\ldots`):
 
-.. math:: 2k(2k + 2m)\, a_{k} = - \left( \lambda + \frac{1}{4} \right)\, a_{k - 1} - \left( \frac{1}{4} - m^{2} \right)\sum_{j \geq 1}^{}b_{j}a_{k - j}.
+.. math:: 2k(2k + 2m)\, a{k} = - \left( \lambda + \frac{1}{4} \right)\, a{k - 1} - \left( \frac{1}{4} - m^{2} \right)\sum_{j \geq 1}^{}b_{j}a{k - j}.
 
 - Two-sided shooting from *both poles* (the problem is symmetric),
 
@@ -3061,16 +3061,14 @@ weights
   64 bisections.
 - Start either at the first two nodes or at fixed
 
-  :math:`\theta_{s} = 0.4`.
+  :math:`\theta{s} = 0.4`.
 
-.. _logic-chart-1:
 
 2.4 Logic chart
 ---------------
 
 .. figure:: media/rId75.png
 
-.. _python-3-code-1:  2.5 Python 3 code
 
 File: ``ch2_legendre_rotor.py``
 
@@ -3186,9 +3184,9 @@ File: ``ch2_legendre_rotor.py``
 
           Pbar_{m+1}^m = sqrt(2m+3) x Pbar_m^m
 
-          Pbar_l^m     = a_l ( x Pbar_{l-1}^m - Pbar_{l-2}^m / a_{l-1} ),
+          Pbar_l^m     = al ( x Pbar_{l-1}^m - Pbar_{l-2}^m / a{l-1} ),
 
-                         a_l = sqrt((4l^2-1)/(l^2-m^2))"""
+                         al = sqrt((4l^2-1)/(l^2-m^2))"""
 
        x = np.asarray(x, float)
 
@@ -3383,7 +3381,7 @@ File: ``ch2_legendre_rotor.py``
 
        ax(1).legend(frameon=False, fontsize=8, ncol=3)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch2_functions.png", dpi=170)
 
@@ -3407,7 +3405,7 @@ File: ``ch2_legendre_rotor.py``
 
        ax(1).legend(frameon=False, fontsize=7)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch2_partA_errors.png", dpi=170)
 
@@ -3419,9 +3417,9 @@ File: ``ch2_legendre_rotor.py``
 
    def frobenius(t, m, lam, nterm=24):
 
-       """u = t^{m+1/2} sum a_k t^{2k};  1/sin^2 t = sum b_j t^{2j-2}
+       """u = t^{m+1/2} sum ak t^{2k};  1/sin^2 t = sum b_j t^{2j-2}
 
-          2k(2k+2m) a_k = -(1/4-m^2) sum_{j>=1} b_j a_{k-j} - (lam+1/4) a_{k-1}"""
+          2k(2k+2m) ak = -(1/4-m^2) sum_{j>=1} b_j a{k-j} - (lam+1/4) a{k-1}"""
 
        q = 0.25 - m \* m; L = lam + 0.25
 
@@ -3621,7 +3619,7 @@ File: ``ch2_legendre_rotor.py``
 
        ax(1).legend(frameon=False, fontsize=7, loc="center left", bbox_to_anchor=(1.0, 0.5))
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch2_rotor.png", dpi=170)
 
@@ -3631,7 +3629,7 @@ File: ``ch2_legendre_rotor.py``
 
            ax.loglog(hs, err[m, "first nodes"], "s--", color=C(i), lw=1.5, ms=5, label=f"m={m}: start at first nodes")
 
-           ax.loglog(hs, err[m, "t_s = 0.4"], "o-", color=C(i), lw=2, ms=5, label=fr"m={m}: Frobenius start at $\theta_s$=0.4")
+           ax.loglog(hs, err[m, "t_s = 0.4"], "o-", color=C(i), lw=2, ms=5, label=fr"m={m}: Frobenius start at $\thetas$=0.4")
 
        ax.loglog(hs, err[1, "t_s = 0.4"](0) * (hs / hs(0)) * 4, ":", color="#888888", label=r"$\propto h^4$")
 
@@ -3825,7 +3823,7 @@ File: ``ch2_legendre_rotor.f90``
 
    contains
 
-     real(dp) function frob(t, m, lam)                ! u = t^{m+1/2} sum a_k t^{2k}
+     real(dp) function frob(t, m, lam)                ! u = t^{m+1/2} sum ak t^{2k}
 
        real(dp), intent(in) :: t, lam
 
@@ -4127,7 +4125,6 @@ File: ``ch2_legendre_rotor.f90``
 
    end program ch2
 
-.. _results-normalisation-and-verification-1:
 
 2.7 Results, normalisation and verification
 -------------------------------------------
@@ -4251,7 +4248,7 @@ Orthonormality of :math:`{\bar{P}}_{3}^{3}\ldots{\bar{P}}_{20}^{3}` with
 a 30-point rule: :math:`7 \times 10^{- 16}`; agreement with SciPy
 ``lpmv``: :math:`4 \times 10^{- 15}`.
 
-*Part B* (:math:`N = 400`, :math:`\theta_{s} = 0.4`). A scan of
+*Part B* (:math:`N = 400`, :math:`\theta{s} = 0.4`). A scan of
 :math:`D(\lambda)` for :math:`m = 1` finds sign changes near 2.02, 5.97,
 11.98, 19.98, 29.98, 41.98 — exactly :math:`l(l + 1)` for
 :math:`l = 1\ldots 6` and no spurious root.
@@ -4608,7 +4605,6 @@ Orthogonality for :math:`m = 1`: :math:`7 \times 10^{- 10}`; parity
 
 .. figure:: media/rId81.png
 
-.. _error-analysis-and-convergence-1:  2.8 Error analysis and convergence
 
 .. figure:: media/rId85.png
 
@@ -4938,9 +4934,9 @@ change of start strategy reveals it.
 
    (a) Show that second-order perturbation theory gives
 
-   :math:`\lambda_{0} \approx - \beta^{2}/6`. (b) Compute
+   :math:`\lambda{0} \approx - \beta^{2}/6`. (b) Compute
 
-   :math:`\lambda_{0}` for :math:`\beta = 0.1` and :math:`1`. (c)
+   :math:`\lambda{0}` for :math:`\beta = 0.1` and :math:`1`. (c)
 
    *Trap:* the Frobenius series must now include the expansion of
 
@@ -4950,11 +4946,11 @@ change of start strategy reveals it.
 
    perfectly in :math:`h`. *Answer:*
 
-   :math:`\lambda_{0} = - 0.0016656495` (:math:`\beta = 0.1`;
+   :math:`\lambda{0} = - 0.0016656495` (:math:`\beta = 0.1`;
 
    perturbation theory :math:`- 0.0016667`),
 
-   :math:`\lambda_{0} = - 0.157663483` (:math:`\beta = 1`), confirmed by
+   :math:`\lambda{0} = - 0.157663483` (:math:`\beta = 1`), confirmed by
 
    diagonalising the Hamiltonian in the basis :math:`{\bar{P}}_{l}^{0}`,
 
@@ -5030,7 +5026,7 @@ Arfken et al. 2013, ch. 14):
   :math:`\mu = 4n^{2}`.
 - Orthogonality on :math:`\lbrack 0,1\rbrack`:
 
-  :math:`\int_{0}^{1}J_{n}\left( j_{n,s}r \right)J_{n}\left( j_{n,s'}r \right)\, r\, dr = \frac{1}{2}J_{n + 1}\left( j_{n,s} \right)^{2}\,\delta_{ss'}`.
+  :math:`\int_{0}^{1}J_{n}\left( j_{n,s}r \right)J_{n}\left( j_{n,s'}r \right)\, r\, dr = \frac{1}{2}J_{n + 1}\left( j_{n,s} \right)^{2}\,\delta{ss'}`.
 
 .. figure:: media/rId94.png
 
@@ -5081,7 +5077,7 @@ Exact check:
 
 *Part B — Numerov.* :math:`u = \sqrt{r}\, R`:
 
-.. math:: u'' + \left\lbrack 2E - \frac{m^{2} - \frac{1}{4}}{r^{2}} \right\rbrack u = 0,\quad u(1) = 0,\quad u = r^{m + 1/2}\sum_{k}^{}a_{k}r^{2k},\ \ 2k(2k + 2m)\, a_{k} = - 2E\, a_{k - 1}.
+.. math:: u'' + \left\lbrack 2E - \frac{m^{2} - \frac{1}{4}}{r^{2}} \right\rbrack u = 0,\quad u(1) = 0,\quad u = r^{m + 1/2}\sum_{k}^{}a{k}r^{2k},\ \ 2k(2k + 2m)\, a{k} = - 2E\, a{k - 1}.
 
 Outward shooting from the Frobenius values on
 :math:`\left\lbrack 0,r_{s} + h \right\rbrack` (:math:`r_{s} = 1/8`, or
@@ -5090,14 +5086,12 @@ sign of :math:`F(E) = u_{N}(E)` in
 :math:`\lbrack 0.85,1.15\rbrack \times j_{m,s}^{2}/2`, with the zeros
 from Part A.
 
-.. _logic-chart-2:
 
 3.4 Logic chart
 ---------------
 
 .. figure:: media/rId100.png
 
-.. _python-3-code-2:  3.5 Python 3 code
 
 File: ``ch3_bessel_circular.py``
 
@@ -5405,7 +5399,7 @@ File: ``ch3_bessel_circular.py``
 
        ax(1).legend(frameon=False, fontsize=8)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch3_functions.png", dpi=170)
 
@@ -5435,7 +5429,7 @@ File: ``ch3_bessel_circular.py``
 
        ax(2).legend(frameon=False, fontsize=8)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch3_partA_errors.png", dpi=170)
 
@@ -5446,7 +5440,7 @@ File: ``ch3_bessel_circular.py``
 
    def frobenius(r, m, E, nterm=40):
 
-       """u = r^{m+1/2} sum a_k r^{2k},  2k(2k+2m) a_k = -2E a_{k-1}"""
+       """u = r^{m+1/2} sum ak r^{2k},  2k(2k+2m) ak = -2E a{k-1}"""
 
        r = np.asarray(r, float)
 
@@ -6110,7 +6104,6 @@ File: ``ch3_bessel_circular.f90``
 
    end program ch3
 
-.. _results-normalisation-and-verification-2:
 
 3.7 Results, normalisation and verification
 -------------------------------------------
@@ -6568,7 +6561,6 @@ state — a nice check of the formula.)
 
 .. figure:: media/rId106.png
 
-.. _error-analysis-and-convergence-2:  3.8 Error analysis and convergence
 
 .. figure:: media/rId110.png
 
@@ -6980,8 +6972,8 @@ magic numbers 2, 8, 20 and, after the spin–orbit splitting is added, 28,
 4. Zeros: scan with step 0.1, then Newton.
 
 *Part B.* Numerov for :math:`u = rR` with Frobenius series
-:math:`u = r^{l + 1}\sum a_{k}r^{2k}`,
-:math:`2k(2k + 2l + 1)a_{k} = - 2Ea_{k - 1}`, evaluated at the first
+:math:`u = r^{l + 1}\sum a{k}r^{2k}`,
+:math:`2k(2k + 2l + 1)a{k} = - 2Ea{k - 1}`, evaluated at the first
 nodes (here :math:`u` is analytic, so this is sufficient), compared with
 the naive start :math:`u_{1} = h^{l + 1}`; outward shooting and
 bisection as in Chapter 3.
@@ -7293,7 +7285,7 @@ File: ``ch4_spherical_bessel_well.py``
 
        ax(1).legend(frameon=False, fontsize=8)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch4_functions.png", dpi=170)
 
@@ -7315,7 +7307,7 @@ File: ``ch4_spherical_bessel_well.py``
 
        ax(1).legend(frameon=False, fontsize=8)
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch4_partA_errors.png", dpi=170)
 
@@ -7326,7 +7318,7 @@ File: ``ch4_spherical_bessel_well.py``
 
    def frobenius(r, l, E, nterm=40):
 
-       """u = r^{l+1} sum a_k r^{2k},  2k(2k+2l+1) a_k = -2E a_{k-1}"""
+       """u = r^{l+1} sum ak r^{2k},  2k(2k+2l+1) ak = -2E a{k-1}"""
 
        r = np.asarray(r, float); s = np.zeros_like(r); a = 1.0; p = np.ones_like(r)
 
@@ -7528,7 +7520,7 @@ File: ``ch4_spherical_bessel_well.py``
 
                  title="(b) Level scheme $E=z_{l,s}^2/2$ (cf. nuclear shell model)")
 
-       for a_ in ax: style(a_)
+       for a in ax: style(a)
 
        fig.tight_layout(); fig.savefig("ch4_well.png", dpi=170)
 
@@ -9211,7 +9203,7 @@ Summary
 
 |  
 
-| :math:`\theta_{s}`
+| :math:`\theta{s}`
 
 | :math:`r_{s}`
 

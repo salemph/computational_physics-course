@@ -5884,7 +5884,6 @@ the two assumptions that are most often violated in practice:
 *stability* of a discretisation and *validity of the error bar* of a
 Monte Carlo tally.
 
-.. _a-theory-and-illustration-4:
 
 6.1 (a) Theory and illustration
 -------------------------------
@@ -6099,7 +6098,6 @@ the relative error and the relative variance of the variance; an error
 bar is trustworthy only if :math:`R \lesssim 0.05`–:math:`0.1`,
 :math:`VOV < 0.1`, and both fall as :math:`1/N`.
 
-.. _b-analytical-schemes-3:
 
 6.2 (b) Analytical schemes
 --------------------------
@@ -6137,7 +6135,6 @@ contains :math:`G` with probability 0.683 and
 many independent replicas is the most direct test of a Monte Carlo error
 bar.
 
-.. _c-numerical-schemes-5:
 
 6.3 (c) Numerical schemes
 -------------------------
@@ -7209,7 +7206,6 @@ Richardson value is :math:`1.4 \times 10^{- 7}` — inside the GCI band.
 \*Table 6.3 — Every convergence claim in the notes, theory against
 measurement.\*
 
-.. _g-known-faults-and-pitfalls-with-demonstrations-5:
 
 6.6 (g) Known faults and pitfalls — with demonstrations
 -------------------------------------------------------
@@ -7235,7 +7231,6 @@ measurement of zero; it is the absence of a measurement.
 high-DR system have error bars 7.8 times too small; coverage would be
 far below 68%.
 
-.. _h-exercises-solutions-in-appendix-a-5:
 
 6.7 (h) Exercises (solutions in Appendix A)
 -------------------------------------------
