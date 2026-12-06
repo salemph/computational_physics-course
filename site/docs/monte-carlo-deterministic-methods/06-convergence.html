@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -547,53 +540,6 @@ Monte Carlo tally.</p>
 <section id="a-theory-and-illustration">
 <span id="a-theory-and-illustration-4"></span><h2>6.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration" title="Link to this heading"></a></h2>
 <p><strong>Three kinds of convergence.</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Kind</strong></p></th>
-<th class="head"><p><strong>Quantity</strong></p></th>
-<th class="head"><p><strong>Converges if</strong></p></th>
-<th class="head"><p><strong>Rate</strong></p></th>
-<th class="head"><p><strong>Test</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Discretisation</p></td>
-<td><p><span class="math notranslate nohighlight">\(u_{h} \rightarrow u\)</span> as
-<span class="math notranslate nohighlight">\(h \rightarrow 0\)</span></p></td>
-<td><p>consistent <strong>and</strong>
-stable (Lax) [23]</p></td>
-<td><div class="math notranslate nohighlight">
-\[O\left( h^{p} \right)\]</div>
-</td>
-<td><p>observed order,
-Richardson, GCI [22]</p></td>
-</tr>
-<tr class="row-odd"><td><p>Iteration</p></td>
-<td><div class="math notranslate nohighlight">
-\[x^{(n)} \rightarrow x_{h}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[\rho(M) &lt; 1\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[\rho^{n}\]</div>
-</td>
-<td><p>spectral radius,
-residual (Ch. 5)</p></td>
-</tr>
-<tr class="row-even"><td><p>Statistical</p></td>
-<td><div class="math notranslate nohighlight">
-\[{\bar{G}}_{N} \rightarrow G\]</div>
-</td>
-<td><p>finite variance (CLT)</p></td>
-<td><div class="math notranslate nohighlight">
-\[N^{- 1/2}\]</div>
-</td>
-<td><p>coverage, VOV, FOM
-stability</p></td>
-</tr>
-</tbody>
-</table>
 <p>A complete calculation has all three: a Monte Carlo <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue
 run has statistical error, an iteration (source convergence) and — with
 multigroup data — a discretisation in energy; an <span class="math notranslate nohighlight">\(S_{N}\)</span> result
@@ -670,167 +616,22 @@ exact (<span class="math notranslate nohighlight">\(e^{- T}\)</span>) or from <s
 <h2>6.4 (d)–(e) Results and verification<a class="headerlink" href="#d-e-results-and-verification" title="Link to this heading"></a></h2>
 <p><strong>Lax equivalence demonstrated</strong> (exit flux, exact
 <span class="math notranslate nohighlight">\(3.3546 \times 10^{- 4}\)</span>):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>cells</strong></p></th>
-<th class="head"><div class="math notranslate nohighlight">
-\[\tau\]</div>
-</th>
-<th class="head"><p><strong>explicit Euler</strong></p></th>
-<th class="head"><p><strong>implicit (step)</strong></p></th>
-<th class="head"><p><strong>diamond difference</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>4.0</p></td>
-<td><p>−7.0</p></td>
-<td><p>0.111</p></td>
-<td><p>−0.600</p></td>
-</tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>2.0</p></td>
-<td><p>+9.0</p></td>
-<td><p>0.0400</p></td>
-<td><p>0.111</p></td>
-</tr>
-<tr class="row-even"><td><p>4</p></td>
-<td><p>1.0</p></td>
-<td><p>1.0</p></td>
-<td><p>0.0123</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p>8</p></td>
-<td><p>0.5</p></td>
-<td><p>0.0</p></td>
-<td><div class="math notranslate nohighlight">
-\[3.91 \times 10^{- 3}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[1.52 \times 10^{- 4}\]</div>
-</td>
-</tr>
-<tr class="row-even"><td><p>32</p></td>
-<td><p>0.125</p></td>
-<td><div class="math notranslate nohighlight">
-\[1.00 \times 10^{- 4}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[7.92 \times 10^{- 4}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[3.22 \times 10^{- 4}\]</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p>256</p></td>
-<td><p>0.0156</p></td>
-<td><div class="math notranslate nohighlight">
-\[2.95 \times 10^{- 4}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[3.79 \times 10^{- 4}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[3.352 \times 10^{- 4}\]</div>
-</td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 6.1 — Consistent schemes, different stability.</em> Explicit Euler
 gives −7, +9 and 1 for coarse cells (<span class="math notranslate nohighlight">\(r &gt; 2\)</span>, unstable) and
 converges only once <span class="math notranslate nohighlight">\(r &lt; 2\)</span>; the implicit scheme is stable but
 first order (still 13% high at 256 cells); diamond difference is stable
 and second order but <em>oscillates</em> (negative at one cell, zero at four) —
 the negative-flux pitfall of Chapter 2.</p>
-<figure class="align-default" id="id1">
-<img alt="monte-carlo-deterministic-methods/media/image33.png" src="monte-carlo-deterministic-methods/media/image33.png" />
+<figure class="align-default" id="id3">
+<img alt="../_images/image33.png" src="../_images/image33.png" />
 <figcaption>
-<p><span class="caption-text">Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  <strong>Do Monte Carlo error bars mean what they say?</strong> (1000 replicas each;</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  <a href="#id1"><span class="problematic" id="id2">**</span></a>Do Monte Carlo error bars mean what they say?</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** (1000 replicas each;</p>
 <p>Fortran and Python identical):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>problem</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(N\)</span>
-<strong>per
-replica</strong></p></th>
-<th class="head"><div class="math notranslate nohighlight">
-\[P\left( |err| &lt; 1\sigma \right)\]</div>
-</th>
-<th class="head"><div class="math notranslate nohighlight">
-\[P\left( |err| &lt; 2\sigma \right)\]</div>
-</th>
-<th class="head"><p><strong>mean</strong>
-<span class="math notranslate nohighlight">\(R\)</span></p></th>
-<th class="head"><p><strong>mean
-VOV</strong></p></th>
-<th class="head"><p><strong>zero-score
-replicas</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T = 2\)</span>,
-<span class="math notranslate nohighlight">\(c = 0\)</span>,
-analog</p></td>
-<td><p>1000</p></td>
-<td><p>0.690</p></td>
-<td><p>0.962</p></td>
-<td><p>0.080</p></td>
-<td><p>0.005</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T = 2\)</span>,
-<span class="math notranslate nohighlight">\(c = 0.9\)</span>,
-analog</p></td>
-<td><p>1000</p></td>
-<td><p>0.680</p></td>
-<td><p>0.943</p></td>
-<td><p>0.043</p></td>
-<td><p>0.0004</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T = 5\)</span>,
-<span class="math notranslate nohighlight">\(c = 0.9\)</span>,
-analog</p></td>
-<td><p>1000</p></td>
-<td><p>0.660</p></td>
-<td><p>0.954</p></td>
-<td><p>0.111</p></td>
-<td><p>0.010</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T = 5\)</span>,
-<span class="math notranslate nohighlight">\(c = 0.9\)</span>,
-implicit capture</p></td>
-<td><p>1000</p></td>
-<td><p>0.682</p></td>
-<td><p>0.950</p></td>
-<td><p>0.077</p></td>
-<td><p>0.010</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T = 10\)</span>,
-<span class="math notranslate nohighlight">\(c = 0\)</span>,
-analog</p></td>
-<td><p>2000</p></td>
-<td><p><strong>0.096</strong></p></td>
-<td><p><strong>0.100</strong></p></td>
-<td><p>0.99</p></td>
-<td><p><strong>0.98</strong></p></td>
-<td><p><strong>0.90</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><em>theory
-(normal)</em></p></td>
-<td></td>
-<td><p><em>0.683</em></p></td>
-<td><p><em>0.954</em></p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 6.2 — Coverage of Monte Carlo confidence intervals.</em> For
 well-sampled tallies the quoted intervals have exactly the advertised
 coverage. In the deep-penetration case 90% of the replicas score nothing
@@ -845,131 +646,6 @@ Richardson value is <span class="math notranslate nohighlight">\(1.4 \times 10^{
 </section>
 <section id="f-summary-of-observed-orders-in-these-notes">
 <h2>6.5 (f) Summary of observed orders in these notes<a class="headerlink" href="#f-summary-of-observed-orders-in-these-notes" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>Quantity</strong></p></th>
-<th class="head"><p><strong>Theory</strong></p></th>
-<th class="head"><p><strong>Observed</strong></p></th>
-<th class="head"><p><strong>Chapter</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Monte Carlo (any
-estimator)</p></td>
-<td><p>RMS error vs <span class="math notranslate nohighlight">\(N\)</span></p></td>
-<td><p>−1/2</p></td>
-<td><p>−0.493</p></td>
-<td><p>1</p></td>
-</tr>
-<tr class="row-odd"><td><p>Diamond difference
-(<span class="math notranslate nohighlight">\(S_{N}\)</span>)</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>1.995–2.002</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>Gauss–Legendre
-<span class="math notranslate nohighlight">\(S_{N}\)</span>,
-vacuum slab</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(N\)</span></p></td>
-<td><p>algebraic</p></td>
-<td><p>−2.10</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Double-Gauss
-<span class="math notranslate nohighlight">\(S_{N}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(N\)</span></p></td>
-<td><p>spectral-like</p></td>
-<td><p><span class="math notranslate nohighlight">\(10^{- 2} \rightarrow 5 \times 10^{- 7}\)</span>
-from <span class="math notranslate nohighlight">\(S_{4}\)</span> to <span class="math notranslate nohighlight">\(S_{8}\)</span></p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>Finite-volume
-diffusion</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>2.000</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Collision
-probability (flat
-source)</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>≈ 2</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>Finite
-differences,
-hydrogen</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{n}\)</span> vs
-<span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>1.999</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Numerov, hydrogen
-(series start)</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{1}\)</span> vs
-<span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>4</p></td>
-<td><p>3.997</p></td>
-<td><p>App. B</p></td>
-</tr>
-<tr class="row-even"><td><p>Numerov, naive
-start</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{1}\)</span> vs
-<span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><ol class="arabic simple" start="4">
-<li></li>
-</ol>
-</td>
-<td><p>1.97</p></td>
-<td><p>App. B</p></td>
-</tr>
-<tr class="row-odd"><td><p>Source iteration</p></td>
-<td><p>error per sweep</p></td>
-<td><div class="math notranslate nohighlight">
-\[\rho = c\]</div>
-</td>
-<td><p><span class="math notranslate nohighlight">\(\rho = c\)</span> to 4 digits</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>DSA</p></td>
-<td><p>error per sweep</p></td>
-<td><div class="math notranslate nohighlight">
-\[\rho \leq 0.2247c\]</div>
-</td>
-<td><p>0.079–0.197</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Power iteration</p></td>
-<td><p>error per outer</p></td>
-<td><p>DR</p></td>
-<td><p><span class="math notranslate nohighlight">\(\propto 1/(1 - DR)\)</span> iterations</p></td>
-<td><p>5</p></td>
-</tr>
-<tr class="row-even"><td><p>Neumann series</p></td>
-<td><div class="math notranslate nohighlight">
-\[T_{n + 1}/T_{n}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[\rho\left( cP^{T} \right)\]</div>
-</td>
-<td><p>0.704717 = 0.704717</p></td>
-<td><p>3</p></td>
-</tr>
-<tr class="row-odd"><td><p>Deterministic
-slowing down</p></td>
-<td><p><span class="math notranslate nohighlight">\(p\)</span> vs
-<span class="math notranslate nohighlight">\(\Delta u\)</span></p></td>
-<td><p>2</p></td>
-<td><p>converged to <span class="math notranslate nohighlight">\(10^{- 6}\)</span></p></td>
-<td><p>4</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 6.3 — Every convergence claim in the notes, theory against
 measurement.</em></p>
 </section>

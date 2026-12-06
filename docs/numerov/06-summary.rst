@@ -2,7 +2,7 @@ Part VI — Summary
 =================
 
 +---------------+--------------------------+--------------------------+--------------------------+
-|               | **Free particle**        | **Square barrier**       | **Harmonic oscillator**  |
+|               | **Free particle**       | **Square barrier**      | **Harmonic oscillator** |
 +===============+==========================+==========================+==========================+
 | Spectrum      | continuous (discrete in  | continuous               | discrete                 |
 |               | a box)                   |                          |                          |

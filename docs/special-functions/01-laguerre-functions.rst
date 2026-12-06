@@ -10,9 +10,9 @@ that a physicist meets first when the Schrödinger equation is separated
 in three dimensions:
 
 +-------------+--------------------------+---------------+-----------------+
-| **Chapter** | **Special function**     | **Where it    | **Schrödinger   |
-|             |                          | appears**     | problem solved  |
-|             |                          |               | with Numerov**  |
+| **Chapter** | **Special function**    | **Where it    | **Schrödinger   |
+|             |                          | appears**    | problem solved  |
+|             |                          |               | with Numerov** |
 +=============+==========================+===============+=================+
 | 1           | Generalised Laguerre     | radial        | hydrogen atom   |
 |             | polynomials              | Coulomb       |                 |
@@ -99,8 +99,8 @@ therefore a built-in verification tool for every numerical solution in
 this course.
 
 +--------------------------+-------------------------------+---------------------------+------------------------------+--------------------+
-| **Family**               | :math:`p(x)`                  | :math:`w(x)`              | **interval**                 | **singular         |
-|                          |                               |                           |                              | points**           |
+| **Family**              | :math:`p(x)`                  | :math:`w(x)`              | **interval**                | **singular         |
+|                          |                               |                           |                              | points**          |
 +==========================+===============================+===========================+==============================+====================+
 | Laguerre                 | :math:`x^{\alpha + 1}e^{- x}` | :math:`x^{\alpha}e^{- x}` | :math:`\lbrack 0,\infty)`    | regular at 0,      |
 | :math:`L_{n}^{(\alpha)}` |                               |                           |                              | irregular at       |
@@ -125,7 +125,7 @@ dependent variable; in all our cases it is a multiplication by a power
 of the coordinate:
 
 +--------------+---------------------------------------+---------------------------------------------------------------------------------------------------------+
-| **Equation** | **Substitution**                      | **Normal form**                                                                                         |
+| **Equation** | **Substitution**                     | **Normal form**                                                                                        |
 +==============+=======================================+=========================================================================================================+
 | hydrogen,    | :math:`u = rR`                        | :math:`u'' = \left\lbrack \frac{l(l + 1)}{r^{2}} - \frac{2}{r} - 2E \right\rbrack u`                    |
 | radial       |                                       |                                                                                                         |
@@ -172,8 +172,6 @@ so (Gautschi 1967; DLMF §3.6):
 
    Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.  .. figure:: media/rId30.png    :width: 3.20833in     Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.  Gaussian quadrature
 
--------------------
-
 The zeros of orthogonal polynomials are the nodes of Gaussian
 quadrature: an :math:`n`-point rule
 :math:`\int w(x)f(x)\, dx \approx \sum_{i}^{}w_{i}f\left( x_{i} \right)`
@@ -190,24 +188,22 @@ of error analysis.
 
    Logic chart of the Gauss-rule generator.  Numerov near a regular singular point: the Frobenius start and the start fault
 
-------------------------------------------------------------------------------
-
 Near :math:`r = 0` the solutions of the normal-form equations behave
 like :math:`r^{s}`, where :math:`s` solves the indicial equation:
 
 +----------------+--------------------------+----------------------------+------------+
-| **Problem**    | **regular solution**     | **irregular solution**     | :math:`u`  |
+| **Problem**   | **regular solution**    | **irregular solution**    | :math:`u`  |
 |                |                          |                            | **analytic |
-|                |                          |                            | at 0?**    |
+|                |                          |                            | at 0?**   |
 +================+==========================+============================+============+
-| hydrogen /     | :math:`r^{l + 1}`        | :math:`r^{- l}`            | **yes**    |
+| hydrogen /     | :math:`r^{l + 1}`        | :math:`r^{- l}`            | **yes**   |
 | spherical well |                          |                            |            |
 +----------------+--------------------------+----------------------------+------------+
-| circular well  | :math:`r^{m + 1/2}`      | :math:`r^{- m + 1/2}` (or  | **no**     |
+| circular well  | :math:`r^{m + 1/2}`      | :math:`r^{- m + 1/2}` (or  | **no**    |
 | (index         |                          | :math:`r^{1/2}\ln r` for   |            |
 | :math:`m`)     |                          | :math:`m = 0`)             |            |
 +----------------+--------------------------+----------------------------+------------+
-| polar angle    | :math:`\theta^{m + 1/2}` | :math:`\theta^{- m + 1/2}` | **no**     |
+| polar angle    | :math:`\theta^{m + 1/2}` | :math:`\theta^{- m + 1/2}` | **no**    |
 | (index         |                          | (log for :math:`m = 0`)    |            |
 | :math:`m`)     |                          |                            |            |
 +----------------+--------------------------+----------------------------+------------+
@@ -258,13 +254,11 @@ central numerical lesson of this course; each chapter demonstrates it.
 
    (a) Regular and irregular solutions for :math:`m = 0`. (b) Relative    defect of the Numerov stencil applied to the exact solution near the    origin: for :math:`\sqrt{r}J_{m}` it does not decrease with :math:`h`    (curves for :math:`h = 0.02` and :math:`0.005` coincide), for the    analytic :math:`rj_{1}` it is tiny. (c) The cure: Frobenius series up    to a fixed :math:`r_{s}`, Numerov beyond.  Verification and error-analysis toolkit
 
----------------------------------------
-
 Each program applies the following checks, which the student should
 regard as compulsory for any numerical work on special functions:
 
 +-----------------------------------------------------+-------------------------------+
-| **Check**                                           | **What it tests**             |
+| **Check**                                          | **What it tests**            |
 +=====================================================+===============================+
 | comparison with a 50-digit reference (mpmath)       | absolute accuracy of the      |
 |                                                     | function values               |
@@ -334,8 +328,6 @@ al. 2013, §18.3):
 .. figure:: media/rId44.png
 
    Laguerre polynomials and the orthonormal Laguerre functions    :math:`e^{- x/2}L_{n}(x)`.  1.2 The physics: hydrogen atom
-
-------------------------------
 
 For :math:`V = - Z/r` the separation
 :math:`\psi = R_{nl}(r)Y_{lm}(\theta,\phi)`, :math:`u = rR`, gives
@@ -409,8 +401,6 @@ Exact expectation values used for verification:
 .. figure:: media/rId50.png
 
    Logic chart of the hydrogen program (Part B). Part A follows the    generic charts of Part 0.  1.5 Python 3 code
-
------------------
 
 File: ``ch1_laguerre_hydrogen.py``
 
@@ -1032,8 +1022,8 @@ File: ``ch1_laguerre_hydrogen.f90``
 **Part A.** :math:`L_{30}^{(1)}(x)` against a 50-digit reference:
 
 +-------+-----------------------+----------------+------------------+
-| **x** | **recurrence**        | **rel. error   | **rel. error     |
-|       |                       | recurrence**   | explicit sum**   |
+| **x** | **recurrence**       | **rel. error   | **rel. error     |
+|       |                       | recurrence**  | explicit sum**  |
 +=======+=======================+================+==================+
 | 0.5   | 2.163585262160450     | 1.2e-15        | 1.9e-12          |
 +-------+-----------------------+----------------+------------------+
@@ -1057,7 +1047,7 @@ Gaussian quadrature predicts.
 **Part B.** Hydrogen, :math:`h = 0.01`, Frobenius start:
 
 +-------+-------+-----------------+---------+------------+----------------+----------+----------+---------+------------+
-| **n** | **l** | **E Numerov**   | **E     | **\|ΔE\|** | **∫u²dr**      | **max|u  | **⟨r⟩**  | **⟨r⟩   | **⟨V⟩/2E** |
+| **n** | **l** | **E Numerov**  | **E     | **\|ΔE\|** | **∫u²dr**     | **max|u  | **⟨r⟩** | **⟨r⟩   | **⟨V⟩/2E** |
 |       |       |                 | exact** |            |                | −        |          | exact** |            |
 |       |       |                 |         |            |                | u_ex\|** |          |         |            |
 +=======+=======+=================+=========+============+================+==========+==========+=========+============+
@@ -1085,14 +1075,14 @@ Coulomb problem is reproduced. States of equal :math:`l` are orthogonal
 
    (a) Radial probability densities :math:`u_{nl}^{2}` (lines: Numerov;    dots: exact functions built from the Laguerre recurrence). (b)    Pointwise error at :math:`h = 0.01`.  1.8 Error analysis and convergence
 
-----------------------------------
-
 .. figure:: media/rId60.png
 
-   (a) :math:`L_{30}^{(1)}`: the explicit sum loses all accuracy for    :math:`x \gtrsim 15`, the recurrence stays at round-off level. (b)    Gauss–Laguerre quadrature: exponential convergence for the entire    function :math:`\cos x`, slower for :math:`1/(1 + x)` (pole at    :math:`x = - 1`), and only algebraic (:math:`\propto n^{- 1.5}`) for    :math:`\sqrt{x}`, whose derivative is singular at the end point.  **Discretisation error and the start (Part B).**  +-----------+----------+-------------+----------+-------------+----------+-------------+
+   (a) :math:`L_{30}^{(1)}`: the explicit sum loses all accuracy for    :math:`x \gtrsim 15`, the recurrence stays at round-off level. (b)    Gauss–Laguerre quadrature: exponential convergence for the entire    function :math:`\cos x`, slower for :math:`1/(1 + x)` (pole at    :math:`x = - 1`), and only algebraic (:math:`\propto n^{- 1.5}`) for    :math:`\sqrt{x}`, whose derivative is singular at the end point.  **Discretisation error and the start (Part B).** +-----------+----------+-------------+----------+-------------+----------
 
-| **h**     | **1s     | **1s        | **2p     | **2p        | **3d     | **3d        |
-|           | naive**  | Frobenius** | naive**  | Frobenius** | naive**  | Frobenius** |
++-------------+
+
+| **h**    | **1s     | **1s        | **2p     | **2p        | **3d     | **3d        |
+|           | naive** | Frobenius** | naive** | Frobenius** | naive** | Frobenius** |
 +===========+==========+=============+==========+=============+==========+=============+
 | 0.08      | 1.96e-03 | 3.73e-07    | 1.52e-06 | 6.63e-09    | 1.17e-10 | 1.17e-10    |
 +-----------+----------+-------------+----------+-------------+----------+-------------+
@@ -1104,7 +1094,7 @@ Coulomb problem is reproduced. States of equal :math:`l` are orthogonal
 +-----------+----------+-------------+----------+-------------+----------+-------------+
 | 0.005     | 8.29e-06 | 5.23e-12    | 3.80e-10 | 1.60e-13    | 4.17e-13 | 5.28e-13    |
 +-----------+----------+-------------+----------+-------------+----------+-------------+
-| **order** | **1.97** | **4.02**    | **2.99** | **4.00**    | 3.99     | 3.99        |
+| **order** | **1.97** | **4.02**   | **2.99** | **4.00**   | 3.99     | 3.99        |
 +-----------+----------+-------------+----------+-------------+----------+-------------+
 
 .. figure:: media/rId63.png
@@ -1222,8 +1212,6 @@ No factorials appear, so arbitrarily large :math:`l,m` can be handled
 
    Legendre polynomials and orthonormal associated Legendre functions.  2.2 The physics: the angular equation
 
--------------------------------------
-
 For any central potential, :math:`\psi = R(r)\Theta(\theta)e^{im\phi}`
 and the polar part satisfies
 
@@ -1279,16 +1267,14 @@ weights
 
 .. figure:: media/rId75.png
 
-   Logic chart of the angular-equation program.  .. _python-3-code-1:  2.5 Python 3 code
+   Logic chart of the angular-equation program.  
 
------------------
+.. _python-3-code-1:  2.5 Python 3 code
 
 File: ``ch2_legendre_rotor.py``
 
 ::
 
-   #!/usr/bin/env python3
-   """
    Chapter 2 -- LEGENDRE FUNCTIONS and the ANGULAR SCHROEDINGER EQUATION (Numerov)
    ===============================================================================
    Part A : Legendre polynomials P_l(x) and associated functions P_l^m(x)
@@ -1868,7 +1854,7 @@ File: ``ch2_legendre_rotor.f90``
 
 +-------+-------+---------------------+---------------+-----------------+
 | **l** | **x** | **Bonnet            | **rel. error  | **rel. error    |
-|       |       | recurrence**        | recurrence**  | explicit sum**  |
+|       |       | recurrence**       | recurrence** | explicit sum** |
 +=======+=======+=====================+===============+=================+
 | 10    | 0.30  | 0.2514763495160157  | 2.2e-16       | 4.4e-16         |
 +-------+-------+---------------------+---------------+-----------------+
@@ -1894,7 +1880,7 @@ a 30-point rule: :math:`7 \times 10^{- 16}`; agreement with SciPy
 :math:`l = 1\ldots 6` and no spurious root.
 
 +-------+-------+-----------------+------------+------------+----------------+----------+-------------+-----------+
-| **l** | **m** | **λ Numerov**   | **l(l+1)** | **\|Δλ\|** | **∫u²dθ**      | **max|u  | **⟨cos²θ⟩** | **exact** |
+| **l** | **m** | **λ Numerov**  | **l(l+1)** | **\|Δλ\|** | **∫u²dθ**     | **max|u  | **⟨cos²θ⟩** | **exact** |
 |       |       |                 |            |            |                | −        |             |           |
 |       |       |                 |            |            |                | u_ex\|** |             |           |
 +=======+=======+=================+============+============+================+==========+=============+===========+
@@ -1922,17 +1908,19 @@ Orthogonality for :math:`m = 1`: :math:`7 \times 10^{- 10}`; parity
 
 .. figure:: media/rId81.png
 
-   (a) Numerov solutions :math:`u(\theta)` and the exact    :math:`\sqrt{\sin\theta}\,{\bar{P}}_{l}^{m}\left( \cos\theta \right)`.    (b) Polar diagrams of    :math:`\left| {\bar{P}}_{l}^{m}\left( \cos\theta \right) \right|^{2}`    (the familiar orbital shapes).  .. _error-analysis-and-convergence-1:  2.8 Error analysis and convergence
+   (a) Numerov solutions :math:`u(\theta)` and the exact    :math:`\sqrt{\sin\theta}\,{\bar{P}}_{l}^{m}\left( \cos\theta \right)`.    (b) Polar diagrams of    :math:`\left| {\bar{P}}_{l}^{m}\left( \cos\theta \right) \right|^{2}`    (the familiar orbital shapes).  
 
-----------------------------------
+.. _error-analysis-and-convergence-1:  2.8 Error analysis and convergence
 
 .. figure:: media/rId85.png
 
-   (a) :math:`P_{40}(x)`: the explicit sum loses accuracy away from    :math:`x = 0`, the Bonnet recurrence does not. (b) Gauss–Legendre    converges exponentially for :math:`e^{x}` (machine precision with 8    nodes) and for the Runge function    :math:`1/\left( 1 + 25x^{2} \right)` (more slowly, because of the    poles at :math:`\pm i/5`), algebraically for :math:`|x|^{3}`; the    trapezoid rule converges only as :math:`n^{- 2}`.  +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
+   (a) :math:`P_{40}(x)`: the explicit sum loses accuracy away from    :math:`x = 0`, the Bonnet recurrence does not. (b) Gauss–Legendre    converges exponentially for :math:`e^{x}` (machine precision with 8    nodes) and for the Runge function    :math:`1/\left( 1 + 25x^{2} \right)` (more slowly, because of the    poles at :math:`\pm i/5`), algebraically for :math:`|x|^{3}`; the    trapezoid rule converges only as :math:`n^{- 2}`.  +-----------+---------+----------+-----------+----------+-----------+----------
 
-| **N**     | **h**   | **m=0    | **m=0     | **m=1    | **m=1     | **m=2    | **m=2     |
++-----------+
+
+| **N**    | **h**  | **m=0    | **m=0     | **m=1    | **m=1     | **m=2    | **m=2     |
 |           |         | first    | θ_s=0.4** | first    | θ_s=0.4** | first    | θ_s=0.4** |
-|           |         | nodes**  |           | nodes**  |           | nodes**  |           |
+|           |         | nodes** |           | nodes** |           | nodes** |           |
 +===========+=========+==========+===========+==========+===========+==========+===========+
 | 20        | 0.157   | 1.44e-02 | 5.01e-04  | 2.84e-04 | 3.74e-04  | 1.65e-03 | 1.78e-03  |
 +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
@@ -1948,7 +1936,7 @@ Orthogonality for :math:`m = 1`: :math:`7 \times 10^{- 10}`; parity
 +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
 | 1280      | 0.00245 | 1.74e-02 | 9.75e-11  | 2.32e-07 | 2.00e-11  | 1.26e-10 | 1.04e-10  |
 +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
-| **order** |         | **0.0**  | **3.9**   | **1.9**  | **4.0**   | **3.9**  | **4.0**   |
+| **order** |         | **0.0** | **3.9**  | **1.9** | **4.0**  | **3.9** | **4.0**  |
 +-----------+---------+----------+-----------+----------+-----------+----------+-----------+
 
 .. figure:: media/rId88.png
@@ -2051,8 +2039,6 @@ Arfken et al. 2013, ch. 14):
 
    :math:`J_{n}` with its first zeros, and the singular second solution    :math:`Y_{n}`.  3.2 The physics: circular infinite well
 
----------------------------------------
-
 A particle confined to a disc of radius :math:`a = 1` (a “quantum
 corral”, a cylindrical waveguide, a drum) obeys
 :math:`- \frac{1}{2}\nabla^{2}\psi = E\psi` with :math:`\psi = 0` at
@@ -2107,16 +2093,14 @@ from Part A.
 
 .. figure:: media/rId100.png
 
-   Logic chart common to Chapters 3 and 4 (Part B).  .. _python-3-code-2:  3.5 Python 3 code
+   Logic chart common to Chapters 3 and 4 (Part B).  
 
------------------
+.. _python-3-code-2:  3.5 Python 3 code
 
 File: ``ch3_bessel_circular.py``
 
 ::
 
-   #!/usr/bin/env python3
-   """
    Chapter 3 -- BESSEL FUNCTIONS J_n (cylindrical) and the CIRCULAR INFINITE WELL
    ==============================================================================
    Part A : computation of J_n(x)
@@ -2676,8 +2660,8 @@ File: ``ch3_bessel_circular.f90``
 **Part A.**
 
 +-------+-------+-----------------------+--------------+--------------+
-| **n** | **x** | **Miller**            | **rel. error | **rel. error |
-|       |       |                       | Miller**     | series**     |
+| **n** | **x** | **Miller**           | **rel. error | **rel. error |
+|       |       |                       | Miller**    | series**    |
 +=======+=======+=======================+==============+==============+
 | 0     | 1     | 0.7651976865579666    | 0            | 0            |
 +-------+-------+-----------------------+--------------+--------------+
@@ -2707,8 +2691,8 @@ e.g. :math:`j_{0,1} = 2.404825557696`, :math:`j_{1,1} = 3.831705970208`.
 **Part B** (:math:`N = 400`, :math:`r_{s} = 1/8`):
 
 +-------+-------+-----------------+-----------------+------------+----------------+----------+----------+-----------+
-| **m** | **s** | **E Numerov**   | **j²/2 (Part    | **\|ΔE\|** | **∫u²dr**      | **max|u  | **⟨r²⟩** | **exact** |
-|       |       |                 | A)**            |            |                | −        |          |           |
+| **m** | **s** | **E Numerov**  | **j²/2 (Part    | **\|ΔE\|** | **∫u²dr**     | **max|u  | **⟨r²⟩** | **exact** |
+|       |       |                 | A)**           |            |                | −        |          |           |
 |       |       |                 |                 |            |                | u_ex\|** |          |           |
 +=======+=======+=================+=================+============+================+==========+==========+===========+
 | 0     | 1     | 2.891592973150  | 2.891592981473  | 8.3e-09    | 1.000000000000 | 1.7e-09  | 0.218057 | 0.218057  |
@@ -2732,17 +2716,19 @@ state — a nice check of the formula.)
 
 .. figure:: media/rId106.png
 
-   (a) Radial functions :math:`R(r)` (lines) and the exact    :math:`\sqrt{2}J_{m}(jr)/\left| J_{m + 1}(j) \right|` (dots). (b)    Probability density of the real standing wave    :math:`J_{1}\left( j_{1,2}r \right)\cos\phi`.  .. _error-analysis-and-convergence-2:  3.8 Error analysis and convergence
+   (a) Radial functions :math:`R(r)` (lines) and the exact    :math:`\sqrt{2}J_{m}(jr)/\left| J_{m + 1}(j) \right|` (dots). (b)    Probability density of the real standing wave    :math:`J_{1}\left( j_{1,2}r \right)\cos\phi`.  
 
-----------------------------------
+.. _error-analysis-and-convergence-2:  3.8 Error analysis and convergence
 
 .. figure:: media/rId110.png
 
-   (a) The power series for :math:`J_{0}` loses accuracy like    :math:`e^{x}`. (b) Forward recurrence explodes for :math:`n > x`;    Miller’s backward recurrence does not. (c) Convergence of Miller’s    algorithm with the start index :math:`M` and of the trapezoid rule    with the number of panels :math:`K` for :math:`J_{5}(10)`: both    geometric; the trapezoid rule reaches machine precision with    :math:`K \approx 20`.  +-----------+----------+-----------+----------+-----------+----------+-----------+
+   (a) The power series for :math:`J_{0}` loses accuracy like    :math:`e^{x}`. (b) Forward recurrence explodes for :math:`n > x`;    Miller’s backward recurrence does not. (c) Convergence of Miller’s    algorithm with the start index :math:`M` and of the trapezoid rule    with the number of panels :math:`K` for :math:`J_{5}(10)`: both    geometric; the trapezoid rule reaches machine precision with    :math:`K \approx 20`.  +-----------+----------+-----------+----------+-----------+----------
 
-| **N**     | **m=0    | **m=0     | **m=1    | **m=1     | **m=2    | **m=2     |
++-----------+
+
+| **N**    | **m=0    | **m=0     | **m=1    | **m=1     | **m=2    | **m=2     |
 |           | first    | r_s=1/8** | first    | r_s=1/8** | first    | r_s=1/8** |
-|           | nodes**  |           | nodes**  |           | nodes**  |           |
+|           | nodes** |           | nodes** |           | nodes** |           |
 +===========+==========+===========+==========+===========+==========+===========+
 | 20        | 1.25e-02 | 3.51e-04  | 2.34e-04 | 4.42e-07  | 1.22e-04 | 1.17e-04  |
 +-----------+----------+-----------+----------+-----------+----------+-----------+
@@ -2758,7 +2744,7 @@ state — a nice check of the formula.)
 +-----------+----------+-----------+----------+-----------+----------+-----------+
 | 1280      | 1.30e-02 | 7.57e-11  | 7.08e-08 | 2.19e-12  | 1.08e-11 | 1.08e-11  |
 +-----------+----------+-----------+----------+-----------+----------+-----------+
-| **order** | **0.0**  | **3.9**   | **2.0**  | **3.8**   | **4.0**  | **4.0**   |
+| **order** | **0.0** | **3.9**  | **2.0** | **3.8**  | **4.0** | **4.0**  |
 +-----------+----------+-----------+----------+-----------+----------+-----------+
 
 .. figure:: media/rId113.png
@@ -2844,8 +2830,6 @@ Messiah 1961, App. B.6):
 
    :math:`j_{l}` with its first zeros, and the singular :math:`y_{l}`.  4.2 The physics: spherical infinite well
 
-----------------------------------------
-
 For :math:`V = 0` inside a sphere of radius 1 and an infinite wall at
 :math:`r = 1`, :math:`\psi = R(r)Y_{lm}`, :math:`u = rR`:
 
@@ -2901,8 +2885,6 @@ File: ``ch4_spherical_bessel_well.py``
 
 ::
 
-   #!/usr/bin/env python3
-   """
    Chapter 4 -- SPHERICAL BESSEL FUNCTIONS and the SPHERICAL INFINITE WELL
    =======================================================================
    Part A : computation of j_l(x), y_l(x)
@@ -3486,9 +3468,9 @@ File: ``ch4_spherical_bessel_well.f90``
 **Part A.**
 
 +-------+-------+-----------------------+------------+--------------------+
-| **l** | **x** | **j_l (Miller)**      | **rel.     | **rel. error       |
+| **l** | **x** | **j_l (Miller)**     | **rel.     | **rel. error       |
 |       |       |                       | error      | upward             |
-|       |       |                       | Miller**   | recurrence**       |
+|       |       |                       | Miller**  | recurrence**      |
 +=======+=======+=======================+============+====================+
 | 2     | 5     | 0.1347312100851252    | 0          | 0                  |
 +-------+-------+-----------------------+------------+--------------------+
@@ -3518,8 +3500,8 @@ software. Agreement with SciPy ``spherical_jn``:
 **Part B** (:math:`N = 400`, Frobenius start):
 
 +-------+-------+-----------------+-----------------+------------+----------------+----------+----------+-----------+
-| **l** | **s** | **E Numerov**   | **z²/2 (Part    | **\|ΔE\|** | **∫u²dr**      | **max|u  | **⟨r²⟩** | **exact** |
-|       |       |                 | A)**            |            |                | −        |          |           |
+| **l** | **s** | **E Numerov**  | **z²/2 (Part    | **\|ΔE\|** | **∫u²dr**     | **max|u  | **⟨r²⟩** | **exact** |
+|       |       |                 | A)**           |            |                | −        |          |           |
 |       |       |                 |                 |            |                | u_ex\|** |          |           |
 +=======+=======+=================+=================+============+================+==========+==========+===========+
 | 0     | 1     | 4.934802200474  | 4.934802200545  | 7.1e-11    | 1.000000000000 | 5.2e-11  | 0.282673 | 0.282673  |
@@ -3541,16 +3523,18 @@ quadrature of :math:`j_{l}^{2}`.) Orthogonality between states of equal
 
 .. figure:: media/rId128.png
 
-   (a) Numerov :math:`u(r)` (lines) vs    :math:`\sqrt{2}\, r\, j_{l}(zr)/\left| j_{l + 1}(z) \right|` (dots).    (b) Level scheme of the spherical well — the ordering behind the    nuclear shell model.  .. _error-analysis-and-convergence-3:  4.8 Error analysis and convergence
+   (a) Numerov :math:`u(r)` (lines) vs    :math:`\sqrt{2}\, r\, j_{l}(zr)/\left| j_{l + 1}(z) \right|` (dots).    (b) Level scheme of the spherical well — the ordering behind the    nuclear shell model.  
 
-----------------------------------
+.. _error-analysis-and-convergence-3:  4.8 Error analysis and convergence
 
 .. figure:: media/rId132.png
 
-   (a) :math:`j_{l}(1)`: the upward recurrence loses about one digit per    step of :math:`l` once :math:`l > x`; Miller does not. (b)    :math:`j_{3}(x)` from its closed trigonometric form: relative error    grows like :math:`x^{- 7}` for small :math:`x` (the result is    :math:`\sim x^{3}`, the terms :math:`\sim x^{- 4}`).  +-----------+----------+-------------+----------+-------------+----------+-------------+
+   (a) :math:`j_{l}(1)`: the upward recurrence loses about one digit per    step of :math:`l` once :math:`l > x`; Miller does not. (b)    :math:`j_{3}(x)` from its closed trigonometric form: relative error    grows like :math:`x^{- 7}` for small :math:`x` (the result is    :math:`\sim x^{3}`, the terms :math:`\sim x^{- 4}`).  +-----------+----------+-------------+----------+-------------+----------
 
-| **N**     | **l=0    | **l=0       | **l=1    | **l=1       | **l=2    | **l=2       |
-|           | naive**  | Frobenius** | naive**  | Frobenius** | naive**  | Frobenius** |
++-------------+
+
+| **N**    | **l=0    | **l=0       | **l=1    | **l=1       | **l=2    | **l=2       |
+|           | naive** | Frobenius** | naive** | Frobenius** | naive** | Frobenius** |
 +===========+==========+=============+==========+=============+==========+=============+
 | 20        | 1.25e-05 | 1.25e-05    | 9.37e-04 | 6.79e-05    | 1.57e-04 | 1.57e-04    |
 +-----------+----------+-------------+----------+-------------+----------+-------------+
@@ -3566,7 +3550,7 @@ quadrature of :math:`j_{l}^{2}`.) Orthogonality between states of equal
 +-----------+----------+-------------+----------+-------------+----------+-------------+
 | 1280      | 6.13e-10 | 6.13e-10    | 3.34e-09 | 1.53e-11    | 1.46e-11 | 8.76e-12    |
 +-----------+----------+-------------+----------+-------------+----------+-------------+
-| **order** | **3.85** | **3.85**    | **3.01** | **4.01**    | **3.91** | **4.01**    |
+| **order** | **3.85** | **3.85**   | **3.01** | **4.01**   | **3.91** | **4.01**   |
 +-----------+----------+-------------+----------+-------------+----------+-------------+
 
 .. figure:: media/rId135.png
@@ -3649,7 +3633,9 @@ figure.
 
 .. figure:: media/rId141.png
 
-   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions** (worth knowing for
+   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions
+
+** (worth knowing for
 
 any Fortran work):
 
@@ -3666,9 +3652,9 @@ Summary
 =======
 
 +-----------+-------------------+---------------------------------------+-----------------------+-------------------+
-|           | **Laguerre /      | **Legendre / angular**                | **Bessel**            | **spherical       |
-|           | hydrogen**        |                                       | :math:`J_{m}` **/     | Bessel /          |
-|           |                   |                                       | circular well**       | spherical well**  |
+|           | **Laguerre /      | **Legendre / angular**               | **Bessel**           | **spherical       |
+|           | hydrogen**       |                                       | :math:`J_{m}` **/     | Bessel /          |
+|           |                   |                                       | circular well**      | spherical well** |
 +===========+===================+=======================================+=======================+===================+
 | Stable    | forward           | forward (normalised) recurrence       | Miller (backward)     | Miller for        |
 | way to    | recurrence        |                                       |                       | :math:`j_{l}`,    |

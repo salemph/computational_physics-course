@@ -34,7 +34,7 @@ therefore a built-in verification tool for every numerical solution in
 this course.
 
 +--------------------------+---------------------------------+-----------------------------+--------------------------------+---------------------+
-| **Family**               | .. math:: p(x)                  | .. math:: w(x)              | **interval**                   | **singular points** |
+| **Family**              | .. math:: p(x)                  | .. math:: w(x)              | **interval**                  | **singular points** |
 +==========================+=================================+=============================+================================+=====================+
 | Laguerre                 | .. math:: x^{\alpha + 1}e^{- x} | .. math:: x^{\alpha}e^{- x} | .. math:: \lbrack 0,\infty)    | regular at 0,       |
 | :math:`L_{n}^{(\alpha)}` |                                 |                             |                                | irregular at        |
@@ -59,7 +59,7 @@ dependent variable; in all our cases it is a multiplication by a power
 of the coordinate:
 
 +--------------+-----------------------------------------+-----------------------------------------------------------------------------------------------------------+
-| **Equation** | **Substitution**                        | **Normal form**                                                                                           |
+| **Equation** | **Substitution**                       | **Normal form**                                                                                          |
 +==============+=========================================+===========================================================================================================+
 | hydrogen,    | .. math:: u = rR                        | .. math:: u'' = \left\lbrack \frac{l(l + 1)}{r^{2}} - \frac{2}{r} - 2E \right\rbrack u                    |
 | radial       |                                         |                                                                                                           |
@@ -106,8 +106,6 @@ so (Gautschi 1967; DLMF §3.6):
 
    Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.  .. figure:: media/image3.png    :width: 3.20833in     Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.  Gaussian quadrature
 
--------------------
-
 The zeros of orthogonal polynomials are the nodes of Gaussian
 quadrature: an :math:`n`-point rule
 :math:`\int w(x)f(x)\, dx \approx \sum_{i}^{}w_{i}f\left( x_{i} \right)`
@@ -124,24 +122,22 @@ of error analysis.
 
    Logic chart of the Gauss-rule generator.  Numerov near a regular singular point: the Frobenius start and the start fault
 
-------------------------------------------------------------------------------
-
 Near :math:`r = 0` the solutions of the normal-form equations behave
 like :math:`r^{s}`, where :math:`s` solves the indicial equation:
 
 +-----------------+----------------------------+----------------------------+------------+
-| **Problem**     | **regular solution**       | **irregular solution**     | :math:`u`  |
+| **Problem**    | **regular solution**      | **irregular solution**    | :math:`u`  |
 |                 |                            |                            | **analytic |
-|                 |                            |                            | at 0?**    |
+|                 |                            |                            | at 0?**   |
 +=================+============================+============================+============+
-| hydrogen /      | .. math:: r^{l + 1}        | .. math:: r^{- l}          | **yes**    |
+| hydrogen /      | .. math:: r^{l + 1}        | .. math:: r^{- l}          | **yes**   |
 | spherical well  |                            |                            |            |
 +-----------------+----------------------------+----------------------------+------------+
-| circular well   | .. math:: r^{m + 1/2}      | :math:`r^{- m + 1/2}` (or  | **no**     |
+| circular well   | .. math:: r^{m + 1/2}      | :math:`r^{- m + 1/2}` (or  | **no**    |
 | (index          |                            | :math:`r^{1/2}\ln r` for   |            |
 | :math:`m`)      |                            | :math:`m = 0`)             |            |
 +-----------------+----------------------------+----------------------------+------------+
-| polar angle     | .. math:: \theta^{m + 1/2} | :math:`\theta^{- m + 1/2}` | **no**     |
+| polar angle     | .. math:: \theta^{m + 1/2} | :math:`\theta^{- m + 1/2}` | **no**    |
 | (index          |                            | (log for :math:`m = 0`)    |            |
 | :math:`m`)      |                            |                            |            |
 +-----------------+----------------------------+----------------------------+------------+
@@ -192,13 +188,11 @@ central numerical lesson of this course; each chapter demonstrates it.
 
    (a) Regular and irregular solutions for :math:`m = 0`. (b) Relative    defect of the Numerov stencil applied to the exact solution near the    origin: for :math:`\sqrt{r}J_{m}` it does not decrease with :math:`h`    (curves for :math:`h = 0.02` and :math:`0.005` coincide), for the    analytic :math:`rj_{1}` it is tiny. (c) The cure: Frobenius series up    to a fixed :math:`r_{s}`, Numerov beyond.  Verification and error-analysis toolkit
 
----------------------------------------
-
 Each program applies the following checks, which the student should
 regard as compulsory for any numerical work on special functions:
 
 +-----------------------------------------------------+-----------------------------------+
-| **Check**                                           | **What it tests**                 |
+| **Check**                                          | **What it tests**                |
 +=====================================================+===================================+
 | comparison with a 50-digit reference (mpmath)       | absolute accuracy of the function |
 |                                                     | values                            |

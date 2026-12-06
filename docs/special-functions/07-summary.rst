@@ -3,9 +3,9 @@ Summary
 =======
 
 +-----------+---------------------+---------------------------------------+-----------------------+---------------------+
-|           | **Laguerre /        | **Legendre / angular**                | **Bessel**            | **spherical Bessel  |
-|           | hydrogen**          |                                       | :math:`J_{m}` **/     | / spherical well**  |
-|           |                     |                                       | circular well**       |                     |
+|           | **Laguerre /        | **Legendre / angular**               | **Bessel**           | **spherical Bessel  |
+|           | hydrogen**         |                                       | :math:`J_{m}` **/     | / spherical well** |
+|           |                     |                                       | circular well**      |                     |
 +===========+=====================+=======================================+=======================+=====================+
 | Stable    | forward recurrence  | forward (normalised) recurrence       | Miller (backward)     | Miller for          |
 | way to    |                     |                                       |                       | :math:`j_{l}`,      |

@@ -124,7 +124,7 @@ faults which every user must know. Each of them is met — and cured — in
 one of the three problems.
 
 +-------+----------------------------------------------+-------------------------------+-----------------------------+
-| **#** | **Fault / limitation**                       | **Consequence**               | **Cure used in this unit**  |
+| **#** | **Fault / limitation**                      | **Consequence**              | **Cure used in this unit** |
 +=======+==============================================+===============================+=============================+
 | 1     | Only for :math:`y'' = - gy + s` (no          | Equations with first          | All three problems already  |
 |       | :math:`y'` term)                             | derivatives must first be     | have this form              |
@@ -179,13 +179,11 @@ uncertainty in each step and cannot fail once a sign change is found.
 
    The shooting method for a particle in a box: (a) trial solutions for    three energies, (b) the end value :math:`\psi(L;E)` as a function of    the trial energy; its zeros are the eigenvalues.  Generic logic chart of the Numerov integrator
 
----------------------------------------------
-
 .. figure:: media/image4.png
 
    Logic chart of the Numerov integrator used as a subroutine by all    three programs.  Tools for verification and error analysis used throughout
 
----------------------------------------------------------
+
 
 **Normalisation** with the composite Simpson rule (error
 :math:`O\left( h^{4} \right)`, consistent with Numerov):

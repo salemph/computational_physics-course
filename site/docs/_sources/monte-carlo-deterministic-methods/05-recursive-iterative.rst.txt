@@ -35,7 +35,7 @@ factor :math:`\epsilon` is :math:`\ln\epsilon/ln\rho` — for
 eigen-components of :math:`M` by something that removes them:
 
 +------------+------------+-------------------------------------------+-------------------------------------------------------------------------------------------+
-| **Method** | **Family** | **What it does**                          | **Effect on the convergence rate**                                                        |
+| **Method** | **Family** | **What it does**                         | **Effect on the convergence rate**                                                       |
 +============+============+===========================================+===========================================================================================+
 | Wielandt   | det. (also | iterate                                   | DR                                                                                        |
 | shift      | MC)        | :math:`\left( A - F/k_{e} \right)^{- 1}F` | :math:`= \frac{k_{1}}{k_{0}}\  \rightarrow \ \frac{1/k_{0} - 1/k_{e}}{1/k_{1} - 1/k_{e}}` |
@@ -54,7 +54,9 @@ eigen-components of :math:`M` by something that removes them:
 
 .. figure:: media/image30.png
 
-   Iteration schemes as recursions, and the convergence test that must    accompany them.  **Markov chains as recursions.** The Metropolis walker of Chapter 1 is a
+   Iteration schemes as recursions, and the convergence test that must    accompany them.  **Markov chains as recursions.
+
+** The Metropolis walker of Chapter 1 is a
 
 recursion
 :math:`\mathbf{r}^{(n + 1)}\mathcal{= M}\left( \mathbf{r}^{(n)},\xi_{n} \right)`
@@ -185,13 +187,15 @@ against power iteration.* The power-iteration count grows like
 
 .. figure:: media/image31.png
 
-   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.  **Within-group solvers** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
+   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.  **Within-group solvers
+
+** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
 
 source):
 
 +-------------+----------+--------------------+----------------+--------------------+--------------+
 | .. math:: c | **SI     | :math:`\phi_{mid}` | **GMRES(20)    | :math:`\phi_{mid}` | **DSA        |
-|             | sweeps** | **(SI)**           | sweeps**       | **(GMRES)**        | iterations** |
+|             | sweeps** | **(SI)**          | sweeps**      | **(GMRES)**       | iterations** |
 +=============+==========+====================+================+====================+==============+
 | 0.9         | 154      | 9.999999           | 30             | 10.000000          | 10           |
 +-------------+----------+--------------------+----------------+--------------------+--------------+
@@ -227,7 +231,7 @@ optimum here.
 
 +----------------------+---------+---------+---------+-------+-------+-------+-------+-------+-------+
 | :math:`\delta`       | **0.1** | **0.2** | **0.5** | **1** | **2** | **3** | **4** | **6** | **8** |
-| **(bohr)**           |         |         |         |       |       |       |       |       |       |
+| **(bohr)**          |         |         |         |       |       |       |       |       |       |
 +======================+=========+=========+=========+=======+=======+=======+=======+=======+=======+
 | acceptance           | 0.98    | 0.96    | 0.89    | 0.79  | 0.61  | 0.46  | 0.35  | 0.20  | 0.12  |
 +----------------------+---------+---------+---------+-------+-------+-------+-------+-------+-------+

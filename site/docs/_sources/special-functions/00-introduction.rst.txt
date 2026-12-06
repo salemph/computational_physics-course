@@ -168,9 +168,9 @@ that a physicist meets first when the Schrödinger equation is separated
 in three dimensions:
 
 +-------------+--------------------------+-----------------+---------------------+
-| **Chapter** | **Special function**     | **Where it      | **Schrödinger       |
-|             |                          | appears**       | problem solved with |
-|             |                          |                 | Numerov**           |
+| **Chapter** | **Special function**    | **Where it      | **Schrödinger       |
+|             |                          | appears**      | problem solved with |
+|             |                          |                 | Numerov**          |
 +=============+==========================+=================+=====================+
 | 1           | Generalised Laguerre     | radial Coulomb  | hydrogen atom       |
 |             | polynomials              | problem         |                     |

@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -582,50 +575,6 @@ over random flights — of Monte Carlo.</p>
 </section>
 <section id="the-two-ways-to-solve-it">
 <h2>0.2 The two ways to solve it<a class="headerlink" href="#the-two-ways-to-solve-it" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"></th>
-<th class="head"><p><strong>Deterministic</strong></p></th>
-<th class="head"><p><strong>Monte Carlo</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>What is
-approximated</p></td>
-<td><p>the <em>equation</em>: phase space is
-discretised (energy groups,
-angles, mesh)</p></td>
-<td><p>nothing in the equation; the
-<em>answer</em> is a sample mean</p></td>
-</tr>
-<tr class="row-odd"><td><p>Error</p></td>
-<td><p>discretisation (truncation)
-error,
-<span class="math notranslate nohighlight">\(O\left( h^{p} \right)\)</span>,
-<span class="math notranslate nohighlight">\(O\left( N^{- q} \right)\)</span></p></td>
-<td><p>statistical,
-<span class="math notranslate nohighlight">\(\sigma \propto N^{- 1/2}\)</span>,
-plus data/model error</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>the whole solution <span class="math notranslate nohighlight">\(\psi\)</span>
-everywhere</p></td>
-<td><p>only the quantities that are
-tallied</p></td>
-</tr>
-<tr class="row-odd"><td><p>Geometry</p></td>
-<td><p>mesh-bound</p></td>
-<td><p>exact (combinatorial / CSG)</p></td>
-</tr>
-<tr class="row-even"><td><p>Typical
-failure</p></td>
-<td><p>ray effects, negative fluxes,
-false convergence</p></td>
-<td><p>undersampling, unconverged
-source, correlated errors</p></td>
-</tr>
-</tbody>
-</table>
 <p>Both families need the same nuclear data; both need verification against
 problems with known answers. The one-group benchmarks of Sood, Forster
 and Parsons [7] give <em>exact</em> transport answers and are used throughout.</p>

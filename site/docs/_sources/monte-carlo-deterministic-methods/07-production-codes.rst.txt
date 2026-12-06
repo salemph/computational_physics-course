@@ -12,11 +12,11 @@ nuclides, and tested statistics. Each program has a different way of
 *describing* the problem to it:
 
 +----------------------+---------------------+-------------------+-----------------+------------------------+
-|                      | **Geant4**          | **MCNP6**         | **OpenMC**      | **SCALE**              |
+|                      | **Geant4**         | **MCNP6**        | **OpenMC**     | **SCALE**             |
 +======================+=====================+===================+=================+========================+
 | What it is           | C++ **toolkit**:    | ready program,    | ready program,  | **package** of         |
-|                      | you write a program | text **input      | **Python**      | sequences (MC and      |
-|                      |                     | deck**            | builds the      | deterministic)         |
+|                      | you write a program | text **input      | **Python**     | sequences (MC and      |
+|                      |                     | deck**           | builds the      | deterministic)         |
 |                      |                     |                   | input           |                        |
 +----------------------+---------------------+-------------------+-----------------+------------------------+
 | Main use             | detectors, medical, | criticality,      | reactor         | criticality safety,    |
@@ -62,8 +62,8 @@ its data sets, including the neutron data G4NDL (CMake option
 **The main classes (what you write).**
 
 +--------------------------------------------------------+----------------+-------------------+--------------------------+
-| **Class**                                              | **Mandatory?** | **What it does**  | **In our application     |
-|                                                        |                |                   | (Section 7.4)**          |
+| **Class**                                             | **Mandatory?** | **What it does** | **In our application     |
+|                                                        |                |                   | (Section 7.4)**         |
 +========================================================+================+===================+==========================+
 | ``main()``                                             | yes            | creates           | ``nsrc.cc``              |
 |                                                        |                | ``G4RunManager``, |                          |
@@ -121,7 +121,9 @@ when all events are done, your run action writes the results.
 
 .. figure:: media/image34.png
 
-   How Geant4 processes a calculation: run, event, track and step, with    the user hooks.  **Typical commands in a macro.** ``/run/initialize`` (build geometry and
+   How Geant4 processes a calculation: run, event, track and step, with    the user hooks.  **Typical commands in a macro.
+
+** ``/run/initialize`` (build geometry and
 
 physics), ``/run/beamOn 1000000`` (start), ``/random/setSeeds 1 2``
 (reproducibility), ``/vis/open`` … (visualisation),
@@ -177,7 +179,9 @@ cycle are the source of the next, inactive cycles are skipped, and
 
 .. figure:: media/image35.png
 
-   How MCNP processes a calculation.  **How to read the output.** Check, in this order: (1) warnings and fatal
+   How MCNP processes a calculation.  **How to read the output.
+
+** Check, in this order: (1) warnings and fatal
 
 errors at the top; (2) for ``KCODE``, the Shannon entropy and the final
 :math:`k_{eff}` with its confidence intervals; (3) for each tally, the
@@ -208,7 +212,7 @@ environment variable [26]; forgetting it is the most common first error.
 **The main Python objects.**
 
 +--------------------------------------------+----------------------------+
-| **Object**                                 | **What it describes**      |
+| **Object**                                | **What it describes**     |
 +============================================+============================+
 | ``openmc.Material``                        | nuclides/elements,         |
 |                                            | density,                   |
@@ -255,7 +259,9 @@ Python.
 
 .. figure:: media/image36.png
 
-   How OpenMC processes a calculation.  **How to run our model.** ``python3 build_models.py godiva --run``
+   How OpenMC processes a calculation.  **How to run our model.
+
+** ``python3 build_models.py godiva --run``
 
 builds the model, runs OpenMC and prints the detector table (Section
 7.2).
@@ -277,7 +283,7 @@ input names it (``=csas6``, ``=csas1``, ``=mavric``, ``=t-depl`` …).
 Typical sequences used here:
 
 +--------------+--------------------------+------------------+----------------------------+
-| **Sequence** | **Modules called**       | **Method**       | **Our input**              |
+| **Sequence** | **Modules called**      | **Method**      | **Our input**             |
 +==============+==========================+==================+============================+
 | CSAS6        | XSProc → KENO-VI         | Monte Carlo      | ``godiva_csas6.inp``       |
 |              |                          | :math:`k` (CE or |                            |
@@ -320,8 +326,8 @@ with additional data files for plotting in Fulcrum.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 +-----------------+------------------+------------------------------------+
-| **Task**        | **Our course     | **Production code(s)**             |
-|                 | code**           |                                    |
+| **Task**       | **Our course     | **Production code(s)**            |
+|                 | code**          |                                    |
 +=================+==================+====================================+
 | :math:`k_{eff}` | ``mc_keff`` (Ch. | MCNP ``KCODE``, OpenMC eigenvalue, |
 | of a bare       | 1), ``sn_slab``, | SCALE CSAS6 (MC), CSAS1/XSDRNPM    |
@@ -391,7 +397,9 @@ Ua-1-0-SP of Chapters 1–2 is a “one-group Godiva”.
 
 .. figure:: media/image38.png
 
-   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).  **Status of the inputs.** None of the four production codes could be run
+   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).  **Status of the inputs.
+
+** None of the four production codes could be run
 
 in the authoring environment (MCNP and SCALE are licence-controlled;
 Geant4 and OpenMC, with their nuclear data, were not installed). The
@@ -407,7 +415,7 @@ OpenMC builds the model as Python objects and writes XML; the file
 ``build_models.py`` creates both problems.
 
 +--------------------------------+---------------------------------------------------------------------------------+
-| **Function / object**          | **What it does**                                                                |
+| **Function / object**         | **What it does**                                                               |
 +================================+=================================================================================+
 | ``detector_cells(he3, outer)`` | builds the 15 ``openmc.Sphere`` surfaces and ``openmc.Cell``\ s; appends the    |
 |                                | outside half-space of each sphere to the list that defines the surrounding air  |
@@ -419,7 +427,7 @@ OpenMC builds the model as Python objects and writes XML; the file
 |                                | ``add_s_alpha_beta('c_H_in_CH2')``), lead, air; the cube and slab as            |
 |                                | ``RectangularParallelepiped`` regions; ``Settings(run_mode='fixed source')``;   |
 |                                | ``IndependentSource`` with ``stats.Point``, ``stats.Isotropic``,                |
-|                                | ``stats.Watt(a=1.025e6, b=2.926e-6)`` — **eV units**                            |
+|                                | ``stats.Watt(a=1.025e6, b=2.926e-6)`` — **eV units**                           |
 +--------------------------------+---------------------------------------------------------------------------------+
 | ``problem_b()``                | HEU material with ``set_density('sum')``;                                       |
 |                                | ``Settings(run_mode='eigenvalue', particles=10000, batches=300, inactive=50)``; |
@@ -768,7 +776,7 @@ below and links them with the toolkit. It is a *fixed-source* code; it
 has no built-in :math:`k`-eigenvalue iteration.
 
 +-------------------------------------------------+-----------------------------------------------------------+--------------------------------------------+
-| **File / class**                                | **Role**                                                  | **Key calls**                              |
+| **File / class**                               | **Role**                                                 | **Key calls**                             |
 +=================================================+===========================================================+============================================+
 | ``nsrc.cc`` — ``main()``                        | creates the run manager, registers the user classes,      | ``G4RunManagerFactory::CreateRunManager``, |
 |                                                 | executes a macro                                          | ``QGSP_BIC_HP`` (high-precision neutron    |
@@ -830,7 +838,7 @@ SCALE supplies **both** families of methods in one package, which makes
 it ideal for Chapter 8:
 
 +----------------------------+--------------+---------------------------------------+
-| **Input**                  | **Sequence** | **Method**                            |
+| **Input**                 | **Sequence** | **Method**                           |
 +============================+==============+=======================================+
 | ``godiva_csas6.inp``       | CSAS6 →      | continuous-energy Monte Carlo         |
 |                            | KENO-VI      | :math:`k`-eigenvalue (``ce_v7.1``);   |

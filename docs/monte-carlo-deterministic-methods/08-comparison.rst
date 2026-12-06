@@ -19,8 +19,8 @@ answer.
 --------------------------------
 
 +----------------+------------------------------------------------+-----------------------------------+
-|                | **Deterministic (**\ :math:`S_{N}`\ **,        | **Monte Carlo**                   |
-|                | diffusion, CP)**                               |                                   |
+|                | **Deterministic (**\ :math:`S_{N}`\ **,        | **Monte Carlo**                  |
+|                | diffusion, CP)**                              |                                   |
 +================+================================================+===================================+
 | Error type     | systematic: truncation in angle, space, energy | statistical:                      |
 |                |                                                | :math:`\sigma \propto N^{- 1/2}`; |
@@ -60,8 +60,8 @@ against the error in :math:`k` for the Fortran codes (process start-up
 included):
 
 +--------------------+-------------------------+-------------------------------+--------+
-| **Method**         | **settings**            | **error in** :math:`k`        | **time |
-|                    |                         |                               | (s)**  |
+| **Method**        | **settings**           | **error in** :math:`k`        | **time |
+|                    |                         |                               | (s)** |
 +====================+=========================+===============================+========+
 | Monte Carlo        | :math:`N = 1000` × 200  | :math:`2.2 \times 10^{- 3}`   | 0.031  |
 |                    | active                  | (1σ)                          |        |
@@ -107,8 +107,8 @@ detector problems.
 -------------------
 
 +-------------------------+----------------------------+---------------------------+
-| **Situation**           | **Preferred**              | **Reason (evidence in     |
-|                         |                            | these notes)**            |
+| **Situation**          | **Preferred**             | **Reason (evidence in     |
+|                         |                            | these notes)**           |
 +=========================+============================+===========================+
 | 1-D/2-D lattice cells,  | deterministic (CP, MOC,    | noiseless, fast, whole    |
 | many cases, sensitivity | :math:`S_{N}`)             | solution; Table 2.3,      |
@@ -125,7 +125,7 @@ detector problems.
 +-------------------------+----------------------------+---------------------------+
 | Small systems, voids,   | Monte Carlo or high-order  | diffusion 5–11% low/high  |
 | streaming, strong       | transport — **not          | in :math:`k` (Table 2.3), |
-| absorbers               | diffusion**                | Table 2.1                 |
+| absorbers               | diffusion**               | Table 2.1                 |
 +-------------------------+----------------------------+---------------------------+
 | Localised sources in    | Monte Carlo (or            | ray effects (Pitfall 3 of |
 | weakly scattering media | :math:`S_{N}` with         | Ch. 2)                    |

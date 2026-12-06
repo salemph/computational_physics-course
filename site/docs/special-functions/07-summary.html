@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -528,113 +521,6 @@
              
   <section id="summary">
 <h1>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h1>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"></th>
-<th class="head"><p><strong>Laguerre /
-hydrogen</strong></p></th>
-<th class="head"><p><strong>Legendre / angular</strong></p></th>
-<th class="head"><p><strong>Bessel</strong>
-<span class="math notranslate nohighlight">\(J_{m}\)</span> <strong>/
-circular well</strong></p></th>
-<th class="head"><p><strong>spherical Bessel
-/ spherical well</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Stable
-way to
-compute
-the
-function</p></td>
-<td><p>forward recurrence</p></td>
-<td><p>forward (normalised) recurrence</p></td>
-<td><p>Miller (backward)</p></td>
-<td><p>Miller for
-<span class="math notranslate nohighlight">\(j_{l}\)</span>,
-forward for
-<span class="math notranslate nohighlight">\(y_{l}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>What
-fails</p></td>
-<td><p>explicit sum
-(cancellation)</p></td>
-<td><p>explicit sum; unnormalised overflow</p></td>
-<td><p>power series; forward
-recurrence
-<span class="math notranslate nohighlight">\(n &gt; x\)</span></p></td>
-<td><p>upward
-<span class="math notranslate nohighlight">\(j_{l}\)</span>;
-closed forms at
-small <span class="math notranslate nohighlight">\(x\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>Gauss
-rule /
-zeros</p></td>
-<td><p>Gauss–Laguerre
-(Newton,
-Golub–Welsch)</p></td>
-<td><p>Gauss–Legendre</p></td>
-<td><p>McMahon + Newton</p></td>
-<td><p>scan + Newton</p></td>
-</tr>
-<tr class="row-odd"><td><p>Liouville
-variable</p></td>
-<td><p><span class="math notranslate nohighlight">\(u = rR\)</span>
-(analytic)</p></td>
-<td><p><span class="math notranslate nohighlight">\(u = \sqrt{\sin\theta}\,\Theta\)</span>
-(not analytic)</p></td>
-<td><p><span class="math notranslate nohighlight">\(u = \sqrt{r}R\)</span>
-(not analytic)</p></td>
-<td><p><span class="math notranslate nohighlight">\(u = rR\)</span>
-(analytic)</p></td>
-</tr>
-<tr class="row-even"><td><p>Shooting</p></td>
-<td><p>two-sided, turning
-point</p></td>
-<td><p>two-sided, both poles</p></td>
-<td><p>outward,
-<span class="math notranslate nohighlight">\(u(1) = 0\)</span></p></td>
-<td><p>outward,
-<span class="math notranslate nohighlight">\(u(1) = 0\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>Start
-fault</p></td>
-<td><p>naive start: order
-2 (s), 3 (p)</p></td>
-<td><p>first nodes: order
-<span class="math notranslate nohighlight">\(\min(4,2m)\)</span>, none for
-<span class="math notranslate nohighlight">\(m = 0\)</span></p></td>
-<td><p>first nodes: order
-<span class="math notranslate nohighlight">\(\min(4,2m)\)</span></p></td>
-<td><p>naive start: order
-3 for <span class="math notranslate nohighlight">\(l = 1\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>Cure</p></td>
-<td><p>Frobenius series</p></td>
-<td><p>Frobenius up to fixed
-<span class="math notranslate nohighlight">\(\theta_{s}\)</span></p></td>
-<td><p>Frobenius up to fixed
-<span class="math notranslate nohighlight">\(r_{s}\)</span></p></td>
-<td><p>Frobenius values</p></td>
-</tr>
-<tr class="row-odd"><td><p>Accuracy
-reached</p></td>
-<td><div class="math notranslate nohighlight">
-\[10^{- 13}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[10^{- 11}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[10^{- 11}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[10^{- 11}\]</div>
-</td>
-</tr>
-</tbody>
-</table>
 <p>Key messages:</p>
 <ol class="arabic simple">
 <li><p><strong>Recurrences are the method of choice — in the stable direction.</strong>

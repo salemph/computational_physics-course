@@ -25,9 +25,9 @@ Monte Carlo tally.
 **Three kinds of convergence.**
 
 +----------------+---------------------------------------+-----------------------+---------------------------------+----------------------+
-| **Kind**       | **Quantity**                          | **Converges if**      | **Rate**                        | **Test**             |
+| **Kind**      | **Quantity**                         | **Converges if**     | **Rate**                       | **Test**            |
 +================+=======================================+=======================+=================================+======================+
-| Discretisation | :math:`u_{h} \rightarrow u` as        | consistent **and**    | .. math:: O\left( h^{p} \right) | observed order,      |
+| Discretisation | :math:`u_{h} \rightarrow u` as        | consistent **and**   | .. math:: O\left( h^{p} \right) | observed order,      |
 |                | :math:`h \rightarrow 0`               | stable (Lax) [23]     |                                 | Richardson, GCI [22] |
 +----------------+---------------------------------------+-----------------------+---------------------------------+----------------------+
 | Iteration      | .. math:: x^{(n)} \rightarrow x_{h}   | .. math:: \rho(M) < 1 | .. math:: \rho^{n}              | spectral radius,     |
@@ -128,7 +128,7 @@ Codes: ``conv_demo.py`` / ``conv_demo.f90`` (Appendix C), modes
 :math:`3.3546 \times 10^{- 4}`):
 
 +-----------+----------------+--------------------------------+--------------------------------+---------------------------------+
-| **cells** | .. math:: \tau | **explicit Euler**             | **implicit (step)**            | **diamond difference**          |
+| **cells** | .. math:: \tau | **explicit Euler**            | **implicit (step)**           | **diamond difference**         |
 +===========+================+================================+================================+=================================+
 | 1         | 4.0            | −7.0                           | 0.111                          | −0.600                          |
 +-----------+----------------+--------------------------------+--------------------------------+---------------------------------+
@@ -152,13 +152,15 @@ the negative-flux pitfall of Chapter 2.
 
 .. figure:: media/image33.png
 
-   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  **Do Monte Carlo error bars mean what they say?** (1000 replicas each;
+   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  **Do Monte Carlo error bars mean what they say?
+
+** (1000 replicas each;
 
 Fortran and Python identical):
 
 +------------------+-----------+-------------------------------------------+-------------------------------------------+-----------+----------+--------------+
-| **problem**      | :math:`N` | .. math:: P\left( |err| < 1\sigma \right) | .. math:: P\left( |err| < 2\sigma \right) | **mean**  | **mean   | **zero-score |
-|                  | **per     |                                           |                                           | :math:`R` | VOV**    | replicas**   |
+| **problem**     | :math:`N` | .. math:: P\left( |err| < 1\sigma \right) | .. math:: P\left( |err| < 2\sigma \right) | **mean** | **mean   | **zero-score |
+|                  | **per     |                                           |                                           | :math:`R` | VOV**   | replicas**  |
 |                  | replica** |                                           |                                           |           |          |              |
 +==================+===========+===========================================+===========================================+===========+==========+==============+
 | :math:`T = 2`,   | 1000      | 0.690                                     | 0.962                                     | 0.080     | 0.005    | 0            |
@@ -177,7 +179,7 @@ Fortran and Python identical):
 | :math:`c = 0.9`, |           |                                           |                                           |           |          |              |
 | implicit capture |           |                                           |                                           |           |          |              |
 +------------------+-----------+-------------------------------------------+-------------------------------------------+-----------+----------+--------------+
-| :math:`T = 10`,  | 2000      | **0.096**                                 | **0.100**                                 | 0.99      | **0.98** | **0.90**     |
+| :math:`T = 10`,  | 2000      | **0.096**                                | **0.100**                                | 0.99      | **0.98** | **0.90**    |
 | :math:`c = 0`,   |           |                                           |                                           |           |          |              |
 | analog           |           |                                           |                                           |           |          |              |
 +------------------+-----------+-------------------------------------------+-------------------------------------------+-----------+----------+--------------+
@@ -202,7 +204,7 @@ Richardson value is :math:`1.4 \times 10^{- 7}` — inside the GCI band.
 -------------------------------------------------
 
 +--------------------+---------------------------+-------------------------------------+------------------------------------------------+-------------+
-| **Method**         | **Quantity**              | **Theory**                          | **Observed**                                   | **Chapter** |
+| **Method**        | **Quantity**             | **Theory**                         | **Observed**                                  | **Chapter** |
 +====================+===========================+=====================================+================================================+=============+
 | Monte Carlo (any   | RMS error vs :math:`N`    | −1/2                                | −0.493                                         | 1           |
 | estimator)         |                           |                                     |                                                |             |

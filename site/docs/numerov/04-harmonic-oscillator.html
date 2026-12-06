@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -591,17 +584,16 @@ fixed.</p></li>
 <figure class="align-default" id="id1">
 <img alt="../_images/image12.png" src="../_images/image12.png" />
 <figcaption>
-<p><span class="caption-text">The instability fault and its cure. (a) Shooting from the left only:    an energy error of <span class="math notranslate nohighlight">\(10^{- 6}\)</span> makes <span class="math notranslate nohighlight">\(\psi\)</span> explode beyond    the turning point. (b) Two-sided shooting at a trial energy that is    not an eigenvalue: the two pieces meet with a kink at the matching    node; the kink vanishes when <span class="math notranslate nohighlight">\(D(E) = 0\)</span>.  .. _logic-chart-2:  Logic chart</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">The instability fault and its cure. (a) Shooting from the left only:    an energy error of <span class="math notranslate nohighlight">\(10^{- 6}\)</span> makes <span class="math notranslate nohighlight">\(\psi\)</span> explode beyond    the turning point. (b) Two-sided shooting at a trial energy that is    not an eigenvalue: the two pieces meet with a kink at the matching    node; the kink vanishes when <span class="math notranslate nohighlight">\(D(E) = 0\)</span>.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <hr class="docutils" />
 <figure class="align-default" id="id2">
 <img alt="../_images/image13.png" src="../_images/image13.png" />
 <figcaption>
-<p><span class="caption-text">Logic chart of the harmonic-oscillator program.  .. _python-3-code-2:  Python 3 code</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+<p><span class="caption-text">Logic chart of the harmonic-oscillator program.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>File: <code class="docutils literal notranslate"><span class="pre">p3_harmonic_oscillator.py</span></code></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="sd">"""</span>
@@ -1092,76 +1084,6 @@ end program harmonic_oscillator
 <section id="results-normalisation-and-verification">
 <span id="results-normalisation-and-verification-2"></span><h2>Results, normalisation and verification<a class="headerlink" href="#results-normalisation-and-verification" title="Link to this heading"></a></h2>
 <p>Box <span class="math notranslate nohighlight">\(\lbrack - 7,7\rbrack\)</span>, <span class="math notranslate nohighlight">\(N = 1400\)</span> (<span class="math notranslate nohighlight">\(h = 0.01\)</span>):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>n</strong></p></th>
-<th class="head"><p><strong>Eₙ Numerov</strong></p></th>
-<th class="head"><p><strong>exact</strong></p></th>
-<th class="head"><p><strong>|ΔE|</strong></p></th>
-<th class="head"><p><strong>∫ψ²dx</strong></p></th>
-<th class="head"><p><strong>max|ψ −
-ψₑₓ|</strong></p></th>
-<th class="head"><p><strong>⟨V⟩</strong></p></th>
-<th class="head"><p><strong>Eₙ/2</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>0.499999999961</p></td>
-<td><p>0.5</p></td>
-<td><p>3.9e-11</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>7.1e-11</p></td>
-<td><p>0.250000</p></td>
-<td><p>0.2500</p></td>
-</tr>
-<tr class="row-odd"><td><p>1</p></td>
-<td><p>1.499999999727</p></td>
-<td><p>1.5</p></td>
-<td><p>2.7e-10</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>2.4e-10</p></td>
-<td><p>0.750000</p></td>
-<td><p>0.7500</p></td>
-</tr>
-<tr class="row-even"><td><p>2</p></td>
-<td><p>2.499999999023</p></td>
-<td><p>2.5</p></td>
-<td><p>9.8e-10</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>1.2e-09</p></td>
-<td><p>1.250000</p></td>
-<td><p>1.2500</p></td>
-</tr>
-<tr class="row-odd"><td><p>3</p></td>
-<td><p>3.499999997539</p></td>
-<td><p>3.5</p></td>
-<td><p>2.5e-09</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>6.6e-09</p></td>
-<td><p>1.750000</p></td>
-<td><p>1.7500</p></td>
-</tr>
-<tr class="row-even"><td><p>4</p></td>
-<td><p>4.499999994962</p></td>
-<td><p>4.5</p></td>
-<td><p>5.0e-09</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>3.2e-08</p></td>
-<td><p>2.250000</p></td>
-<td><p>2.2500</p></td>
-</tr>
-<tr class="row-odd"><td><p>5</p></td>
-<td><p>5.499999990976</p></td>
-<td><p>5.5</p></td>
-<td><p>9.0e-09</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>1.3e-07</p></td>
-<td><p>2.750000</p></td>
-<td><p>2.7500</p></td>
-</tr>
-</tbody>
-</table>
 <p>All checks pass: the energies agree with <span class="math notranslate nohighlight">\(n + \frac{1}{2}\)</span> to 8–10
 digits, every state is normalised, the largest deviation of the overlap
 matrix from the identity is <span class="math notranslate nohighlight">\(3 \times 10^{- 13}\)</span>, each state has
@@ -1170,99 +1092,11 @@ the right number of nodes, and the virial theorem
 <figure class="align-default" id="id3">
 <img alt="../_images/image14.png" src="../_images/image14.png" />
 <figcaption>
-<p><span class="caption-text">Problem 3. (a) The normalised numerical eigenfunctions (lines) and    the exact Hermite functions (dots), drawn at the height of their    energy inside the potential. (b) Pointwise error; it is largest for    the highest state and in the classically forbidden tails.  .. _error-analysis-and-convergence-2:  Error analysis and convergence</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+<p><span class="caption-text">Problem 3. (a) The normalised numerical eigenfunctions (lines) and    the exact Hermite functions (dots), drawn at the height of their    energy inside the potential. (b) Pointwise error; it is largest for    the highest state and in the classically forbidden tails.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>Three error sources are separated.</p>
 <p><strong>(a) Discretisation error</strong> (vary <span class="math notranslate nohighlight">\(h\)</span> at fixed <span class="math notranslate nohighlight">\(L = 7\)</span>):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>N</strong></p></th>
-<th class="head"><p><strong>h</strong></p></th>
-<th class="head"><p><strong>|ΔE₀|</strong></p></th>
-<th class="head"><p><strong>ratio</strong></p></th>
-<th class="head"><p><strong>|ΔE₂|</strong></p></th>
-<th class="head"><p><strong>ratio</strong></p></th>
-<th class="head"><p><strong>|ΔE₄|</strong></p></th>
-<th class="head"><p><strong>ratio</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>70</p></td>
-<td><p>0.2</p></td>
-<td><p>6.28e-06</p></td>
-<td><p>—</p></td>
-<td><p>1.58e-04</p></td>
-<td><p>—</p></td>
-<td><p>8.18e-04</p></td>
-<td><p>—</p></td>
-</tr>
-<tr class="row-odd"><td><p>140</p></td>
-<td><p>0.1</p></td>
-<td><p>3.91e-07</p></td>
-<td><p>16.1</p></td>
-<td><p>9.79e-06</p></td>
-<td><p>16.1</p></td>
-<td><p>5.06e-05</p></td>
-<td><p>16.2</p></td>
-</tr>
-<tr class="row-even"><td><p>280</p></td>
-<td><p>0.05</p></td>
-<td><p>2.44e-08</p></td>
-<td><p>16.0</p></td>
-<td><p>6.11e-07</p></td>
-<td><p>16.0</p></td>
-<td><p>3.15e-06</p></td>
-<td><p>16.0</p></td>
-</tr>
-<tr class="row-odd"><td><p>560</p></td>
-<td><p>0.025</p></td>
-<td><p>1.53e-09</p></td>
-<td><p>16.0</p></td>
-<td><p>3.82e-08</p></td>
-<td><p>16.0</p></td>
-<td><p>1.97e-07</p></td>
-<td><p>16.0</p></td>
-</tr>
-<tr class="row-even"><td><p>1120</p></td>
-<td><p>0.0125</p></td>
-<td><p>9.57e-11</p></td>
-<td><p>15.9</p></td>
-<td><p>2.38e-09</p></td>
-<td><p>16.0</p></td>
-<td><p>1.23e-08</p></td>
-<td><p>16.0</p></td>
-</tr>
-<tr class="row-odd"><td><p>2240</p></td>
-<td><p>0.00625</p></td>
-<td><p>6.20e-12</p></td>
-<td><p>15.4</p></td>
-<td><p>1.50e-10</p></td>
-<td><p>15.9</p></td>
-<td><p>7.69e-10</p></td>
-<td><p>16.0</p></td>
-</tr>
-<tr class="row-even"><td><p>4480</p></td>
-<td><p>0.003125</p></td>
-<td><p>3.42e-12</p></td>
-<td><p>1.8</p></td>
-<td><p>1.16e-11</p></td>
-<td><p>12.9</p></td>
-<td><p>4.83e-11</p></td>
-<td><p>15.9</p></td>
-</tr>
-<tr class="row-odd"><td><p>8960</p></td>
-<td><p>0.0015625</p></td>
-<td><p>6.02e-12</p></td>
-<td><p>0.6</p></td>
-<td><p>6.95e-12</p></td>
-<td><p>1.7</p></td>
-<td><p>5.45e-12</p></td>
-<td><p>8.9</p></td>
-</tr>
-</tbody>
-</table>
 <p>The ratio 16 (order <span class="math notranslate nohighlight">\(p = 4.00\)</span> for all three states) holds over
 five halvings; then the round-off floor
 (<span class="math notranslate nohighlight">\(\sim 5 \times 10^{- 12}\)</span>) is reached.</p>
@@ -1270,42 +1104,6 @@ five halvings; then the round-off floor
 <span class="math notranslate nohighlight">\(h = 0.005\)</span>): replacing <span class="math notranslate nohighlight">\(\psi( \pm \infty) = 0\)</span> by
 <span class="math notranslate nohighlight">\(\psi( \pm L) = 0\)</span> raises the energy by an amount proportional to
 <span class="math notranslate nohighlight">\(\left| \psi_{n}(L) \right|^{2} \sim e^{- L^{2}}\)</span>.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>L</strong></p></th>
-<th class="head"><p><strong>|ΔE₀|</strong></p></th>
-<th class="head"><p><strong>|ΔE₂|</strong></p></th>
-<th class="head"><p><strong>|ΔE₄|</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>3.0</p></td>
-<td><p>3.9e-04</p></td>
-<td><p>4.1e-02</p></td>
-<td><p>4.5e-01</p></td>
-</tr>
-<tr class="row-odd"><td><p>4.0</p></td>
-<td><p>4.9e-07</p></td>
-<td><p>2.0e-04</p></td>
-<td><p>9.6e-03</p></td>
-</tr>
-<tr class="row-even"><td><p>5.0</p></td>
-<td><p>7.5e-11</p></td>
-<td><p>8.4e-08</p></td>
-<td><p>1.3e-05</p></td>
-</tr>
-<tr class="row-odd"><td><p>6.0</p></td>
-<td><p>1.9e-12</p></td>
-<td><p>5.6e-11</p></td>
-<td><p>9.7e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>7.0</p></td>
-<td><p>2.7e-12</p></td>
-<td><p>6.2e-11</p></td>
-<td><p>3.2e-10</p></td>
-</tr>
-</tbody>
-</table>
 <p>Higher states extend further (<span class="math notranslate nohighlight">\(x_{t} = \sqrt{2n + 1}\)</span>) and need a
 larger box. Rule: choose <span class="math notranslate nohighlight">\(L\)</span> a few units beyond the outermost
 turning point of the highest state required. Beyond <span class="math notranslate nohighlight">\(L \approx 6\)</span>

@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -557,74 +550,6 @@ the eigenvalues are real and simple, and the <span class="math notranslate nohig
 has <span class="math notranslate nohighlight">\(n\)</span> nodes (Sturm oscillation theorem). Orthogonality is
 therefore a built-in verification tool for every numerical solution in
 this course.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Family</strong></p></th>
-<th class="head"><div class="math notranslate nohighlight">
-\[p(x)\]</div>
-</th>
-<th class="head"><div class="math notranslate nohighlight">
-\[w(x)\]</div>
-</th>
-<th class="head"><p><strong>interval</strong></p></th>
-<th class="head"><p><strong>singular points</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Laguerre
-<span class="math notranslate nohighlight">\(L_{n}^{(\alpha)}\)</span></p></td>
-<td><div class="math notranslate nohighlight">
-\[x^{\alpha + 1}e^{- x}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[x^{\alpha}e^{- x}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[\lbrack 0,\infty)\]</div>
-</td>
-<td><p>regular at 0,
-irregular at
-<span class="math notranslate nohighlight">\(\infty\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>Legendre
-<span class="math notranslate nohighlight">\(P_{l}^{m}\)</span></p></td>
-<td><div class="math notranslate nohighlight">
-\[1 - x^{2}\]</div>
-</td>
-<td><p>1</p></td>
-<td><div class="math notranslate nohighlight">
-\[\lbrack - 1,1\rbrack\]</div>
-</td>
-<td><p>regular at
-<span class="math notranslate nohighlight">\(\pm 1\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>Bessel <span class="math notranslate nohighlight">\(J_{m}(kr)\)</span></p></td>
-<td><div class="math notranslate nohighlight">
-\[r\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[r\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[\lbrack 0,a\rbrack\]</div>
-</td>
-<td><p>regular at 0</p></td>
-</tr>
-<tr class="row-odd"><td><p>spherical Bessel
-<span class="math notranslate nohighlight">\(j_{l}(kr)\)</span></p></td>
-<td><div class="math notranslate nohighlight">
-\[r^{2}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[r^{2}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[\lbrack 0,a\rbrack\]</div>
-</td>
-<td><p>regular at 0</p></td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="liouville-normal-form-the-bridge-to-numerov">
 <h2>Liouville normal form — the bridge to Numerov<a class="headerlink" href="#liouville-normal-form-the-bridge-to-numerov" title="Link to this heading"></a></h2>
@@ -633,51 +558,6 @@ irregular at
 Sturm–Liouville equation is brought to this form by a change of the
 dependent variable; in all our cases it is a multiplication by a power
 of the coordinate:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Equation</strong></p></th>
-<th class="head"><p><strong>Substitution</strong></p></th>
-<th class="head"><p><strong>Normal form</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>hydrogen,
-radial</p></td>
-<td><div class="math notranslate nohighlight">
-\[u = rR\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[u'' = \left\lbrack \frac{l(l + 1)}{r^{2}} - \frac{2}{r} - 2E \right\rbrack u\]</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p>polar angle</p></td>
-<td><div class="math notranslate nohighlight">
-\[u = \sqrt{\sin\theta}\,\Theta\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[u'' = - \left\lbrack \lambda + \frac{1}{4} + \frac{1/4 - m^{2}}{\sin^{2}\theta} \right\rbrack u\]</div>
-</td>
-</tr>
-<tr class="row-even"><td><p>cylindrical
-radial</p></td>
-<td><div class="math notranslate nohighlight">
-\[u = \sqrt{r}\, R\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[u'' = - \left\lbrack 2E - \frac{m^{2} - 1/4}{r^{2}} \right\rbrack u\]</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p>spherical
-radial</p></td>
-<td><div class="math notranslate nohighlight">
-\[u = rR\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[u'' = - \left\lbrack 2E - \frac{l(l + 1)}{r^{2}} \right\rbrack u\]</div>
-</td>
-</tr>
-</tbody>
-</table>
 <p>The two “square-root” transformations were verified symbolically (sympy
 residual = 0). They are exact, but they have a hidden cost discussed
 below: they make the solution <strong>non-analytic</strong> at the singular point.</p>
@@ -711,7 +591,6 @@ with a known value or sum.</p></li>
 <p><span class="caption-text">Minimal and dominant solutions of the Bessel recurrence, and the    resulting rule.  .. figure:: media/image3.png    :width: 3.20833in     Logic chart: choosing the direction of a recurrence; Miller’s    algorithm.  Gaussian quadrature</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>The zeros of orthogonal polynomials are the nodes of Gaussian
 quadrature: an <span class="math notranslate nohighlight">\(n\)</span>-point rule
 <span class="math notranslate nohighlight">\(\int w(x)f(x)\, dx \approx \sum_{i}^{}w_{i}f\left( x_{i} \right)\)</span>
@@ -729,53 +608,8 @@ of error analysis.</p>
 <p><span class="caption-text">Logic chart of the Gauss-rule generator.  Numerov near a regular singular point: the Frobenius start and the start fault</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>Near <span class="math notranslate nohighlight">\(r = 0\)</span> the solutions of the normal-form equations behave
 like <span class="math notranslate nohighlight">\(r^{s}\)</span>, where <span class="math notranslate nohighlight">\(s\)</span> solves the indicial equation:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Problem</strong></p></th>
-<th class="head"><p><strong>regular solution</strong></p></th>
-<th class="head"><p><strong>irregular solution</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(u\)</span>
-<strong>analytic
-at 0?</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>hydrogen /
-spherical well</p></td>
-<td><div class="math notranslate nohighlight">
-\[r^{l + 1}\]</div>
-</td>
-<td><div class="math notranslate nohighlight">
-\[r^{- l}\]</div>
-</td>
-<td><p><strong>yes</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p>circular well
-(index
-<span class="math notranslate nohighlight">\(m\)</span>)</p></td>
-<td><div class="math notranslate nohighlight">
-\[r^{m + 1/2}\]</div>
-</td>
-<td><p><span class="math notranslate nohighlight">\(r^{- m + 1/2}\)</span> (or
-<span class="math notranslate nohighlight">\(r^{1/2}\ln r\)</span> for
-<span class="math notranslate nohighlight">\(m = 0\)</span>)</p></td>
-<td><p><strong>no</strong></p></td>
-</tr>
-<tr class="row-even"><td><p>polar angle
-(index
-<span class="math notranslate nohighlight">\(m\)</span>)</p></td>
-<td><div class="math notranslate nohighlight">
-\[\theta^{m + 1/2}\]</div>
-</td>
-<td><p><span class="math notranslate nohighlight">\(\theta^{- m + 1/2}\)</span>
-(log for <span class="math notranslate nohighlight">\(m = 0\)</span>)</p></td>
-<td><p><strong>no</strong></p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>Frobenius start.</strong> Inserting <span class="math notranslate nohighlight">\(u = r^{s}\sum_{k}^{}a_{k}r^{k}\)</span>
 into the equation gives a recurrence for the <span class="math notranslate nohighlight">\(a_{k}\)</span>; with 25–40
 terms the series is accurate to machine precision for small <span class="math notranslate nohighlight">\(r\)</span>.
@@ -818,62 +652,8 @@ central numerical lesson of this course; each chapter demonstrates it.</p>
 <figure class="align-default">
 <img alt="../_images/image51.png" src="../_images/image51.png" />
 </figure>
-<hr class="docutils" />
 <p>Each program applies the following checks, which the student should
 regard as compulsory for any numerical work on special functions:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Check</strong></p></th>
-<th class="head"><p><strong>What it tests</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>comparison with a 50-digit reference (mpmath)</p></td>
-<td><p>absolute accuracy of the function
-values</p></td>
-</tr>
-<tr class="row-odd"><td><p>independent identity (Jacobi–Anger, cross product,
-<span class="math notranslate nohighlight">\(\sum w_{i}\)</span>, closed forms)</p></td>
-<td><p>correctness without any reference
-software</p></td>
-</tr>
-<tr class="row-even"><td><p>comparison with SciPy / Fortran intrinsic
-<code class="docutils literal notranslate"><span class="pre">bessel_jn</span></code></p></td>
-<td><p>independent implementation</p></td>
-</tr>
-<tr class="row-odd"><td><p>normalisation <span class="math notranslate nohighlight">\(\int u^{2} = 1\)</span> (Simpson)</p></td>
-<td><p>eigenfunction scale; Simpson has
-<span class="math notranslate nohighlight">\(O\left( h^{4} \right)\)</span>
-error, consistent with Numerov</p></td>
-</tr>
-<tr class="row-even"><td><p>comparison with the exact eigenfunction built from
-Part A</p></td>
-<td><p>shape of the numerical solution</p></td>
-</tr>
-<tr class="row-odd"><td><p>orthogonality, parity, node count</p></td>
-<td><p>Sturm–Liouville structure</p></td>
-</tr>
-<tr class="row-even"><td><p>expectation values (<span class="math notranslate nohighlight">\(\langle r\rangle\)</span>,
-<span class="math notranslate nohighlight">\(\langle r^{2}\rangle\)</span>,
-<span class="math notranslate nohighlight">\(\langle\cos^{2}\theta\rangle\)</span>, virial
-theorem)</p></td>
-<td><p>physics content of the
-wavefunction</p></td>
-</tr>
-<tr class="row-odd"><td><p>observed order <span class="math notranslate nohighlight">\(p\)</span> from a sequence of grids</p></td>
-<td><p>correct implementation of a
-4th-order method</p></td>
-</tr>
-<tr class="row-even"><td><p>Richardson extrapolation
-<span class="math notranslate nohighlight">\(E_{R} = \left( 16E_{h/2} - E_{h} \right)/15\)</span></p></td>
-<td><p>consistency of the <span class="math notranslate nohighlight">\(h^{4}\)</span>
-error model</p></td>
-</tr>
-<tr class="row-odd"><td><p>round-off floor, box-size truncation</p></td>
-<td><p>limits of attainable accuracy</p></td>
-</tr>
-</tbody>
-</table>
 </section>
 </section>
 

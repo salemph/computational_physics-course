@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -762,80 +755,6 @@ transport equation and the Schrödinger equation before, but who have not
 yet <em>built</em> a transport solver and verified it. Part 0 is a short
 refresher; the two main chapters then follow one fixed pattern so that
 the two families of methods can be compared item by item:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Item</strong></p></th>
-<th class="head"><p><strong>Content</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><ol class="loweralpha simple">
-<li></li>
-</ol>
-</td>
-<td><p>Theory and illustration,
-with numbered citations [n]</p></td>
-</tr>
-<tr class="row-odd"><td><ol class="loweralpha simple" start="2">
-<li></li>
-</ol>
-</td>
-<td><p>Analytical scheme /
-derivation</p></td>
-</tr>
-<tr class="row-even"><td><ol class="loweralpha simple" start="3">
-<li></li>
-</ol>
-</td>
-<td><p>Numerical scheme: algorithm
-and logic flowchart</p></td>
-</tr>
-<tr class="row-odd"><td><ol class="loweralpha simple" start="4">
-<li></li>
-</ol>
-</td>
-<td><p>Code in Python 3 <strong>and</strong>
-Fortran 90 — both run and
-cross-checked</p></td>
-</tr>
-<tr class="row-even"><td><ol class="loweralpha simple" start="5">
-<li></li>
-</ol>
-</td>
-<td><p>Verification:
-normalisation, comparison
-with exact / high-precision
-values</p></td>
-</tr>
-<tr class="row-odd"><td><ol class="loweralpha simple" start="6">
-<li></li>
-</ol>
-</td>
-<td><p>Normalisation,
-orthogonality,
-eigen-structure, generating
-functions, error analysis
-and convergence theory,
-with
-observed-versus-theoretical
-order plots</p></td>
-</tr>
-<tr class="row-even"><td><ol class="loweralpha simple" start="7">
-<li></li>
-</ol>
-</td>
-<td><p>Known faults and pitfalls,
-each with a demonstration</p></td>
-</tr>
-<tr class="row-odd"><td><ol class="loweralpha simple" start="8">
-<li></li>
-</ol>
-</td>
-<td><p>Exercises (worked solutions
-in Appendix A)</p></td>
-</tr>
-</tbody>
-</table>
 <p>Chapters 3–6 then treat four topics that cut across both families, again
 with codes in both languages and the same (a)–(h) items: <strong>recurrence
 relations</strong> (Chapter 3), <strong>resonance absorption and self-shielding</strong>
@@ -901,54 +820,6 @@ for hydrogen.</p>
 </tr>
 </tbody>
 </table>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Benchmark
-(Sood et
-al. [7])</strong></p></th>
-<th class="head"><p><strong>Geometry</strong></p></th>
-<th class="head"><p><strong>Critical
-dimension</strong>
-<span class="math notranslate nohighlight">\(r_{c}\)</span>
-<strong>(cm)</strong></p></th>
-<th class="head"><p><strong>Exact</strong>
-<span class="math notranslate nohighlight">\(k\)</span></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>PUb-1-0-SL
-(problem 6)</p></td>
-<td><p>bare slab,
-half-thickness</p></td>
-<td><p>2.256751</p></td>
-<td><p>1</p></td>
-</tr>
-<tr class="row-odd"><td><p>PUb-1-0-SP
-(problem 8)</p></td>
-<td><p>bare sphere,
-radius</p></td>
-<td><p>6.082547</p></td>
-<td><p>1</p></td>
-</tr>
-<tr class="row-even"><td><p>Ua-1-0-SL
-(problem 12)</p></td>
-<td><p>bare slab,
-half-thickness</p></td>
-<td><p>2.872934</p></td>
-<td><p>1</p></td>
-</tr>
-<tr class="row-odd"><td><p>Ua-1-0-SP
-(problem 14)
-— a
-<em>one-group
-Godiva</em></p></td>
-<td><p>bare sphere,
-radius</p></td>
-<td><p>7.428998</p></td>
-<td><p>1</p></td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="part-0-foundations-in-brief">
 <h1>Part 0 — Foundations in brief<a class="headerlink" href="#part-0-foundations-in-brief" title="Link to this heading"></a></h1>
@@ -996,56 +867,13 @@ over random flights — of Monte Carlo.</p>
 </section>
 <section id="the-two-ways-to-solve-it">
 <h2>0.2 The two ways to solve it<a class="headerlink" href="#the-two-ways-to-solve-it" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"></th>
-<th class="head"><p><strong>Deterministic</strong></p></th>
-<th class="head"><p><strong>Monte Carlo</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>What is
-approximated</p></td>
-<td><p>the <em>equation</em>: phase space is
-discretised (energy groups,
-angles, mesh)</p></td>
-<td><p>nothing in the equation; the
-<em>answer</em> is a sample mean</p></td>
-</tr>
-<tr class="row-odd"><td><p>Error</p></td>
-<td><p>discretisation (truncation)
-error,
-<span class="math notranslate nohighlight">\(O\left( h^{p} \right)\)</span>,
-<span class="math notranslate nohighlight">\(O\left( N^{- q} \right)\)</span></p></td>
-<td><p>statistical,
-<span class="math notranslate nohighlight">\(\sigma \propto N^{- 1/2}\)</span>,
-plus data/model error</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>the whole solution <span class="math notranslate nohighlight">\(\psi\)</span>
-everywhere</p></td>
-<td><p>only the quantities that are
-tallied</p></td>
-</tr>
-<tr class="row-odd"><td><p>Geometry</p></td>
-<td><p>mesh-bound</p></td>
-<td><p>exact (combinatorial / CSG)</p></td>
-</tr>
-<tr class="row-even"><td><p>Typical failure</p></td>
-<td><p>ray effects, negative fluxes,
-false convergence</p></td>
-<td><p>undersampling, unconverged
-source, correlated errors</p></td>
-</tr>
-</tbody>
-</table>
 <p>Both families need the same nuclear data; both need verification against
 problems with known answers. The one-group benchmarks of Sood, Forster
 and Parsons [7] give <em>exact</em> transport answers and are used throughout.</p>
-<figure class="align-default" id="id29">
+<figure class="align-default" id="id69">
 <img alt="../_images/rId22.png" src="../_images/rId22.png" />
 <figcaption>
-<p><span class="caption-text">What each family discretises: a deterministic method fixes a mesh and    a set of directions; Monte Carlo samples positions and directions at    random.  0.3 Minimal quantum mechanics: the hydrogen atom</span><a class="headerlink" href="#id29" title="Link to this image"></a></p>
+<p><span class="caption-text">What each family discretises: a deterministic method fixes a mesh and    a set of directions; Monte Carlo samples positions and directions at    random.  0.3 Minimal quantum mechanics: the hydrogen atom</span><a class="headerlink" href="#id69" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <hr class="docutils" />
@@ -1079,10 +907,10 @@ radial functions,
 <span class="math notranslate nohighlight">\(\int_{0}^{\infty}u_{nl}u_{n'l}\, dr = \delta_{nn'}\)</span> [5, Eq.
 4.90], is the test we impose on every numerical eigenvector in Chapters
 1 and 2.</p>
-<figure class="align-default" id="id30">
+<figure class="align-default" id="id70">
 <img alt="../_images/rId26.png" src="../_images/rId26.png" />
 <figcaption>
-<p><span class="caption-text">The Coulomb potential, the effective potential for <span class="math notranslate nohighlight">\(l = 1\)</span> and    the first four bound levels of hydrogen.  The hydrogen atom is used here as the <em>quantum</em> verification problem:</span><a class="headerlink" href="#id30" title="Link to this image"></a></p>
+<p><span class="caption-text">The Coulomb potential, the effective potential for <span class="math notranslate nohighlight">\(l = 1\)</span> and    the first four bound levels of hydrogen.  The hydrogen atom is used here as the <em>quantum</em> verification problem:</span><a class="headerlink" href="#id70" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>Monte Carlo attacks it through the variational principle (Chapter 1) and
@@ -1175,13 +1003,12 @@ convert the random walks into estimates:</p>
 if collisions can occur arbitrarily close to <span class="math notranslate nohighlight">\(\mathbf{r}_{d}\)</span>
 [1, Sec. 7-7], [4].</p></li>
 </ul>
-<figure class="align-default" id="id31">
+<figure class="align-default" id="id71">
 <img alt="../_images/rId34.png" src="../_images/rId34.png" />
 <figcaption>
-<p><span class="caption-text">Analog Monte Carlo in a slab: each history is a random sequence of    free flights (straight lines) and collisions (dots) that ends in    transmission, reflection or absorption.  1.1.4 The <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue and power iteration</span><a class="headerlink" href="#id31" title="Link to this image"></a></p>
+<p><span class="caption-text">Analog Monte Carlo in a slab: each history is a random sequence of    free flights (straight lines) and collisions (dots) that ends in    transmission, reflection or absorption.  1.1.4 The <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue and power iteration</span><a class="headerlink" href="#id71" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>Writing (0.1) as <span class="math notranslate nohighlight">\(L\psi = \frac{1}{k}F\psi\)</span>, with <span class="math notranslate nohighlight">\(L\)</span> the
 transport-loss-minus-scattering operator and <span class="math notranslate nohighlight">\(F\)</span> the fission
 operator, the source iteration</p>
@@ -1201,13 +1028,12 @@ source is expanded in the eigenfunctions <span class="math notranslate nohighlig
 needed and (ii) how strongly successive generations are correlated
 (Section 1.7). The eigenvalue <span class="math notranslate nohighlight">\(k\)</span> converges faster than the source
 shape, because it is a ratio of integrals [11].</p>
-<figure class="align-default" id="id32">
+<figure class="align-default" id="id72">
 <img alt="../_images/rId38.png" src="../_images/rId38.png" />
 <figcaption>
-<p><span class="caption-text">Power iteration: an arbitrary starting source loses its higher    harmonics generation by generation and settles into the fundamental    mode (schematic, dominance ratio 0.6).  .. figure:: media/rId41.png    :width: 4.2in     Analog Monte Carlo <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue algorithm as implemented in    mc_keff.py / mc_keff.f90.  1.2 (b) Analytical scheme</span><a class="headerlink" href="#id32" title="Link to this image"></a></p>
+<p><span class="caption-text">Power iteration: an arbitrary starting source loses its higher    harmonics generation by generation and settles into the fundamental    mode (schematic, dominance ratio 0.6).  .. figure:: media/rId41.png    :width: 4.2in     Analog Monte Carlo <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue algorithm as implemented in    mc_keff.py / mc_keff.f90.  1.2 (b) Analytical scheme</span><a class="headerlink" href="#id72" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p><strong>Expected value of the collision estimator.</strong> Let
 <span class="math notranslate nohighlight">\(C\left( \mathbf{r} \right)\)</span> be the collision density (collisions
 per cm<span class="math notranslate nohighlight">\(^{3}\)</span> per source neutron). Since
@@ -1267,54 +1093,13 @@ spatial bins [11].</p></li>
 <p>The fixed-source code (mc_fixed) follows a normally incident beam
 through a slab and scores transmission and reflection, in analog or
 survival-biasing mode. The variational code (vmc_h) is shown below.</p>
-<figure class="align-default" id="id33">
+<figure class="align-default" id="id73">
 <img alt="../_images/rId47.png" src="../_images/rId47.png" />
 <figcaption>
-<p><span class="caption-text">Variational Monte Carlo (Metropolis) algorithm as implemented in    vmc_h.py / vmc_h.f90.  1.4 (d) Codes — Python 3 and Fortran 90</span><a class="headerlink" href="#id33" title="Link to this image"></a></p>
+<p><span class="caption-text">Variational Monte Carlo (Metropolis) algorithm as implemented in    vmc_h.py / vmc_h.f90.  1.4 (d) Codes — Python 3 and Fortran 90</span><a class="headerlink" href="#id73" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>Four programs, each in both languages (full listings in Appendix C):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Program</strong></p></th>
-<th class="head"><p><strong>Purpose</strong></p></th>
-<th class="head"><p><strong>Key routines</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rng.py</span></code> /
-<code class="docutils literal notranslate"><span class="pre">rng_mod.f90</span></code></p></td>
-<td><p>48-bit LCG
-<span class="math notranslate nohighlight">\(x_{n + 1} = 5^{19}x_{n}\ mod\ 2^{48}\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">next()</span></code> /
-<code class="docutils literal notranslate"><span class="pre">rng()</span></code>:
-product split
-into 24-bit
-halves so every
-intermediate is
-<span class="math notranslate nohighlight">\(&lt; 2^{49}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mc_keff</span></code></p></td>
-<td><p>analog <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue, slab/sphere</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">iso_dir</span></code>,
-<code class="docutils literal notranslate"><span class="pre">bin_of</span></code>,
-generation loop,
-bank resampling</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mc_fixed</span></code></p></td>
-<td><p>beam transmission, analog / implicit capture</p></td>
-<td><p>history loop,
-Russian roulette</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vmc_h</span></code></p></td>
-<td><p>VMC hydrogen</p></td>
-<td><p>Metropolis step,
-local energy,
-blocking</p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>The portable generator.</strong> The multiplicative generator with
 <span class="math notranslate nohighlight">\(g = 5^{19}\)</span> and modulus <span class="math notranslate nohighlight">\(2^{48}\)</span> is the classical MCNP
 generator. A direct product <span class="math notranslate nohighlight">\(g\, x_{n}\)</span> overflows 64-bit integers,
@@ -1372,45 +1157,6 @@ would change rounding and break the bitwise agreement.)</p>
 <p><strong>Exact critical systems.</strong> Table 1.1 compares <span class="math notranslate nohighlight">\(k\)</span> with the exact
 value 1 for the four benchmarks (<span class="math notranslate nohighlight">\(N = 20\, 000\)</span>, 100 inactive, 500
 active generations; Fortran timings on one core).</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Problem
-[7]</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(k\)</span>
-<strong>(MC)</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\sigma\)</span></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\((k - 1)/\sigma\)</span></p></th>
-<th class="head"><p><strong>time
-(s)</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>PUb-1-0-SL</p></td>
-<td><p>0.999188</p></td>
-<td><p>0.000321</p></td>
-<td><p>−2.53</p></td>
-<td><p>1.1</p></td>
-</tr>
-<tr class="row-odd"><td><p>PUb-1-0-SP</p></td>
-<td><p>1.000422</p></td>
-<td><p>0.000371</p></td>
-<td><p>+1.14</p></td>
-<td><p>1.8</p></td>
-</tr>
-<tr class="row-even"><td><p>Ua-1-0-SL</p></td>
-<td><p>0.999760</p></td>
-<td><p>0.000346</p></td>
-<td><p>−0.69</p></td>
-<td><p>1.3</p></td>
-</tr>
-<tr class="row-odd"><td><p>Ua-1-0-SP</p></td>
-<td><p>1.000010</p></td>
-<td><p>0.000360</p></td>
-<td><p>+0.03</p></td>
-<td><p>2.1</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 1.1 — Analog Monte Carlo</em> <span class="math notranslate nohighlight">\(k\)</span> <em>against exact transport
 solutions.</em></p>
 <p>Three of four results lie within <span class="math notranslate nohighlight">\(1.2\sigma\)</span>. The
@@ -1433,67 +1179,26 @@ the independent deterministic <span class="math notranslate nohighlight">\(S_{16
 volume is compared with diffusion theory in the figure below; Sood et
 al. give transport flux ratios only for the slabs, which are checked
 with <span class="math notranslate nohighlight">\(S_{N}\)</span> in Chapter 2.</p>
-<figure class="align-default" id="id34">
+<figure class="align-default" id="id74">
 <img alt="../_images/rId52.png" src="../_images/rId52.png" />
 <figcaption>
-<p><span class="caption-text">Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo    against diffusion theory. Diffusion predicts <span class="math notranslate nohighlight">\(k = 0.952\)</span> for    this exactly critical sphere.  <strong>Hydrogen.</strong> VMC gives <span class="math notranslate nohighlight">\(E(1.0) = - 0.500000\)</span> with zero variance,</span><a class="headerlink" href="#id34" title="Link to this image"></a></p>
+<p><span class="caption-text">Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo    against diffusion theory. Diffusion predicts <span class="math notranslate nohighlight">\(k = 0.952\)</span> for    this exactly critical sphere.  <a href="#id1"><span class="problematic" id="id2">**</span></a>Hydrogen.</span><a class="headerlink" href="#id74" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** VMC gives <span class="math notranslate nohighlight">\(E(1.0) = - 0.500000\)</span> with zero variance,</p>
 <p>and every other <span class="math notranslate nohighlight">\(\alpha\)</span> lies above <span class="math notranslate nohighlight">\(- 1/2\)</span> and on the exact
 curve <span class="math notranslate nohighlight">\(\alpha^{2}/2 - \alpha\)</span> within error bars (Table 1.2).</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(\alpha\)</span></p></th>
-<th class="head"><p><strong>0.6</strong></p></th>
-<th class="head"><p><strong>0.8</strong></p></th>
-<th class="head"><p><strong>0.9</strong></p></th>
-<th class="head"><p><strong>1.0</strong></p></th>
-<th class="head"><p><strong>1.1</strong></p></th>
-<th class="head"><p><strong>1.2</strong></p></th>
-<th class="head"><p><strong>1.4</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>VMC <span class="math notranslate nohighlight">\(E(\alpha)\)</span></p></td>
-<td><p>−0.4236(52)</p></td>
-<td><p>−0.4831(27)</p></td>
-<td><p>−0.4965(14)</p></td>
-<td><p>−0.500000</p></td>
-<td><p>−0.4948(13)</p></td>
-<td><p>−0.4792(31)</p></td>
-<td><p>−0.4203(65)</p></td>
-</tr>
-<tr class="row-odd"><td><p>exact
-<span class="math notranslate nohighlight">\(\alpha^{2}/2 - \alpha\)</span></p></td>
-<td><p>−0.4200</p></td>
-<td><p>−0.4800</p></td>
-<td><p>−0.4950</p></td>
-<td><p>−0.5000</p></td>
-<td><p>−0.4950</p></td>
-<td><p>−0.4800</p></td>
-<td><p>−0.4200</p></td>
-</tr>
-<tr class="row-even"><td><p>Var<span class="math notranslate nohighlight">\(\left( E_{L} \right)\)</span></p></td>
-<td><p>0.0523</p></td>
-<td><p>0.0268</p></td>
-<td><p>0.0082</p></td>
-<td><p>0</p></td>
-<td><p>0.0110</p></td>
-<td><p>0.0490</p></td>
-<td><p>0.2914</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 1.2 — VMC for hydrogen,</em> <span class="math notranslate nohighlight">\(10^{5}\)</span> <em>steps per</em>
 <span class="math notranslate nohighlight">\(\alpha\)</span><em>,</em> <span class="math notranslate nohighlight">\(\delta = 1\)</span><em>, blocking errors in
 parentheses.</em></p>
-<figure class="align-default" id="id35">
+<figure class="align-default" id="id75">
 <img alt="../_images/rId55.png" src="../_images/rId55.png" />
 <figcaption>
-<p><span class="caption-text">Left: VMC energy versus the variational parameter, with the exact    curve; right: variance of the local energy, which vanishes at the    exact eigenfunction.  1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence</span><a class="headerlink" href="#id35" title="Link to this image"></a></p>
+<p><span class="caption-text">Left: VMC energy versus the variational parameter, with the exact    curve; right: variance of the local energy, which vanishes at the    exact eigenfunction.  1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence</span><a class="headerlink" href="#id75" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p><strong>Normalisation.</strong> Monte Carlo tallies are normalised <em>per source
 particle</em>. In a fixed-source problem the physical rate follows by
 multiplying with the source strength (for Cf-252 the neutron emission
@@ -1549,65 +1254,17 @@ error over 20 independent seeds for the pure-absorber transmission
 −0.5, and the code’s own error estimate (mean of the 20
 <span class="math notranslate nohighlight">\(s/\sqrt{N}\)</span> values) lies on the measured RMS error — the variance
 estimator is itself unbiased here because histories are independent.</p>
-<figure class="align-default" id="id36">
+<figure class="align-default" id="id76">
 <img alt="../_images/rId59.png" src="../_images/rId59.png" />
 <figcaption>
-<p><span class="caption-text">Observed versus theoretical order of convergence for Monte Carlo.  <strong>Efficiency (FOM).</strong> Table 1.3 shows the effect of survival biasing</span><a class="headerlink" href="#id36" title="Link to this image"></a></p>
+<p><span class="caption-text">Observed versus theoretical order of convergence for Monte Carlo.  <a href="#id3"><span class="problematic" id="id4">**</span></a>Efficiency (FOM).</span><a class="headerlink" href="#id76" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** Table 1.3 shows the effect of survival biasing</p>
 <p>with Russian roulette (<span class="math notranslate nohighlight">\(w_{low} = 0.1\)</span>, <span class="math notranslate nohighlight">\(w_{s} = 0.5\)</span>;
 <span class="math notranslate nohighlight">\(10^{6}\)</span> histories, Fortran).</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(T\)</span>
-<strong>(mfp)</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(c\)</span></p></th>
-<th class="head"><p><strong>Tr
-(analog)</strong></p></th>
-<th class="head"><p><strong>FOM
-analog</strong></p></th>
-<th class="head"><p><strong>Tr
-(implicit)</strong></p></th>
-<th class="head"><p><strong>FOM
-implicit</strong></p></th>
-<th class="head"><p><strong>gain</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>2</p></td>
-<td><p>0.9</p></td>
-<td><p>0.35641(48)</p></td>
-<td><p>4.4×10⁶</p></td>
-<td><p>0.35697(41)</p></td>
-<td><p>6.7×10⁶</p></td>
-<td><p>1.5</p></td>
-</tr>
-<tr class="row-odd"><td><p>5</p></td>
-<td><p>0.9</p></td>
-<td><p>0.07665(27)</p></td>
-<td><p>4.7×10⁵</p></td>
-<td><p>0.07682(19)</p></td>
-<td><p>7.5×10⁵</p></td>
-<td><p>1.6</p></td>
-</tr>
-<tr class="row-even"><td><p>10</p></td>
-<td><p>0.9</p></td>
-<td><p>0.005543(74)</p></td>
-<td><p>2.3×10⁴</p></td>
-<td><p>0.005624(42)</p></td>
-<td><p>6.4×10⁴</p></td>
-<td><p>2.8</p></td>
-</tr>
-<tr class="row-odd"><td><p>10</p></td>
-<td><p>0.5</p></td>
-<td><p>0.000125(11)</p></td>
-<td><p>2.0×10³</p></td>
-<td><p>0.000153(9)</p></td>
-<td><p>3.1×10³</p></td>
-<td><p>1.5</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 1.3 — Figure of merit for analog and survival-biased Monte Carlo.
 The FOM drops by more than three orders of magnitude between 2 and 10
 mean free paths: the deep-penetration problem.</em></p>
@@ -1626,46 +1283,20 @@ at convergence), but the Shannon entropy took <strong>≈ 100 generations</stron
 reach its plateau. Any tally accumulated before that is biased. The cure
 is to monitor <span class="math notranslate nohighlight">\(H_{g}\)</span>, not just <span class="math notranslate nohighlight">\(k_{g}\)</span>, and to start from a
 source spread over all fissile material [11].</p>
-<figure class="align-default" id="id37">
+<figure class="align-default" id="id77">
 <img alt="../_images/rId63.png" src="../_images/rId63.png" />
 <figcaption>
-<p><span class="caption-text">Pitfall: <span class="math notranslate nohighlight">\(k_{g}\)</span> converges long before the source distribution;    the Shannon entropy reveals it.  <strong>Pitfall 2 — correlated generations make error bars too small.</strong> The</span><a class="headerlink" href="#id37" title="Link to this image"></a></p>
+<p><span class="caption-text">Pitfall: <span class="math notranslate nohighlight">\(k_{g}\)</span> converges long before the source distribution;    the Shannon entropy reveals it.  <a href="#id5"><span class="problematic" id="id6">**</span></a>Pitfall 2 — correlated generations make error bars too small.</span><a class="headerlink" href="#id77" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** The</p>
 <p>textbook error <span class="math notranslate nohighlight">\(s/\sqrt{n_{active}}\)</span> assumes independent
 generations; power iteration correlates them. We ran 30 independent
 replicas of the 60 cm slab (<span class="math notranslate nohighlight">\(N = 500\)</span>, 60 inactive, 200 active)
 and compared the <em>true</em> scatter of the replica means with the <em>quoted</em>
 <span class="math notranslate nohighlight">\(\sigma\)</span>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Tally</strong></p></th>
-<th class="head"><p><strong>quoted</strong>
-<span class="math notranslate nohighlight">\(\sigma\)</span>
-<strong>(mean of
-30)</strong></p></th>
-<th class="head"><p><strong>true</strong>
-<span class="math notranslate nohighlight">\(\sigma\)</span>
-<strong>(spread of
-30 replicas)</strong></p></th>
-<th class="head"><p><strong>ratio</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(k_{eff}\)</span>
-(global)</p></td>
-<td><p>0.00598</p></td>
-<td><p>0.00618</p></td>
-<td><p><strong>1.03</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p>flux in bin 2
-of 20 (local)</p></td>
-<td><p>0.00911</p></td>
-<td><p>0.0711</p></td>
-<td><p><strong>7.8</strong></p></td>
-</tr>
-</tbody>
-</table>
 <p>The global <span class="math notranslate nohighlight">\(k\)</span> is almost insensitive, but the local flux has a
 lag-1 autocorrelation of 0.74 between generations and its error bar is
 too small by a factor of eight. This is the classic real-world failure
@@ -1675,12 +1306,15 @@ Metropolis step (<span class="math notranslate nohighlight">\(\delta = 0.2\)</sp
 of <span class="math notranslate nohighlight">\(E\)</span> is <span class="math notranslate nohighlight">\(2.0 \times 10^{- 4}\)</span>, but the blocking analysis
 plateaus at <span class="math notranslate nohighlight">\(2.8 \times 10^{- 3}\)</span> — <strong>14 times larger</strong>. Always
 analyse the error as a function of block size and quote the plateau.</p>
-<figure class="align-default" id="id38">
+<figure class="align-default" id="id78">
 <img alt="../_images/rId66.png" src="../_images/rId66.png" />
 <figcaption>
-<p><span class="caption-text">Pitfall: naive error versus blocked error for correlated Metropolis    samples.  <strong>Pitfall 4 — a bad random-number generator.</strong> Kalos and Whitlock’s</span><a class="headerlink" href="#id38" title="Link to this image"></a></p>
+<p><span class="caption-text">Pitfall: naive error versus blocked error for correlated Metropolis    samples.  <a href="#id7"><span class="problematic" id="id8">**</span></a>Pitfall 4 — a bad random-number generator.</span><a class="headerlink" href="#id78" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** Kalos and Whitlock’s</p>
 <p>example generator
 <span class="math notranslate nohighlight">\(x_{n + 1} = \left( 2^{18} + 1 \right)x_{n} + 1\ mod\ 2^{35}\)</span> [2,
 Eq. 9.22, Sec. 9.3.2] puts all consecutive pairs on two lines (figure
@@ -1690,12 +1324,15 @@ against 3.1426 for the good generator, <span class="math notranslate nohighlight
 the lesson is that <em>passing one test proves nothing</em>; a transport
 calculation that uses consecutive pairs (direction cosines!) would be
 badly wrong.</p>
-<figure class="align-default" id="id39">
+<figure class="align-default" id="id79">
 <img alt="../_images/rId69.png" src="../_images/rId69.png" />
 <figcaption>
-<p><span class="caption-text">Pitfall: consecutive pairs from a good and a bad linear congruential    generator.  <strong>Further pitfalls (discussed in the exercises).</strong> (i) Point detectors</span><a class="headerlink" href="#id39" title="Link to this image"></a></p>
+<p><span class="caption-text">Pitfall: consecutive pairs from a good and a bad linear congruential    generator.  <a href="#id9"><span class="problematic" id="id10">**</span></a>Further pitfalls (discussed in the exercises).</span><a class="headerlink" href="#id79" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** (i) Point detectors</p>
 <p>inside or next to scattering media have infinite variance unless an
 exclusion sphere is used; (ii) a tally with a few huge scores (heavy
 tail) can look converged while being biased — check the variance of the
@@ -1766,77 +1403,6 @@ iterations over within-group scattering. All codes in this chapter are
 one-group, which isolates the angular and spatial approximations; the
 multigroup structure adds only a loop.</p>
 <p><strong>Angle — four routes.</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>Angular representation</strong></p></th>
-<th class="head"><p><strong>Strength</strong></p></th>
-<th class="head"><p><strong>Weakness</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Diffusion
-(<span class="math notranslate nohighlight">\(P_{1}\)</span>)</p></td>
-<td><p><span class="math notranslate nohighlight">\(\psi \approx \frac{1}{4\pi}\left( \phi + 3\Omega \cdot \mathbf{J} \right)\)</span>,
-Fick’s law <span class="math notranslate nohighlight">\(\mathbf{J} = - D\nabla\phi\)</span></p></td>
-<td><p>cheap,
-smooth, the
-workhorse of
-core design
-[3, Ch. 5]</p></td>
-<td><p>wrong near boundaries,
-sources, voids, strong
-absorbers; small
-systems</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(P_{N}\)</span>
-(spherical
-harmonics)</p></td>
-<td><p>Legendre / spherical-harmonic expansion to order <span class="math notranslate nohighlight">\(N\)</span> [1, Sec. 3-2]</p></td>
-<td><p>rotationally
-invariant:
-no ray
-effects</p></td>
-<td><p>coupled equations,
-oscillatory (Gibbs)
-solutions in voids</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{N}\)</span>
-(discrete
-ordinates)</p></td>
-<td><p>collocation at <span class="math notranslate nohighlight">\(N\)</span> directions <span class="math notranslate nohighlight">\(\mu_{n}\)</span> with weights <span class="math notranslate nohighlight">\(w_{n}\)</span> [1,
-Chs. 3–4]</p></td>
-<td><p>simple
-sweeps, any
-order, the
-production
-method
-(PARTISN,
-Denovo,
-XSDRNPM)</p></td>
-<td><p>ray effects in 2-D/3-D,
-negative fluxes</p></td>
-</tr>
-<tr class="row-odd"><td><p>Integral
-transport /
-collision
-probabilities
-(CP)</p></td>
-<td><p>angle integrated analytically, Eq. (0.3) [1, Ch. 5]</p></td>
-<td><p>exact in
-angle for
-flat
-sources;
-lattice-cell
-codes</p></td>
-<td><p>dense
-<span class="math notranslate nohighlight">\(N_{regions}^{2}\)</span>
-matrices;
-geometry-specific
-kernels</p></td>
-</tr>
-</tbody>
-</table>
 <p>Two further families are described briefly. The <strong>even-parity /
 finite-element</strong> method [1, Ch. 6] splits <span class="math notranslate nohighlight">\(\psi\)</span> into even and odd
 parts in <span class="math notranslate nohighlight">\(\Omega\)</span>, giving a second-order, self-adjoint equation
@@ -1859,13 +1425,12 @@ and reduces <span class="math notranslate nohighlight">\(\rho\)</span> to at mos
 rebalance, the <span class="math notranslate nohighlight">\(P_{1}\)</span> synthetic acceleration of Voloschenko
 consistent with weighted nodal schemes [10], and Krylov methods are
 alternatives.</p>
-<figure class="align-default" id="id40">
+<figure class="align-default" id="id80">
 <img alt="../_images/rId76.png" src="../_images/rId76.png" />
 <figcaption>
-<p><span class="caption-text">Logic of a discrete-ordinates <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue solver: outer    power iteration, inner source iteration, sweeps, optional DSA    (sn_slab.py / sn_slab.f90).  2.2 (b) Analytical schemes and derivations</span><a class="headerlink" href="#id40" title="Link to this image"></a></p>
+<p><span class="caption-text">Logic of a discrete-ordinates <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue solver: outer    power iteration, inner source iteration, sweeps, optional DSA    (sn_slab.py / sn_slab.f90).  2.2 (b) Analytical schemes and derivations</span><a class="headerlink" href="#id80" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <section id="legendre-expansion-p-n-and-diffusion">
 <h3>2.2.1 Legendre expansion, <span class="math notranslate nohighlight">\(P_{N}\)</span> and diffusion<a class="headerlink" href="#legendre-expansion-p-n-and-diffusion" title="Link to this heading"></a></h3>
 <p>Expand the slab angular flux in Legendre polynomials,
@@ -1934,10 +1499,10 @@ the exact balance [1, Eqs. 3-36, 3-37]</p>
 <div class="math notranslate nohighlight">
 \[\psi_{i,n} = \frac{q_{i,n} + \frac{2\left| \mu_{n} \right|}{\Delta_{i}}\psi_{i - 1/2,n}}{\Sigma_{t} + \frac{2\left| \mu_{n} \right|}{\Delta_{i}}},\quad\quad\psi_{i + 1/2,n} = 2\psi_{i,n} - \psi_{i - 1/2,n},\quad\quad(2.8)\]</div>
 <p>and the mirror image for <span class="math notranslate nohighlight">\(\mu_{n} &lt; 0\)</span> [1, Eqs. 3-42, 3-43].</p>
-<figure class="align-default" id="id41">
+<figure class="align-default" id="id81">
 <img alt="../_images/rId82.png" src="../_images/rId82.png" />
 <figcaption>
-<p><span class="caption-text">Left: the eight <span class="math notranslate nohighlight">\(S_{8}\)</span> Gauss–Legendre directions; right: the    diamond-difference cell, in which the cell-average flux is the mean    of the two edge fluxes.  The scheme is second-order accurate and conserves particles, but for a</span><a class="headerlink" href="#id41" title="Link to this image"></a></p>
+<p><span class="caption-text">Left: the eight <span class="math notranslate nohighlight">\(S_{8}\)</span> Gauss–Legendre directions; right: the    diamond-difference cell, in which the cell-average flux is the mean    of the two edge fluxes.  The scheme is second-order accurate and conserves particles, but for a</span><a class="headerlink" href="#id81" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>source-free cell it predicts
@@ -1995,38 +1560,6 @@ describes the boundary layers. Far from boundaries only
 <em>transport</em> inverse diffusion length. Comparing it with diffusion
 theory, <span class="math notranslate nohighlight">\(\kappa = \sqrt{3(1 - c)}\,\Sigma_{t}\)</span>, shows when
 diffusion is accurate:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(c\)</span></p></th>
-<th class="head"><p><strong>0.3</strong></p></th>
-<th class="head"><p><strong>0.5</strong></p></th>
-<th class="head"><p><strong>0.9</strong></p></th>
-<th class="head"><p><strong>0.99</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\nu_{0}\)</span>
-(transport)</p></td>
-<td><p>1.002593</p></td>
-<td><p>1.044382</p></td>
-<td><p>1.903205</p></td>
-<td><p>5.796729</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(1/\nu_{0}\)</span></p></td>
-<td><p>0.9974</p></td>
-<td><p>0.9575</p></td>
-<td><p>0.5254</p></td>
-<td><p>0.17251</p></td>
-</tr>
-<tr class="row-even"><td><p>diffusion
-<span class="math notranslate nohighlight">\(\sqrt{3(1 - c)}\)</span></p></td>
-<td><p>1.4491</p></td>
-<td><p>1.2247</p></td>
-<td><p>0.5477</p></td>
-<td><p>0.17321</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 2.1 — The discrete eigenvalue of the transport operator against
 its diffusion estimate (computed by root finding on Eq. 2.12).</em>
 Diffusion is excellent for weak absorption (<span class="math notranslate nohighlight">\(c \rightarrow 1\)</span>) and
@@ -2047,7 +1580,7 @@ orthogonal in the discrete inner product <span class="math notranslate nohighlig
 </section>
 </section>
 <section id="c-numerical-schemes-1">
-<span id="id1"></span><h2>2.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-1" title="Link to this heading"></a></h2>
+<span id="id11"></span><h2>2.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(S_{N}\)</span> <strong>solver</strong> — flowchart in Section 2.1: quadrature by
 Newton iteration on the recurrence (2.2); sweeps (2.8) in the
@@ -2072,74 +1605,12 @@ and a dense eigen-solve.</p></li>
 eigenvectors by inverse iteration (Fortran) or LAPACK’s tridiagonal
 solver (Python).</p></li>
 </ul>
-<figure class="align-default" id="id42">
+<figure class="align-default" id="id82">
 <img alt="../_images/rId91.png" src="../_images/rId91.png" />
 <figcaption>
-<p><span class="caption-text">Finite-difference hydrogen eigen-solver (fd_hydrogen.py /    fd_hydrogen.f90).  .. _d-codes-python-3-and-fortran-90-1:  2.4 (d) Codes — Python 3 and Fortran 90</span><a class="headerlink" href="#id42" title="Link to this image"></a></p>
+<p><span class="caption-text">Finite-difference hydrogen eigen-solver (fd_hydrogen.py /    fd_hydrogen.f90).  .. _d-codes-python-3-and-fortran-90-1:  2.4 (d) Codes — Python 3 and Fortran 90</span><a class="headerlink" href="#id82" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Program</strong></p></th>
-<th class="head"><p><strong>Python</strong></p></th>
-<th class="head"><p><strong>Fortran 90</strong></p></th>
-<th class="head"><p><strong>Cross-check</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{N}\)</span>
-slab:
-<code class="docutils literal notranslate"><span class="pre">keff</span></code>,
-<code class="docutils literal notranslate"><span class="pre">beam</span></code>,
-<code class="docutils literal notranslate"><span class="pre">fixed</span></code>
-(SI/DSA)
-modes; GL and
-double-Gauss</p></td>
-<td><p>sn_slab.py</p></td>
-<td><p>sn_slab.f90</p></td>
-<td><p>all printed digits
-equal (<span class="math notranslate nohighlight">\(k\)</span> to
-8 decimals, flux
-ratios to 7 digits,
-identical iteration
-counts)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Diffusion
-slab/sphere</p></td>
-<td><p>diff1d.py</p></td>
-<td><p>diff1d.f90</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> equal to
-8 digits for all
-four benchmarks</p></td>
-</tr>
-<tr class="row-even"><td><p>Hydrogen FD</p></td>
-<td><p>fd_hydrogen.py</p></td>
-<td><p>fd_hydrogen.f90</p></td>
-<td><p>eigenvalues and
-norms equal to 8–10
-digits;
-orthogonality
-<span class="math notranslate nohighlight">\(&lt; 10^{- 13}\)</span>
-in both</p></td>
-</tr>
-<tr class="row-odd"><td><p>Numerov
-(Appendix B)</p></td>
-<td><p>numerov_h.py</p></td>
-<td><p>numerov_h.f90</p></td>
-<td><p>eigenvalues equal
-to 10 digits</p></td>
-</tr>
-<tr class="row-even"><td><p>Collision
-probability</p></td>
-<td><p>cp_slab.py</p></td>
-<td><p>—</p></td>
-<td><p>against
-<span class="math notranslate nohighlight">\(S_{N}\)</span> and
-the exact <span class="math notranslate nohighlight">\(k\)</span></p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>The sweep kernel</strong> (Fortran; the Python is identical):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>do m = N/2 + 1, N                     ! mu &gt; 0, left -&gt; right
    am = mu(m) ; c2 = 2.0_dp*am/dx
@@ -2170,85 +1641,13 @@ case-insensitive, so <code class="docutils literal notranslate"><span class="pre
 — the compiler reported each conflict, and the variables were renamed.</p>
 </section>
 <section id="e-verification-1">
-<span id="id2"></span><h2>2.5 (e) Verification<a class="headerlink" href="#e-verification-1" title="Link to this heading"></a></h2>
+<span id="id12"></span><h2>2.5 (e) Verification<a class="headerlink" href="#e-verification-1" title="Link to this heading"></a></h2>
 <p><strong>Flux shape against the exact transport solution.</strong> PUb-1-0-SL,
 <span class="math notranslate nohighlight">\(S_{32}\)</span> double-Gauss, 1600 cells, scalar flux ratios
 <span class="math notranslate nohighlight">\(\phi(r)/\phi(0)\)</span> against the exact values of Sood et al. [7,
 problem 6; VERIFY table number]:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(r/r_{c}\)</span></p></th>
-<th class="head"><p><strong>0.25</strong></p></th>
-<th class="head"><p><strong>0.50</strong></p></th>
-<th class="head"><p><strong>0.75</strong></p></th>
-<th class="head"><p><strong>1.00</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>exact [7]</p></td>
-<td><p>0.9701734</p></td>
-<td><p>0.8810540</p></td>
-<td><p>0.7318131</p></td>
-<td><p>0.4902592</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S_{32}\)</span>-DG
-(ours)</p></td>
-<td><p>0.9701733</p></td>
-<td><p>0.8810543</p></td>
-<td><p>0.7318105</p></td>
-<td><p>0.4902579</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 2.2 — Agreement to 6–7 significant figures.</em></p>
 <p><strong>Eigenvalue — all methods on the four benchmarks.</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Problem</strong></p></th>
-<th class="head"><p><strong>exact</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(S_{32}\)</span><strong>-DG,
-1600 cells</strong></p></th>
-<th class="head"><p><strong>CP, 400
-regions</strong></p></th>
-<th class="head"><p><strong>Monte
-Carlo
-(Table
-1.1)</strong></p></th>
-<th class="head"><p><strong>Diffusion,
-800 cells</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>PUb-1-0-SL</p></td>
-<td><p>1</p></td>
-<td><p>0.99999998</p></td>
-<td><p>0.9999979</p></td>
-<td><p>0.99919(32)</p></td>
-<td><p>0.88912</p></td>
-</tr>
-<tr class="row-odd"><td><p>PUb-1-0-SP</p></td>
-<td><p>1</p></td>
-<td><p>—</p></td>
-<td><p>—</p></td>
-<td><p>1.00042(37)</p></td>
-<td><p>0.94499</p></td>
-</tr>
-<tr class="row-even"><td><p>Ua-1-0-SL</p></td>
-<td><p>1</p></td>
-<td><p>1.00000006</p></td>
-<td><p>0.9999970</p></td>
-<td><p>0.99976(35)</p></td>
-<td><p>0.90722</p></td>
-</tr>
-<tr class="row-odd"><td><p>Ua-1-0-SP</p></td>
-<td><p>1</p></td>
-<td><p>—</p></td>
-<td><p>—</p></td>
-<td><p>1.00001(36)</p></td>
-<td><p>0.95192</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 2.3 — Transport methods reproduce</em> <span class="math notranslate nohighlight">\(k = 1\)</span><em>; diffusion
 theory is wrong by 5–11% in these small (1.5–5 mean-free-path) systems.</em>
 (Our <span class="math notranslate nohighlight">\(S_{N}\)</span> code is slab-only; curvilinear <span class="math notranslate nohighlight">\(S_{N}\)</span> requires
@@ -2262,13 +1661,12 @@ off-diagonal overlap <span class="math notranslate nohighlight">\(6 \times 10^{-
 <span class="math notranslate nohighlight">\(7 \times 10^{- 17}\)</span> (Python);
 <span class="math notranslate nohighlight">\(\parallel u_{n0} - u_{n0}^{exact} \parallel_{2} \approx 10^{- 4}\)</span>
 for <span class="math notranslate nohighlight">\(n \leq 3\)</span>.</p>
-<figure class="align-default" id="id43">
+<figure class="align-default" id="id83">
 <img alt="../_images/rId96.png" src="../_images/rId96.png" />
 <figcaption>
-<p><span class="caption-text">Left: observed second-order convergence of the FD hydrogen    eigenvalues; right: FD eigenfunctions against the exact Laguerre    solutions (Eq. 0.5).  2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence</span><a class="headerlink" href="#id43" title="Link to this image"></a></p>
+<p><span class="caption-text">Left: observed second-order convergence of the FD hydrogen    eigenvalues; right: FD eigenfunctions against the exact Laguerre    solutions (Eq. 0.5).  2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence</span><a class="headerlink" href="#id83" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p><strong>Normalisation.</strong> In a <span class="math notranslate nohighlight">\(k\)</span>-problem the eigenfunction is defined
 up to a constant; our codes normalise the power iteration by the total
 fission source and report shapes as <span class="math notranslate nohighlight">\(\phi(r)/\phi(0)\)</span>. In the
@@ -2289,36 +1687,45 @@ critical half-thickness the first three diffusion eigenvalues are
 below). For the critical Ua slab itself the collision-probability
 spectrum gives <span class="math notranslate nohighlight">\(k_{1}/k_{0} = 0.412\)</span>: the power iteration gains a
 factor 2.4 per outer iteration.</p>
-<figure class="align-default" id="id44">
+<figure class="align-default" id="id84">
 <img alt="../_images/rId100.png" src="../_images/rId100.png" />
 <figcaption>
-<p><span class="caption-text">Left: second-order convergence of the finite-volume diffusion    eigenvalue to the exact diffusion eigenvalue; right: the first three    diffusion eigenfunctions of a large Ua slab.  <strong>Angular convergence.</strong> With Gauss–Legendre quadrature the <span class="math notranslate nohighlight">\(k\)</span></span><a class="headerlink" href="#id44" title="Link to this image"></a></p>
+<p><span class="caption-text">Left: second-order convergence of the finite-volume diffusion    eigenvalue to the exact diffusion eigenvalue; right: the first three    diffusion eigenfunctions of a large Ua slab.  <a href="#id13"><span class="problematic" id="id14">**</span></a>Angular convergence.</span><a class="headerlink" href="#id84" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** With Gauss–Legendre quadrature the <span class="math notranslate nohighlight">\(k\)</span></p>
 <p>error of PUb-1-0-SL falls only as <span class="math notranslate nohighlight">\(N^{- 2.10}\)</span> — the
 vacuum-boundary discontinuity at <span class="math notranslate nohighlight">\(\mu = 0\)</span>. Double-Gauss
 quadrature reaches <span class="math notranslate nohighlight">\(5 \times 10^{- 7}\)</span> at <span class="math notranslate nohighlight">\(S_{8}\)</span> and
 <span class="math notranslate nohighlight">\(2 \times 10^{- 8}\)</span> at <span class="math notranslate nohighlight">\(S_{16}\)</span>, below which the spatial
 error of 1600 cells dominates. Gauss–Legendre <span class="math notranslate nohighlight">\(S_{128}\)</span> is less
 accurate than double-Gauss <span class="math notranslate nohighlight">\(S_{16}\)</span>.</p>
-<figure class="align-default" id="id45">
+<figure class="align-default" id="id85">
 <img alt="../_images/rId103.png" src="../_images/rId103.png" />
 <figcaption>
-<p><span class="caption-text">Angular convergence: full-range versus half-range (double-Gauss)    quadrature.  <strong>Spatial convergence.</strong> For Ua-1-0-SL with <span class="math notranslate nohighlight">\(S_{16}\)</span> double-Gauss,</span><a class="headerlink" href="#id45" title="Link to this image"></a></p>
+<p><span class="caption-text">Angular convergence: full-range versus half-range (double-Gauss)    quadrature.  <a href="#id15"><span class="problematic" id="id16">**</span></a>Spatial convergence.</span><a class="headerlink" href="#id85" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** For Ua-1-0-SL with <span class="math notranslate nohighlight">\(S_{16}\)</span> double-Gauss,</p>
 <p>the observed order from three successive meshes,
 <span class="math notranslate nohighlight">\(p = \log_{2}\frac{k_{h} - k_{h/2}}{k_{h/2} - k_{h/4}}\)</span>, is
 <strong>1.995, 2.000, 2.000, 1.999, 2.002</strong> for <span class="math notranslate nohighlight">\(h\)</span> from 0.57 to 0.009
 cm, against the theoretical order 2 of diamond difference. Richardson
 extrapolation gives <span class="math notranslate nohighlight">\(k = 1.00000075\)</span>; the remaining
 <span class="math notranslate nohighlight">\(7.5 \times 10^{- 7}\)</span> is the angular error of <span class="math notranslate nohighlight">\(S_{16}\)</span>.</p>
-<figure class="align-default" id="id46">
+<figure class="align-default" id="id86">
 <img alt="../_images/rId106.png" src="../_images/rId106.png" />
 <figcaption>
-<p><span class="caption-text">Spatial convergence of diamond difference: observed order 2.00.  <strong>Diffusion</strong> converges as <span class="math notranslate nohighlight">\(h^{- 2.000}\)</span> to its own exact</span><a class="headerlink" href="#id46" title="Link to this image"></a></p>
+<p><span class="caption-text">Spatial convergence of diamond difference: observed order 2.00.  <a href="#id17"><span class="problematic" id="id18">**</span></a>Diffusion</span><a class="headerlink" href="#id86" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** converges as <span class="math notranslate nohighlight">\(h^{- 2.000}\)</span> to its own exact</p>
 <p>eigenvalue (0.9072213 for Ua-1-0-SL, <span class="math notranslate nohighlight">\(B = 0.336947\)</span>
 cm<span class="math notranslate nohighlight">\(^{- 1}\)</span>). The convergence is to the <em>wrong</em> answer, 9% below
 the transport value: a perfect illustration of <strong>verification</strong> (solving
@@ -2334,12 +1741,15 @@ the measured radii (0.079, 0.141, 0.168, 0.181, 0.193, 0.197) lie
 slightly below the infinite-medium prediction of Eq. (2.10) — finite
 slab and vacuum boundaries damp the worst modes — and the iteration
 count drops from 10 876 to 10 at <span class="math notranslate nohighlight">\(c = 0.999\)</span>.</p>
-<figure class="align-default" id="id47">
+<figure class="align-default" id="id87">
 <img alt="../_images/rId109.png" src="../_images/rId109.png" />
 <figcaption>
-<p><span class="caption-text">Source iteration and DSA: measured spectral radii and iteration    counts against Fourier theory, Eqs. (2.9)–(2.10).  <strong>Error estimate for an iteration.</strong> If successive iterates differ by</span><a class="headerlink" href="#id47" title="Link to this image"></a></p>
+<p><span class="caption-text">Source iteration and DSA: measured spectral radii and iteration    counts against Fourier theory, Eqs. (2.9)–(2.10).  <a href="#id19"><span class="problematic" id="id20">**</span></a>Error estimate for an iteration.</span><a class="headerlink" href="#id87" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** If successive iterates differ by</p>
 <p><span class="math notranslate nohighlight">\(\delta^{\ell}\)</span> and the spectral radius is <span class="math notranslate nohighlight">\(\rho\)</span>, the
 remaining error is about <span class="math notranslate nohighlight">\(\delta^{\ell}\rho/(1 - \rho)\)</span>. At
 <span class="math notranslate nohighlight">\(c = 0.999\)</span> a stopping test <span class="math notranslate nohighlight">\(\delta &lt; 10^{- 8}\)</span> leaves an
@@ -2347,7 +1757,7 @@ error of <span class="math notranslate nohighlight">\(\approx 10^{- 5}\)</span> 
 <span class="math notranslate nohighlight">\(\rho\)</span> is monitored.</p>
 </section>
 <section id="g-known-faults-and-pitfalls-with-demonstrations-1">
-<span id="id3"></span><h2>2.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-1" title="Link to this heading"></a></h2>
+<span id="id21"></span><h2>2.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-1" title="Link to this heading"></a></h2>
 <p><strong>Pitfall 1 — full-range quadrature at vacuum boundaries.</strong> Demonstrated
 above: Gauss–Legendre <span class="math notranslate nohighlight">\(S_{128}\)</span> is worse than double-Gauss
 <span class="math notranslate nohighlight">\(S_{16}\)</span> in a thin slab. Use half-range sets for slabs with free
@@ -2361,12 +1771,15 @@ grazing directions, use the set-to-zero fix-up (implemented as an option
 in sn_slab.py; it conserves particles but is non-linear and loses
 second-order accuracy) or switch to linear-discontinuous or
 step-characteristic schemes [1, Sec. 3-3].</p>
-<figure class="align-default" id="id48">
+<figure class="align-default" id="id88">
 <img alt="../_images/rId113.png" src="../_images/rId113.png" />
 <figcaption>
-<p><span class="caption-text">Pitfall: the diamond-difference transmission factor becomes negative    in optically thick cells.  <strong>Pitfall 3 — ray effects</strong> [12], [1, Sec. 4-6]. A small isotropic</span><a class="headerlink" href="#id48" title="Link to this image"></a></p>
+<p><span class="caption-text">Pitfall: the diamond-difference transmission factor becomes negative    in optically thick cells.  <a href="#id22"><span class="problematic" id="id23">**</span></a>Pitfall 3 — ray effects</span><a class="headerlink" href="#id88" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** [12], [1, Sec. 4-6]. A small isotropic</p>
 <p>source in a 20 cm × 20 cm pure absorber (<span class="math notranslate nohighlight">\(\Sigma = 0.05\)</span>
 cm<span class="math notranslate nohighlight">\(^{- 1}\)</span>), computed with a 2-D <span class="math notranslate nohighlight">\(S_{N}\)</span> sweep (Python,
 illustrative): with 32 directions the flux on a circle of radius 7 cm,
@@ -2377,12 +1790,15 @@ sources in weakly scattering media — exactly the Cf-252 detector problem
 of Chapter 7. Remedies: higher order, rotated or randomised quadratures,
 a first-collision source computed by ray tracing (our beam solver), or
 Monte Carlo.</p>
-<figure class="align-default" id="id49">
+<figure class="align-default" id="id89">
 <img alt="../_images/rId116.png" src="../_images/rId116.png" />
 <figcaption>
-<p><span class="caption-text">Pitfall: ray effects in 2-D <span class="math notranslate nohighlight">\(S_{N}\)</span> (log₁₀ scalar flux and flux    on a circle).  <strong>Pitfall 4 — an inconsistent acceleration can diverge.</strong> Our DSA uses a</span><a class="headerlink" href="#id49" title="Link to this image"></a></p>
+<p><span class="caption-text">Pitfall: ray effects in 2-D <span class="math notranslate nohighlight">\(S_{N}\)</span> (log₁₀ scalar flux and flux    on a circle).  <a href="#id24"><span class="problematic" id="id25">**</span></a>Pitfall 4 — an inconsistent acceleration can diverge.</span><a class="headerlink" href="#id89" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** Our DSA uses a</p>
 <p>cell-centred diffusion discretisation that is <em>not</em> consistent with
 diamond difference. At <span class="math notranslate nohighlight">\(c = 0.999\)</span> it works for thin cells (ρ =
 0.197 at <span class="math notranslate nohighlight">\(\Delta x = 0.1\)</span> mfp; 0.109 at 0.5 mfp), degrades at 1
@@ -2397,49 +1813,6 @@ the decay length is 45% wrong for strong absorbers. Diffusion also fails
 near sources, voids and control rods.</p>
 <p><strong>Pitfall 6 — the computational box (hydrogen).</strong> The FD eigenvalues of
 hydrogen depend on <span class="math notranslate nohighlight">\(R_{\max}\)</span>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(R_{\max}\)</span>
-<strong>(bohr)</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(E_{1}\)</span></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(E_{2}\)</span></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(E_{3}\)</span></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(E_{4}\)</span></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>10</p></td>
-<td><p>−0.49995</p></td>
-<td><p>−0.11280</p></td>
-<td><p>+0.0914</p></td>
-<td><p>+0.4051</p></td>
-</tr>
-<tr class="row-odd"><td><p>20</p></td>
-<td><p>−0.49995</p></td>
-<td><p>−0.124984</p></td>
-<td><p>−0.049917</p></td>
-<td><p>+0.016713</p></td>
-</tr>
-<tr class="row-even"><td><p>40</p></td>
-<td><p>−0.49995</p></td>
-<td><p>−0.124997</p></td>
-<td><p>−0.055554</p></td>
-<td><p>−0.030552</p></td>
-</tr>
-<tr class="row-odd"><td><p>80</p></td>
-<td><p>−0.49995</p></td>
-<td><p>−0.124997</p></td>
-<td><p>−0.0555549</p></td>
-<td><p>−0.0312498</p></td>
-</tr>
-<tr class="row-even"><td><p>exact</p></td>
-<td><p>−0.5</p></td>
-<td><p>−0.125</p></td>
-<td><p>−0.0555556</p></td>
-<td><p>−0.03125</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 2.4 — Box-size pitfall,</em> <span class="math notranslate nohighlight">\(h = 0.02\)</span><em>.</em> A box smaller than
 a few times <span class="math notranslate nohighlight">\(\langle r\rangle_{n} = \frac{3}{2}n^{2}\)</span> turns bound
 states into spurious positive “particle-in-a-box” levels. The same error
@@ -2449,7 +1822,7 @@ truncated too close to the core.</p>
 estimate at the end of Section 2.6.</p>
 </section>
 <section id="h-exercises-solutions-in-appendix-a-1">
-<span id="id4"></span><h2>2.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-1" title="Link to this heading"></a></h2>
+<span id="id26"></span><h2>2.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-1" title="Link to this heading"></a></h2>
 <p><strong>2.1</strong> Derive the <span class="math notranslate nohighlight">\(P_{1}\)</span> equations from (2.3) and show that the
 Marshak boundary condition <span class="math notranslate nohighlight">\(\phi/2 + D\phi' = 0\)</span> at the right face
 corresponds to zero incoming partial current,
@@ -2503,7 +1876,7 @@ recurrences. Whether a recurrence is <em>stable</em> decides whether the result
 is right. This chapter collects the recurrences of Chapters 1–2, adds
 the ones they relied on silently, and tests the stability of each.</p>
 <section id="a-theory-and-illustration-1">
-<span id="id5"></span><h2>3.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-1" title="Link to this heading"></a></h2>
+<span id="id27"></span><h2>3.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-1" title="Link to this heading"></a></h2>
 <p><strong>Linear recurrences and their solutions.</strong> A first-order linear
 recurrence <span class="math notranslate nohighlight">\(y_{n + 1} = a_{n}y_{n} + b_{n}\)</span> propagates an error
 <span class="math notranslate nohighlight">\(\varepsilon_{n}\)</span> as
@@ -2519,89 +1892,6 @@ which then swamps it. The cure is to recur in the direction in which the
 wanted solution dominates — Miller’s backward algorithm or a continued
 fraction [20].</p>
 <p><strong>The recurrences used in these notes.</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Where</strong></p></th>
-<th class="head"><p><strong>Recurrence</strong></p></th>
-<th class="head"><p><strong>Family</strong></p></th>
-<th class="head"><p><strong>Stable direction</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Random numbers
-(Ch. 1)</p></td>
-<td><p><span class="math notranslate nohighlight">\(x_{n + 1} = g\, x_{n}\ mod\ 2^{48}\)</span></p></td>
-<td><p>MC</p></td>
-<td><p>exact integer arithmetic; skip-ahead
-<span class="math notranslate nohighlight">\(x_{n + k} = g^{k}x_{n}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>Collision series
-(Ch. 1, 3)</p></td>
-<td><p>collision density <span class="math notranslate nohighlight">\(f_{n + 1} = c\, P^{T}f_{n}\)</span> (Neumann series)</p></td>
-<td><p>MC &amp; det.</p></td>
-<td><p>converges if
-<span class="math notranslate nohighlight">\(\rho\left( cP^{T} \right) &lt; 1\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>Power iteration
-(Chs. 1, 2, 5)</p></td>
-<td><p><span class="math notranslate nohighlight">\(S^{(g + 1)} = \frac{1}{k}FL^{- 1}S^{(g)}\)</span></p></td>
-<td><p>MC &amp; det.</p></td>
-<td><p>converges at rate DR</p></td>
-</tr>
-<tr class="row-odd"><td><p>Diamond-difference
-sweep (Ch. 2)</p></td>
-<td><p><span class="math notranslate nohighlight">\(\psi_{i + 1/2} = \frac{1 - \tau/2\mu}{1 + \tau/2\mu}\psi_{i - 1/2} + \ldots\)</span></p></td>
-<td><p>det.</p></td>
-<td><p>always bounded; oscillates if
-<span class="math notranslate nohighlight">\(\tau &gt; 2\mu\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>Legendre
-polynomials (Ch.
-2)</p></td>
-<td><p><span class="math notranslate nohighlight">\((l + 1)P_{l + 1} = (2l + 1)\mu P_{l} - lP_{l - 1}\)</span> (DLMF 18.9.1)</p></td>
-<td><p>det.</p></td>
-<td><p>forward, for
-<span class="math notranslate nohighlight">\(\mu \in \lbrack - 1,1\rbrack\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>Laguerre
-polynomials
-(hydrogen)</p></td>
-<td><p>DLMF 18.9.13</p></td>
-<td><p>det.</p></td>
-<td><p>forward</p></td>
-</tr>
-<tr class="row-even"><td><p>Exponential
-integrals (CP, Ch.
-2)</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{n + 1}(x) = \frac{1}{n}\left\lbrack e^{- x} - xE_{n}(x) \right\rbrack\)</span>
-(DLMF 8.19.12)</p></td>
-<td><p>det.</p></td>
-<td><p>forward; backward unstable for
-<span class="math notranslate nohighlight">\(n &gt; x\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>Thomas algorithm,
-Sturm sequence
-(Ch. 2)</p></td>
-<td><p><span class="math notranslate nohighlight">\(c'_{i} = c_{i}/\left( b_{i} - a_{i}c'_{i - 1} \right)\)</span>;
-<span class="math notranslate nohighlight">\(q_{i} = \left( d_{i} - \lambda \right) - e^{2}/q_{i - 1}\)</span></p></td>
-<td><p>det.</p></td>
-<td><p>stable for diagonally dominant /
-symmetric matrices</p></td>
-</tr>
-<tr class="row-even"><td><p>Numerov (App. B)</p></td>
-<td><p>three-term recurrence for <span class="math notranslate nohighlight">\(u_{i + 1}\)</span></p></td>
-<td><p>det.</p></td>
-<td><p>outward for growing, inward for
-decaying solutions</p></td>
-</tr>
-<tr class="row-odd"><td><p>Slowing down in
-energy (Ch. 4)</p></td>
-<td><p><span class="math notranslate nohighlight">\(F_{i}\)</span> from <span class="math notranslate nohighlight">\(F_{k &lt; i}\)</span></p></td>
-<td><p>det.</p></td>
-<td><p>marching downward in energy</p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>The Neumann series: the recurrence that connects the two families.</strong>
 Write the emission density after the <span class="math notranslate nohighlight">\(n\)</span>-th collision as
 <span class="math notranslate nohighlight">\(e_{n}\)</span>. Between collisions, neutrons stream and collide; with the
@@ -2655,7 +1945,7 @@ for source iteration, which sums it — to converge (compare
 <span class="math notranslate nohighlight">\(\rho_{SI} = c\)</span> in an infinite medium, Eq. 2.9).</p>
 </section>
 <section id="c-numerical-schemes-2">
-<span id="id6"></span><h2>3.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-2" title="Link to this heading"></a></h2>
+<span id="id28"></span><h2>3.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-2" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
 <li><p><strong>Legendre check:</strong> forward recurrence to <span class="math notranslate nohighlight">\(L\)</span>, partial
 generating-function sum, comparison with
@@ -2697,29 +1987,9 @@ tables, and the skip-ahead result
 <span class="math notranslate nohighlight">\(x_{10^{12}} = 28\, 772\, 838\, 068\, 541\)</span>.</p>
 </section>
 <section id="e-verification-2">
-<span id="id7"></span><h2>3.5 (e) Verification<a class="headerlink" href="#e-verification-2" title="Link to this heading"></a></h2>
+<span id="id29"></span><h2>3.5 (e) Verification<a class="headerlink" href="#e-verification-2" title="Link to this heading"></a></h2>
 <p><strong>Legendre recurrence against its generating function</strong>
 (<span class="math notranslate nohighlight">\(\mu = 0.7\)</span>, <span class="math notranslate nohighlight">\(t = 0.5\)</span>):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(L\)</span></p></th>
-<th class="head"><p><strong>5</strong></p></th>
-<th class="head"><p><strong>10</strong></p></th>
-<th class="head"><p><strong>20</strong></p></th>
-<th class="head"><p><strong>40</strong></p></th>
-<th class="head"><p><strong>60</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(|\sum_{l \leq L}^{}P_{l}t^{l} - \left( 1 - 2\mu t + t^{2} \right)^{- 1/2}|\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(8.8 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(1.5 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(6.0 \times 10^{- 8}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(2.4 \times 10^{- 14}\)</span></p></td>
-<td><p>0</p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>Exponential integrals.</strong> The forward values agree with SciPy’s
 <code class="docutils literal notranslate"><span class="pre">expn</span></code> to 15–16 significant figures for <span class="math notranslate nohighlight">\(x = 0.5\)</span>, 5 and 20 and
 all <span class="math notranslate nohighlight">\(n \leq 30\)</span>.</p>
@@ -2728,55 +1998,17 @@ jump takes <span class="math notranslate nohighlight">\(2 \times 10^{- 5}\)</spa
 <p><strong>Neumann series — Monte Carlo against the collision-probability
 recurrence</strong> (<span class="math notranslate nohighlight">\(T = 2\)</span> mfp, <span class="math notranslate nohighlight">\(c = 0.9\)</span>, <span class="math notranslate nohighlight">\(10^{6}\)</span>
 histories, 200 regions):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(n\)</span></p></th>
-<th class="head"><p><strong>0</strong></p></th>
-<th class="head"><p><strong>1</strong></p></th>
-<th class="head"><p><strong>2</strong></p></th>
-<th class="head"><p><strong>3</strong></p></th>
-<th class="head"><p><strong>4</strong></p></th>
-<th class="head"><p><strong>5</strong></p></th>
-<th class="head"><p><strong>8</strong></p></th>
-<th class="head"><p><strong>10</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>MC
-<span class="math notranslate nohighlight">\(T_{n}\)</span></p></td>
-<td><p>0.13477(34)</p></td>
-<td><p>0.05546(23)</p></td>
-<td><p>0.04400(21)</p></td>
-<td><p>0.03364(18)</p></td>
-<td><p>0.02480(16)</p></td>
-<td><p>0.01822(13)</p></td>
-<td><p>0.006732(82)</p></td>
-<td><p>0.003346(58)</p></td>
-</tr>
-<tr class="row-odd"><td><p>CP recurrence</p></td>
-<td><p>0.135335</p></td>
-<td><p>0.055362</p></td>
-<td><p>0.043786</p></td>
-<td><p>0.033470</p></td>
-<td><p>0.024916</p></td>
-<td><p>0.018209</p></td>
-<td><p>0.006697</p></td>
-<td><p>0.003362</p></td>
-</tr>
-</tbody>
-</table>
 <p>The two families agree term by term. (<span class="math notranslate nohighlight">\(T_{0} = e^{- 2}\)</span> exactly in
 the deterministic column.) The sum of the CP terms through
 <span class="math notranslate nohighlight">\(n = 40\)</span> is 0.356504, against the <span class="math notranslate nohighlight">\(S_{256}\)</span> transmission
 0.356501 of Chapter 6 — the Neumann series and the discrete-ordinates
 solution are the same answer.</p>
-<figure class="align-default" id="id50">
+<figure class="align-default" id="id90">
 <img alt="../_images/rId127.png" src="../_images/rId127.png" />
 <figcaption>
-<p><span class="caption-text">Left: transmission by collision order, Monte Carlo against the    deterministic recurrence; right: partial sums converging to the total    transmission.  3.6 (f) Normalisation, eigen-structure, error and convergence</span><a class="headerlink" href="#id50" title="Link to this image"></a></p>
+<p><span class="caption-text">Left: transmission by collision order, Monte Carlo against the    deterministic recurrence; right: partial sums converging to the total    transmission.  3.6 (f) Normalisation, eigen-structure, error and convergence</span><a class="headerlink" href="#id90" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p><strong>The eigenvalue of the Neumann recurrence.</strong> The ratio
 <span class="math notranslate nohighlight">\(T_{n + 1}/T_{n}\)</span> at <span class="math notranslate nohighlight">\(n = 39\)</span> is 0.704717, equal to the
 dominant eigenvalue of <span class="math notranslate nohighlight">\(cP^{T}\)</span>, <span class="math notranslate nohighlight">\(\rho = 0.704717\)</span>, computed
@@ -2792,18 +2024,21 @@ accurate to <span class="math notranslate nohighlight">\(10^{- 16}\)</span> at a
 <span class="math notranslate nohighlight">\(x = 0.5\)</span> amplifies the <span class="math notranslate nohighlight">\(10^{- 10}\)</span> start error to
 <span class="math notranslate nohighlight">\(10^{28}\)</span> at <span class="math notranslate nohighlight">\(n = 1\)</span>; at <span class="math notranslate nohighlight">\(x = 20\)</span> it is harmless
 (<span class="math notranslate nohighlight">\(&lt; 10^{- 9}\)</span>), exactly as the multiplier <span class="math notranslate nohighlight">\(n/x\)</span> predicts.</p>
-<figure class="align-default" id="id51">
+<figure class="align-default" id="id91">
 <img alt="../_images/rId131.png" src="../_images/rId131.png" />
 <figcaption>
-<p><span class="caption-text">Stability of the <span class="math notranslate nohighlight">\(E_{n}\)</span> recurrence: the direction of recursion    decides the error.  <strong>Normalisation.</strong> In the Neumann comparison both columns are per</span><a class="headerlink" href="#id51" title="Link to this image"></a></p>
+<p><span class="caption-text">Stability of the <span class="math notranslate nohighlight">\(E_{n}\)</span> recurrence: the direction of recursion    decides the error.  <a href="#id30"><span class="problematic" id="id31">**</span></a>Normalisation.</span><a class="headerlink" href="#id91" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** In the Neumann comparison both columns are per</p>
 <p>incident neutron; the Monte Carlo tally of order <span class="math notranslate nohighlight">\(n\)</span> is a
 Bernoulli score with variance <span class="math notranslate nohighlight">\(T_{n}\left( 1 - T_{n} \right)/N\)</span>,
 the error bars in the table.</p>
 </section>
 <section id="g-known-faults-and-pitfalls-with-demonstrations-2">
-<span id="id8"></span><h2>3.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-2" title="Link to this heading"></a></h2>
+<span id="id32"></span><h2>3.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-2" title="Link to this heading"></a></h2>
 <p><strong>Pitfall 1 — recurring in the wrong direction.</strong> Demonstrated above:
 backward recurrence for <span class="math notranslate nohighlight">\(E_{n}(0.5)\)</span> loses all 16 digits and the
 result is wrong by 28 orders of magnitude, with no warning. The same
@@ -2828,7 +2063,7 @@ writing the Fortran code for Chapter 6, a reference value
 Declare string buffers long enough and echo inputs.</p>
 </section>
 <section id="h-exercises-solutions-in-appendix-a-2">
-<span id="id9"></span><h2>3.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-2" title="Link to this heading"></a></h2>
+<span id="id33"></span><h2>3.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-2" title="Link to this heading"></a></h2>
 <p><strong>3.1</strong> Show that <span class="math notranslate nohighlight">\(( - x)^{n}/n!\)</span> solves the homogeneous part of
 the <span class="math notranslate nohighlight">\(E_{n}\)</span> recurrence and use it to explain why forward
 recurrence is stable for <span class="math notranslate nohighlight">\(n &gt; x\)</span>.</p>
@@ -2868,7 +2103,7 @@ slowing-down equation on a fine energy grid or use the classical narrow-
 and wide-resonance approximations that underlie multigroup cross
 sections [3, Ch. 8].</p>
 <section id="a-theory-and-illustration-2">
-<span id="id10"></span><h2>4.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-2" title="Link to this heading"></a></h2>
+<span id="id34"></span><h2>4.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-2" title="Link to this heading"></a></h2>
 <p><strong>Slowing down in an infinite medium.</strong> For elastic scattering on a
 nucleus of mass number <span class="math notranslate nohighlight">\(A\)</span>, a neutron of energy <span class="math notranslate nohighlight">\(E'\)</span> emerges
 uniformly distributed in <span class="math notranslate nohighlight">\(\lbrack\alpha E',E'\rbrack\)</span>,
@@ -2909,7 +2144,7 @@ absorber. Source: neutrons born at 50 eV; a neutron that slows below 4
 eV has escaped.</p>
 </section>
 <section id="b-analytical-schemes-1">
-<span id="id11"></span><h2>4.2 (b) Analytical schemes<a class="headerlink" href="#b-analytical-schemes-1" title="Link to this heading"></a></h2>
+<span id="id35"></span><h2>4.2 (b) Analytical schemes<a class="headerlink" href="#b-analytical-schemes-1" title="Link to this heading"></a></h2>
 <p><strong>Narrow resonance (NR).</strong> If the resonance is narrow compared with the
 energy lost in a collision with <em>any</em> nucleus, neutrons arrive from far
 above it, where <span class="math notranslate nohighlight">\(F \approx C/E\)</span>; Eq. (4.1) gives
@@ -2951,13 +2186,16 @@ first-collision source from the 50 eV neutrons. Equation (4.7) is a
 neutrons only lose energy.</p>
 </section>
 <section id="c-numerical-schemes-3">
-<span id="id12"></span><h2>4.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-3" title="Link to this heading"></a></h2>
-<figure class="align-default" id="id52">
+<span id="id36"></span><h2>4.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-3" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id92">
 <img alt="../_images/rId141.png" src="../_images/rId141.png" />
 <figcaption>
-<p><span class="caption-text">Monte Carlo and deterministic schemes for resonance absorption    (resonance.py / resonance.f90).  - <strong>Cross-section table:</strong> 25 001 points,   <span class="math notranslate nohighlight">\(\Delta u = 1.0 \times 10^{- 4}\)</span> (about 37 points across the   resonance width); <span class="math notranslate nohighlight">\(\psi\)</span> by the trapezoid rule with 4001 points   over <span class="math notranslate nohighlight">\(\pm 12/\xi\)</span>.</span><a class="headerlink" href="#id52" title="Link to this image"></a></p>
+<p><span class="caption-text">Monte Carlo and deterministic schemes for resonance absorption    (resonance.py / resonance.f90).  - <a href="#id37"><span class="problematic" id="id38">**</span></a>Cross-section table:</span><a class="headerlink" href="#id92" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** 25 001 points,   <span class="math notranslate nohighlight">\(\Delta u = 1.0 \times 10^{- 4}\)</span> (about 37 points across the   resonance width); <span class="math notranslate nohighlight">\(\psi\)</span> by the trapezoid rule with 4001 points   over <span class="math notranslate nohighlight">\(\pm 12/\xi\)</span>.</p>
 <ul class="simple">
 <li><p><strong>Monte Carlo:</strong> analog collision-by-collision slowing down, one
 random number for the collision type and one for the outgoing energy.</p></li>
@@ -2967,7 +2205,7 @@ random number for the collision type and one for the outgoing energy.</p></li>
 </ul>
 </section>
 <section id="d-codes-python-3-and-fortran-90-3">
-<span id="id13"></span><h2>4.4 (d) Codes — Python 3 and Fortran 90<a class="headerlink" href="#d-codes-python-3-and-fortran-90-3" title="Link to this heading"></a></h2>
+<span id="id39"></span><h2>4.4 (d) Codes — Python 3 and Fortran 90<a class="headerlink" href="#d-codes-python-3-and-fortran-90-3" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">resonance.py</span></code> / <code class="docutils literal notranslate"><span class="pre">resonance.f90</span></code> (Appendix C), arguments
 <span class="math notranslate nohighlight">\(\sigma_{d}\)</span> [b], <span class="math notranslate nohighlight">\(T\)</span> [K], number of histories. Both build
 the same table, run the three methods and print <span class="math notranslate nohighlight">\(p\)</span>; e.g. for
@@ -2977,7 +2215,7 @@ both print <span class="math notranslate nohighlight">\(p_{MC} = 0.91467 \pm 0.0
 <span class="math notranslate nohighlight">\(p_{WR} = 0.91540\)</span>.</p>
 </section>
 <section id="e-verification-3">
-<span id="id14"></span><h2>4.5 (e) Verification<a class="headerlink" href="#e-verification-3" title="Link to this heading"></a></h2>
+<span id="id40"></span><h2>4.5 (e) Verification<a class="headerlink" href="#e-verification-3" title="Link to this heading"></a></h2>
 <p><strong>Convergence of the deterministic solution.</strong> Halving and doubling the
 energy grid changes <span class="math notranslate nohighlight">\(p_{det}\)</span> by less than
 <span class="math notranslate nohighlight">\(2 \times 10^{- 6}\)</span> (12 501, 25 001 and 50 001 points: 0.967874,
@@ -2985,105 +2223,6 @@ energy grid changes <span class="math notranslate nohighlight">\(p_{det}\)</span
 the reference.</p>
 <p><strong>Monte Carlo against the reference</strong> (<span class="math notranslate nohighlight">\(10^{6}\)</span> histories,
 Fortran):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(T\)</span>
-<strong>(K)</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\sigma_{d}\)</span>
-<strong>(b)</strong></p></th>
-<th class="head"><p><strong>MC</strong></p></th>
-<th class="head"><p><strong>deterministic</strong></p></th>
-<th class="head"><p><strong>NR</strong></p></th>
-<th class="head"><p><strong>WR</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>10</p></td>
-<td><p>0.77902(41)</p></td>
-<td><p>0.77904</p></td>
-<td><p>0.70187</p></td>
-<td><p>0.77887</p></td>
-</tr>
-<tr class="row-odd"><td><p>0</p></td>
-<td><p>100</p></td>
-<td><p>0.91982(27)</p></td>
-<td><p>0.91953</p></td>
-<td><p>0.91808</p></td>
-<td><p>0.91955</p></td>
-</tr>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>1000</p></td>
-<td><p>0.97401(16)</p></td>
-<td><p>0.97405</p></td>
-<td><p>0.97455</p></td>
-<td><p>0.97391</p></td>
-</tr>
-<tr class="row-odd"><td><p>300</p></td>
-<td><p>10</p></td>
-<td><p>0.77763(42)</p></td>
-<td><p>0.77770</p></td>
-<td><p>0.69875</p></td>
-<td><p>0.77755</p></td>
-</tr>
-<tr class="row-even"><td><p>300</p></td>
-<td><p>30</p></td>
-<td><p>0.85844(35)</p></td>
-<td><p>0.85819</p></td>
-<td><p>0.84062</p></td>
-<td><p>0.85824</p></td>
-</tr>
-<tr class="row-odd"><td><p>300</p></td>
-<td><p>100</p></td>
-<td><p>0.91562(28)</p></td>
-<td><p>0.91537</p></td>
-<td><p>0.91373</p></td>
-<td><p>0.91540</p></td>
-</tr>
-<tr class="row-even"><td><p>300</p></td>
-<td><p>300</p></td>
-<td><p>0.94683(22)</p></td>
-<td><p>0.94679</p></td>
-<td><p>0.94755</p></td>
-<td><p>0.94672</p></td>
-</tr>
-<tr class="row-odd"><td><p>300</p></td>
-<td><p>1000</p></td>
-<td><p>0.96799(18)</p></td>
-<td><p>0.96787</p></td>
-<td><p>0.96865</p></td>
-<td><p>0.96774</p></td>
-</tr>
-<tr class="row-even"><td><p>300</p></td>
-<td><p>3000</p></td>
-<td><p>0.98093(14)</p></td>
-<td><p>0.98095</p></td>
-<td><p>0.98135</p></td>
-<td><p>0.98084</p></td>
-</tr>
-<tr class="row-odd"><td><p>1000</p></td>
-<td><p>10</p></td>
-<td><p>0.77440(42)</p></td>
-<td><p>0.77444</p></td>
-<td><p>0.69130</p></td>
-<td><p>0.77432</p></td>
-</tr>
-<tr class="row-even"><td><p>1000</p></td>
-<td><p>100</p></td>
-<td><p>0.90709(29)</p></td>
-<td><p>0.90676</p></td>
-<td><p>0.90474</p></td>
-<td><p>0.90679</p></td>
-</tr>
-<tr class="row-odd"><td><p>1000</p></td>
-<td><p>1000</p></td>
-<td><p>0.96038(20)</p></td>
-<td><p>0.96032</p></td>
-<td><p>0.96136</p></td>
-<td><p>0.96023</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 4.1 — Resonance escape probability by four methods.</em> Monte Carlo
 and the deterministic solution — two exact treatments of the same model
 — agree within <span class="math notranslate nohighlight">\(1.2\sigma\)</span> in all eighteen cases computed (twelve
@@ -3092,13 +2231,12 @@ shown).</p>
 4–50 eV is 128.336, 128.343 and 128.361 b at 0, 300 and 1000 K: constant
 to 0.02%, while the peak capture cross section falls from 22 309 b to 7
 078 b and 4 301 b.</p>
-<figure class="align-default" id="id53">
+<figure class="align-default" id="id93">
 <img alt="../_images/rId146.png" src="../_images/rId146.png" />
 <figcaption>
-<p><span class="caption-text">Doppler broadening of the 6.67 eV capture resonance.  .. _f-normalisation-eigen-structure-error-and-convergence-1:  4.6 (f) Normalisation, eigen-structure, error and convergence</span><a class="headerlink" href="#id53" title="Link to this image"></a></p>
+<p><span class="caption-text">Doppler broadening of the 6.67 eV capture resonance.  .. _f-normalisation-eigen-structure-error-and-convergence-1:  4.6 (f) Normalisation, eigen-structure, error and convergence</span><a class="headerlink" href="#id93" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p><strong>Normalisation.</strong> All results are per source neutron; <span class="math notranslate nohighlight">\(p\)</span> is a
 probability, so the Monte Carlo score is Bernoulli and
 <span class="math notranslate nohighlight">\(\sigma = \sqrt{p(1 - p)/N}\)</span>.</p>
@@ -3106,12 +2244,15 @@ probability, so the Monte Carlo score is Bernoulli and
 multiplied by <span class="math notranslate nohighlight">\(E\)</span> and normalised above the resonance, shows the
 flux depression: deep and wide at <span class="math notranslate nohighlight">\(\sigma_{d} = 10\)</span> b, almost
 absent at 1000 b.</p>
-<figure class="align-default" id="id54">
+<figure class="align-default" id="id94">
 <img alt="../_images/rId150.png" src="../_images/rId150.png" />
 <figcaption>
-<p><span class="caption-text">Energy self-shielding: the collision density in the resonance at    three dilutions.  <strong>Which approximation, when.</strong> The figure and Table 4.1 reproduce the</span><a class="headerlink" href="#id54" title="Link to this image"></a></p>
+<p><span class="caption-text">Energy self-shielding: the collision density in the resonance at    three dilutions.  <a href="#id41"><span class="problematic" id="id42">**</span></a>Which approximation, when.</span><a class="headerlink" href="#id94" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** The figure and Table 4.1 reproduce the</p>
 <p>textbook rule [3, Ch. 8 §II]. For the low-lying 6.67 eV resonance the
 practical width at low dilution is far larger than the energy lost in a
 collision with U-238, so <strong>WR is accurate</strong> (error ≤ 0.0002 in <span class="math notranslate nohighlight">\(p\)</span>
@@ -3119,12 +2260,15 @@ at all dilutions here) while <strong>NR is 10% wrong at</strong>
 <span class="math notranslate nohighlight">\(\sigma_{d} = 10\)</span> <strong>b</strong>; NR becomes accurate only when dilution
 makes the resonance effectively narrow. For high-lying, narrow
 resonances the ranking reverses.</p>
-<figure class="align-default" id="id55">
+<figure class="align-default" id="id95">
 <img alt="../_images/rId153.png" src="../_images/rId153.png" />
 <figcaption>
-<p><span class="caption-text">Absorption probability <span class="math notranslate nohighlight">\(1 - p\)</span> against dilution at 300 K: Monte    Carlo, deterministic, NR and WR.  <strong>Doppler coefficient.</strong> Raising <span class="math notranslate nohighlight">\(T\)</span> from 300 to 1000 K lowers</span><a class="headerlink" href="#id55" title="Link to this image"></a></p>
+<p><span class="caption-text">Absorption probability <span class="math notranslate nohighlight">\(1 - p\)</span> against dilution at 300 K: Monte    Carlo, deterministic, NR and WR.  <a href="#id43"><span class="problematic" id="id44">**</span></a>Doppler coefficient.</span><a class="headerlink" href="#id95" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** Raising <span class="math notranslate nohighlight">\(T\)</span> from 300 to 1000 K lowers</p>
 <p><span class="math notranslate nohighlight">\(p\)</span> at every dilution (e.g. 0.91537 → 0.90676 at 100 b): the
 broadened resonance is less self-shielded and absorbs more. This is the
 physical origin of the prompt negative fuel-temperature coefficient [3,
@@ -3135,18 +2279,21 @@ eV) rises from 3.8 b at <span class="math notranslate nohighlight">\(\sigma_{0} 
 infinite dilution (the 0 K peak, 22 300 b, is still a fifth of the
 background), which is why the high-<span class="math notranslate nohighlight">\(\sigma_{0}\)</span> values still
 differ with temperature.</p>
-<figure class="align-default" id="id56">
+<figure class="align-default" id="id96">
 <img alt="../_images/rId156.png" src="../_images/rId156.png" />
 <figcaption>
-<p><span class="caption-text">Bondarenko self-shielding curves for the 4–10 eV group at three    temperatures.  <strong>Convergence.</strong> Deterministic: second-order trapezoid in lethargy,</span><a class="headerlink" href="#id56" title="Link to this image"></a></p>
+<p><span class="caption-text">Bondarenko self-shielding curves for the 4–10 eV group at three    temperatures.  <a href="#id45"><span class="problematic" id="id46">**</span></a>Convergence.</span><a class="headerlink" href="#id96" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** Deterministic: second-order trapezoid in lethargy,</p>
 <p>already converged to <span class="math notranslate nohighlight">\(10^{- 6}\)</span>. Monte Carlo: <span class="math notranslate nohighlight">\(N^{- 1/2}\)</span>,
 <span class="math notranslate nohighlight">\(\sigma(p) = 1.6\)</span>–<span class="math notranslate nohighlight">\(4.2 \times 10^{- 4}\)</span> for <span class="math notranslate nohighlight">\(10^{6}\)</span>
 histories.</p>
 </section>
 <section id="g-known-faults-and-pitfalls-with-demonstrations-3">
-<span id="id15"></span><h2>4.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-3" title="Link to this heading"></a></h2>
+<span id="id47"></span><h2>4.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-3" title="Link to this heading"></a></h2>
 <p><strong>Pitfall 1 — the wrong resonance approximation.</strong> NR at
 <span class="math notranslate nohighlight">\(\sigma_{d} = 10\)</span> b gives <span class="math notranslate nohighlight">\(p = 0.699\)</span> instead of 0.778: an
 8-point error in <span class="math notranslate nohighlight">\(p\)</span>, i.e. a 36% error in the absorption
@@ -3169,7 +2316,7 @@ another, and multigroup data need corrections for resonance overlap and
 for spatial (heterogeneous) self-shielding in fuel pins [3, Ch. 10].</p>
 </section>
 <section id="h-exercises-solutions-in-appendix-a-3">
-<span id="id16"></span><h2>4.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-3" title="Link to this heading"></a></h2>
+<span id="id48"></span><h2>4.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-3" title="Link to this heading"></a></h2>
 <p><strong>4.1</strong> Show that without absorption, <span class="math notranslate nohighlight">\(F(E) = S_{0}/E\)</span> satisfies
 Eq. (4.1) for hydrogen, and that the flux per unit lethargy is constant.</p>
 <p><strong>4.2</strong> Prove that
@@ -3210,7 +2357,7 @@ recursion <span class="math notranslate nohighlight">\(x^{(n + 1)} = \mathcal{M}
 derives its convergence rate from the eigenvalues of
 <span class="math notranslate nohighlight">\(\mathcal{M}\)</span>, and shows how to accelerate it.</p>
 <section id="a-theory-and-illustration-3">
-<span id="id17"></span><h2>5.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-3" title="Link to this heading"></a></h2>
+<span id="id49"></span><h2>5.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-3" title="Link to this heading"></a></h2>
 <p><strong>Linear stationary iteration.</strong> For <span class="math notranslate nohighlight">\(x^{(n + 1)} = Mx^{(n)} + b\)</span>
 the error obeys <span class="math notranslate nohighlight">\(e^{(n + 1)} = Me^{(n)}\)</span>, so
 <span class="math notranslate nohighlight">\(\parallel e^{(n)} \parallel \sim \rho(M)^{n}\)</span>, with <span class="math notranslate nohighlight">\(\rho\)</span>
@@ -3219,54 +2366,15 @@ factor <span class="math notranslate nohighlight">\(\epsilon\)</span> is <span c
 <span class="math notranslate nohighlight">\(\rho = 0.999\)</span> and <span class="math notranslate nohighlight">\(\epsilon = 10^{- 8}\)</span>, about 18 400.</p>
 <p><strong>Three accelerations, one idea.</strong> Each replaces the slow
 eigen-components of <span class="math notranslate nohighlight">\(M\)</span> by something that removes them:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>Family</strong></p></th>
-<th class="head"><p><strong>What it does</strong></p></th>
-<th class="head"><p><strong>Effect on the convergence rate</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Wielandt
-shift</p></td>
-<td><p>det. (also
-MC)</p></td>
-<td><p>iterate
-<span class="math notranslate nohighlight">\(\left( A - F/k_{e} \right)^{- 1}F\)</span>
-instead of <span class="math notranslate nohighlight">\(A^{- 1}F\)</span></p></td>
-<td><p>DR
-<span class="math notranslate nohighlight">\(= \frac{k_{1}}{k_{0}}\  \rightarrow \ \frac{1/k_{0} - 1/k_{e}}{1/k_{1} - 1/k_{e}}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>DSA (Ch. 2)</p></td>
-<td><p>det.</p></td>
-<td><p>diffusion solve corrects the flat error
-modes</p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho = c\  \rightarrow \ \rho \leq 0.2247c\)</span> [8]</p></td>
-</tr>
-<tr class="row-even"><td><p>Krylov
-(GMRES)</p></td>
-<td><p>det.</p></td>
-<td><p>finds the best combination of
-<span class="math notranslate nohighlight">\(r,Kr,K^{2}r,\ldots\)</span></p></td>
-<td><p>iterations <span class="math notranslate nohighlight">\(\sim \sqrt{\kappa}\)</span>-like instead of <span class="math notranslate nohighlight">\(1/(1 - \rho)\)</span>; no diffusion
-operator needed [21]</p></td>
-</tr>
-<tr class="row-odd"><td><p>Optimal
-Metropolis
-step</p></td>
-<td><p>MC</p></td>
-<td><p>balances acceptance against step length</p></td>
-<td><p>minimises the integrated autocorrelation time <span class="math notranslate nohighlight">\(\tau_{int}\)</span></p></td>
-</tr>
-</tbody>
-</table>
-<figure class="align-default" id="id57">
+<figure class="align-default" id="id97">
 <img alt="../_images/rId164.png" src="../_images/rId164.png" />
 <figcaption>
-<p><span class="caption-text">Iteration schemes as recursions, and the convergence test that must    accompany them.  <strong>Markov chains as recursions.</strong> The Metropolis walker of Chapter 1 is a</span><a class="headerlink" href="#id57" title="Link to this image"></a></p>
+<p><span class="caption-text">Iteration schemes as recursions, and the convergence test that must    accompany them.  <a href="#id50"><span class="problematic" id="id51">**</span></a>Markov chains as recursions.</span><a class="headerlink" href="#id97" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** The Metropolis walker of Chapter 1 is a</p>
 <p>recursion
 <span class="math notranslate nohighlight">\(\mathbf{r}^{(n + 1)} = \mathcal{M}\left( \mathbf{r}^{(n)},\xi_{n} \right)\)</span>
 whose transition kernel <span class="math notranslate nohighlight">\(\mathcal{K}\)</span> has the target
@@ -3282,7 +2390,7 @@ Carlo counterpart of <span class="math notranslate nohighlight">\(1/(1 - \rho)\)
 and it explains the blocking plateau of Chapter 1.</p>
 </section>
 <section id="b-analytical-schemes-2">
-<span id="id18"></span><h2>5.2 (b) Analytical schemes<a class="headerlink" href="#b-analytical-schemes-2" title="Link to this heading"></a></h2>
+<span id="id52"></span><h2>5.2 (b) Analytical schemes<a class="headerlink" href="#b-analytical-schemes-2" title="Link to this heading"></a></h2>
 <p><strong>Wielandt shift.</strong> Starting from <span class="math notranslate nohighlight">\(A\phi = \frac{1}{k}F\phi\)</span> and
 subtracting <span class="math notranslate nohighlight">\(\frac{1}{k_{e}}F\phi\)</span> from both sides,</p>
 <div class="math notranslate nohighlight">
@@ -3312,7 +2420,7 @@ exactly like source iteration — but the residual is minimised over the
 whole Krylov space rather than following the dominant eigenvector.</p>
 </section>
 <section id="c-numerical-schemes-4">
-<span id="id19"></span><h2>5.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-4" title="Link to this heading"></a></h2>
+<span id="id53"></span><h2>5.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Wielandt:</strong> one-group diffusion (Chapter 2 discretisation), Ua
 material, half-slab of thickness <span class="math notranslate nohighlight">\(a\)</span>, 400 cells; tridiagonal
@@ -3332,7 +2440,7 @@ equilibration steps; <span class="math notranslate nohighlight">\(\tau_{int}\)</
 </ul>
 </section>
 <section id="d-codes-python-3-and-fortran-90-4">
-<span id="id20"></span><h2>5.4 (d) Codes — Python 3 and Fortran 90<a class="headerlink" href="#d-codes-python-3-and-fortran-90-4" title="Link to this heading"></a></h2>
+<span id="id54"></span><h2>5.4 (d) Codes — Python 3 and Fortran 90<a class="headerlink" href="#d-codes-python-3-and-fortran-90-4" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">iter_demo.py</span></code> and <code class="docutils literal notranslate"><span class="pre">iter_demo.f90</span></code> (Appendix C), modes <code class="docutils literal notranslate"><span class="pre">wielandt</span></code>,
 <code class="docutils literal notranslate"><span class="pre">gmres</span></code>, <code class="docutils literal notranslate"><span class="pre">autocorr</span></code>. The Fortran GMRES core:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>do j = 1, m
@@ -3359,7 +2467,7 @@ printed values (e.g. Wielandt 86/10 iterations at <span class="math notranslate
 <span class="math notranslate nohighlight">\(\delta = 1\)</span>).</p>
 </section>
 <section id="e-verification-4">
-<span id="id21"></span><h2>5.5 (e) Verification<a class="headerlink" href="#e-verification-4" title="Link to this heading"></a></h2>
+<span id="id55"></span><h2>5.5 (e) Verification<a class="headerlink" href="#e-verification-4" title="Link to this heading"></a></h2>
 <p><strong>Same eigenvalue, fewer iterations.</strong> Wielandt and power iteration
 converge to the same <span class="math notranslate nohighlight">\(k\)</span> (to <span class="math notranslate nohighlight">\(4 \times 10^{- 10}\)</span>):</p>
 <table class="docutils align-default">
@@ -3399,52 +2507,16 @@ iterations</strong></p></th>
 <p><em>Table 5.1 — Wielandt shift (</em><span class="math notranslate nohighlight">\(k_{e} = k^{(n)} + 0.05\)</span><em>)
 against power iteration.</em> The power-iteration count grows like
 <span class="math notranslate nohighlight">\(1/(1 - DR)\)</span>; the Wielandt count hardly changes.</p>
-<figure class="align-default" id="id58">
+<figure class="align-default" id="id98">
 <img alt="../_images/rId171.png" src="../_images/rId171.png" />
 <figcaption>
-<p><span class="caption-text">Convergence history for <span class="math notranslate nohighlight">\(a = 100\)</span> cm: power iteration against    Wielandt shift.  <strong>Within-group solvers</strong> (<span class="math notranslate nohighlight">\(S_{8}\)</span>, 100 mfp, 1000 cells, uniform</span><a class="headerlink" href="#id58" title="Link to this image"></a></p>
+<p><span class="caption-text">Convergence history for <span class="math notranslate nohighlight">\(a = 100\)</span> cm: power iteration against    Wielandt shift.  <a href="#id56"><span class="problematic" id="id57">**</span></a>Within-group solvers</span><a class="headerlink" href="#id98" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** (<span class="math notranslate nohighlight">\(S_{8}\)</span>, 100 mfp, 1000 cells, uniform</p>
 <p>source):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(c\)</span></p></th>
-<th class="head"><p><strong>SI
-sweeps</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\phi_{mid}\)</span>
-<strong>(SI)</strong></p></th>
-<th class="head"><p><strong>GMRES(20)
-sweeps</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\phi_{mid}\)</span>
-<strong>(GMRES)</strong></p></th>
-<th class="head"><p><strong>DSA
-iterations</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0.9</p></td>
-<td><p>154</p></td>
-<td><p>9.999999</p></td>
-<td><p>30</p></td>
-<td><p>10.000000</p></td>
-<td><p>10</p></td>
-</tr>
-<tr class="row-odd"><td><p>0.99</p></td>
-<td><p>1356</p></td>
-<td><p>99.968146</p></td>
-<td><p>100</p></td>
-<td><p>99.968241</p></td>
-<td><p>10</p></td>
-</tr>
-<tr class="row-even"><td><p>0.999</p></td>
-<td><p>9005</p></td>
-<td><p>875.920088</p></td>
-<td><p>414</p></td>
-<td><p>875.926700</p></td>
-<td><p>10</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 5.2 — Source iteration, GMRES and DSA.</em> At the slab centre the
 infinite-medium value <span class="math notranslate nohighlight">\(\phi = 1/(1 - c)\)</span> is reached for
 <span class="math notranslate nohighlight">\(c = 0.9\)</span> (10.0). GMRES needs 5–22 times fewer sweeps than SI;
@@ -3467,50 +2539,10 @@ acceptance 0.61; too small steps (<span class="math notranslate nohighlight">\(\
 give <span class="math notranslate nohighlight">\(\tau_{int} = 443\)</span>, too large (<span class="math notranslate nohighlight">\(\delta = 8\)</span>: acceptance
 0.12) give 67. The commonly quoted target “acceptance ≈ 0.5” is near the
 optimum here.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(\delta\)</span>
-<strong>(bohr)</strong></p></th>
-<th class="head"><p><strong>0.1</strong></p></th>
-<th class="head"><p><strong>0.2</strong></p></th>
-<th class="head"><p><strong>0.5</strong></p></th>
-<th class="head"><p><strong>1</strong></p></th>
-<th class="head"><p><strong>2</strong></p></th>
-<th class="head"><p><strong>3</strong></p></th>
-<th class="head"><p><strong>4</strong></p></th>
-<th class="head"><p><strong>6</strong></p></th>
-<th class="head"><p><strong>8</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>acceptance</p></td>
-<td><p>0.98</p></td>
-<td><p>0.96</p></td>
-<td><p>0.89</p></td>
-<td><p>0.79</p></td>
-<td><p>0.61</p></td>
-<td><p>0.46</p></td>
-<td><p>0.35</p></td>
-<td><p>0.20</p></td>
-<td><p>0.12</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\tau_{int}\)</span></p></td>
-<td><p>443</p></td>
-<td><p>182</p></td>
-<td><p>26.8</p></td>
-<td><p>10.6</p></td>
-<td><p>6.1</p></td>
-<td><p>7.3</p></td>
-<td><p>10.8</p></td>
-<td><p>33.8</p></td>
-<td><p>67.2</p></td>
-</tr>
-</tbody>
-</table>
-<figure class="align-default" id="id59">
+<figure class="align-default" id="id99">
 <img alt="../_images/rId175.png" src="../_images/rId175.png" />
 <figcaption>
-<p><span class="caption-text">Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).  At <span class="math notranslate nohighlight">\(\delta = 1\)</span>, <span class="math notranslate nohighlight">\(N = 10^{5}\)</span>: naive error</span><a class="headerlink" href="#id59" title="Link to this image"></a></p>
+<p><span class="caption-text">Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).  At <span class="math notranslate nohighlight">\(\delta = 1\)</span>, <span class="math notranslate nohighlight">\(N = 10^{5}\)</span>: naive error</span><a class="headerlink" href="#id99" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p><span class="math notranslate nohighlight">\(2.9 \times 10^{- 4}\)</span>, <span class="math notranslate nohighlight">\(\tau_{int} = 10.2\)</span>,
@@ -3518,7 +2550,7 @@ optimum here.</p>
 consistent with the blocking plateau of Chapter 1.</p>
 </section>
 <section id="g-known-faults-and-pitfalls-with-demonstrations-4">
-<span id="id22"></span><h2>5.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-4" title="Link to this heading"></a></h2>
+<span id="id58"></span><h2>5.7 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-4" title="Link to this heading"></a></h2>
 <p><strong>Pitfall 1 — stopping on the step size.</strong> Shown in Table 5.2: a slow
 iteration’s step is tiny long before its error is. Always estimate
 <span class="math notranslate nohighlight">\(\rho\)</span> and use <span class="math notranslate nohighlight">\(\delta\rho/(1 - \rho)\)</span>, or a residual.</p>
@@ -3536,7 +2568,7 @@ acceptance). Report <span class="math notranslate nohighlight">\(\tau_{int}\)</s
 just the acceptance.</p>
 </section>
 <section id="h-exercises-solutions-in-appendix-a-4">
-<span id="id23"></span><h2>5.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-4" title="Link to this heading"></a></h2>
+<span id="id59"></span><h2>5.8 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-4" title="Link to this heading"></a></h2>
 <p><strong>5.1</strong> Using Eq. (5.3), compute <span class="math notranslate nohighlight">\({DR}_{W}\)</span> for <span class="math notranslate nohighlight">\(a = 100\)</span> cm
 with <span class="math notranslate nohighlight">\(k_{0} = 2.24307\)</span>, <span class="math notranslate nohighlight">\(k_{1} = 0.976\, k_{0}\)</span> and
 <span class="math notranslate nohighlight">\(k_{e} = k_{0} + 0.05\)</span>. How many iterations should a factor
@@ -3568,49 +2600,8 @@ the two assumptions that are most often violated in practice:
 <em>stability</em> of a discretisation and <em>validity of the error bar</em> of a
 Monte Carlo tally.</p>
 <section id="a-theory-and-illustration-4">
-<span id="id24"></span><h2>6.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-4" title="Link to this heading"></a></h2>
+<span id="id60"></span><h2>6.1 (a) Theory and illustration<a class="headerlink" href="#a-theory-and-illustration-4" title="Link to this heading"></a></h2>
 <p><strong>Three kinds of convergence.</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Kind</strong></p></th>
-<th class="head"><p><strong>Quantity</strong></p></th>
-<th class="head"><p><strong>Converges if</strong></p></th>
-<th class="head"><p><strong>Rate</strong></p></th>
-<th class="head"><p><strong>Test</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Discretisation</p></td>
-<td><p><span class="math notranslate nohighlight">\(u_{h} \rightarrow u\)</span> as
-<span class="math notranslate nohighlight">\(h \rightarrow 0\)</span></p></td>
-<td><p>consistent <strong>and</strong>
-stable (Lax) [23]</p></td>
-<td><p><span class="math notranslate nohighlight">\(O\left( h^{p} \right)\)</span></p></td>
-<td><p>observed
-order,
-Richardson,
-GCI [22]</p></td>
-</tr>
-<tr class="row-odd"><td><p>Iteration</p></td>
-<td><p><span class="math notranslate nohighlight">\(x^{(n)} \rightarrow x_{h}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho(M) &lt; 1\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho^{n}\)</span></p></td>
-<td><p>spectral
-radius,
-residual
-(Ch. 5)</p></td>
-</tr>
-<tr class="row-even"><td><p>Statistical</p></td>
-<td><p><span class="math notranslate nohighlight">\({\bar{G}}_{N} \rightarrow G\)</span></p></td>
-<td><p>finite variance
-(CLT)</p></td>
-<td><p><span class="math notranslate nohighlight">\(N^{- 1/2}\)</span></p></td>
-<td><p>coverage,
-VOV, FOM
-stability</p></td>
-</tr>
-</tbody>
-</table>
 <p>A complete calculation has all three: a Monte Carlo <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue
 run has statistical error, an iteration (source convergence) and — with
 multigroup data — a discretisation in energy; an <span class="math notranslate nohighlight">\(S_{N}\)</span> result
@@ -3636,7 +2627,7 @@ bar is trustworthy only if <span class="math notranslate nohighlight">\(R \lesss
 <span class="math notranslate nohighlight">\(VOV &lt; 0.1\)</span>, and both fall as <span class="math notranslate nohighlight">\(1/N\)</span>.</p>
 </section>
 <section id="b-analytical-schemes-3">
-<span id="id25"></span><h2>6.2 (b) Analytical schemes<a class="headerlink" href="#b-analytical-schemes-3" title="Link to this heading"></a></h2>
+<span id="id61"></span><h2>6.2 (b) Analytical schemes<a class="headerlink" href="#b-analytical-schemes-3" title="Link to this heading"></a></h2>
 <p><strong>Consistency and stability of three streaming schemes.</strong> For
 <span class="math notranslate nohighlight">\(\mu\psi' + \psi = 0\)</span> on cells of optical width <span class="math notranslate nohighlight">\(\tau\)</span>,
 writing <span class="math notranslate nohighlight">\(r = \tau/\mu\)</span>,</p>
@@ -3667,7 +2658,7 @@ many independent replicas is the most direct test of a Monte Carlo error
 bar.</p>
 </section>
 <section id="c-numerical-schemes-5">
-<span id="id26"></span><h2>6.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-5" title="Link to this heading"></a></h2>
+<span id="id62"></span><h2>6.3 (c) Numerical schemes<a class="headerlink" href="#c-numerical-schemes-5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Stability study:</strong> exit flux of a pure absorber, <span class="math notranslate nohighlight">\(T = 4\)</span>,
 <span class="math notranslate nohighlight">\(\mu = 0.5\)</span> (exact <span class="math notranslate nohighlight">\(e^{- 8} = 3.354626 \times 10^{- 4}\)</span>),
@@ -3687,145 +2678,22 @@ exact (<span class="math notranslate nohighlight">\(e^{- T}\)</span>) or from <s
 <h2>6.4 (d)–(e) Results and verification<a class="headerlink" href="#d-e-results-and-verification" title="Link to this heading"></a></h2>
 <p><strong>Lax equivalence demonstrated</strong> (exit flux, exact
 <span class="math notranslate nohighlight">\(3.3546 \times 10^{- 4}\)</span>):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>cells</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\tau\)</span></p></th>
-<th class="head"><p><strong>explicit Euler</strong></p></th>
-<th class="head"><p><strong>implicit (step)</strong></p></th>
-<th class="head"><p><strong>diamond difference</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>4.0</p></td>
-<td><p>−7.0</p></td>
-<td><p>0.111</p></td>
-<td><p>−0.600</p></td>
-</tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>2.0</p></td>
-<td><p>+9.0</p></td>
-<td><p>0.0400</p></td>
-<td><p>0.111</p></td>
-</tr>
-<tr class="row-even"><td><p>4</p></td>
-<td><p>1.0</p></td>
-<td><p>1.0</p></td>
-<td><p>0.0123</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p>8</p></td>
-<td><p>0.5</p></td>
-<td><p>0.0</p></td>
-<td><p><span class="math notranslate nohighlight">\(3.91 \times 10^{- 3}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(1.52 \times 10^{- 4}\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>32</p></td>
-<td><p>0.125</p></td>
-<td><p><span class="math notranslate nohighlight">\(1.00 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(7.92 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(3.22 \times 10^{- 4}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>256</p></td>
-<td><p>0.0156</p></td>
-<td><p><span class="math notranslate nohighlight">\(2.95 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(3.79 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(3.352 \times 10^{- 4}\)</span></p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 6.1 — Consistent schemes, different stability.</em> Explicit Euler
 gives −7, +9 and 1 for coarse cells (<span class="math notranslate nohighlight">\(r &gt; 2\)</span>, unstable) and
 converges only once <span class="math notranslate nohighlight">\(r &lt; 2\)</span>; the implicit scheme is stable but
 first order (still 13% high at 256 cells); diamond difference is stable
 and second order but <em>oscillates</em> (negative at one cell, zero at four) —
 the negative-flux pitfall of Chapter 2.</p>
-<figure class="align-default" id="id60">
+<figure class="align-default" id="id100">
 <img alt="../_images/rId186.png" src="../_images/rId186.png" />
 <figcaption>
-<p><span class="caption-text">Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  <strong>Do Monte Carlo error bars mean what they say?</strong> (1000 replicas each;</span><a class="headerlink" href="#id60" title="Link to this image"></a></p>
+<p><span class="caption-text">Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  <a href="#id63"><span class="problematic" id="id64">**</span></a>Do Monte Carlo error bars mean what they say?</span><a class="headerlink" href="#id100" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** (1000 replicas each;</p>
 <p>Fortran and Python identical):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>problem</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(N\)</span>
-<strong>per
-replica</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(P\left( |err| &lt; 1\sigma \right)\)</span></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(P\left( |err| &lt; 2\sigma \right)\)</span></p></th>
-<th class="head"><p><strong>mean</strong>
-<span class="math notranslate nohighlight">\(R\)</span></p></th>
-<th class="head"><p><strong>mean
-VOV</strong></p></th>
-<th class="head"><p><strong>zero-score
-replicas</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T = 2\)</span>,
-<span class="math notranslate nohighlight">\(c = 0\)</span>,
-analog</p></td>
-<td><p>1000</p></td>
-<td><p>0.690</p></td>
-<td><p>0.962</p></td>
-<td><p>0.080</p></td>
-<td><p>0.005</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T = 2\)</span>,
-<span class="math notranslate nohighlight">\(c = 0.9\)</span>,
-analog</p></td>
-<td><p>1000</p></td>
-<td><p>0.680</p></td>
-<td><p>0.943</p></td>
-<td><p>0.043</p></td>
-<td><p>0.0004</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T = 5\)</span>,
-<span class="math notranslate nohighlight">\(c = 0.9\)</span>,
-analog</p></td>
-<td><p>1000</p></td>
-<td><p>0.660</p></td>
-<td><p>0.954</p></td>
-<td><p>0.111</p></td>
-<td><p>0.010</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(T = 5\)</span>,
-<span class="math notranslate nohighlight">\(c = 0.9\)</span>,
-implicit capture</p></td>
-<td><p>1000</p></td>
-<td><p>0.682</p></td>
-<td><p>0.950</p></td>
-<td><p>0.077</p></td>
-<td><p>0.010</p></td>
-<td><p>0</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(T = 10\)</span>,
-<span class="math notranslate nohighlight">\(c = 0\)</span>,
-analog</p></td>
-<td><p>2000</p></td>
-<td><p><strong>0.096</strong></p></td>
-<td><p><strong>0.100</strong></p></td>
-<td><p>0.99</p></td>
-<td><p><strong>0.98</strong></p></td>
-<td><p><strong>0.90</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><em>theory
-(normal)</em></p></td>
-<td></td>
-<td><p><em>0.683</em></p></td>
-<td><p><em>0.954</em></p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 6.2 — Coverage of Monte Carlo confidence intervals.</em> For
 well-sampled tallies the quoted intervals have exactly the advertised
 coverage. In the deep-penetration case 90% of the replicas score nothing
@@ -3840,131 +2708,11 @@ Richardson value is <span class="math notranslate nohighlight">\(1.4 \times 10^{
 </section>
 <section id="f-summary-of-observed-orders-in-these-notes">
 <h2>6.5 (f) Summary of observed orders in these notes<a class="headerlink" href="#f-summary-of-observed-orders-in-these-notes" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>Quantity</strong></p></th>
-<th class="head"><p><strong>Theory</strong></p></th>
-<th class="head"><p><strong>Observed</strong></p></th>
-<th class="head"><p><strong>Chapter</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Monte Carlo
-(any estimator)</p></td>
-<td><p>RMS error vs <span class="math notranslate nohighlight">\(N\)</span></p></td>
-<td><p>−1/2</p></td>
-<td><p>−0.493</p></td>
-<td><p>1</p></td>
-</tr>
-<tr class="row-odd"><td><p>Diamond
-difference
-(<span class="math notranslate nohighlight">\(S_{N}\)</span>)</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>1.995–2.002</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>Gauss–Legendre
-<span class="math notranslate nohighlight">\(S_{N}\)</span>,
-vacuum slab</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(N\)</span></p></td>
-<td><p>algebraic</p></td>
-<td><p>−2.10</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Double-Gauss
-<span class="math notranslate nohighlight">\(S_{N}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(N\)</span></p></td>
-<td><p>spectral-like</p></td>
-<td><p><span class="math notranslate nohighlight">\(10^{- 2} \rightarrow 5 \times 10^{- 7}\)</span>
-from <span class="math notranslate nohighlight">\(S_{4}\)</span> to <span class="math notranslate nohighlight">\(S_{8}\)</span></p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>Finite-volume
-diffusion</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>2.000</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Collision
-probability
-(flat source)</p></td>
-<td><p><span class="math notranslate nohighlight">\(k\)</span> vs <span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>≈ 2</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>Finite
-differences,
-hydrogen</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{n}\)</span> vs
-<span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>2</p></td>
-<td><p>1.999</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Numerov,
-hydrogen
-(series start)</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{1}\)</span> vs
-<span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><p>4</p></td>
-<td><p>3.997</p></td>
-<td><p>App. B</p></td>
-</tr>
-<tr class="row-even"><td><p>Numerov, naive
-start</p></td>
-<td><p><span class="math notranslate nohighlight">\(E_{1}\)</span> vs
-<span class="math notranslate nohighlight">\(h\)</span></p></td>
-<td><ol class="arabic simple" start="4">
-<li></li>
-</ol>
-</td>
-<td><p>1.97</p></td>
-<td><p>App. B</p></td>
-</tr>
-<tr class="row-odd"><td><p>Source
-iteration</p></td>
-<td><p>error per sweep</p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho = c\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho = c\)</span> to 4 digits</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-even"><td><p>DSA</p></td>
-<td><p>error per sweep</p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho \leq 0.2247c\)</span></p></td>
-<td><p>0.079–0.197</p></td>
-<td><p>2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Power iteration</p></td>
-<td><p>error per outer</p></td>
-<td><p>DR</p></td>
-<td><p><span class="math notranslate nohighlight">\(\propto 1/(1 - DR)\)</span> iterations</p></td>
-<td><p>5</p></td>
-</tr>
-<tr class="row-even"><td><p>Neumann series</p></td>
-<td><p><span class="math notranslate nohighlight">\(T_{n + 1}/T_{n}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho\left( cP^{T} \right)\)</span></p></td>
-<td><p>0.704717 = 0.704717</p></td>
-<td><p>3</p></td>
-</tr>
-<tr class="row-odd"><td><p>Deterministic
-slowing down</p></td>
-<td><p><span class="math notranslate nohighlight">\(p\)</span> vs
-<span class="math notranslate nohighlight">\(\Delta u\)</span></p></td>
-<td><p>2</p></td>
-<td><p>converged to <span class="math notranslate nohighlight">\(10^{- 6}\)</span></p></td>
-<td><p>4</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 6.3 — Every convergence claim in the notes, theory against
 measurement.</em></p>
 </section>
 <section id="g-known-faults-and-pitfalls-with-demonstrations-5">
-<span id="id27"></span><h2>6.6 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-5" title="Link to this heading"></a></h2>
+<span id="id65"></span><h2>6.6 (g) Known faults and pitfalls — with demonstrations<a class="headerlink" href="#g-known-faults-and-pitfalls-with-demonstrations-5" title="Link to this heading"></a></h2>
 <p><strong>Pitfall 1 — convergence to the wrong answer.</strong> Finite-volume diffusion
 converges with perfect order 2 to <span class="math notranslate nohighlight">\(k = 0.9072\)</span> for a slab whose
 true <span class="math notranslate nohighlight">\(k\)</span> is 1 (Chapter 2). Convergence verifies the <em>solution of
@@ -3983,7 +2731,7 @@ high-DR system have error bars 7.8 times too small; coverage would be
 far below 68%.</p>
 </section>
 <section id="h-exercises-solutions-in-appendix-a-5">
-<span id="id28"></span><h2>6.7 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-5" title="Link to this heading"></a></h2>
+<span id="id66"></span><h2>6.7 (h) Exercises (solutions in Appendix A)<a class="headerlink" href="#h-exercises-solutions-in-appendix-a-5" title="Link to this heading"></a></h2>
 <p><strong>6.1</strong> Show that the truncation error of diamond difference per cell is
 <span class="math notranslate nohighlight">\(r^{3}/12\)</span> and that of the step scheme <span class="math notranslate nohighlight">\(r^{2}/2\)</span>, and hence
 derive the global orders 2 and 1.</p>
@@ -4041,12 +2789,15 @@ cm], benchmark <span class="math notranslate nohighlight">\(k_{eff} = 1.0000 \pm
 detectors are in vacuum. Physics content: fast fission chain,
 <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue, fission spectrum leakage. The one-group sphere
 Ua-1-0-SP of Chapters 1–2 is a “one-group Godiva”.</p>
-<figure class="align-default" id="id61">
+<figure class="align-default" id="id101">
 <img alt="../_images/rId195.png" src="../_images/rId195.png" />
 <figcaption>
-<p><span class="caption-text">Geometry of the two problems in the <span class="math notranslate nohighlight">\(z = 0\)</span> plane (detectors    drawn enlarged).  <strong>Status of the inputs.</strong> None of the four production codes could be run</span><a class="headerlink" href="#id61" title="Link to this image"></a></p>
+<p><span class="caption-text">Geometry of the two problems in the <span class="math notranslate nohighlight">\(z = 0\)</span> plane (detectors    drawn enlarged).  <a href="#id67"><span class="problematic" id="id68">**</span></a>Status of the inputs.</span><a class="headerlink" href="#id101" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** None of the four production codes could be run</p>
 <p>in the authoring environment (MCNP and SCALE are licence-controlled;
 Geant4 and OpenMC, with their nuclear data, were not installed). The
 inputs below are complete and annotated but <strong>untested</strong>; they are to be
@@ -4058,44 +2809,6 @@ current manual are marked [VERIFY].</p>
 <h2>3.2 OpenMC (Python API) [14]<a class="headerlink" href="#openmc-python-api-14" title="Link to this heading"></a></h2>
 <p>OpenMC builds the model as Python objects and writes XML; the file
 <code class="docutils literal notranslate"><span class="pre">build_models.py</span></code> creates both problems.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Function / object</strong></p></th>
-<th class="head"><p><strong>What it does</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detector_cells(he3,</span> <span class="pre">outer)</span></code></p></td>
-<td><p>builds the 15 <code class="docutils literal notranslate"><span class="pre">openmc.Sphere</span></code> surfaces and <code class="docutils literal notranslate"><span class="pre">openmc.Cell</span></code>s; appends the
-outside half-space of each sphere to the list that defines the surrounding air
-/ void cell, so that detectors are cut out of it</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">he3_material()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">openmc.Material</span></code> with nuclide <code class="docutils literal notranslate"><span class="pre">He3</span></code>, density in atom/b-cm</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">problem_a()</span></code></p></td>
-<td><p>polyethylene (<code class="docutils literal notranslate"><span class="pre">add_element('H',2)</span></code>, <code class="docutils literal notranslate"><span class="pre">add_element('C',1)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">add_s_alpha_beta('c_H_in_CH2')</span></code>), lead, air; the cube and slab as
-<code class="docutils literal notranslate"><span class="pre">RectangularParallelepiped</span></code> regions; <code class="docutils literal notranslate"><span class="pre">Settings(run_mode='fixed</span> <span class="pre">source')</span></code>;
-<code class="docutils literal notranslate"><span class="pre">IndependentSource</span></code> with <code class="docutils literal notranslate"><span class="pre">stats.Point</span></code>, <code class="docutils literal notranslate"><span class="pre">stats.Isotropic</span></code>,
-<code class="docutils literal notranslate"><span class="pre">stats.Watt(a=1.025e6,</span> <span class="pre">b=2.926e-6)</span></code> — <strong>eV units</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">problem_b()</span></code></p></td>
-<td><p>HEU material with <code class="docutils literal notranslate"><span class="pre">set_density('sum')</span></code>;
-<code class="docutils literal notranslate"><span class="pre">Settings(run_mode='eigenvalue',</span> <span class="pre">particles=10000,</span> <span class="pre">batches=300,</span> <span class="pre">inactive=50)</span></code>;
-Shannon-entropy mesh over the core for source-convergence checks</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_tallies()</span></code></p></td>
-<td><p>cell filter on detectors with scores <code class="docutils literal notranslate"><span class="pre">flux</span></code> and <code class="docutils literal notranslate"><span class="pre">(n,p)</span></code>; energy-binned
-spectra; a <span class="math notranslate nohighlight">\(220 \times 220\)</span> mesh tally of the flux in the <span class="math notranslate nohighlight">\(z = 0\)</span>
-plane</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">report()</span></code></p></td>
-<td><p>reads the statepoint, prints flux, relative error and He-3(n,p) rate for each
-<span class="math notranslate nohighlight">\((R,\theta)\)</span>, and <span class="math notranslate nohighlight">\(k_{eff}\)</span></p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>Listing —</strong> <code class="docutils literal notranslate"><span class="pre">prod/openmc/build_models.py</span></code></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="sd">"""build_models.py -- OpenMC models for Problem A (Cf-252 + PE + Pb) and Problem B (Godiva).</span>
@@ -4422,62 +3135,6 @@ PRINT
 <p>Geant4 is a C++ toolkit, not a program: the user writes the classes
 below and links them with the toolkit. It is a <em>fixed-source</em> code; it
 has no built-in <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue iteration.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>File / class</strong></p></th>
-<th class="head"><p><strong>Role</strong></p></th>
-<th class="head"><p><strong>Key calls</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nsrc.cc</span></code> — <code class="docutils literal notranslate"><span class="pre">main()</span></code></p></td>
-<td><p>creates the run manager, registers the user
-classes, executes a macro</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">G4RunManagerFactory::CreateRunManager</span></code>,
-<code class="docutils literal notranslate"><span class="pre">QGSP_BIC_HP</span></code> (high-precision neutron
-data below 20 MeV), <code class="docutils literal notranslate"><span class="pre">G4ThermalNeutrons</span></code>
-(thermal scattering for <code class="docutils literal notranslate"><span class="pre">TS_</span></code> elements)
-[VERIFY availability in your version]</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DetectorConstruction::Construct()</span></code></p></td>
-<td><p>materials and geometry for Problem A or B (UI
-command <code class="docutils literal notranslate"><span class="pre">/nsrc/problem</span> <span class="pre">A|B</span></code>)</p></td>
-<td><p>He-3 gas built from a <code class="docutils literal notranslate"><span class="pre">G4Isotope</span></code> at 4
-atm; polyethylene with element
-<code class="docutils literal notranslate"><span class="pre">TS_H_of_Polyethylene</span></code>; <code class="docutils literal notranslate"><span class="pre">G4_Pb</span></code>;
-Godiva uranium from isotopic atom
-fractions, density from
-<span class="math notranslate nohighlight">\(\sum N_{i}A_{i}/N_{A}\)</span>; 15
-<code class="docutils literal notranslate"><span class="pre">G4Orb</span></code> detectors placed with
-<code class="docutils literal notranslate"><span class="pre">G4PVPlacement</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PrimaryGeneratorAction::GeneratePrimaries()</span></code></p></td>
-<td><p>one source neutron per event: isotropic direction;
-Watt energy by rejection (<code class="docutils literal notranslate"><span class="pre">SampleWatt</span></code>, verified
-in Section 1.1); Godiva: uniform position in the
-sphere</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">G4ParticleGun</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SteppingAction::UserSteppingAction()</span></code></p></td>
-<td><p>scoring: adds the step length inside detector
-<span class="math notranslate nohighlight">\(i\)</span> to a <strong>track-length estimator</strong>; counts
-He-3 reactions; for Godiva counts neutrons
-produced by <code class="docutils literal notranslate"><span class="pre">nFission</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">G4Step::GetStepLength</span></code>,
-<code class="docutils literal notranslate"><span class="pre">GetProcessDefinedStep</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RunAction::EndOfRunAction()</span></code></p></td>
-<td><p>converts sums to flux per source neutron,
-<span class="math notranslate nohighlight">\(\phi_{i} = \sum\ell/\left( V_{i}N \right)\)</span>,
-writes <code class="docutils literal notranslate"><span class="pre">nsrc_problemA.csv</span></code></p></td>
-<td><p>—</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">runA.mac</span></code>, <code class="docutils literal notranslate"><span class="pre">runB.mac</span></code></p></td>
-<td><p>select the problem, initialise, seed, <code class="docutils literal notranslate"><span class="pre">beamOn</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/nsrc/problem</span></code>, <code class="docutils literal notranslate"><span class="pre">/run/beamOn</span></code></p></td>
-</tr>
-</tbody>
-</table>
 <p>For Godiva the Geant4 output “fission neutrons per source neutron” is
 the <strong>first-generation multiplication</strong> <span class="math notranslate nohighlight">\(k_{1}\)</span> for a
 Watt-spectrum source spread uniformly in the sphere — <em>not</em> the
@@ -4504,42 +3161,6 @@ Appendix C; the scoring routine is:</p>
 <h2>3.5 SCALE [19]<a class="headerlink" href="#scale-19" title="Link to this heading"></a></h2>
 <p>SCALE supplies <strong>both</strong> families of methods in one package, which makes
 it ideal for Chapter 8:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Input</strong></p></th>
-<th class="head"><p><strong>Sequence</strong></p></th>
-<th class="head"><p><strong>Method</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">godiva_csas6.inp</span></code></p></td>
-<td><p>CSAS6 → KENO-VI</p></td>
-<td><p>continuous-energy Monte
-Carlo <span class="math notranslate nohighlight">\(k\)</span>-eigenvalue
-(<code class="docutils literal notranslate"><span class="pre">ce_v7.1</span></code>);
-<code class="docutils literal notranslate"><span class="pre">gen=350</span> <span class="pre">npg=10000</span> <span class="pre">nsk=50</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">godiva_csas1_xsdrn.inp</span></code></p></td>
-<td><p>CSAS1 → XSDRNPM</p></td>
-<td><p><strong>deterministic</strong> 1-D
-spherical <span class="math notranslate nohighlight">\(S_{16}\)</span>,
-252 groups — the same sphere
-solved with discrete
-ordinates</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cf252_mavric.inp</span></code></p></td>
-<td><p>MAVRIC = Denovo +
-CADIS + Monaco</p></td>
-<td><p><strong>hybrid</strong>: a 3-D
-<span class="math notranslate nohighlight">\(S_{N}\)</span> adjoint
-(Denovo) for the hardest
-detector builds weight
-windows and a biased source
-(CADIS [13]); Monaco then
-runs multigroup Monte Carlo</p></td>
-</tr>
-</tbody>
-</table>
 <p>Composition lines read
 <code class="docutils literal notranslate"><span class="pre">nuclide</span> <span class="pre">mixture</span> <span class="pre">0</span> <span class="pre">atom-density</span> <span class="pre">temperature</span> <span class="pre">end</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">mixture</span> <span class="pre">den=ρ</span> <span class="pre">1.0</span> <span class="pre">T</span> <span class="pre">end</span></code>). KENO-VI geometry uses <code class="docutils literal notranslate"><span class="pre">sphere</span></code>,
@@ -4689,56 +3310,6 @@ answer.</p>
 </section>
 <section id="accuracy-two-kinds-of-error">
 <h2>8.2 Accuracy: two kinds of error<a class="headerlink" href="#accuracy-two-kinds-of-error" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"></th>
-<th class="head"><p><strong>Deterministic (</strong><span class="math notranslate nohighlight">\(S_{N}\)</span><strong>,
-diffusion, CP)</strong></p></th>
-<th class="head"><p><strong>Monte Carlo</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Error type</p></td>
-<td><p>systematic: truncation in angle, space, energy</p></td>
-<td><p>statistical:
-<span class="math notranslate nohighlight">\(\sigma \propto N^{- 1/2}\)</span>;
-no truncation in angle, space or
-energy (continuous-energy codes)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Convergence</p></td>
-<td><p><span class="math notranslate nohighlight">\(O\left( h^{p} \right)\)</span>,
-<span class="math notranslate nohighlight">\(O\left( N^{- q} \right)\)</span>: we measured
-<span class="math notranslate nohighlight">\(p = 2.00\)</span> (diamond difference), angular
-<span class="math notranslate nohighlight">\(N^{- 2.1}\)</span> (Gauss–Legendre) or much
-faster (double-Gauss)</p></td>
-<td><p><span class="math notranslate nohighlight">\(N^{- 0.493}\)</span> measured,
-<span class="math notranslate nohighlight">\(N^{- 1/2}\)</span> theory, in
-<em>any</em> dimension</p></td>
-</tr>
-<tr class="row-even"><td><p>Error estimate</p></td>
-<td><p>requires mesh / quadrature refinement
-(Richardson)</p></td>
-<td><p>comes free with every tally, <em>if</em>
-histories are independent
-(Pitfall 2 of Ch. 1 shows when it
-is not)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Characteristic
-failure</p></td>
-<td><p>ray effects, negative fluxes, model error
-(diffusion: 5–11% in <span class="math notranslate nohighlight">\(k\)</span> for our small
-systems)</p></td>
-<td><p>undersampling of rare events,
-unconverged source,
-under-estimated σ</p></td>
-</tr>
-<tr class="row-even"><td><p>What you get</p></td>
-<td><p>the whole
-<span class="math notranslate nohighlight">\(\psi\left( \mathbf{r},\Omega,E \right)\)</span></p></td>
-<td><p>only the quantities tallied</p></td>
-</tr>
-</tbody>
-</table>
 <p>A deterministic result is <em>biased but noiseless</em>; a Monte Carlo result
 is <em>unbiased but noisy</em>. The deterministic bias can be made as small as
 desired by refinement, but it is easy to forget to check; the Monte
@@ -4750,53 +3321,10 @@ tallies converge far more slowly than global ones.</p>
 <p>For Ua-1-0-SL (one group, one dimension) we measured wall-clock time
 against the error in <span class="math notranslate nohighlight">\(k\)</span> for the Fortran codes (process start-up
 included):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>settings</strong></p></th>
-<th class="head"><p><strong>error in</strong> <span class="math notranslate nohighlight">\(k\)</span></p></th>
-<th class="head"><p><strong>time (s)</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Monte Carlo</p></td>
-<td><p><span class="math notranslate nohighlight">\(N = 1000\)</span> ×
-200 active</p></td>
-<td><p><span class="math notranslate nohighlight">\(2.2 \times 10^{- 3}\)</span>
-(1σ)</p></td>
-<td><p>0.031</p></td>
-</tr>
-<tr class="row-odd"><td><p>Monte Carlo</p></td>
-<td><p><span class="math notranslate nohighlight">\(N = 64\, 000\)</span>
-× 200 active</p></td>
-<td><p><span class="math notranslate nohighlight">\(3.3 \times 10^{- 4}\)</span>
-(1σ)</p></td>
-<td><p>1.76</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{8}\)</span>-DG,
-40 cells</p></td>
-<td></td>
-<td><p><span class="math notranslate nohighlight">\(8.0 \times 10^{- 5}\)</span></p></td>
-<td><p>0.003</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S_{16}\)</span>-DG,
-320 cells</p></td>
-<td></td>
-<td><p><span class="math notranslate nohighlight">\(1.9 \times 10^{- 7}\)</span></p></td>
-<td><p>0.033</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{32}\)</span>-DG,
-640 cells</p></td>
-<td></td>
-<td><p><span class="math notranslate nohighlight">\(5 \times 10^{- 8}\)</span></p></td>
-<td><p>0.13</p></td>
-</tr>
-</tbody>
-</table>
-<figure class="align-default" id="id62">
+<figure class="align-default" id="id102">
 <img alt="../_images/rId210.png" src="../_images/rId210.png" />
 <figcaption>
-<p><span class="caption-text">Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.  To match the <span class="math notranslate nohighlight">\(S_{16}\)</span> accuracy of <span class="math notranslate nohighlight">\(2 \times 10^{- 7}\)</span> Monte</span><a class="headerlink" href="#id62" title="Link to this image"></a></p>
+<p><span class="caption-text">Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.  To match the <span class="math notranslate nohighlight">\(S_{16}\)</span> accuracy of <span class="math notranslate nohighlight">\(2 \times 10^{- 7}\)</span> Monte</span><a class="headerlink" href="#id102" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>Carlo would need
@@ -4820,140 +3348,6 @@ detector problems.</p>
 </section>
 <section id="where-each-wins">
 <h2>8.4 Where each wins<a class="headerlink" href="#where-each-wins" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Situation</strong></p></th>
-<th class="head"><p><strong>Preferred</strong></p></th>
-<th class="head"><p><strong>Reason (evidence in
-these notes)</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1-D/2-D lattice cells,
-many cases, sensitivity
-studies</p></td>
-<td><p>deterministic
-(CP, MOC,
-<span class="math notranslate nohighlight">\(S_{N}\)</span>)</p></td>
-<td><p>noiseless, fast, whole
-solution; Table 2.3,
-Section 8.3</p></td>
-</tr>
-<tr class="row-odd"><td><p>Full-core design with
-feedback and depletion</p></td>
-<td><p>deterministic
-(nodal diffusion)
-with lattice-code
-cross sections</p></td>
-<td><p>speed; small statistical
-noise would corrupt
-feedback</p></td>
-</tr>
-<tr class="row-even"><td><p>Criticality safety,
-benchmark analysis
-(Godiva)</p></td>
-<td><p>Monte Carlo</p></td>
-<td><p>exact geometry,
-continuous energy;
-Chapter 7</p></td>
-</tr>
-<tr class="row-odd"><td><p>Small systems, voids,
-streaming, strong
-absorbers</p></td>
-<td><p>Monte Carlo or
-high-order
-transport — <strong>not
-diffusion</strong></p></td>
-<td><p>diffusion 5–11% low/high
-in <span class="math notranslate nohighlight">\(k\)</span> (Table 2.3),
-Table 2.1</p></td>
-</tr>
-<tr class="row-even"><td><p>Localised sources in
-weakly scattering media</p></td>
-<td><p>Monte Carlo (or
-<span class="math notranslate nohighlight">\(S_{N}\)</span>
-with
-first-collision
-source)</p></td>
-<td><p>ray effects (Pitfall 3 of
-Ch. 2)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Deep penetration,
-detectors far behind
-shields</p></td>
-<td><p><strong>hybrid</strong>
-(deterministic
-adjoint + Monte
-Carlo)</p></td>
-<td><p>analog FOM falls by
-<span class="math notranslate nohighlight">\(&gt; 10^{3}\)</span> between
-2 and 10 mfp (Table 1.3)</p></td>
-</tr>
-<tr class="row-even"><td><p>Whole-field quantities
-(flux maps, adjoints,
-perturbations)</p></td>
-<td><p>deterministic</p></td>
-<td><p>MC gives only what is
-tallied</p></td>
-</tr>
-<tr class="row-odd"><td><p>Quantum ground states
-(hydrogen: 1 dimension
-after separation)</p></td>
-<td><p>deterministic</p></td>
-<td><p>FD/Numerov reach
-<span class="math notranslate nohighlight">\(10^{- 10}\)</span> in
-milliseconds</p></td>
-</tr>
-<tr class="row-even"><td><p>Quantum many-body
-ground states</p></td>
-<td><p>Monte Carlo (VMC,
-DMC)</p></td>
-<td><p>the dimension
-<span class="math notranslate nohighlight">\(3N_{e}\)</span> makes
-grids impossible; error
-<span class="math notranslate nohighlight">\(\propto N^{- 1/2}\)</span>
-in any dimension</p></td>
-</tr>
-<tr class="row-odd"><td><p>Resonance
-self-shielding, many
-temperatures and
-dilutions</p></td>
-<td><p>deterministic
-tables
-(Bondarenko,
-NR/WR) for
-production; Monte
-Carlo or
-fine-group
-slowing down for
-reference</p></td>
-<td><p>both exact methods agree
-within 1.2σ, NR fails by
-10% at low dilution
-(Table 4.1)</p></td>
-</tr>
-<tr class="row-even"><td><p>Within-group problems
-with
-<span class="math notranslate nohighlight">\(c \rightarrow 1\)</span></p></td>
-<td><p>deterministic
-with DSA or
-Krylov
-acceleration</p></td>
-<td><p>SI 9005 sweeps, GMRES
-414, DSA 10 (Table 5.2)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Large, loosely coupled
-cores (DR → 1)</p></td>
-<td><p>either, but
-accelerated:
-Wielandt / CMFD</p></td>
-<td><p>585 → 28 outer iterations
-(Table 5.1); MC local
-error bars 7.8× too small
-(Ch. 1)</p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>The two families compute the same mathematics.</strong> Chapter 3 showed it
 most directly: Monte Carlo sampled the Neumann series of collisions term
 by term, the collision-probability recurrence summed the same terms, and
@@ -5445,49 +3839,17 @@ finite limit of <span class="math notranslate nohighlight">\(f_{0}u_{0}\)</span>
 </div>
 <p><strong>Verification and observed order.</strong> <span class="math notranslate nohighlight">\(E_{1}\)</span> for
 <span class="math notranslate nohighlight">\(R_{\max} = 60\)</span>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(h\)</span></p></th>
-<th class="head"><p><strong>0.08</strong></p></th>
-<th class="head"><p><strong>0.04</strong></p></th>
-<th class="head"><p><strong>0.02</strong></p></th>
-<th class="head"><p><strong>0.01</strong></p></th>
-<th class="head"><p><strong>0.005</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>naive
-start:
-error</p></td>
-<td><p><span class="math notranslate nohighlight">\(2.0 \times 10^{- 3}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(5.1 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(1.3 \times 10^{- 4}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(3.3 \times 10^{- 5}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(8.3 \times 10^{- 6}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>series
-start:
-error</p></td>
-<td><p><span class="math notranslate nohighlight">\(7.2 \times 10^{- 6}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(4.5 \times 10^{- 7}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(2.8 \times 10^{- 8}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(1.8 \times 10^{- 9}\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(1.1 \times 10^{- 10}\)</span></p></td>
-</tr>
-</tbody>
-</table>
 <p>Observed orders: <strong>1.97</strong> (naive) and <strong>3.997</strong> (series) against the
 theoretical 4. The Python and Fortran codes (numerov_h.py,
 numerov_h.f90) give identical eigenvalues to 10 digits; at
 <span class="math notranslate nohighlight">\(h = 0.01\)</span> the series start is 20 000 times more accurate than the
 naive start at the same cost.</p>
-<figure class="align-default" id="id63">
+<figure class="align-default" id="id103">
 <img alt="../_images/rId227.png" src="../_images/rId227.png" />
 <figcaption>
-<p><span class="caption-text">Numerov for hydrogen: the singular start degrades a fourth-order    method to second order.  Appendix C — Program Listings</span><a class="headerlink" href="#id63" title="Link to this image"></a></p>
+<p><span class="caption-text">Numerov for hydrogen: the singular start degrades a fourth-order    method to second order.  Appendix C — Program Listings</span><a class="headerlink" href="#id103" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
 <p>All programs are distributed in the accompanying archive
 <code class="docutils literal notranslate"><span class="pre">lecture_codes.zip</span></code> with the same directory layout. Python 3 (NumPy,
 SciPy and Matplotlib for the study scripts only); Fortran 90 compiled

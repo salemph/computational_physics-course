@@ -36,3 +36,7 @@ source_suffix = {
     '.rst': 'restructuredtext',
     '.md': 'markdown',
 }
+suppress_warnings = [
+    'autosectionlabel.*', 
+    'ref.duplicate'
+]

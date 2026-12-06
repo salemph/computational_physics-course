@@ -66,14 +66,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -583,10 +576,10 @@ and compare with the exact <span class="math notranslate nohighlight">\(\psi_{n}
 </section>
 <section id="logic-chart">
 <h2>Logic chart<a class="headerlink" href="#logic-chart" title="Link to this heading"></a></h2>
-<figure class="align-default" id="id6">
+<figure class="align-default" id="id1">
 <img alt="../_images/image5.png" src="../_images/image5.png" />
 <figcaption>
-<p><span class="caption-text">Logic chart of the free-particle program (Part B, eigenvalue search;    Part A is the integrator of Part I called with exact or Taylor start    values).  Python 3 code</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+<p><span class="caption-text">Logic chart of the free-particle program (Part B, eigenvalue search;    Part A is the integrator of Part I called with exact or Taylor start    values).  Python 3 code</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <hr class="docutils" />
@@ -1013,142 +1006,27 @@ end program free_particle
 <h2>Results, normalisation and verification<a class="headerlink" href="#results-normalisation-and-verification" title="Link to this heading"></a></h2>
 <p><strong>Part A — accuracy of the integration (</strong><span class="math notranslate nohighlight">\(k = 2\)</span><strong>,</strong>
 <span class="math notranslate nohighlight">\(X = 10\)</span><strong>, i.e. about 3 wavelengths).</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>N</strong></p></th>
-<th class="head"><p><strong>h</strong></p></th>
-<th class="head"><p><strong>error (exact
-start)</strong></p></th>
-<th class="head"><p><strong>ratio</strong></p></th>
-<th class="head"><p><strong>error (Taylor
-start)</strong></p></th>
-<th class="head"><p><strong>ratio</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>25</p></td>
-<td><p>0.400</p></td>
-<td><p>1.55e-02</p></td>
-<td><p>—</p></td>
-<td><p>1.14e-01</p></td>
-<td><p>—</p></td>
-</tr>
-<tr class="row-odd"><td><p>50</p></td>
-<td><p>0.200</p></td>
-<td><p>1.01e-03</p></td>
-<td><p>15.4</p></td>
-<td><p>2.71e-02</p></td>
-<td><p>4.2</p></td>
-</tr>
-<tr class="row-even"><td><p>100</p></td>
-<td><p>0.100</p></td>
-<td><p>6.29e-05</p></td>
-<td><p>16.1</p></td>
-<td><p>6.69e-03</p></td>
-<td><p>4.1</p></td>
-</tr>
-<tr class="row-odd"><td><p>200</p></td>
-<td><p>0.050</p></td>
-<td><p>3.92e-06</p></td>
-<td><p>16.0</p></td>
-<td><p>1.67e-03</p></td>
-<td><p>4.0</p></td>
-</tr>
-<tr class="row-even"><td><p>400</p></td>
-<td><p>0.025</p></td>
-<td><p>2.46e-07</p></td>
-<td><p>16.0</p></td>
-<td><p>4.17e-04</p></td>
-<td><p>4.0</p></td>
-</tr>
-<tr class="row-odd"><td><p>800</p></td>
-<td><p>0.0125</p></td>
-<td><p>1.53e-08</p></td>
-<td><p>16.0</p></td>
-<td><p>1.04e-04</p></td>
-<td><p>4.0</p></td>
-</tr>
-<tr class="row-even"><td><p>1600</p></td>
-<td><p>0.00625</p></td>
-<td><p>9.50e-10</p></td>
-<td><p>16.1</p></td>
-<td><p>2.60e-05</p></td>
-<td><p>4.0</p></td>
-</tr>
-<tr class="row-odd"><td><p>3200</p></td>
-<td><p>0.00313</p></td>
-<td><p>5.40e-11</p></td>
-<td><p>17.6</p></td>
-<td><p>6.51e-06</p></td>
-<td><p>4.0</p></td>
-</tr>
-</tbody>
-</table>
 <p>Fitted orders: <span class="math notranslate nohighlight">\(p = 4.01\)</span> with the exact start, <span class="math notranslate nohighlight">\(p = 2.01\)</span>
 with the Taylor start — exactly as predicted by the starting-value
 analysis of Part I (fault no. 2).</p>
 <p><strong>Part B — box of length</strong> <span class="math notranslate nohighlight">\(L = 1\)</span><strong>,</strong> <span class="math notranslate nohighlight">\(N = 200\)</span>
 <strong>(</strong><span class="math notranslate nohighlight">\(h = 0.005\)</span><strong>).</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>n</strong></p></th>
-<th class="head"><p><strong>Eₙ Numerov</strong></p></th>
-<th class="head"><p><strong>Eₙ exact</strong></p></th>
-<th class="head"><p><strong>rel.
-error</strong></p></th>
-<th class="head"><p><strong>∫ψ²dx</strong></p></th>
-<th class="head"><p><strong>max|ψ −
-ψₑₓ|</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>4.934802199274</p></td>
-<td><p>4.934802200545</p></td>
-<td><p>2.6e-10</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>1.6e-11</p></td>
-</tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>19.739208722038</p></td>
-<td><p>19.739208802179</p></td>
-<td><p>4.1e-09</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>1.3e-11</p></td>
-</tr>
-<tr class="row-even"><td><p>3</p></td>
-<td><p>44.413218892273</p></td>
-<td><p>44.413219804902</p></td>
-<td><p>2.1e-08</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>5.4e-12</p></td>
-</tr>
-<tr class="row-odd"><td><p>4</p></td>
-<td><p>78.956830080506</p></td>
-<td><p>78.956835208715</p></td>
-<td><p>6.5e-08</p></td>
-<td><p>1.000000000000</p></td>
-<td><p>4.3e-12</p></td>
-</tr>
-</tbody>
-</table>
 <p>The overlap matrix <span class="math notranslate nohighlight">\(\langle\psi_{i}|\psi_{j}\rangle\)</span> equals the
 identity to within <span class="math notranslate nohighlight">\(5 \times 10^{- 12}\)</span>: the numerical
 eigenfunctions are normalised and mutually orthogonal, as eigenfunctions
 of a Hermitian operator must be. The relative energy error grows like
 <span class="math notranslate nohighlight">\(n^{4}\)</span> because the error constant contains <span class="math notranslate nohighlight">\(k^{4}h^{4}\)</span> —
 higher states have shorter wavelengths and are resolved by fewer points.</p>
-<figure class="align-default" id="id7">
+<figure class="align-default" id="id2">
 <img alt="../_images/image6.png" src="../_images/image6.png" />
 <figcaption>
-<p><span class="caption-text">Problem 1. (a) Numerov solution of the free particle compared with    <span class="math notranslate nohighlight">\(sinkx\)</span>. (b) The first four normalised eigenfunctions in the    box (dots) on top of the exact ones (grey).  Error analysis and convergence</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+<p><span class="caption-text">Problem 1. (a) Numerov solution of the free particle compared with    <span class="math notranslate nohighlight">\(sinkx\)</span>. (b) The first four normalised eigenfunctions in the    box (dots) on top of the exact ones (grey).  Error analysis and convergence</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<hr class="docutils" />
-<figure class="align-default" id="id8">
+<figure class="align-default" id="id3">
 <img alt="../_images/image7.png" src="../_images/image7.png" />
 <figcaption>
-<p><span class="caption-text">Problem 1, convergence. (a) Global error of the free-particle    integration: slope 4 with the exact start, slope 2 with the Taylor    start. (b) Relative error of <span class="math notranslate nohighlight">\(E_{1},E_{2},E_{3}\)</span> in the box:    slope 4 until the round-off floor near <span class="math notranslate nohighlight">\(10^{- 10}\)</span> is reached.  Observations:  - The eigenvalue errors fall with fitted orders 3.90, 4.00, 4.00 for   <span class="math notranslate nohighlight">\(n = 1,2,3\)</span>.</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+<p><span class="caption-text">Problem 1, convergence. (a) Global error of the free-particle    integration: slope 4 with the exact start, slope 2 with the Taylor    start. (b) Relative error of <span class="math notranslate nohighlight">\(E_{1},E_{2},E_{3}\)</span> in the box:    slope 4 until the round-off floor near <span class="math notranslate nohighlight">\(10^{- 10}\)</span> is reached.  Observations:  - The eigenvalue errors fall with fitted orders 3.90, 4.00, 4.00 for   <span class="math notranslate nohighlight">\(n = 1,2,3\)</span>.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -1160,16 +1038,7 @@ the <strong>round-off floor</strong> (fault no. 8).</p></li>
 <span class="math notranslate nohighlight">\(E_{R} = 4.934802200554\)</span>, error <span class="math notranslate nohighlight">\(9 \times 10^{- 12}\)</span> —
 better than a direct calculation with 16 times more points.</p></li>
 </ul>
-</section>
-</section>
-<section id="id1">
-<h1>Part II — Problem 1: The free particle<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<section id="id2">
-<h2>Physics and analytical solution<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>For <span class="math notranslate nohighlight">\(V = 0\)</span> the Schrödinger equation is <span class="math notranslate nohighlight">\(\psi'' = -k^2 \psi\)</span>. Its general solution is <span class="math notranslate nohighlight">\(\psi(x) = A e^{ikx} + B e^{-ikx}\)</span>.</p>
-</section>
-<section id="id3">
-<h2>Numerical scheme<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>For the unbounded free particle (Part A), we integrate with Numerov and measure the global error vs. step <span class="math notranslate nohighlight">\(h\)</span>. For the particle in a box (Part B), we impose <span class="math notranslate nohighlight">\(\psi(0) = \psi(L) = 0\)</span> and use shooting + bisection to find the eigenvalues.</p>
 </section>
 <section id="python-3-code">
@@ -1190,7 +1059,7 @@ This page contains interactive Python code blocks
 that require JavaScript; please enable for interaction.
 </div>
 </noscript>
-    <div class="pyodide-block" id="pyodide-block-2cf4f1aa">
+    <div class="pyodide-block" id="pyodide-block-0dfe437c">
     <script type="application/json" class="deps">{"packages": ["numpy matplotlib"]}</script>
     
     <div class="highlight" contenteditable="true" spellcheck="false"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -1217,24 +1086,18 @@ that require JavaScript; please enable for interaction.
 <span class="n">psi</span> <span class="o">=</span> <span class="n">numerov</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">h</span><span class="p">),</span> <span class="n">h</span><span class="p">)</span>
 <span class="n">exact</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
 
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">exact</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#888888"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exact sin(kx)"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[::</span><span class="mi">4</span><span class="p">],</span> <span class="n">psi</span><span class="p">[::</span><span class="mi">4</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2a78d6"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Numerov"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\psi(x)$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Psi(x)"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 
     <pre class="pyodide-output"></pre>
     <div class="pyodide-status"><button class="pyodide-run-button">▶ Run</button></div>
-    </div></section>
-<section id="id4">
-<h2>Fortran 90 code<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>The equivalent Fortran 90 code is available in the attached course materials.
+    </div><p>The equivalent Fortran 90 code is available in the attached course materials.
 <em>(You can use `.. literalinclude:: ../../lecture/Numerov/Numerov_codes/fortran/p1_free_particle.f90` here if you want to display the raw file).</em></p>
-</section>
-<section id="id5">
-<h2>Results, normalisation and verification<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>The global error drops by a factor of 16 every time <span class="math notranslate nohighlight">\(h\)</span> is halved, confirming the <span class="math notranslate nohighlight">\(O(h^4)\)</span> order. With a Taylor start instead of an exact start, the error only drops by a factor of 4 (order <span class="math notranslate nohighlight">\(O(h^2)\)</span>).</p>
 </section>
 <section id="error-analysis-and-convergence">

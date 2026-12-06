@@ -11,7 +11,7 @@ refresher; the two main chapters then follow one fixed pattern so that
 the two families of methods can be compared item by item:
 
 +-----------------------------+-----------------------------+
-| **Item**                    | **Content**                 |
+| **Item**                   | **Content**                |
 +=============================+=============================+
 | (a)                         | Theory and illustration,    |
 |                             | with numbered citations [n] |
@@ -22,7 +22,7 @@ the two families of methods can be compared item by item:
 | (c)                         | Numerical scheme: algorithm |
 |                             | and logic flowchart         |
 +-----------------------------+-----------------------------+
-| (d)                         | Code in Python 3 **and**    |
+| (d)                         | Code in Python 3 **and**   |
 |                             | Fortran 90 — both run and   |
 |                             | cross-checked               |
 +-----------------------------+-----------------------------+
@@ -96,10 +96,10 @@ for hydrogen.
 +--------------+-------------+--------------------+--------------------+--------------------+--------------------+--------------------+
 
 +--------------+----------------+---------------+--------------+
-| **Benchmark  | **Geometry**   | **Critical    | **Exact**    |
-| (Sood et     |                | dimension**   | :math:`k`    |
-| al. [7])**   |                | :math:`r_{c}` |              |
-|              |                | **(cm)**      |              |
+| **Benchmark  | **Geometry**  | **Critical    | **Exact**   |
+| (Sood et     |                | dimension**  | :math:`k`    |
+| al. [7])**  |                | :math:`r_{c}` |              |
+|              |                | **(cm)**     |              |
 +==============+================+===============+==============+
 | PUb-1-0-SL   | bare slab,     | 2.256751      | 1            |
 | (problem 6)  | half-thickness |               |              |
@@ -180,7 +180,7 @@ over random flights — of Monte Carlo.
 ----------------------------
 
 +-------------------+---------------------------------+-----------------------------------+
-|                   | **Deterministic**               | **Monte Carlo**                   |
+|                   | **Deterministic**              | **Monte Carlo**                  |
 +===================+=================================+===================================+
 | What is           | the *equation*: phase space is  | nothing in the equation; the      |
 | approximated      | discretised (energy groups,     | *answer* is a sample mean         |
@@ -364,8 +364,6 @@ convert the random walks into estimates:
 
    Analog Monte Carlo in a slab: each history is a random sequence of    free flights (straight lines) and collisions (dots) that ends in    transmission, reflection or absorption.  1.1.4 The :math:`k`-eigenvalue and power iteration
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 Writing (0.1) as :math:`L\psi = \frac{1}{k}F\psi`, with :math:`L` the
 transport-loss-minus-scattering operator and :math:`F` the fission
 operator, the source iteration
@@ -392,7 +390,7 @@ shape, because it is a ratio of integrals [11].
 
    Power iteration: an arbitrary starting source loses its higher    harmonics generation by generation and settles into the fundamental    mode (schematic, dominance ratio 0.6).  .. figure:: media/rId41.png    :width: 4.2in     Analog Monte Carlo :math:`k`-eigenvalue algorithm as implemented in    mc_keff.py / mc_keff.f90.  1.2 (b) Analytical scheme
 
--------------------------
+
 
 **Expected value of the collision estimator.** Let
 :math:`C\left( \mathbf{r} \right)` be the collision density (collisions
@@ -463,12 +461,10 @@ survival-biasing mode. The variational code (vmc_h) is shown below.
 
    Variational Monte Carlo (Metropolis) algorithm as implemented in    vmc_h.py / vmc_h.f90.  1.4 (d) Codes — Python 3 and Fortran 90
 
----------------------------------------
-
 Four programs, each in both languages (full listings in Appendix C):
 
 +-------------------+----------------------------------------------+-------------------+
-| **Program**       | **Purpose**                                  | **Key routines**  |
+| **Program**      | **Purpose**                                 | **Key routines** |
 +===================+==============================================+===================+
 | ``rng.py`` /      | 48-bit LCG                                   | ``next()`` /      |
 | ``rng_mod.f90``   | :math:`x_{n + 1} = 5^{19}x_{n}\ mod\ 2^{48}` | ``rng()``:        |
@@ -560,7 +556,7 @@ active generations; Fortran timings on one core).
 
 +------------+-----------+----------------+------------------------+-----------+
 | **Problem  | :math:`k` | :math:`\sigma` | :math:`(k - 1)/\sigma` | **time    |
-| [7]**      | **(MC)**  |                |                        | (s)**     |
+| [7]**     | **(MC)** |                |                        | (s)**    |
 +============+===========+================+========================+===========+
 | PUb-1-0-SL | 0.999188  | 0.000321       | −2.53                  | 1.1       |
 +------------+-----------+----------------+------------------------+-----------+
@@ -599,13 +595,15 @@ with :math:`S_{N}` in Chapter 2.
 
 .. figure:: media/rId52.png
 
-   Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo    against diffusion theory. Diffusion predicts :math:`k = 0.952` for    this exactly critical sphere.  **Hydrogen.** VMC gives :math:`E(1.0) = - 0.500000` with zero variance,
+   Fundamental-mode flux in the one-group Godiva sphere, Monte Carlo    against diffusion theory. Diffusion predicts :math:`k = 0.952` for    this exactly critical sphere.  **Hydrogen.
+
+** VMC gives :math:`E(1.0) = - 0.500000` with zero variance,
 
 and every other :math:`\alpha` lies above :math:`- 1/2` and on the exact
 curve :math:`\alpha^{2}/2 - \alpha` within error bars (Table 1.2).
 
 +-----------------------------------+-------------+-------------+-------------+-----------+-------------+-------------+-------------+
-| :math:`\alpha`                    | **0.6**     | **0.8**     | **0.9**     | **1.0**   | **1.1**     | **1.2**     | **1.4**     |
+| :math:`\alpha`                    | **0.6**    | **0.8**    | **0.9**    | **1.0**  | **1.1**    | **1.2**    | **1.4**    |
 +===================================+=============+=============+=============+===========+=============+=============+=============+
 | VMC :math:`E(\alpha)`             | −0.4236(52) | −0.4831(27) | −0.4965(14) | −0.500000 | −0.4948(13) | −0.4792(31) | −0.4203(65) |
 +-----------------------------------+-------------+-------------+-------------+-----------+-------------+-------------+-------------+
@@ -623,7 +621,7 @@ parentheses.*
 
    Left: VMC energy versus the variational parameter, with the exact    curve; right: variance of the local energy, which vanishes at the    exact eigenfunction.  1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence
 
------------------------------------------------------------------------------------
+
 
 **Normalisation.** Monte Carlo tallies are normalised *per source
 particle*. In a fixed-source problem the physical rate follows by
@@ -686,14 +684,16 @@ estimator is itself unbiased here because histories are independent.
 
 .. figure:: media/rId59.png
 
-   Observed versus theoretical order of convergence for Monte Carlo.  **Efficiency (FOM).** Table 1.3 shows the effect of survival biasing
+   Observed versus theoretical order of convergence for Monte Carlo.  **Efficiency (FOM).
+
+** Table 1.3 shows the effect of survival biasing
 
 with Russian roulette (:math:`w_{low} = 0.1`, :math:`w_{s} = 0.5`;
 :math:`10^{6}` histories, Fortran).
 
 +-----------+-----------+--------------+----------+--------------+------------+----------+
 | :math:`T` | :math:`c` | **Tr         | **FOM    | **Tr         | **FOM      | **gain** |
-| **(mfp)** |           | (analog)**   | analog** | (implicit)** | implicit** |          |
+| **(mfp)** |           | (analog)**  | analog** | (implicit)** | implicit** |          |
 +===========+===========+==============+==========+==============+============+==========+
 | 2         | 0.9       | 0.35641(48)  | 4.4×10⁶  | 0.35697(41)  | 6.7×10⁶    | 1.5      |
 +-----------+-----------+--------------+----------+--------------+------------+----------+
@@ -727,7 +727,9 @@ source spread over all fissile material [11].
 
 .. figure:: media/rId63.png
 
-   Pitfall: :math:`k_{g}` converges long before the source distribution;    the Shannon entropy reveals it.  **Pitfall 2 — correlated generations make error bars too small.** The
+   Pitfall: :math:`k_{g}` converges long before the source distribution;    the Shannon entropy reveals it.  **Pitfall 2 — correlated generations make error bars too small.
+
+** The
 
 textbook error :math:`s/\sqrt{n_{active}}` assumes independent
 generations; power iteration correlates them. We ran 30 independent
@@ -736,15 +738,15 @@ and compared the *true* scatter of the replica means with the *quoted*
 :math:`\sigma`:
 
 +-----------------+----------------+----------------+--------------+
-| **Tally**       | **quoted**     | **true**       | **ratio**    |
+| **Tally**      | **quoted**    | **true**      | **ratio**   |
 |                 | :math:`\sigma` | :math:`\sigma` |              |
 |                 | **(mean of     | **(spread of   |              |
-|                 | 30)**          | 30 replicas)** |              |
+|                 | 30)**         | 30 replicas)** |              |
 +=================+================+================+==============+
-| :math:`k_{eff}` | 0.00598        | 0.00618        | **1.03**     |
+| :math:`k_{eff}` | 0.00598        | 0.00618        | **1.03**    |
 | (global)        |                |                |              |
 +-----------------+----------------+----------------+--------------+
-| flux in bin 2   | 0.00911        | 0.0711         | **7.8**      |
+| flux in bin 2   | 0.00911        | 0.0711         | **7.8**     |
 | of 20 (local)   |                |                |              |
 +-----------------+----------------+----------------+--------------+
 
@@ -761,7 +763,9 @@ analyse the error as a function of block size and quote the plateau.
 
 .. figure:: media/rId66.png
 
-   Pitfall: naive error versus blocked error for correlated Metropolis    samples.  **Pitfall 4 — a bad random-number generator.** Kalos and Whitlock’s
+   Pitfall: naive error versus blocked error for correlated Metropolis    samples.  **Pitfall 4 — a bad random-number generator.
+
+** Kalos and Whitlock’s
 
 example generator
 :math:`x_{n + 1} = \left( 2^{18} + 1 \right)x_{n} + 1\ mod\ 2^{35}` [2,
@@ -775,7 +779,9 @@ badly wrong.
 
 .. figure:: media/rId69.png
 
-   Pitfall: consecutive pairs from a good and a bad linear congruential    generator.  **Further pitfalls (discussed in the exercises).** (i) Point detectors
+   Pitfall: consecutive pairs from a good and a bad linear congruential    generator.  **Further pitfalls (discussed in the exercises).
+
+** (i) Point detectors
 
 inside or next to scattering media have infinite variance unless an
 exclusion sphere is used; (ii) a tally with a few huge scores (heavy
@@ -880,7 +886,7 @@ multigroup structure adds only a loop.
 **Angle — four routes.**
 
 +-----------------+------------------------------------------------------------------------------------+--------------+-------------------------+
-| **Method**      | **Angular representation**                                                         | **Strength** | **Weakness**            |
+| **Method**     | **Angular representation**                                                        | **Strength** | **Weakness**           |
 +=================+====================================================================================+==============+=========================+
 | Diffusion       | :math:`\psi \approx \frac{1}{4\pi}\left( \phi + 3\Omega \cdot \mathbf{J} \right)`, | cheap,       | wrong near boundaries,  |
 | (:math:`P_{1}`) | Fick’s law :math:`\mathbf{J} = - D\nabla\phi`                                      | smooth, the  | sources, voids, strong  |
@@ -938,8 +944,6 @@ alternatives.
 .. figure:: media/rId76.png
 
    Logic of a discrete-ordinates :math:`k`-eigenvalue solver: outer    power iteration, inner source iteration, sweeps, optional DSA    (sn_slab.py / sn_slab.f90).  2.2 (b) Analytical schemes and derivations
-
-------------------------------------------
 
 2.2.1 Legendre expansion, :math:`P_{N}` and diffusion
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1090,7 +1094,7 @@ theory, :math:`\kappa = \sqrt{3(1 - c)}\,\Sigma_{t}`, shows when
 diffusion is accurate:
 
 +-------------------------+-----------+-----------+-----------+-----------+
-| :math:`c`               | **0.3**   | **0.5**   | **0.9**   | **0.99**  |
+| :math:`c`               | **0.3**  | **0.5**  | **0.9**  | **0.99** |
 +=========================+===========+===========+===========+===========+
 | :math:`\nu_{0}`         | 1.002593  | 1.044382  | 1.903205  | 5.796729  |
 | (transport)             |           |           |           |           |
@@ -1153,10 +1157,10 @@ orthogonal in the discrete inner product :math:`h\sum_{i}^{}u_{i}v_{i}`
 
    Finite-difference hydrogen eigen-solver (fd_hydrogen.py /    fd_hydrogen.f90).  .. _d-codes-python-3-and-fortran-90-1:  2.4 (d) Codes — Python 3 and Fortran 90
 
----------------------------------------
+
 
 +---------------+----------------+-----------------+---------------------+
-| **Program**   | **Python**     | **Fortran 90**  | **Cross-check**     |
+| **Program**  | **Python**    | **Fortran 90** | **Cross-check**    |
 +===============+================+=================+=====================+
 | :math:`S_{N}` | sn_slab.py     | sn_slab.f90     | all printed digits  |
 | slab:         |                |                 | equal (:math:`k` to |
@@ -1230,7 +1234,7 @@ case-insensitive, so ``N`` (quadrature order) and ``n`` (loop index),
 problem 6; VERIFY table number]:
 
 +-------------------+-----------+-----------+-----------+-----------+
-| :math:`r/r_{c}`   | **0.25**  | **0.50**  | **0.75**  | **1.00**  |
+| :math:`r/r_{c}`   | **0.25** | **0.50** | **0.75** | **1.00** |
 +===================+===========+===========+===========+===========+
 | exact [7]         | 0.9701734 | 0.8810540 | 0.7318131 | 0.4902592 |
 +-------------------+-----------+-----------+-----------+-----------+
@@ -1244,9 +1248,9 @@ problem 6; VERIFY table number]:
 
 +-------------+-----------+------------------------+-----------+-------------+--------------+
 | **Problem** | **exact** | :math:`S_{32}`\ **-DG, | **CP, 400 | **Monte     | **Diffusion, |
-|             |           | 1600 cells**           | regions** | Carlo       | 800 cells**  |
+|             |           | 1600 cells**          | regions** | Carlo       | 800 cells** |
 |             |           |                        |           | (Table      |              |
-|             |           |                        |           | 1.1)**      |              |
+|             |           |                        |           | 1.1)**     |              |
 +=============+===========+========================+===========+=============+==============+
 | PUb-1-0-SL  | 1         | 0.99999998             | 0.9999979 | 0.99919(32) | 0.88912      |
 +-------------+-----------+------------------------+-----------+-------------+--------------+
@@ -1276,7 +1280,7 @@ for :math:`n \leq 3`.
 
    Left: observed second-order convergence of the FD hydrogen    eigenvalues; right: FD eigenfunctions against the exact Laguerre    solutions (Eq. 0.5).  2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence
 
-----------------------------------------------------------------------------
+
 
 **Normalisation.** In a :math:`k`-problem the eigenfunction is defined
 up to a constant; our codes normalise the power iteration by the total
@@ -1303,7 +1307,9 @@ factor 2.4 per outer iteration.
 
 .. figure:: media/rId100.png
 
-   Left: second-order convergence of the finite-volume diffusion    eigenvalue to the exact diffusion eigenvalue; right: the first three    diffusion eigenfunctions of a large Ua slab.  **Angular convergence.** With Gauss–Legendre quadrature the :math:`k`
+   Left: second-order convergence of the finite-volume diffusion    eigenvalue to the exact diffusion eigenvalue; right: the first three    diffusion eigenfunctions of a large Ua slab.  **Angular convergence.
+
+** With Gauss–Legendre quadrature the :math:`k`
 
 error of PUb-1-0-SL falls only as :math:`N^{- 2.10}` — the
 vacuum-boundary discontinuity at :math:`\mu = 0`. Double-Gauss
@@ -1314,7 +1320,9 @@ accurate than double-Gauss :math:`S_{16}`.
 
 .. figure:: media/rId103.png
 
-   Angular convergence: full-range versus half-range (double-Gauss)    quadrature.  **Spatial convergence.** For Ua-1-0-SL with :math:`S_{16}` double-Gauss,
+   Angular convergence: full-range versus half-range (double-Gauss)    quadrature.  **Spatial convergence.
+
+** For Ua-1-0-SL with :math:`S_{16}` double-Gauss,
 
 the observed order from three successive meshes,
 :math:`p = \log_{2}\frac{k_{h} - k_{h/2}}{k_{h/2} - k_{h/4}}`, is
@@ -1325,7 +1333,9 @@ extrapolation gives :math:`k = 1.00000075`; the remaining
 
 .. figure:: media/rId106.png
 
-   Spatial convergence of diamond difference: observed order 2.00.  **Diffusion** converges as :math:`h^{- 2.000}` to its own exact
+   Spatial convergence of diamond difference: observed order 2.00.  **Diffusion
+
+** converges as :math:`h^{- 2.000}` to its own exact
 
 eigenvalue (0.9072213 for Ua-1-0-SL, :math:`B = 0.336947`
 cm\ :math:`^{- 1}`). The convergence is to the *wrong* answer, 9% below
@@ -1347,7 +1357,9 @@ count drops from 10 876 to 10 at :math:`c = 0.999`.
 
 .. figure:: media/rId109.png
 
-   Source iteration and DSA: measured spectral radii and iteration    counts against Fourier theory, Eqs. (2.9)–(2.10).  **Error estimate for an iteration.** If successive iterates differ by
+   Source iteration and DSA: measured spectral radii and iteration    counts against Fourier theory, Eqs. (2.9)–(2.10).  **Error estimate for an iteration.
+
+** If successive iterates differ by
 
 :math:`\delta^{\ell}` and the spectral radius is :math:`\rho`, the
 remaining error is about :math:`\delta^{\ell}\rho/(1 - \rho)`. At
@@ -1377,7 +1389,9 @@ step-characteristic schemes [1, Sec. 3-3].
 
 .. figure:: media/rId113.png
 
-   Pitfall: the diamond-difference transmission factor becomes negative    in optically thick cells.  **Pitfall 3 — ray effects** [12], [1, Sec. 4-6]. A small isotropic
+   Pitfall: the diamond-difference transmission factor becomes negative    in optically thick cells.  **Pitfall 3 — ray effects
+
+** [12], [1, Sec. 4-6]. A small isotropic
 
 source in a 20 cm × 20 cm pure absorber (:math:`\Sigma = 0.05`
 cm\ :math:`^{- 1}`), computed with a 2-D :math:`S_{N}` sweep (Python,
@@ -1392,7 +1406,9 @@ Monte Carlo.
 
 .. figure:: media/rId116.png
 
-   Pitfall: ray effects in 2-D :math:`S_{N}` (log₁₀ scalar flux and flux    on a circle).  **Pitfall 4 — an inconsistent acceleration can diverge.** Our DSA uses a
+   Pitfall: ray effects in 2-D :math:`S_{N}` (log₁₀ scalar flux and flux    on a circle).  **Pitfall 4 — an inconsistent acceleration can diverge.
+
+** Our DSA uses a
 
 cell-centred diffusion discretisation that is *not* consistent with
 diamond difference. At :math:`c = 0.999` it works for thin cells (ρ =
@@ -1413,7 +1429,7 @@ hydrogen depend on :math:`R_{\max}`:
 
 +------------------+---------------+---------------+---------------+---------------+
 | :math:`R_{\max}` | :math:`E_{1}` | :math:`E_{2}` | :math:`E_{3}` | :math:`E_{4}` |
-| **(bohr)**       |               |               |               |               |
+| **(bohr)**      |               |               |               |               |
 +==================+===============+===============+===============+===============+
 | 10               | −0.49995      | −0.11280      | +0.0914       | +0.4051       |
 +------------------+---------------+---------------+---------------+---------------+
@@ -1543,7 +1559,7 @@ fraction [20].
 **The recurrences used in these notes.**
 
 +--------------------+-------------------------------------------------------------------------------------+--------------+---------------------------------------+
-| **Where**          | **Recurrence**                                                                      | **Family**   | **Stable direction**                  |
+| **Where**         | **Recurrence**                                                                     | **Family**  | **Stable direction**                 |
 +====================+=====================================================================================+==============+=======================================+
 | Random numbers     | :math:`x_{n + 1} = g\, x_{n}\ mod\ 2^{48}`                                          | MC           | exact integer arithmetic; skip-ahead  |
 | (Ch. 1)            |                                                                                     |              | :math:`x_{n + k} = g^{k}x_{n}`        |
@@ -1696,7 +1712,7 @@ tables, and the skip-ahead result
 (:math:`\mu = 0.7`, :math:`t = 0.5`):
 
 +------------------------------------------------------------------------------------+-----------------------------+-----------------------------+-----------------------------+------------------------------+---------+
-| :math:`L`                                                                          | **5**                       | **10**                      | **20**                      | **40**                       | **60**  |
+| :math:`L`                                                                          | **5**                      | **10**                     | **20**                     | **40**                      | **60** |
 +====================================================================================+=============================+=============================+=============================+==============================+=========+
 | :math:`|\sum_{l \leq L}^{}P_{l}t^{l} - \left( 1 - 2\mu t + t^{2} \right)^{- 1/2}|` | :math:`8.8 \times 10^{- 4}` | :math:`1.5 \times 10^{- 4}` | :math:`6.0 \times 10^{- 8}` | :math:`2.4 \times 10^{- 14}` | 0       |
 +------------------------------------------------------------------------------------+-----------------------------+-----------------------------+-----------------------------+------------------------------+---------+
@@ -1713,7 +1729,7 @@ recurrence** (:math:`T = 2` mfp, :math:`c = 0.9`, :math:`10^{6}`
 histories, 200 regions):
 
 +---------------+-------------+-------------+-------------+-------------+-------------+-------------+--------------+--------------+
-| :math:`n`     | **0**       | **1**       | **2**       | **3**       | **4**       | **5**       | **8**        | **10**       |
+| :math:`n`     | **0**      | **1**      | **2**      | **3**      | **4**      | **5**      | **8**       | **10**      |
 +===============+=============+=============+=============+=============+=============+=============+==============+==============+
 | MC            | 0.13477(34) | 0.05546(23) | 0.04400(21) | 0.03364(18) | 0.02480(16) | 0.01822(13) | 0.006732(82) | 0.003346(58) |
 | :math:`T_{n}` |             |             |             |             |             |             |              |              |
@@ -1731,7 +1747,7 @@ solution are the same answer.
 
    Left: transmission by collision order, Monte Carlo against the    deterministic recurrence; right: partial sums converging to the total    transmission.  3.6 (f) Normalisation, eigen-structure, error and convergence
 
--------------------------------------------------------------
+
 
 **The eigenvalue of the Neumann recurrence.** The ratio
 :math:`T_{n + 1}/T_{n}` at :math:`n = 39` is 0.704717, equal to the
@@ -1752,7 +1768,9 @@ accurate to :math:`10^{- 16}` at all three arguments. Backward at
 
 .. figure:: media/rId131.png
 
-   Stability of the :math:`E_{n}` recurrence: the direction of recursion    decides the error.  **Normalisation.** In the Neumann comparison both columns are per
+   Stability of the :math:`E_{n}` recurrence: the direction of recursion    decides the error.  **Normalisation.
+
+** In the Neumann comparison both columns are per
 
 incident neutron; the Monte Carlo tally of order :math:`n` is a
 Bernoulli score with variance :math:`T_{n}\left( 1 - T_{n} \right)/N`,
@@ -1964,7 +1982,9 @@ neutrons only lose energy.
 
 .. figure:: media/rId141.png
 
-   Monte Carlo and deterministic schemes for resonance absorption    (resonance.py / resonance.f90).  - **Cross-section table:** 25 001 points,   :math:`\Delta u = 1.0 \times 10^{- 4}` (about 37 points across the   resonance width); :math:`\psi` by the trapezoid rule with 4001 points   over :math:`\pm 12/\xi`.
+   Monte Carlo and deterministic schemes for resonance absorption    (resonance.py / resonance.f90).  - **Cross-section table:
+
+** 25 001 points,   :math:`\Delta u = 1.0 \times 10^{- 4}` (about 37 points across the   resonance width); :math:`\psi` by the trapezoid rule with 4001 points   over :math:`\pm 12/\xi`.
 
 - **Monte Carlo:** analog collision-by-collision slowing down, one
   random number for the collision type and one for the outgoing energy.
@@ -2000,8 +2020,8 @@ the reference.
 Fortran):
 
 +-----------+--------------------+-------------+-------------------+---------+---------+
-| :math:`T` | :math:`\sigma_{d}` | **MC**      | **deterministic** | **NR**  | **WR**  |
-| **(K)**   | **(b)**            |             |                   |         |         |
+| :math:`T` | :math:`\sigma_{d}` | **MC**     | **deterministic** | **NR** | **WR** |
+| **(K)**  | **(b)**           |             |                   |         |         |
 +===========+====================+=============+===================+=========+=========+
 | 0         | 10                 | 0.77902(41) | 0.77904           | 0.70187 | 0.77887 |
 +-----------+--------------------+-------------+-------------------+---------+---------+
@@ -2042,7 +2062,7 @@ to 0.02%, while the peak capture cross section falls from 22 309 b to 7
 
    Doppler broadening of the 6.67 eV capture resonance.  .. _f-normalisation-eigen-structure-error-and-convergence-1:  4.6 (f) Normalisation, eigen-structure, error and convergence
 
--------------------------------------------------------------
+
 
 **Normalisation.** All results are per source neutron; :math:`p` is a
 probability, so the Monte Carlo score is Bernoulli and
@@ -2055,7 +2075,9 @@ absent at 1000 b.
 
 .. figure:: media/rId150.png
 
-   Energy self-shielding: the collision density in the resonance at    three dilutions.  **Which approximation, when.** The figure and Table 4.1 reproduce the
+   Energy self-shielding: the collision density in the resonance at    three dilutions.  **Which approximation, when.
+
+** The figure and Table 4.1 reproduce the
 
 textbook rule [3, Ch. 8 §II]. For the low-lying 6.67 eV resonance the
 practical width at low dilution is far larger than the energy lost in a
@@ -2067,7 +2089,9 @@ resonances the ranking reverses.
 
 .. figure:: media/rId153.png
 
-   Absorption probability :math:`1 - p` against dilution at 300 K: Monte    Carlo, deterministic, NR and WR.  **Doppler coefficient.** Raising :math:`T` from 300 to 1000 K lowers
+   Absorption probability :math:`1 - p` against dilution at 300 K: Monte    Carlo, deterministic, NR and WR.  **Doppler coefficient.
+
+** Raising :math:`T` from 300 to 1000 K lowers
 
 :math:`p` at every dilution (e.g. 0.91537 → 0.90676 at 100 b): the
 broadened resonance is less self-shielded and absorbs more. This is the
@@ -2083,7 +2107,9 @@ differ with temperature.
 
 .. figure:: media/rId156.png
 
-   Bondarenko self-shielding curves for the 4–10 eV group at three    temperatures.  **Convergence.** Deterministic: second-order trapezoid in lethargy,
+   Bondarenko self-shielding curves for the 4–10 eV group at three    temperatures.  **Convergence.
+
+** Deterministic: second-order trapezoid in lethargy,
 
 already converged to :math:`10^{- 6}`. Monte Carlo: :math:`N^{- 1/2}`,
 :math:`\sigma(p) = 1.6`–:math:`4.2 \times 10^{- 4}` for :math:`10^{6}`
@@ -2204,7 +2230,7 @@ factor :math:`\epsilon` is :math:`\ln\epsilon/\ln\rho` — for
 eigen-components of :math:`M` by something that removes them:
 
 +--------------+--------------+-------------------------------------------+-------------------------------------------------------------------------------------------+
-| **Method**   | **Family**   | **What it does**                          | **Effect on the convergence rate**                                                        |
+| **Method**  | **Family**  | **What it does**                         | **Effect on the convergence rate**                                                       |
 +==============+==============+===========================================+===========================================================================================+
 | Wielandt     | det. (also   | iterate                                   | DR                                                                                        |
 | shift        | MC)          | :math:`\left( A - F/k_{e} \right)^{- 1}F` | :math:`= \frac{k_{1}}{k_{0}}\  \rightarrow \ \frac{1/k_{0} - 1/k_{e}}{1/k_{1} - 1/k_{e}}` |
@@ -2223,7 +2249,9 @@ eigen-components of :math:`M` by something that removes them:
 
 .. figure:: media/rId164.png
 
-   Iteration schemes as recursions, and the convergence test that must    accompany them.  **Markov chains as recursions.** The Metropolis walker of Chapter 1 is a
+   Iteration schemes as recursions, and the convergence test that must    accompany them.  **Markov chains as recursions.
+
+** The Metropolis walker of Chapter 1 is a
 
 recursion
 :math:`\mathbf{r}^{(n + 1)} = \mathcal{M}\left( \mathbf{r}^{(n)},\xi_{n} \right)`
@@ -2354,13 +2382,15 @@ against power iteration.* The power-iteration count grows like
 
 .. figure:: media/rId171.png
 
-   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.  **Within-group solvers** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
+   Convergence history for :math:`a = 100` cm: power iteration against    Wielandt shift.  **Within-group solvers
+
+** (:math:`S_{8}`, 100 mfp, 1000 cells, uniform
 
 source):
 
 +-----------+----------+--------------------+-------------+--------------------+--------------+
 | :math:`c` | **SI     | :math:`\phi_{mid}` | **GMRES(20) | :math:`\phi_{mid}` | **DSA        |
-|           | sweeps** | **(SI)**           | sweeps**    | **(GMRES)**        | iterations** |
+|           | sweeps** | **(SI)**          | sweeps**   | **(GMRES)**       | iterations** |
 +===========+==========+====================+=============+====================+==============+
 | 0.9       | 154      | 9.999999           | 30          | 10.000000          | 10           |
 +-----------+----------+--------------------+-------------+--------------------+--------------+
@@ -2396,7 +2426,7 @@ optimum here.
 
 +--------------------+---------+---------+---------+-------+-------+-------+-------+-------+-------+
 | :math:`\delta`     | **0.1** | **0.2** | **0.5** | **1** | **2** | **3** | **4** | **6** | **8** |
-| **(bohr)**         |         |         |         |       |       |       |       |       |       |
+| **(bohr)**        |         |         |         |       |       |       |       |       |       |
 +====================+=========+=========+=========+=======+=======+=======+=======+=======+=======+
 | acceptance         | 0.98    | 0.96    | 0.89    | 0.79  | 0.61  | 0.46  | 0.35  | 0.20  | 0.12  |
 +--------------------+---------+---------+---------+-------+-------+-------+-------+-------+-------+
@@ -2501,9 +2531,9 @@ Monte Carlo tally.
 **Three kinds of convergence.**
 
 +----------------+-------------------------------------+---------------------+-------------------------------+-------------+
-| **Kind**       | **Quantity**                        | **Converges if**    | **Rate**                      | **Test**    |
+| **Kind**      | **Quantity**                       | **Converges if**   | **Rate**                     | **Test**   |
 +================+=====================================+=====================+===============================+=============+
-| Discretisation | :math:`u_{h} \rightarrow u` as      | consistent **and**  | :math:`O\left( h^{p} \right)` | observed    |
+| Discretisation | :math:`u_{h} \rightarrow u` as      | consistent **and** | :math:`O\left( h^{p} \right)` | observed    |
 |                | :math:`h \rightarrow 0`             | stable (Lax) [23]   |                               | order,      |
 |                |                                     |                     |                               | Richardson, |
 |                |                                     |                     |                               | GCI [22]    |
@@ -2609,7 +2639,7 @@ Codes: ``conv_demo.py`` / ``conv_demo.f90`` (Appendix C), modes
 :math:`3.3546 \times 10^{- 4}`):
 
 +-----------+--------------+------------------------------+------------------------------+-------------------------------+
-| **cells** | :math:`\tau` | **explicit Euler**           | **implicit (step)**          | **diamond difference**        |
+| **cells** | :math:`\tau` | **explicit Euler**          | **implicit (step)**         | **diamond difference**       |
 +===========+==============+==============================+==============================+===============================+
 | 1         | 4.0          | −7.0                         | 0.111                        | −0.600                        |
 +-----------+--------------+------------------------------+------------------------------+-------------------------------+
@@ -2633,13 +2663,15 @@ the negative-flux pitfall of Chapter 2.
 
 .. figure:: media/rId186.png
 
-   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  **Do Monte Carlo error bars mean what they say?** (1000 replicas each;
+   Lax equivalence: consistency plus stability gives convergence; the    shaded region is where explicit Euler is unstable.  **Do Monte Carlo error bars mean what they say?
+
+** (1000 replicas each;
 
 Fortran and Python identical):
 
 +------------------+-----------+-----------------------------------------+-----------------------------------------+-----------+----------+--------------+
-| **problem**      | :math:`N` | :math:`P\left( |err| < 1\sigma \right)` | :math:`P\left( |err| < 2\sigma \right)` | **mean**  | **mean   | **zero-score |
-|                  | **per     |                                         |                                         | :math:`R` | VOV**    | replicas**   |
+| **problem**     | :math:`N` | :math:`P\left( |err| < 1\sigma \right)` | :math:`P\left( |err| < 2\sigma \right)` | **mean** | **mean   | **zero-score |
+|                  | **per     |                                         |                                         | :math:`R` | VOV**   | replicas**  |
 |                  | replica** |                                         |                                         |           |          |              |
 +==================+===========+=========================================+=========================================+===========+==========+==============+
 | :math:`T = 2`,   | 1000      | 0.690                                   | 0.962                                   | 0.080     | 0.005    | 0            |
@@ -2658,7 +2690,7 @@ Fortran and Python identical):
 | :math:`c = 0.9`, |           |                                         |                                         |           |          |              |
 | implicit capture |           |                                         |                                         |           |          |              |
 +------------------+-----------+-----------------------------------------+-----------------------------------------+-----------+----------+--------------+
-| :math:`T = 10`,  | 2000      | **0.096**                               | **0.100**                               | 0.99      | **0.98** | **0.90**     |
+| :math:`T = 10`,  | 2000      | **0.096**                              | **0.100**                              | 0.99      | **0.98** | **0.90**    |
 | :math:`c = 0`,   |           |                                         |                                         |           |          |              |
 | analog           |           |                                         |                                         |           |          |              |
 +------------------+-----------+-----------------------------------------+-----------------------------------------+-----------+----------+--------------+
@@ -2683,7 +2715,7 @@ Richardson value is :math:`1.4 \times 10^{- 7}` — inside the GCI band.
 -------------------------------------------------
 
 +-----------------+-------------------------+-----------------------------------+------------------------------------------------+-------------+
-| **Method**      | **Quantity**            | **Theory**                        | **Observed**                                   | **Chapter** |
+| **Method**     | **Quantity**           | **Theory**                       | **Observed**                                  | **Chapter** |
 +=================+=========================+===================================+================================================+=============+
 | Monte Carlo     | RMS error vs :math:`N`  | −1/2                              | −0.493                                         | 1           |
 | (any estimator) |                         |                                   |                                                |             |
@@ -2811,11 +2843,11 @@ nuclides, and tested statistics. Each program has a different way of
 *describing* the problem to it:
 
 +----------------------+---------------------+-------------------+-----------------+------------------------+
-|                      | **Geant4**          | **MCNP6**         | **OpenMC**      | **SCALE**              |
+|                      | **Geant4**         | **MCNP6**        | **OpenMC**     | **SCALE**             |
 +======================+=====================+===================+=================+========================+
 | What it is           | C++ **toolkit**:    | ready program,    | ready program,  | **package** of         |
-|                      | you write a program | text **input      | **Python**      | sequences (MC and      |
-|                      |                     | deck**            | builds the      | deterministic)         |
+|                      | you write a program | text **input      | **Python**     | sequences (MC and      |
+|                      |                     | deck**           | builds the      | deterministic)         |
 |                      |                     |                   | input           |                        |
 +----------------------+---------------------+-------------------+-----------------+------------------------+
 | Main use             | detectors, medical, | criticality,      | reactor         | criticality safety,    |
@@ -2861,8 +2893,8 @@ its data sets, including the neutron data G4NDL (CMake option
 **The main classes (what you write).**
 
 +--------------------------------------------------------+----------------+-------------------+--------------------------+
-| **Class**                                              | **Mandatory?** | **What it does**  | **In our application     |
-|                                                        |                |                   | (Section 7.4)**          |
+| **Class**                                             | **Mandatory?** | **What it does** | **In our application     |
+|                                                        |                |                   | (Section 7.4)**         |
 +========================================================+================+===================+==========================+
 | ``main()``                                             | yes            | creates           | ``nsrc.cc``              |
 |                                                        |                | ``G4RunManager``, |                          |
@@ -2920,7 +2952,9 @@ when all events are done, your run action writes the results.
 
 .. figure:: media/rId195.png
 
-   How Geant4 processes a calculation: run, event, track and step, with    the user hooks.  **Typical commands in a macro.** ``/run/initialize`` (build geometry and
+   How Geant4 processes a calculation: run, event, track and step, with    the user hooks.  **Typical commands in a macro.
+
+** ``/run/initialize`` (build geometry and
 
 physics), ``/run/beamOn 1000000`` (start), ``/random/setSeeds 1 2``
 (reproducibility), ``/vis/open`` … (visualisation),
@@ -2976,7 +3010,9 @@ cycle are the source of the next, inactive cycles are skipped, and
 
 .. figure:: media/rId199.png
 
-   How MCNP processes a calculation.  **How to read the output.** Check, in this order: (1) warnings and fatal
+   How MCNP processes a calculation.  **How to read the output.
+
+** Check, in this order: (1) warnings and fatal
 
 errors at the top; (2) for ``KCODE``, the Shannon entropy and the final
 :math:`k_{eff}` with its confidence intervals; (3) for each tally, the
@@ -3007,7 +3043,7 @@ environment variable [26]; forgetting it is the most common first error.
 **The main Python objects.**
 
 +--------------------------------------------+-----------------------------+
-| **Object**                                 | **What it describes**       |
+| **Object**                                | **What it describes**      |
 +============================================+=============================+
 | ``openmc.Material``                        | nuclides/elements, density, |
 |                                            | :math:`S(\alpha,\beta)`     |
@@ -3053,7 +3089,9 @@ Python.
 
 .. figure:: media/rId203.png
 
-   How OpenMC processes a calculation.  **How to run our model.** ``python3 build_models.py godiva --run``
+   How OpenMC processes a calculation.  **How to run our model.
+
+** ``python3 build_models.py godiva --run``
 
 builds the model, runs OpenMC and prints the detector table (Section
 7.2).
@@ -3075,8 +3113,8 @@ input names it (``=csas6``, ``=csas1``, ``=mavric``, ``=t-depl`` …).
 Typical sequences used here:
 
 +--------------+----------------+---------------+----------------------------+
-| **Sequence** | **Modules      | **Method**    | **Our input**              |
-|              | called**       |               |                            |
+| **Sequence** | **Modules      | **Method**   | **Our input**             |
+|              | called**      |               |                            |
 +==============+================+===============+============================+
 | CSAS6        | XSProc →       | Monte Carlo   | ``godiva_csas6.inp``       |
 |              | KENO-VI        | :math:`k` (CE |                            |
@@ -3120,11 +3158,11 @@ with additional data files for plotting in Fulcrum.
 
    How SCALE processes a calculation: the runtime driver, XSProc and the    transport modules.  7.0.5 Which code for which task — and how they relate to our small codes
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 +-------------------+-------------------+-------------------+
-| **Task**          | **Our course      | **Production      |
-|                   | code**            | code(s)**         |
+| **Task**         | **Our course      | **Production      |
+|                   | code**           | code(s)**        |
 +===================+===================+===================+
 | :math:`k_{eff}`   | ``mc_keff`` (Ch.  | MCNP ``KCODE``,   |
 | of a bare system  | 1), ``sn_slab``,  | OpenMC            |
@@ -3201,7 +3239,9 @@ Ua-1-0-SP of Chapters 1–2 is a “one-group Godiva”.
 
 .. figure:: media/rId213.png
 
-   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).  **Status of the inputs.** None of the four production codes could be run
+   Geometry of the two problems in the :math:`z = 0` plane (detectors    drawn enlarged).  **Status of the inputs.
+
+** None of the four production codes could be run
 
 in the authoring environment (MCNP and SCALE are licence-controlled;
 Geant4 and OpenMC, with their nuclear data, were not installed). The
@@ -3217,7 +3257,7 @@ OpenMC builds the model as Python objects and writes XML; the file
 ``build_models.py`` creates both problems.
 
 +--------------------------------+---------------------------------------------------------------------------------+
-| **Function / object**          | **What it does**                                                                |
+| **Function / object**         | **What it does**                                                               |
 +================================+=================================================================================+
 | ``detector_cells(he3, outer)`` | builds the 15 ``openmc.Sphere`` surfaces and ``openmc.Cell``\ s; appends the    |
 |                                | outside half-space of each sphere to the list that defines the surrounding air  |
@@ -3229,7 +3269,7 @@ OpenMC builds the model as Python objects and writes XML; the file
 |                                | ``add_s_alpha_beta('c_H_in_CH2')``), lead, air; the cube and slab as            |
 |                                | ``RectangularParallelepiped`` regions; ``Settings(run_mode='fixed source')``;   |
 |                                | ``IndependentSource`` with ``stats.Point``, ``stats.Isotropic``,                |
-|                                | ``stats.Watt(a=1.025e6, b=2.926e-6)`` — **eV units**                            |
+|                                | ``stats.Watt(a=1.025e6, b=2.926e-6)`` — **eV units**                           |
 +--------------------------------+---------------------------------------------------------------------------------+
 | ``problem_b()``                | HEU material with ``set_density('sum')``;                                       |
 |                                | ``Settings(run_mode='eigenvalue', particles=10000, batches=300, inactive=50)``; |
@@ -3578,7 +3618,7 @@ below and links them with the toolkit. It is a *fixed-source* code; it
 has no built-in :math:`k`-eigenvalue iteration.
 
 +-------------------------------------------------+----------------------------------------------------+--------------------------------------------+
-| **File / class**                                | **Role**                                           | **Key calls**                              |
+| **File / class**                               | **Role**                                          | **Key calls**                             |
 +=================================================+====================================================+============================================+
 | ``nsrc.cc`` — ``main()``                        | creates the run manager, registers the user        | ``G4RunManagerFactory::CreateRunManager``, |
 |                                                 | classes, executes a macro                          | ``QGSP_BIC_HP`` (high-precision neutron    |
@@ -3642,7 +3682,7 @@ SCALE supplies **both** families of methods in one package, which makes
 it ideal for Chapter 8:
 
 +----------------------------+-------------------+------------------------------+
-| **Input**                  | **Sequence**      | **Method**                   |
+| **Input**                 | **Sequence**     | **Method**                  |
 +============================+===================+==============================+
 | ``godiva_csas6.inp``       | CSAS6 → KENO-VI   | continuous-energy Monte      |
 |                            |                   | Carlo :math:`k`-eigenvalue   |
@@ -3832,8 +3872,8 @@ answer.
 --------------------------------
 
 +-------------------+------------------------------------------------+-----------------------------------+
-|                   | **Deterministic (**\ :math:`S_{N}`\ **,        | **Monte Carlo**                   |
-|                   | diffusion, CP)**                               |                                   |
+|                   | **Deterministic (**\ :math:`S_{N}`\ **,        | **Monte Carlo**                  |
+|                   | diffusion, CP)**                              |                                   |
 +===================+================================================+===================================+
 | Error type        | systematic: truncation in angle, space, energy | statistical:                      |
 |                   |                                                | :math:`\sigma \propto N^{- 1/2}`; |
@@ -3873,7 +3913,7 @@ against the error in :math:`k` for the Fortran codes (process start-up
 included):
 
 +--------------------+----------------------+-----------------------------+--------------+
-| **Method**         | **settings**         | **error in** :math:`k`      | **time (s)** |
+| **Method**        | **settings**        | **error in** :math:`k`      | **time (s)** |
 +====================+======================+=============================+==============+
 | Monte Carlo        | :math:`N = 1000` ×   | :math:`2.2 \times 10^{- 3}` | 0.031        |
 |                    | 200 active           | (1σ)                        |              |
@@ -3919,8 +3959,8 @@ detector problems.
 -------------------
 
 +-------------------------+-------------------+---------------------------+
-| **Situation**           | **Preferred**     | **Reason (evidence in     |
-|                         |                   | these notes)**            |
+| **Situation**          | **Preferred**    | **Reason (evidence in     |
+|                         |                   | these notes)**           |
 +=========================+===================+===========================+
 | 1-D/2-D lattice cells,  | deterministic     | noiseless, fast, whole    |
 | many cases, sensitivity | (CP, MOC,         | solution; Table 2.3,      |
@@ -3938,7 +3978,7 @@ detector problems.
 | Small systems, voids,   | Monte Carlo or    | diffusion 5–11% low/high  |
 | streaming, strong       | high-order        | in :math:`k` (Table 2.3), |
 | absorbers               | transport — **not | Table 2.1                 |
-|                         | diffusion**       |                           |
+|                         | diffusion**      |                           |
 +-------------------------+-------------------+---------------------------+
 | Localised sources in    | Monte Carlo (or   | ray effects (Pitfall 3 of |
 | weakly scattering media | :math:`S_{N}`     | Ch. 2)                    |
@@ -3946,7 +3986,7 @@ detector problems.
 |                         | first-collision   |                           |
 |                         | source)           |                           |
 +-------------------------+-------------------+---------------------------+
-| Deep penetration,       | **hybrid**        | analog FOM falls by       |
+| Deep penetration,       | **hybrid**       | analog FOM falls by       |
 | detectors far behind    | (deterministic    | :math:`> 10^{3}` between  |
 | shields                 | adjoint + Monte   | 2 and 10 mfp (Table 1.3)  |
 |                         | Carlo)            |                           |
@@ -4524,7 +4564,7 @@ finite limit of :math:`f_{0}u_{0}`:
 :math:`R_{\max} = 60`:
 
 +-----------+-----------------------------+-----------------------------+-----------------------------+-----------------------------+------------------------------+
-| :math:`h` | **0.08**                    | **0.04**                    | **0.02**                    | **0.01**                    | **0.005**                    |
+| :math:`h` | **0.08**                   | **0.04**                   | **0.02**                   | **0.01**                   | **0.005**                   |
 +===========+=============================+=============================+=============================+=============================+==============================+
 | naive     | :math:`2.0 \times 10^{- 3}` | :math:`5.1 \times 10^{- 4}` | :math:`1.3 \times 10^{- 4}` | :math:`3.3 \times 10^{- 5}` | :math:`8.3 \times 10^{- 6}`  |
 | start:    |                             |                             |                             |                             |                              |
@@ -4544,8 +4584,6 @@ naive start at the same cost.
 .. figure:: media/rId245.png
 
    Numerov for hydrogen: the singular start degrades a fourth-order    method to second order.  Appendix C — Program Listings
-
-=============================
 
 All programs are distributed in the accompanying archive
 ``lecture_codes.zip`` with the same directory layout. Python 3 (NumPy,

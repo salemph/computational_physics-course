@@ -126,7 +126,9 @@ Logic chart
 
 .. figure:: media/image8.png
 
-   Logic chart of the barrier program (corrected scheme).  .. _python-3-code-1:  Python 3 code
+   Logic chart of the barrier program (corrected scheme).  
+
+.. _python-3-code-1:  Python 3 code
 
 -------------
 
@@ -510,8 +512,8 @@ Transmission for :math:`V_{0} = 5`, :math:`a = 1`, :math:`h = 0.01`,
 corrected scheme:
 
 +-------+--------------+--------------+------------+------------+----------+
-| **E** | **T          | **T exact**  | **\|ΔT\|** | **R**      | **R + T  |
-|       | Numerov**    |              |            |            | − 1**    |
+| **E** | **T          | **T exact** | **\|ΔT\|** | **R**     | **R + T  |
+|       | Numerov**   |              |            |            | − 1**   |
 +=======+==============+==============+============+============+==========+
 | 0.5   | 0.0035743425 | 0.0035743427 | 1.8e-10    | 0.99642566 | -9.9e-11 |
 +-------+--------------+--------------+------------+------------+----------+
@@ -542,7 +544,9 @@ the barrier :math:`T` oscillates and reaches 1 at the resonance
 
 .. figure:: media/image9.png
 
-   Problem 2. Probability density for an incident wave of unit    amplitude. For :math:`E = 2` (tunnelling) the standing-wave pattern    on the left shows strong reflection and :math:`|\psi|^{2}` decays    exponentially inside the barrier; for :math:`E = 8` the wave passes    almost freely. On the right :math:`|\psi|^{2} = T` is constant (pure    travelling wave).  .. figure:: media/image10.png    :width: 5.83333in     Problem 2. (a) Numerical and analytical transmission coefficients.    (b) Absolute error over the whole energy range at :math:`h = 0.01`.  **An important lesson about the flux check.** With the *uncorrected*
+   Problem 2. Probability density for an incident wave of unit    amplitude. For :math:`E = 2` (tunnelling) the standing-wave pattern    on the left shows strong reflection and :math:`|\psi|^{2}` decays    exponentially inside the barrier; for :math:`E = 8` the wave passes    almost freely. On the right :math:`|\psi|^{2} = T` is constant (pure    travelling wave).  .. figure:: media/image10.png    :width: 5.83333in     Problem 2. (a) Numerical and analytical transmission coefficients.    (b) Absolute error over the whole energy range at :math:`h = 0.01`.  **An important lesson about the flux check.
+
+** With the *uncorrected*
 
 schemes, :math:`R + T - 1` came out at the :math:`10^{- 14}` level for
 every :math:`h`, although :math:`T` itself was wrong by up to
@@ -565,9 +569,9 @@ Error analysis and convergence
 ------------------------------
 
 +-----------+--------------+-----------+-------------+--------------+-----------+-------------+
-| **h**     | **misaligned | **aligned | **corrected | **misaligned | **aligned | **corrected |
-|           | E=2**        | V₀/2      | E=2**       | E=8**        | V₀/2      | E=8**       |
-|           |              | E=2**     |             |              | E=8**     |             |
+| **h**    | **misaligned | **aligned | **corrected | **misaligned | **aligned | **corrected |
+|           | E=2**       | V₀/2      | E=2**      | E=8**       | V₀/2      | E=8**      |
+|           |              | E=2**    |             |              | E=8**    |             |
 +===========+==============+===========+=============+==============+===========+=============+
 | 0.1       | 8.9e-05      | 1.3e-04   | 8.4e-06     | 3.3e-03      | 6.1e-03   | 3.1e-04     |
 +-----------+--------------+-----------+-------------+--------------+-----------+-------------+
@@ -583,7 +587,7 @@ Error analysis and convergence
 +-----------+--------------+-----------+-------------+--------------+-----------+-------------+
 | 0.0015625 | 2.2e-08      | 4.4e-08   | 5.2e-12     | 7.8e-07      | 1.6e-06   | 5.9e-12     |
 +-----------+--------------+-----------+-------------+--------------+-----------+-------------+
-| **order** | **1.99**     | **1.90**  | **3.98**    | **2.01**     | **1.98**  | **3.96**    |
+| **order** | **1.99**    | **1.90** | **3.98**   | **2.01**    | **1.98** | **3.96**   |
 +-----------+--------------+-----------+-------------+--------------+-----------+-------------+
 
 .. figure:: media/image11.png

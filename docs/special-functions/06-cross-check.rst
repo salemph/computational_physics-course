@@ -20,7 +20,9 @@ figure.
 
 .. figure:: media/image25.png
 
-   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions** (worth knowing for
+   Convergence plots drawn from the Fortran output files. Left to right:    hydrogen (naive vs Frobenius start), angular equation, circular well    (start at first nodes vs at a fixed point), spherical well.  **Pitfalls met while writing the Fortran versions
+
+** (worth knowing for
 
 any Fortran work):
 

@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -556,55 +549,15 @@ factor <span class="math notranslate nohighlight">\(\epsilon\)</span> is <span c
 <span class="math notranslate nohighlight">\(\rho = 0.999\)</span> and <span class="math notranslate nohighlight">\(\epsilon = 10^{- 8}\)</span>, about 18 400.</p>
 <p><strong>Three accelerations, one idea.</strong> Each replaces the slow
 eigen-components of <span class="math notranslate nohighlight">\(M\)</span> by something that removes them:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>Family</strong></p></th>
-<th class="head"><p><strong>What it does</strong></p></th>
-<th class="head"><p><strong>Effect on the convergence rate</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Wielandt
-shift</p></td>
-<td><p>det. (also
-MC)</p></td>
-<td><p>iterate
-<span class="math notranslate nohighlight">\(\left( A - F/k_{e} \right)^{- 1}F\)</span>
-instead of <span class="math notranslate nohighlight">\(A^{- 1}F\)</span></p></td>
-<td><p>DR
-<span class="math notranslate nohighlight">\(= \frac{k_{1}}{k_{0}}\  \rightarrow \ \frac{1/k_{0} - 1/k_{e}}{1/k_{1} - 1/k_{e}}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p>DSA (Ch.
-2)</p></td>
-<td><p>det.</p></td>
-<td><p>diffusion solve corrects the flat error
-modes</p></td>
-<td><p><span class="math notranslate nohighlight">\(\rho = c\  \rightarrow \ \rho \leq 0.2247c\)</span> [8]</p></td>
-</tr>
-<tr class="row-even"><td><p>Krylov
-(GMRES)</p></td>
-<td><p>det.</p></td>
-<td><p>finds the best combination of
-<span class="math notranslate nohighlight">\(r,Kr,K^{2}r,\ldots\)</span></p></td>
-<td><p>iterations <span class="math notranslate nohighlight">\(\sim \sqrt{\kappa}\)</span>-like instead of <span class="math notranslate nohighlight">\(1/(1 - \rho)\)</span>; no diffusion
-operator needed [21]</p></td>
-</tr>
-<tr class="row-odd"><td><p>Optimal
-Metropolis
-step</p></td>
-<td><p>MC</p></td>
-<td><p>balances acceptance against step length</p></td>
-<td><p>minimises the integrated autocorrelation time <span class="math notranslate nohighlight">\(\tau_{int}\)</span></p></td>
-</tr>
-</tbody>
-</table>
-<figure class="align-default" id="id1">
-<img alt="monte-carlo-deterministic-methods/media/image30.png" src="monte-carlo-deterministic-methods/media/image30.png" />
+<figure class="align-default" id="id5">
+<img alt="../_images/image30.png" src="../_images/image30.png" />
 <figcaption>
-<p><span class="caption-text">Iteration schemes as recursions, and the convergence test that must    accompany them.  <strong>Markov chains as recursions.</strong> The Metropolis walker of Chapter 1 is a</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">Iteration schemes as recursions, and the convergence test that must    accompany them.  <a href="#id1"><span class="problematic" id="id2">**</span></a>Markov chains as recursions.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** The Metropolis walker of Chapter 1 is a</p>
 <p>recursion
 <span class="math notranslate nohighlight">\(\mathbf{r}^{(n + 1)}\mathcal{= M}\left( \mathbf{r}^{(n)},\xi_{n} \right)\)</span>
 whose transition kernel <span class="math notranslate nohighlight">\(\mathcal{K}\)</span> has the target
@@ -739,54 +692,16 @@ iterations</strong></p></th>
 <p><em>Table 5.1 — Wielandt shift (</em><span class="math notranslate nohighlight">\(k_{e} = k^{(n)} + 0.05\)</span><em>)
 against power iteration.</em> The power-iteration count grows like
 <span class="math notranslate nohighlight">\(1/(1 - DR)\)</span>; the Wielandt count hardly changes.</p>
-<figure class="align-default" id="id2">
-<img alt="monte-carlo-deterministic-methods/media/image31.png" src="monte-carlo-deterministic-methods/media/image31.png" />
+<figure class="align-default" id="id6">
+<img alt="../_images/image31.png" src="../_images/image31.png" />
 <figcaption>
-<p><span class="caption-text">Convergence history for <span class="math notranslate nohighlight">\(a = 100\)</span> cm: power iteration against    Wielandt shift.  <strong>Within-group solvers</strong> (<span class="math notranslate nohighlight">\(S_{8}\)</span>, 100 mfp, 1000 cells, uniform</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+<p><span class="caption-text">Convergence history for <span class="math notranslate nohighlight">\(a = 100\)</span> cm: power iteration against    Wielandt shift.  <a href="#id3"><span class="problematic" id="id4">**</span></a>Within-group solvers</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** (<span class="math notranslate nohighlight">\(S_{8}\)</span>, 100 mfp, 1000 cells, uniform</p>
 <p>source):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><div class="math notranslate nohighlight">
-\[c\]</div>
-</th>
-<th class="head"><p><strong>SI
-sweeps</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\phi_{mid}\)</span>
-<strong>(SI)</strong></p></th>
-<th class="head"><p><strong>GMRES(20)
-sweeps</strong></p></th>
-<th class="head"><p><span class="math notranslate nohighlight">\(\phi_{mid}\)</span>
-<strong>(GMRES)</strong></p></th>
-<th class="head"><p><strong>DSA
-iterations</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0.9</p></td>
-<td><p>154</p></td>
-<td><p>9.999999</p></td>
-<td><p>30</p></td>
-<td><p>10.000000</p></td>
-<td><p>10</p></td>
-</tr>
-<tr class="row-odd"><td><p>0.99</p></td>
-<td><p>1356</p></td>
-<td><p>99.968146</p></td>
-<td><p>100</p></td>
-<td><p>99.968241</p></td>
-<td><p>10</p></td>
-</tr>
-<tr class="row-even"><td><p>0.999</p></td>
-<td><p>9005</p></td>
-<td><p>875.920088</p></td>
-<td><p>414</p></td>
-<td><p>875.926700</p></td>
-<td><p>10</p></td>
-</tr>
-</tbody>
-</table>
 <p><em>Table 5.2 — Source iteration, GMRES and DSA.</em> At the slab centre the
 infinite-medium value <span class="math notranslate nohighlight">\(\phi = 1/(1 - c)\)</span> is reached for
 <span class="math notranslate nohighlight">\(c = 0.9\)</span> (10.0). GMRES needs 5–22 times fewer sweeps than SI;
@@ -809,52 +724,10 @@ acceptance 0.61; too small steps (<span class="math notranslate nohighlight">\(\
 give <span class="math notranslate nohighlight">\(\tau_{int} = 443\)</span>, too large (<span class="math notranslate nohighlight">\(\delta = 8\)</span>: acceptance
 0.12) give 67. The commonly quoted target “acceptance ≈ 0.5” is near the
 optimum here.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(\delta\)</span>
-<strong>(bohr)</strong></p></th>
-<th class="head"><p><strong>0.1</strong></p></th>
-<th class="head"><p><strong>0.2</strong></p></th>
-<th class="head"><p><strong>0.5</strong></p></th>
-<th class="head"><p><strong>1</strong></p></th>
-<th class="head"><p><strong>2</strong></p></th>
-<th class="head"><p><strong>3</strong></p></th>
-<th class="head"><p><strong>4</strong></p></th>
-<th class="head"><p><strong>6</strong></p></th>
-<th class="head"><p><strong>8</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>acceptance</p></td>
-<td><p>0.98</p></td>
-<td><p>0.96</p></td>
-<td><p>0.89</p></td>
-<td><p>0.79</p></td>
-<td><p>0.61</p></td>
-<td><p>0.46</p></td>
-<td><p>0.35</p></td>
-<td><p>0.20</p></td>
-<td><p>0.12</p></td>
-</tr>
-<tr class="row-odd"><td><div class="math notranslate nohighlight">
-\[\tau_{int}\]</div>
-</td>
-<td><p>443</p></td>
-<td><p>182</p></td>
-<td><p>26.8</p></td>
-<td><p>10.6</p></td>
-<td><p>6.1</p></td>
-<td><p>7.3</p></td>
-<td><p>10.8</p></td>
-<td><p>33.8</p></td>
-<td><p>67.2</p></td>
-</tr>
-</tbody>
-</table>
-<figure class="align-default" id="id3">
-<img alt="monte-carlo-deterministic-methods/media/image32.png" src="monte-carlo-deterministic-methods/media/image32.png" />
+<figure class="align-default" id="id7">
+<img alt="../_images/image32.png" src="../_images/image32.png" />
 <figcaption>
-<p><span class="caption-text">Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).  At <span class="math notranslate nohighlight">\(\delta = 1\)</span>, <span class="math notranslate nohighlight">\(N = 10^{5}\)</span>: naive error</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+<p><span class="caption-text">Integrated autocorrelation time of the Metropolis chain against step    size (labels: acceptance ratio).  At <span class="math notranslate nohighlight">\(\delta = 1\)</span>, <span class="math notranslate nohighlight">\(N = 10^{5}\)</span>: naive error</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p><span class="math notranslate nohighlight">\(2.9 \times 10^{- 4}\)</span>, <span class="math notranslate nohighlight">\(\tau_{int} = 10.2\)</span>,

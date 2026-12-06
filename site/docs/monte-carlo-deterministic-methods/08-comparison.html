@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../numerov/02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../numerov/02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -544,56 +537,6 @@ answer.</p>
 </section>
 <section id="accuracy-two-kinds-of-error">
 <h2>8.2 Accuracy: two kinds of error<a class="headerlink" href="#accuracy-two-kinds-of-error" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"></th>
-<th class="head"><p><strong>Deterministic (</strong><span class="math notranslate nohighlight">\(S_{N}\)</span><strong>,
-diffusion, CP)</strong></p></th>
-<th class="head"><p><strong>Monte Carlo</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Error type</p></td>
-<td><p>systematic: truncation in angle, space, energy</p></td>
-<td><p>statistical:
-<span class="math notranslate nohighlight">\(\sigma \propto N^{- 1/2}\)</span>;
-no truncation in angle, space or
-energy (continuous-energy codes)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Convergence</p></td>
-<td><p><span class="math notranslate nohighlight">\(O\left( h^{p} \right)\)</span>,
-<span class="math notranslate nohighlight">\(O\left( N^{- q} \right)\)</span>: we measured
-<span class="math notranslate nohighlight">\(p = 2.00\)</span> (diamond difference), angular
-<span class="math notranslate nohighlight">\(N^{- 2.1}\)</span> (Gauss–Legendre) or much
-faster (double-Gauss)</p></td>
-<td><p><span class="math notranslate nohighlight">\(N^{- 0.493}\)</span> measured,
-<span class="math notranslate nohighlight">\(N^{- 1/2}\)</span> theory, in
-<em>any</em> dimension</p></td>
-</tr>
-<tr class="row-even"><td><p>Error estimate</p></td>
-<td><p>requires mesh / quadrature refinement
-(Richardson)</p></td>
-<td><p>comes free with every tally, <em>if</em>
-histories are independent
-(Pitfall 2 of Ch. 1 shows when it
-is not)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Characteristic
-failure</p></td>
-<td><p>ray effects, negative fluxes, model error
-(diffusion: 5–11% in <span class="math notranslate nohighlight">\(k\)</span> for our small
-systems)</p></td>
-<td><p>undersampling of rare events,
-unconverged source,
-under-estimated σ</p></td>
-</tr>
-<tr class="row-even"><td><p>What you get</p></td>
-<td><p>the whole
-<span class="math notranslate nohighlight">\(\psi\left( \mathbf{r},\Omega,E \right)\)</span></p></td>
-<td><p>only the quantities tallied</p></td>
-</tr>
-</tbody>
-</table>
 <p>A deterministic result is <em>biased but noiseless</em>; a Monte Carlo result
 is <em>unbiased but noisy</em>. The deterministic bias can be made as small as
 desired by refinement, but it is easy to forget to check; the Monte
@@ -605,58 +548,8 @@ tallies converge far more slowly than global ones.</p>
 <p>For Ua-1-0-SL (one group, one dimension) we measured wall-clock time
 against the error in <span class="math notranslate nohighlight">\(k\)</span> for the Fortran codes (process start-up
 included):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Method</strong></p></th>
-<th class="head"><p><strong>settings</strong></p></th>
-<th class="head"><p><strong>error in</strong> <span class="math notranslate nohighlight">\(k\)</span></p></th>
-<th class="head"><p><strong>time
-(s)</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Monte Carlo</p></td>
-<td><p><span class="math notranslate nohighlight">\(N = 1000\)</span> × 200
-active</p></td>
-<td><p><span class="math notranslate nohighlight">\(2.2 \times 10^{- 3}\)</span>
-(1σ)</p></td>
-<td><p>0.031</p></td>
-</tr>
-<tr class="row-odd"><td><p>Monte Carlo</p></td>
-<td><p><span class="math notranslate nohighlight">\(N = 64\, 000\)</span> ×
-200 active</p></td>
-<td><p><span class="math notranslate nohighlight">\(3.3 \times 10^{- 4}\)</span>
-(1σ)</p></td>
-<td><p>1.76</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{8}\)</span>-DG,
-40 cells</p></td>
-<td></td>
-<td><div class="math notranslate nohighlight">
-\[8.0 \times 10^{- 5}\]</div>
-</td>
-<td><p>0.003</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(S_{16}\)</span>-DG,
-320 cells</p></td>
-<td></td>
-<td><div class="math notranslate nohighlight">
-\[1.9 \times 10^{- 7}\]</div>
-</td>
-<td><p>0.033</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(S_{32}\)</span>-DG,
-640 cells</p></td>
-<td></td>
-<td><div class="math notranslate nohighlight">
-\[5 \times 10^{- 8}\]</div>
-</td>
-<td><p>0.13</p></td>
-</tr>
-</tbody>
-</table>
 <figure class="align-default" id="id1">
-<img alt="monte-carlo-deterministic-methods/media/image39.png" src="monte-carlo-deterministic-methods/media/image39.png" />
+<img alt="../_images/image39.png" src="../_images/image39.png" />
 <figcaption>
 <p><span class="caption-text">Cost against accuracy for the one-group slab: the deterministic    method is several orders of magnitude cheaper in 1-D.  To match the <span class="math notranslate nohighlight">\(S_{16}\)</span> accuracy of <span class="math notranslate nohighlight">\(2 \times 10^{- 7}\)</span> Monte</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
@@ -682,126 +575,6 @@ detector problems.</p>
 </section>
 <section id="where-each-wins">
 <h2>8.4 Where each wins<a class="headerlink" href="#where-each-wins" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>Situation</strong></p></th>
-<th class="head"><p><strong>Preferred</strong></p></th>
-<th class="head"><p><strong>Reason (evidence in
-these notes)</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1-D/2-D lattice cells,
-many cases, sensitivity
-studies</p></td>
-<td><p>deterministic (CP, MOC,
-<span class="math notranslate nohighlight">\(S_{N}\)</span>)</p></td>
-<td><p>noiseless, fast, whole
-solution; Table 2.3,
-Section 8.3</p></td>
-</tr>
-<tr class="row-odd"><td><p>Full-core design with
-feedback and depletion</p></td>
-<td><p>deterministic (nodal
-diffusion) with
-lattice-code cross
-sections</p></td>
-<td><p>speed; small statistical
-noise would corrupt
-feedback</p></td>
-</tr>
-<tr class="row-even"><td><p>Criticality safety,
-benchmark analysis
-(Godiva)</p></td>
-<td><p>Monte Carlo</p></td>
-<td><p>exact geometry,
-continuous energy;
-Chapter 7</p></td>
-</tr>
-<tr class="row-odd"><td><p>Small systems, voids,
-streaming, strong
-absorbers</p></td>
-<td><p>Monte Carlo or high-order
-transport — <strong>not
-diffusion</strong></p></td>
-<td><p>diffusion 5–11% low/high
-in <span class="math notranslate nohighlight">\(k\)</span> (Table 2.3),
-Table 2.1</p></td>
-</tr>
-<tr class="row-even"><td><p>Localised sources in
-weakly scattering media</p></td>
-<td><p>Monte Carlo (or
-<span class="math notranslate nohighlight">\(S_{N}\)</span> with
-first-collision source)</p></td>
-<td><p>ray effects (Pitfall 3 of
-Ch. 2)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Deep penetration,
-detectors far behind
-shields</p></td>
-<td><p><strong>hybrid</strong> (deterministic
-adjoint + Monte Carlo)</p></td>
-<td><p>analog FOM falls by
-<span class="math notranslate nohighlight">\(&gt; 10^{3}\)</span> between
-2 and 10 mfp (Table 1.3)</p></td>
-</tr>
-<tr class="row-even"><td><p>Whole-field quantities
-(flux maps, adjoints,
-perturbations)</p></td>
-<td><p>deterministic</p></td>
-<td><p>MC gives only what is
-tallied</p></td>
-</tr>
-<tr class="row-odd"><td><p>Quantum ground states
-(hydrogen: 1 dimension
-after separation)</p></td>
-<td><p>deterministic</p></td>
-<td><p>FD/Numerov reach
-<span class="math notranslate nohighlight">\(10^{- 10}\)</span> in
-milliseconds</p></td>
-</tr>
-<tr class="row-even"><td><p>Quantum many-body
-ground states</p></td>
-<td><p>Monte Carlo (VMC, DMC)</p></td>
-<td><p>the dimension
-<span class="math notranslate nohighlight">\(3N_{e}\)</span> makes
-grids impossible; error
-<span class="math notranslate nohighlight">\(\propto N^{- 1/2}\)</span>
-in any dimension</p></td>
-</tr>
-<tr class="row-odd"><td><p>Resonance
-self-shielding, many
-temperatures and
-dilutions</p></td>
-<td><p>deterministic tables
-(Bondarenko, NR/WR) for
-production; Monte Carlo or
-fine-group slowing down
-for reference</p></td>
-<td><p>both exact methods agree
-within 1.2σ, NR fails by
-10% at low dilution
-(Table 4.1)</p></td>
-</tr>
-<tr class="row-even"><td><p>Within-group problems
-with
-<span class="math notranslate nohighlight">\(c \rightarrow 1\)</span></p></td>
-<td><p>deterministic with DSA or
-Krylov acceleration</p></td>
-<td><p>SI 9005 sweeps, GMRES
-414, DSA 10 (Table 5.2)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Large, loosely coupled
-cores (DR → 1)</p></td>
-<td><p>either, but accelerated:
-Wielandt / CMFD</p></td>
-<td><p>585 → 28 outer iterations
-(Table 5.1); MC local
-error bars 7.8× too small
-(Ch. 1)</p></td>
-</tr>
-</tbody>
-</table>
 <p><strong>The two families compute the same mathematics.</strong> Chapter 3 showed it
 most directly: Monte Carlo sampled the Neumann series of collisions term
 by term, the collision-probability recurrence summed the same terms, and

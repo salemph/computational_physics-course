@@ -63,14 +63,7 @@
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#logic-chart">Logic chart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="02-free-particle.html#id1">Part II — Problem 1: The free particle</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id2">Physics and analytical solution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id3">Numerical scheme</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#python-3-code">Python 3 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id4">Fortran 90 code</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#id5">Results, normalisation and verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
 </ul>
 </li>
@@ -637,10 +630,10 @@ it is added back.</p>
 </section>
 <section id="logic-chart">
 <span id="logic-chart-1"></span><h2>Logic chart<a class="headerlink" href="#logic-chart" title="Link to this heading"></a></h2>
-<figure class="align-default" id="id1">
+<figure class="align-default" id="id3">
 <img alt="../_images/image8.png" src="../_images/image8.png" />
 <figcaption>
-<p><span class="caption-text">Logic chart of the barrier program (corrected scheme).  .. _python-3-code-1:  Python 3 code</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">Logic chart of the barrier program (corrected scheme).</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <hr class="docutils" />
@@ -1014,107 +1007,18 @@ end program square_barrier
 <span id="results-normalisation-and-verification-1"></span><h2>Results, normalisation and verification<a class="headerlink" href="#results-normalisation-and-verification" title="Link to this heading"></a></h2>
 <p>Transmission for <span class="math notranslate nohighlight">\(V_{0} = 5\)</span>, <span class="math notranslate nohighlight">\(a = 1\)</span>, <span class="math notranslate nohighlight">\(h = 0.01\)</span>,
 corrected scheme:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>E</strong></p></th>
-<th class="head"><p><strong>T
-Numerov</strong></p></th>
-<th class="head"><p><strong>T exact</strong></p></th>
-<th class="head"><p><strong>|ΔT|</strong></p></th>
-<th class="head"><p><strong>R</strong></p></th>
-<th class="head"><p><strong>R + T
-− 1</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0.5</p></td>
-<td><p>0.0035743425</p></td>
-<td><p>0.0035743427</p></td>
-<td><p>1.8e-10</p></td>
-<td><p>0.99642566</p></td>
-<td><p>-9.9e-11</p></td>
-</tr>
-<tr class="row-odd"><td><p>1.0</p></td>
-<td><p>0.0089257613</p></td>
-<td><p>0.0089257617</p></td>
-<td><p>3.8e-10</p></td>
-<td><p>0.99107424</p></td>
-<td><p>-2.5e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>2.5</p></td>
-<td><p>0.0446653204</p></td>
-<td><p>0.0446653217</p></td>
-<td><p>1.3e-09</p></td>
-<td><p>0.95533468</p></td>
-<td><p>-1.2e-09</p></td>
-</tr>
-<tr class="row-odd"><td><p>4.0</p></td>
-<td><p>0.1459692940</p></td>
-<td><p>0.1459692993</p></td>
-<td><p>5.3e-09</p></td>
-<td><p>0.85403070</p></td>
-<td><p>-4.1e-09</p></td>
-</tr>
-<tr class="row-even"><td><p>4.9</p></td>
-<td><p>0.2684067226</p></td>
-<td><p>0.2684067332</p></td>
-<td><p>1.1e-08</p></td>
-<td><p>0.73159327</p></td>
-<td><p>-7.5e-09</p></td>
-</tr>
-<tr class="row-odd"><td><p>5.1</p></td>
-<td><p>0.3037780173</p></td>
-<td><p>0.3037780296</p></td>
-<td><p>1.2e-08</p></td>
-<td><p>0.69622197</p></td>
-<td><p>-8.4e-09</p></td>
-</tr>
-<tr class="row-even"><td><p>6.0</p></td>
-<td><p>0.4959493199</p></td>
-<td><p>0.4959493430</p></td>
-<td><p>2.3e-08</p></td>
-<td><p>0.50405067</p></td>
-<td><p>-1.4e-08</p></td>
-</tr>
-<tr class="row-odd"><td><p>8.0</p></td>
-<td><p>0.9041154211</p></td>
-<td><p>0.9041154557</p></td>
-<td><p>3.5e-08</p></td>
-<td><p>0.09588455</p></td>
-<td><p>-2.5e-08</p></td>
-</tr>
-<tr class="row-even"><td><p>9.935</p></td>
-<td><p>0.9999999717</p></td>
-<td><p>0.9999999995</p></td>
-<td><p>2.8e-08</p></td>
-<td><p>0.00000000</p></td>
-<td><p>-2.8e-08</p></td>
-</tr>
-<tr class="row-odd"><td><p>12.0</p></td>
-<td><p>0.9768235598</p></td>
-<td><p>0.9768235914</p></td>
-<td><p>3.2e-08</p></td>
-<td><p>0.02317641</p></td>
-<td><p>-2.7e-08</p></td>
-</tr>
-<tr class="row-even"><td><p>15.0</p></td>
-<td><p>0.9621790687</p></td>
-<td><p>0.9621791216</p></td>
-<td><p>5.3e-08</p></td>
-<td><p>0.03782090</p></td>
-<td><p>-2.7e-08</p></td>
-</tr>
-</tbody>
-</table>
 <p>Tunnelling (<span class="math notranslate nohighlight">\(E &lt; V_{0}\)</span>) gives small but finite <span class="math notranslate nohighlight">\(T\)</span>; above
 the barrier <span class="math notranslate nohighlight">\(T\)</span> oscillates and reaches 1 at the resonance
 <span class="math notranslate nohighlight">\(E \approx 9.935\)</span>.</p>
-<figure class="align-default" id="id2">
+<figure class="align-default" id="id4">
 <img alt="../_images/image9.png" src="../_images/image9.png" />
 <figcaption>
-<p><span class="caption-text">Problem 2. Probability density for an incident wave of unit    amplitude. For <span class="math notranslate nohighlight">\(E = 2\)</span> (tunnelling) the standing-wave pattern    on the left shows strong reflection and <span class="math notranslate nohighlight">\(|\psi|^{2}\)</span> decays    exponentially inside the barrier; for <span class="math notranslate nohighlight">\(E = 8\)</span> the wave passes    almost freely. On the right <span class="math notranslate nohighlight">\(|\psi|^{2} = T\)</span> is constant (pure    travelling wave).  .. figure:: media/image10.png    :width: 5.83333in     Problem 2. (a) Numerical and analytical transmission coefficients.    (b) Absolute error over the whole energy range at <span class="math notranslate nohighlight">\(h = 0.01\)</span>.  <strong>An important lesson about the flux check.</strong> With the <em>uncorrected</em></span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+<p><span class="caption-text">Problem 2. Probability density for an incident wave of unit    amplitude. For <span class="math notranslate nohighlight">\(E = 2\)</span> (tunnelling) the standing-wave pattern    on the left shows strong reflection and <span class="math notranslate nohighlight">\(|\psi|^{2}\)</span> decays    exponentially inside the barrier; for <span class="math notranslate nohighlight">\(E = 8\)</span> the wave passes    almost freely. On the right <span class="math notranslate nohighlight">\(|\psi|^{2} = T\)</span> is constant (pure    travelling wave).  .. figure:: media/image10.png    :width: 5.83333in     Problem 2. (a) Numerical and analytical transmission coefficients.    (b) Absolute error over the whole energy range at <span class="math notranslate nohighlight">\(h = 0.01\)</span>.  <a href="#id1"><span class="problematic" id="id2">**</span></a>An important lesson about the flux check.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+<div class="legend">
+</div>
 </figcaption>
 </figure>
+<p>** With the <em>uncorrected</em></p>
 <p>schemes, <span class="math notranslate nohighlight">\(R + T - 1\)</span> came out at the <span class="math notranslate nohighlight">\(10^{- 14}\)</span> level for
 every <span class="math notranslate nohighlight">\(h\)</span>, although <span class="math notranslate nohighlight">\(T\)</span> itself was wrong by up to
 <span class="math notranslate nohighlight">\(10^{- 4}\)</span> (e.g. aligned grid, <span class="math notranslate nohighlight">\(h = 0.01\)</span>, <span class="math notranslate nohighlight">\(E = 4\)</span>:
@@ -1132,96 +1036,10 @@ above.)</p>
 </section>
 <section id="error-analysis-and-convergence">
 <span id="error-analysis-and-convergence-1"></span><h2>Error analysis and convergence<a class="headerlink" href="#error-analysis-and-convergence" title="Link to this heading"></a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p><strong>h</strong></p></th>
-<th class="head"><p><strong>misaligned
-E=2</strong></p></th>
-<th class="head"><p><strong>aligned
-V₀/2
-E=2</strong></p></th>
-<th class="head"><p><strong>corrected
-E=2</strong></p></th>
-<th class="head"><p><strong>misaligned
-E=8</strong></p></th>
-<th class="head"><p><strong>aligned
-V₀/2
-E=8</strong></p></th>
-<th class="head"><p><strong>corrected
-E=8</strong></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0.1</p></td>
-<td><p>8.9e-05</p></td>
-<td><p>1.3e-04</p></td>
-<td><p>8.4e-06</p></td>
-<td><p>3.3e-03</p></td>
-<td><p>6.1e-03</p></td>
-<td><p>3.1e-04</p></td>
-</tr>
-<tr class="row-odd"><td><p>0.05</p></td>
-<td><p>2.3e-05</p></td>
-<td><p>3.9e-05</p></td>
-<td><p>5.4e-07</p></td>
-<td><p>8.0e-04</p></td>
-<td><p>1.6e-03</p></td>
-<td><p>2.1e-05</p></td>
-</tr>
-<tr class="row-even"><td><p>0.025</p></td>
-<td><p>5.7e-06</p></td>
-<td><p>1.1e-05</p></td>
-<td><p>3.4e-08</p></td>
-<td><p>2.0e-04</p></td>
-<td><p>3.9e-04</p></td>
-<td><p>1.3e-06</p></td>
-</tr>
-<tr class="row-odd"><td><p>0.0125</p></td>
-<td><p>1.4e-06</p></td>
-<td><p>2.8e-06</p></td>
-<td><p>2.2e-09</p></td>
-<td><p>5.0e-05</p></td>
-<td><p>9.9e-05</p></td>
-<td><p>8.5e-08</p></td>
-</tr>
-<tr class="row-even"><td><p>0.00625</p></td>
-<td><p>3.6e-07</p></td>
-<td><p>7.0e-07</p></td>
-<td><p>1.4e-10</p></td>
-<td><p>1.2e-05</p></td>
-<td><p>2.5e-05</p></td>
-<td><p>5.3e-09</p></td>
-</tr>
-<tr class="row-odd"><td><p>0.003125</p></td>
-<td><p>8.9e-08</p></td>
-<td><p>1.8e-07</p></td>
-<td><p>7.9e-12</p></td>
-<td><p>3.1e-06</p></td>
-<td><p>6.2e-06</p></td>
-<td><p>3.2e-10</p></td>
-</tr>
-<tr class="row-even"><td><p>0.0015625</p></td>
-<td><p>2.2e-08</p></td>
-<td><p>4.4e-08</p></td>
-<td><p>5.2e-12</p></td>
-<td><p>7.8e-07</p></td>
-<td><p>1.6e-06</p></td>
-<td><p>5.9e-12</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>order</strong></p></td>
-<td><p><strong>1.99</strong></p></td>
-<td><p><strong>1.90</strong></p></td>
-<td><p><strong>3.98</strong></p></td>
-<td><p><strong>2.01</strong></p></td>
-<td><p><strong>1.98</strong></p></td>
-<td><p><strong>3.96</strong></p></td>
-</tr>
-</tbody>
-</table>
-<figure class="align-default" id="id3">
+<figure class="align-default" id="id5">
 <img alt="../_images/image11.png" src="../_images/image11.png" />
 <figcaption>
-<p><span class="caption-text">Problem 2, convergence of <span class="math notranslate nohighlight">\(T\)</span>. A step in the potential reduces    Numerov to second order whether or not the edge lies on a node; only    the corrected treatment restores the fourth order (slope 4), until    the round-off floor.  Conclusions: (i) a discontinuous potential is the most common way to</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+<p><span class="caption-text">Problem 2, convergence of <span class="math notranslate nohighlight">\(T\)</span>. A step in the potential reduces    Numerov to second order whether or not the edge lies on a node; only    the corrected treatment restores the fourth order (slope 4), until    the round-off floor.  Conclusions: (i) a discontinuous potential is the most common way to</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>lose the advertised accuracy of Numerov without noticing; (ii) simply

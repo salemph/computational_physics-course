@@ -68,15 +68,17 @@ Numerical scheme
 
 .. figure:: media/image12.png
 
-   The instability fault and its cure. (a) Shooting from the left only:    an energy error of :math:`10^{- 6}` makes :math:`\psi` explode beyond    the turning point. (b) Two-sided shooting at a trial energy that is    not an eigenvalue: the two pieces meet with a kink at the matching    node; the kink vanishes when :math:`D(E) = 0`.  .. _logic-chart-2:  Logic chart
+   The instability fault and its cure. (a) Shooting from the left only:    an energy error of :math:`10^{- 6}` makes :math:`\psi` explode beyond    the turning point. (b) Two-sided shooting at a trial energy that is    not an eigenvalue: the two pieces meet with a kink at the matching    node; the kink vanishes when :math:`D(E) = 0`.  
+
+.. _logic-chart-2:  Logic chart
 
 -----------
 
 .. figure:: media/image13.png
 
-   Logic chart of the harmonic-oscillator program.  .. _python-3-code-2:  Python 3 code
+   Logic chart of the harmonic-oscillator program.  
 
--------------
+.. _python-3-code-2:  Python 3 code
 
 File: ``p3_harmonic_oscillator.py``
 
@@ -578,8 +580,8 @@ Results, normalisation and verification
 Box :math:`\lbrack - 7,7\rbrack`, :math:`N = 1400` (:math:`h = 0.01`):
 
 +-------+----------------+-----------+------------+----------------+-----------+----------+----------+
-| **n** | **Eₙ Numerov** | **exact** | **\|ΔE\|** | **∫ψ²dx**      | **max|ψ − | **⟨V⟩**  | **Eₙ/2** |
-|       |                |           |            |                | ψₑₓ\|**   |          |          |
+| **n** | **Eₙ Numerov** | **exact** | **\|ΔE\|** | **∫ψ²dx**     | **max|ψ − | **⟨V⟩** | **Eₙ/2** |
+|       |                |           |            |                | ψₑₓ\|**  |          |          |
 +=======+================+===========+============+================+===========+==========+==========+
 | 0     | 0.499999999961 | 0.5       | 3.9e-11    | 1.000000000000 | 7.1e-11   | 0.250000 | 0.2500   |
 +-------+----------------+-----------+------------+----------------+-----------+----------+----------+
@@ -602,16 +604,16 @@ the right number of nodes, and the virial theorem
 
 .. figure:: media/image14.png
 
-   Problem 3. (a) The normalised numerical eigenfunctions (lines) and    the exact Hermite functions (dots), drawn at the height of their    energy inside the potential. (b) Pointwise error; it is largest for    the highest state and in the classically forbidden tails.  .. _error-analysis-and-convergence-2:  Error analysis and convergence
+   Problem 3. (a) The normalised numerical eigenfunctions (lines) and    the exact Hermite functions (dots), drawn at the height of their    energy inside the potential. (b) Pointwise error; it is largest for    the highest state and in the classically forbidden tails.  
 
-------------------------------
+.. _error-analysis-and-convergence-2:  Error analysis and convergence
 
 Three error sources are separated.
 
 **(a) Discretisation error** (vary :math:`h` at fixed :math:`L = 7`):
 
 +-------+-----------+-------------+-----------+-------------+-----------+-------------+-----------+
-| **N** | **h**     | **\|ΔE₀\|** | **ratio** | **\|ΔE₂\|** | **ratio** | **\|ΔE₄\|** | **ratio** |
+| **N** | **h**    | **\|ΔE₀\|** | **ratio** | **\|ΔE₂\|** | **ratio** | **\|ΔE₄\|** | **ratio** |
 +=======+===========+=============+===========+=============+===========+=============+===========+
 | 70    | 0.2       | 6.28e-06    | —         | 1.58e-04    | —         | 8.18e-04    | —         |
 +-------+-----------+-------------+-----------+-------------+-----------+-------------+-----------+
@@ -640,7 +642,7 @@ five halvings; then the round-off floor
 :math:`\left| \psi_{n}(L) \right|^{2} \sim e^{- L^{2}}`.
 
 +----------+-------------------+-------------------+-------------------+
-| **L**    | **\|ΔE₀\|**       | **\|ΔE₂\|**       | **\|ΔE₄\|**       |
+| **L**   | **\|ΔE₀\|**      | **\|ΔE₂\|**      | **\|ΔE₄\|**      |
 +==========+===================+===================+===================+
 | 3.0      | 3.9e-04           | 4.1e-02           | 4.5e-01           |
 +----------+-------------------+-------------------+-------------------+

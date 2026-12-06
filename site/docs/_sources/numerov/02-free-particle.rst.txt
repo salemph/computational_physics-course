@@ -492,8 +492,8 @@ Results, normalisation and verification
 :math:`X = 10`\ **, i.e. about 3 wavelengths).**
 
 +-------+---------+------------------+-----------+-------------------+-----------+
-| **N** | **h**   | **error (exact   | **ratio** | **error (Taylor   | **ratio** |
-|       |         | start)**         |           | start)**          |           |
+| **N** | **h**  | **error (exact   | **ratio** | **error (Taylor   | **ratio** |
+|       |         | start)**        |           | start)**         |           |
 +=======+=========+==================+===========+===================+===========+
 | 25    | 0.400   | 1.55e-02         | —         | 1.14e-01          | —         |
 +-------+---------+------------------+-----------+-------------------+-----------+
@@ -520,8 +520,8 @@ analysis of Part I (fault no. 2).
 **(**\ :math:`h = 0.005`\ **).**
 
 +-------+-----------------+-----------------+---------+----------------+------------+
-| **n** | **Eₙ Numerov**  | **Eₙ exact**    | **rel.  | **∫ψ²dx**      | **max|ψ −  |
-|       |                 |                 | error** |                | ψₑₓ\|**    |
+| **n** | **Eₙ Numerov** | **Eₙ exact**   | **rel.  | **∫ψ²dx**     | **max|ψ −  |
+|       |                 |                 | error** |                | ψₑₓ\|**   |
 +=======+=================+=================+=========+================+============+
 | 1     | 4.934802199274  | 4.934802200545  | 2.6e-10 | 1.000000000000 | 1.6e-11    |
 +-------+-----------------+-----------------+---------+----------------+------------+
@@ -543,8 +543,6 @@ higher states have shorter wavelengths and are resolved by fewer points.
 
    Problem 1. (a) Numerov solution of the free particle compared with    :math:`sinkx`. (b) The first four normalised eigenfunctions in the    box (dots) on top of the exact ones (grey).  Error analysis and convergence
 
-------------------------------
-
 .. figure:: media/image7.png
 
    Problem 1, convergence. (a) Global error of the free-particle    integration: slope 4 with the exact start, slope 2 with the Taylor    start. (b) Relative error of :math:`E_{1},E_{2},E_{3}` in the box:    slope 4 until the round-off floor near :math:`10^{- 10}` is reached.  Observations:  - The eigenvalue errors fall with fitted orders 3.90, 4.00, 4.00 for   :math:`n = 1,2,3`.
@@ -560,15 +558,9 @@ higher states have shorter wavelengths and are resolved by fewer points.
   
   
   
-Part II — Problem 1: The free particle
-======================================
 
-Physics and analytical solution
--------------------------------
 For :math:`V = 0` the Schrödinger equation is :math:`\psi'' = -k^2 \psi`. Its general solution is :math:`\psi(x) = A e^{ikx} + B e^{-ikx}`. 
 
-Numerical scheme
-----------------
 For the unbounded free particle (Part A), we integrate with Numerov and measure the global error vs. step :math:`h`. For the particle in a box (Part B), we impose :math:`\psi(0) = \psi(L) = 0` and use shooting + bisection to find the eigenvalues.
 
 Python 3 code
@@ -603,20 +595,17 @@ Here is the actual interactive Python code for this problem. You can edit it and
    psi = numerov(k2, 0.0, np.sin(k * h), h)
    exact = np.sin(k * x)
    
+   plt.figure(figsize=(8,4))
    plt.plot(x, exact, color="#888888", lw=1, label="exact sin(kx)")
    plt.plot(x[::4], psi[::4], "o", ms=4, color="#2a78d6", label="Numerov")
    plt.xlabel("x")
-   plt.ylabel(r"$\psi(x)$")
+   plt.ylabel("Psi(x)")
    plt.legend()
-   plt.show()
 
-Fortran 90 code
----------------
+
 The equivalent Fortran 90 code is available in the attached course materials.
 *(You can use `.. literalinclude:: ../../lecture/Numerov/Numerov_codes/fortran/p1_free_particle.f90` here if you want to display the raw file).*
 
-Results, normalisation and verification
----------------------------------------
 The global error drops by a factor of 16 every time :math:`h` is halved, confirming the :math:`O(h^4)` order. With a Taylor start instead of an exact start, the error only drops by a factor of 4 (order :math:`O(h^2)`).
 
 Error analysis and convergence

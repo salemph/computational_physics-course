@@ -62,7 +62,7 @@ over random flights — of Monte Carlo.
 ----------------------------
 
 +--------------+---------------------------------+-----------------------------------+
-|              | **Deterministic**               | **Monte Carlo**                   |
+|              | **Deterministic**              | **Monte Carlo**                  |
 +==============+=================================+===================================+
 | What is      | the *equation*: phase space is  | nothing in the equation; the      |
 | approximated | discretised (energy groups,     | *answer* is a sample mean         |
