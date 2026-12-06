@@ -1,0 +1,13 @@
+{
+  "slug": "special-functions",
+  "title": "Special Functions in Mathematical Physics",
+  "description": "Laguerre, Legendre, Bessel and spherical Bessel functions, with computational examples and applications in mathematical physics.",
+  "workspace_url": "/computational_physics-course/lab/index.html?path=special-functions",
+  "workspace_path": "special-functions",
+  "lessons": [
+    { "number": 1, "title": "Laguerre functions",           "file": "01-laguerre-functions.html" },
+    { "number": 2, "title": "Legendre functions",           "file": "02-legendre-functions.html" },
+    { "number": 3, "title": "Bessel functions",             "file": "03-bessel-functions.html" },
+    { "number": 4, "title": "Spherical Bessel functions",   "file": "04-spherical-bessel-functions.html" }
+  ]
+}

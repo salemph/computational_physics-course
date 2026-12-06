@@ -32,7 +32,8 @@ COURSE_INFO = {
         "Special Functions in Mathematical Physics",
         "Laguerre, Legendre, Bessel and spherical Bessel functions, with computational examples and applications in mathematical physics.",
     ),
-    "MonteCarlo_Deterministic_Methodds": (
+    # ADD THIS BLOCK HERE:
+    "MonteCarlo_Deterministic_Methods": (
         "Monte Carlo and Deterministic Methods",
         "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
     ),
@@ -117,11 +118,8 @@ def main() -> None:
             folder.name, (re.sub(r"[_-]+", " ", folder.name).title(), "Interactive course lessons and computational resources.")
         )
 
-        course_destination = COURSE_OUT / slug
         code_destination = FILES_OUT / slug
-        shutil.rmtree(course_destination, ignore_errors=True)
         shutil.rmtree(code_destination, ignore_errors=True)
-        course_destination.mkdir(parents=True, exist_ok=True)
         code_destination.mkdir(parents=True, exist_ok=True)
 
         notebook_items = []

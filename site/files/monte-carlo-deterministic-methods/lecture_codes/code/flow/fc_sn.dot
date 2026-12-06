@@ -1,0 +1,16 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="Quadrature {μ_n, w_n} (Gauss / double-Gauss)\nmesh Δx ; initial φ⁰, k⁰", fillcolor="#fff4e8", color="#f47230"];
+  o [label="OUTER (power) iteration:\nfission source F = νΣf φ / k"];
+  i [label="INNER (source) iteration ℓ:\nq_i = ½(Σs φ_i^ℓ + F_i)"];
+  s1 [label="Sweep μ_n < 0 right→left (vacuum / reflective BC)\nψ_c=(q+2|μ|ψ_in/Δx)/(Σt+2|μ|/Δx), ψ_out=2ψ_c−ψ_in"];
+  s2 [label="Sweep μ_n > 0 left→right\naccumulate φ^{ℓ+½} = Σ w_n ψ_c"];
+  dsa [label="DSA? solve  −(Dφ')' + Σa f = Σs(φ^{ℓ+½} − φ^ℓ)\nφ^{ℓ+1} = φ^{ℓ+½} + f", fillcolor="#e9f8f4", color="#00b894"];
+  ci [label="‖φ^{ℓ+1} − φ^ℓ‖ < ε_in ?", shape=diamond, fillcolor="#ffffff"];
+  k [label="k ← k · Σ νΣf φ_new / Σ νΣf φ_old"];
+  co [label="|Δk| < ε_k ?", shape=diamond, fillcolor="#ffffff"];
+  z [label="k, φ(x), flux ratios, currents", fillcolor="#fff4e8", color="#f47230"];
+  a -> o -> i -> s1 -> s2 -> dsa -> ci; ci -> i [label=" no"]; ci -> k [label=" yes"]; k -> co; co -> o [label=" no"]; co -> z [label=" yes"];
+}

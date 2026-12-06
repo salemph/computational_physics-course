@@ -1,0 +1,18 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="mcnp6 i=input  (tasks N for threads)", fillcolor="#fff4e8", color="#f47230"];
+  b [label="Read & check input: cells, surfaces, materials, source, tallies\n(fatal errors stop here; plot geometry with ip)"];
+  c [label="Load nuclear data (xsdir → ACE tables .80c, poly.20t …)"];
+  d [label="SDEF: sample source particle\n(or KCODE: take site from fission bank)"];
+  e [label="Track: distance to collision  −ln ξ / Σt  vs distance to surface"];
+  f [label="crosses surface? → enter next cell\n(importance / weight window: split or roulette)"];
+  g [label="collision: choose nuclide, reaction, new E and Ω\n(implicit capture, S(α,β), fission sites to bank)"];
+  h [label="TALLIES score (F1 current, F4 track length, F5 point detector…)"];
+  i [label="history finished?", shape=diamond, fillcolor="#ffffff"];
+  j [label="NPS reached? / KCODE cycles done?", shape=diamond, fillcolor="#ffffff"];
+  k [label="Output: OUTP (results + 10 statistical checks), RUNTPE (restart), MCTAL, MESHTAL", fillcolor="#fff4e8", color="#f47230"];
+  a -> b -> c -> d -> e; e -> f [label=" boundary first"]; e -> g [label=" collision first"];
+  f -> h; g -> h; h -> i; i -> e [label=" no"]; i -> j [label=" yes"]; j -> d [label=" no"]; j -> k [label=" yes"];
+}

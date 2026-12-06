@@ -1,0 +1,12 @@
+{
+  "slug": "numerov",
+  "title": "Numerov Method and Quantum Problems",
+  "description": "Numerical integration of second-order differential equations, quantum bound states, scattering, convergence and stability.",
+  "workspace_url": "/computational_physics-course/lab/index.html?path=numerov",
+  "workspace_path": "numerov",
+  "lessons": [
+    { "number": 1, "title": "Free particle",               "file": "01-free-particle.html" },
+    { "number": 2, "title": "Square potential barrier",    "file": "02-square-potential-barrier.html" },
+    { "number": 3, "title": "Harmonic oscillator",         "file": "03-harmonic-oscillator.html" }
+  ]
+}

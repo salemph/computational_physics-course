@@ -1,0 +1,22 @@
+digraph G {
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=200, bgcolor="white"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef5fd", color="#257de0", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#5c5c5c", arrowsize=0.7];
+  a [label="main(): create G4RunManager\nregister DetectorConstruction, PhysicsList, ActionInitialization", fillcolor="#fff4e8", color="#f47230"];
+  b [label="/run/initialize\nbuild geometry (Construct)\nbuild physics tables (cross sections, processes)"];
+  c [label="/run/beamOn N  →  RUN starts\nRunAction::BeginOfRunAction"];
+  d [label="EVENT i: PrimaryGeneratorAction::GeneratePrimaries\n(sample source particle: position, direction, energy)"];
+  e [label="STACK: primary + all secondaries waiting to be tracked"];
+  f [label="TRACK: take one particle from the stack"];
+  g [label="STEP: every active process proposes an interaction length;\nthe shortest one (or the next boundary) limits the step"];
+  h [label="move particle; AlongStep actions (e.g. energy loss)\nPostStep action of the winning process (scatter, capture, fission…)\nsecondaries → STACK"];
+  i [label="SteppingAction::UserSteppingAction\n(YOUR SCORING: track length, reactions…)", fillcolor="#e9f8f4", color="#00b894"];
+  j [label="particle alive & inside world?", shape=diamond, fillcolor="#ffffff"];
+  k [label="stack empty?", shape=diamond, fillcolor="#ffffff"];
+  l [label="EventAction::EndOfEventAction"];
+  m [label="more events?", shape=diamond, fillcolor="#ffffff"];
+  n [label="RunAction::EndOfRunAction\nnormalise & write results (CSV / ROOT)", fillcolor="#fff4e8", color="#f47230"];
+  a -> b -> c -> d -> e -> f -> g -> h -> i -> j;
+  j -> g [label=" yes: next step"]; j -> k [label=" no: track ends"];
+  k -> f [label=" no"]; k -> l [label=" yes"]; l -> m; m -> d [label=" yes"]; m -> n [label=" no"];
+}

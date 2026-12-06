@@ -1,0 +1,62 @@
+[
+  {
+    "url": "/course/monte-carlo-deterministic-methods/01_mc_fixed_source.html",
+    "title": "01_mc_fixed_source",
+    "headings": [],
+    "excerpt": "01 Mc Fixed Source | Computational Physics ∇ COMPUTATIONAL PHYSICS ← Back to Course Home Course Overview LESSONS 01 Monte Carlo criticality of a bare slab"
+  },
+  {
+    "url": "/course/monte-carlo-deterministic-methods/02_mc_keff.html",
+    "title": "02_mc_keff",
+    "headings": [],
+    "excerpt": "02 Mc Keff | Computational Physics ∇ COMPUTATIONAL PHYSICS ← Back to Course Home Course Overview LESSONS 01 Monte Carlo criticality of a bare slab"
+  },
+  {
+    "url": "/course/monte-carlo-deterministic-methods/03_sn_transport.html",
+    "title": "03_sn_transport",
+    "headings": [],
+    "excerpt": "03 Sn Transport | Computational Physics ∇ COMPUTATIONAL PHYSICS ← Back to Course Home Course Overview LESSONS 01 Monte Carlo criticality of a bare slab"
+  },
+  {
+    "url": "/course/monte-carlo-deterministic-methods/04_diffusion.html",
+    "title": "04_diffusion",
+    "headings": [],
+    "excerpt": "04 Diffusion | Computational Physics ∇ COMPUTATIONAL PHYSICS ← Back to Course Home Course Overview LESSONS 01 Monte Carlo criticality of a bare slab"
+  },
+  {
+    "url": "/course/monte-carlo-deterministic-methods.html",
+    "title": "Monte Carlo and Deterministic Methods",
+    "headings": [
+      "From mathematical model to numerical result.",
+      "Interactive lessons",
+      "Source material"
+    ],
+    "excerpt": "Monte Carlo and Deterministic Methods | Computational Physics Skip to content ∇ COMPUTATIONAL PHYSICS ☰ Courses JupyterLite Home COMPUTATIONAL PHYSICS / COURSE MATHEMATICAL METHODS · NUMERICAL COMPUTATION Monte Carlo and Deterministic Methods Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods. Open course workspace ↗ All courses → COMPUTATIONAL NOTEBOOK 01 — 04 NUMERICAL METHOD f(x + h) f(x)   f(x − h) DISCRETISATION MODEL → ALGORITHM → RESULT ON THIS PAGE Overview Interactive lessons Source material Learn the mathematics. Test the computation. COURSE CONTENTS 01 · Monte Carlo criticality of a bare slab 01 PHYSICAL MODEL From mathematical model to numerical result. A focused workspace for studying the methods, implementing the algorithms, and examining the numerical behaviour behind the physics. Move between the lesson material and the computational environment as you work. 01 / THEORY Understand the model Equations, assumptions and boundary conditions. 02 / METHOD Build the algorithm Discretisation and numerical implementation. 03 / COMPUTE Test the result Run code, inspect output and assess behaviour. 02 LEARN BY DOING Interactive lessons Read the lesson directly on this page. Edit and run Python cells in your browser; JupyterLite remains available as an optional full workspace. LESSON 01 01 Mc Fixed Source lessons/01_mc_fixed_source.ipynb ↗ LESSON 02 Monte Carlo criticality of a bare slab lessons/02_mc_keff.ipynb ↗ LESSON 03 03 Sn Transport lessons/03_sn_transport.ipynb ↗ LESSON 04 04 Diffusion lessons/04_diffusion.ipynb ↗ 03 COMPUTATIONAL RESOURCES Source material Browse the course's organised code directories in the browser workspace. Runtime support depends on the language and package requirements. ⌘ lecture codes Browse files in the course workspace ↗ YOUR COMPUTATIONAL WORKSPACE Continue in JupyterLite Open the course files, explore the available notebooks and work with the code. Launch workspace ↗ ∇   CO"
+  },
+  {
+    "url": "/course/numerov/numerov-method.html",
+    "title": "numerov-method",
+    "headings": [],
+    "excerpt": "Numerov-Method | Computational Physics ∇ COMPUTATIONAL PHYSICS ← Back to Course Home Course Overview LESSONS 01 Free particle 02 Square potential barrier 03 Harmonic oscillator"
+  },
+  {
+    "url": "/course/numerov.html",
+    "title": "Numerov Method and Quantum Problems",
+    "headings": [
+      "Numerov integration of second-order differential equations",
+      "Interactive lessons",
+      "Source material"
+    ],
+    "excerpt": "Numerov Method and Quantum Problems | Computational Physics Skip to content ∇ COMPUTATIONAL PHYSICS ☰ Courses JupyterLite Home COMPUTATIONAL PHYSICS / COURSE MATHEMATICAL METHODS · NUMERICAL COMPUTATION Numerov Method and Quantum Problems Numerical integration of second-order differential equations, quantum bound states, scattering, convergence and stability. Open course workspace ↗ All courses → NUMEROV INTEGRATION · SECOND-ORDER ODE 01 — 01 THREE-POINT NUMEROV STENCIL y_{n−1}   ·   y_n   ·   y_{n+1} h² f_n y_n LOCAL GRID · RECURRENCE PROPAGATION xₙ₋₁ xₙ xₙ₊₁ h LOCAL CURVATURE · STEPWISE PROPAGATION FOURTH-ORDER GLOBAL ACCURACY ON THIS PAGE Overview Interactive lessons Source material Learn the mathematics. Test the computation. COURSE CONTENTS 01 · Free particle 02 · Square potential barrier 03 · Harmonic oscillator 01 PHYSICAL MODEL Numerov integration of second-order differential equations Numerov's method advances solutions of equations of the form y''(x) = f(x)y(x) on a uniform grid. Its symmetric three-point recurrence uses the local second-derivative structure to achieve fourth-order accuracy, making it useful for radial Schrödinger equations, bound states and scattering problems. 01 / THE RECURRENCE For y''(x) = f(x)y(x), the Numerov update is \\[y_{n+1}=\\frac{2y_n(1+\\frac{5h^2}{12}f_n)-y_{n-1}(1-\\frac{h^2}{12}f_{n-1})}{1-\\frac{h^2}{12}f_{n+1}}.\\] The method is built around three neighbouring grid values. The lesson connects the recurrence to its truncation error, initial-value propagation and quantum-mechanical applications. Open the first Numerov lesson ↗ 02 LEARN BY DOING Interactive lessons Read the lesson directly on this page. Edit and run Python cells in your browser; JupyterLite remains available as an optional full workspace. LESSON 01 Numerov Method lessons/numerov-method.ipynb ↗ 03 COMPUTATIONAL RESOURCES Source material Browse the course's organised code directories in the browser workspace. Runtime support depends on the language and package req"
+  },
+  {
+    "url": "/course/special-functions.html",
+    "title": "Special Functions in Mathematical Physics",
+    "headings": [
+      "Special functions and their mathematical structure",
+      "Interactive lessons",
+      "Source material"
+    ],
+    "excerpt": "Special Functions in Mathematical Physics | Computational Physics Skip to content ∇ COMPUTATIONAL PHYSICS ☰ Courses JupyterLite Home COMPUTATIONAL PHYSICS / COURSE MATHEMATICAL METHODS · NUMERICAL COMPUTATION Special Functions in Mathematical Physics Laguerre, Legendre, Bessel and spherical Bessel functions, with computational examples and applications in mathematical physics. Open course workspace ↗ All courses → ORTHOGONAL FUNCTIONS · OSCILLATORY SOLUTIONS 01 — 00 FAMILIES OF SPECIAL FUNCTIONS Jₙ(x)   Pₙ(x)   Lₙ(x) ODEs · ZEROS · ORTHOGONALITY ILLUSTRATIVE FUNCTION FAMILIES · NOT COMPUTED DATA Jₙ Pₙ Lₙ ZEROS · NODES · ASYMPTOTICS BESSEL · LEGENDRE · LAGUERRE ON THIS PAGE Overview Interactive lessons Source material Learn the mathematics. Test the computation. COURSE CONTENTS 01 · Laguerre functions 02 · Legendre functions 03 · Bessel functions 04 · Spherical Bessel functions 01 PHYSICAL MODEL Special functions and their mathematical structure A computational study of the functions that arise when physical problems are separated in spherical, cylindrical and other coordinate systems. Explore their defining differential equations, recurrence relations, zeros, asymptotic behaviour and orthogonality. 01 / FUNCTION FAMILIES Different physical geometries lead to different special-function equations. For example, the Bessel equation is \\[x^2 y''+xy'+(x^2-\\nu^2)y=0,\\] while Legendre and associated Laguerre equations describe other separated problems. Their solutions are not interchangeable: each family has its own domain, parameters, recurrence relations and orthogonality properties. Explore the function lessons ↗ 02 LEARN BY DOING Interactive lessons Read the lesson directly on this page. Edit and run Python cells in your browser; JupyterLite remains available as an optional full workspace. Interactive lessons are being prepared. The course structure will appear here as source material is converted and checked. 03 COMPUTATIONAL RESOURCES Source material Browse the course"
+  }
+]

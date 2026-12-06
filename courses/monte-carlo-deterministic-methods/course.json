@@ -1,0 +1,10 @@
+{
+  "slug": "monte-carlo-deterministic-methods",
+  "title": "Monte Carlo and Deterministic Methods",
+  "description": "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
+  "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods",
+  "workspace_path": "monte-carlo-deterministic-methods",
+  "lessons": [
+    { "number": 1, "title": "Monte Carlo criticality of a bare slab", "file": "01-monte-carlo-criticality-of-a-bare-slab.html" }
+  ]
+}

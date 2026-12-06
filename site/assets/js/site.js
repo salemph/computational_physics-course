@@ -149,3 +149,99 @@
     initReadingProgress();
   });
 })();
+
+// --- Interactive Python (Pyodide) Logic ---
+document.addEventListener("DOMContentLoaded", async () => {
+  // Only load Pyodide if there are Python blocks on the page
+  const pyBlocks = document.querySelectorAll("pre code.language-python");
+  if (pyBlocks.length === 0) return;
+
+  // Load Pyodide dynamically
+  const script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js";
+  script.onload = async () => {
+    const pyodide = await loadPyodide();
+    
+    pyBlocks.forEach((block) => {
+      const pre = block.parentElement;
+      const container = document.createElement("div");
+      container.className = "interactive-code-container";
+      
+      const textarea = document.createElement("textarea");
+      textarea.value = block.innerText;
+      container.appendChild(textarea);
+      
+      const btn = document.createElement("button");
+      btn.innerText = "▶ Run Python";
+      btn.className = "run-btn";
+      container.appendChild(btn);
+      
+      const output = document.createElement("div");
+      output.className = "code-output";
+      container.appendChild(output);
+      
+      pre.replaceWith(container);
+      
+      // CodeMirror initialization
+      const editor = CodeMirror.fromTextArea(textarea, {
+        mode: "python",
+        lineNumbers: true,
+        viewportMargin: Infinity
+      });
+      
+      btn.addEventListener("click", async () => {
+        btn.innerText = "Running...";
+        btn.disabled = true;
+        output.innerHTML = "";
+        try {
+          await pyodide.loadPackage("matplotlib");
+          await pyodide.runPythonAsync(`
+            import matplotlib
+            matplotlib.use("module://matplotlib_pyodide.wasm_backend")
+            import matplotlib.pyplot as plt
+            import sys, io
+            _buf = io.StringIO()
+            sys.stdout = _buf
+          `);
+          
+          await pyodide.runPythonAsync(editor.getValue());
+          
+          const result = await pyodide.runPythonAsync(`
+            sys.stdout = sys.__stdout__
+            _buf.getvalue()
+          `);
+          
+          output.innerHTML = `<pre>${result}</pre>`;
+          
+          const fig_b64 = await pyodide.runPythonAsync(`
+import matplotlib.pyplot as plt
+from io import BytesIO
+import base64
+if plt.get_fignums():
+    _fig = plt.gcf()
+    _buf = BytesIO()
+    _fig.savefig(_buf, format='png', bbox_inches='tight')
+    _buf.seek(0)
+    _img = base64.b64encode(_buf.read()).decode('utf-8')
+    plt.close('all')
+    _img
+else:
+    ""
+          `);
+          
+          if (fig_b64) {
+              const img = document.createElement("img");
+              img.src = "data:image/png;base64," + fig_b64;
+              img.style.maxWidth = "100%";
+              output.appendChild(img);
+          }
+        } catch (err) {
+          output.innerHTML = `<div class="error">${err.message}</div>`;
+        }
+        btn.innerText = "▶ Run Python";
+        btn.disabled = false;
+      });
+    });
+  };
+  document.head.appendChild(script);
+});

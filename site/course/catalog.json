@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "courses": [
+    {
+      "slug": "monte-carlo-deterministic-methods",
+      "title": "Monte Carlo and Deterministic Methods",
+      "description": "Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.",
+      "notebooks": [
+        {
+          "number": 1,
+          "name": "01 Mc Fixed Source",
+          "path": "lessons/01_mc_fixed_source.ipynb",
+          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/01_mc_fixed_source.ipynb",
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/01_mc_fixed_source.html"
+        },
+        {
+          "number": 2,
+          "name": "Monte Carlo criticality of a bare slab",
+          "path": "lessons/02_mc_keff.ipynb",
+          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/02_mc_keff.ipynb",
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/02_mc_keff.html"
+        },
+        {
+          "number": 3,
+          "name": "03 Sn Transport",
+          "path": "lessons/03_sn_transport.ipynb",
+          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/03_sn_transport.ipynb",
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/03_sn_transport.html"
+        },
+        {
+          "number": 4,
+          "name": "04 Diffusion",
+          "path": "lessons/04_diffusion.ipynb",
+          "notebook_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/04_diffusion.ipynb",
+          "url": "/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/04_diffusion.html"
+        }
+      ],
+      "code_directories": [
+        "lecture_codes"
+      ],
+      "course_page": "/computational_physics-course/course/monte-carlo-deterministic-methods.html",
+      "workspace_url": "/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/01_mc_fixed_source.ipynb"
+    },
+    {
+      "slug": "numerov",
+      "title": "Numerov Method and Quantum Problems",
+      "description": "Numerical integration of second-order differential equations, quantum bound states, scattering, convergence and stability.",
+      "notebooks": [
+        {
+          "number": 1,
+          "name": "Numerov Method",
+          "path": "lessons/numerov-method.ipynb",
+          "notebook_url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb",
+          "url": "/computational_physics-course/course/numerov/lessons/numerov-method.html"
+        }
+      ],
+      "code_directories": [
+        "Numerov_codes"
+      ],
+      "course_page": "/computational_physics-course/course/numerov.html",
+      "workspace_url": "/computational_physics-course/lab/index.html?path=numerov/lessons/numerov-method.ipynb"
+    },
+    {
+      "slug": "special-functions",
+      "title": "Special Functions in Mathematical Physics",
+      "description": "Laguerre, Legendre, Bessel and spherical Bessel functions, with computational examples and applications in mathematical physics.",
+      "notebooks": [],
+      "code_directories": [
+        "Special_Functions_codes"
+      ],
+      "course_page": "/computational_physics-course/course/special-functions.html",
+      "workspace_url": "/computational_physics-course/lab/index.html?path=special-functions"
+    }
+  ]
+}

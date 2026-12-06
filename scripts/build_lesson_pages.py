@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Turn generated course books into OpenMC-style, per-lesson documentation sites."""
+
 from __future__ import annotations
+import json
 import re
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -8,6 +10,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 COURSE = SITE / "course"
+MANIFESTS = ROOT / "courses" 
 BASE = "/computational_physics-course"
 
 def slugify(value):
@@ -239,6 +242,184 @@ def build(path):
 def main():
     for path in sorted(COURSE.glob("*.html")):
         build(path)
+def inject_sidebar_into_course_pages() -> None:
+    """Append a lesson-list to the aside.course-rail of each course landing page."""
+    if not MANIFESTS.is_dir():
+        print(f"No {MANIFESTS} directory — skipping sidebar injection")
+        return
+    for page_path in sorted(COURSE.glob("*.html")):
+        slug = page_path.stem
+        manifest_path = MANIFESTS / slug / "course.json"
+        if not manifest_path.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            print(f"Skipping {page_path}: {exc}")
+            continue
+        if not manifest.get("lessons"):
+            continue
 
+        soup = BeautifulSoup(page_path.read_text(encoding="utf-8"), "html.parser")
+        rail = soup.select_one("aside.course-rail")
+        if not rail:
+            continue
+        sticky = rail.select_one(".rail-sticky") or rail
+        old = sticky.select_one(".rail-lessons")
+        if old:
+            old.decompose()
+        nav = soup.new_tag("div", attrs={"class": "rail-lessons"})
+        label = soup.new_tag("span", attrs={"class": "rail-label"})
+        label.string = "COURSE CONTENTS"
+        nav.append(label)
+        ol = soup.new_tag("ol")
+        for lesson in manifest["lessons"]:
+            li = soup.new_tag("li")
+            a = soup.new_tag("a", href=f"{slug}/{lesson['file']}")
+            a.string = f"{lesson['number']:02d} · {lesson['title']}"
+            li.append(a)
+            ol.append(li)
+        nav.append(ol)
+        sticky.append(nav)
+        page_path.write_text(str(soup), encoding="utf-8")
+        print(f"Injected lesson sidebar into {page_path}")
+
+
+def generate_search_index() -> None:
+    """Write site/search-index.json — a fallback index for local search."""
+    docs = []
+    for page in sorted(COURSE.rglob("*.html")):
+        soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+        title_el = soup.find("h1")
+        title = title_el.get_text(" ", strip=True) if title_el else page.stem
+        headings = [h.get_text(" ", strip=True) for h in soup.find_all(["h2", "h3"])]
+        text = soup.get_text(" ", strip=True)[:2000]
+        docs.append({
+            "url": "/" + page.relative_to(SITE).as_posix(),
+            "title": title,
+            "headings": headings,
+            "excerpt": text,
+        })
+    out = SITE / "search-index.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(docs, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Wrote {len(docs)} entries to {out}")
+def add_interactive_scripts(soup):
+    """Inject Pyodide and CodeMirror to make Python blocks runnable."""
+    # 1. Pyodide for running Python
+    pyodide_script = soup.new_tag("script", src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js")
+    soup.head.append(pyodide_script)
+
+    # 2. CodeMirror for a nice code editor UI
+    cm_css = soup.new_tag("link", rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css")
+    soup.head.append(cm_css)
+    cm_js = soup.new_tag("script", src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js")
+    soup.head.append(cm_js)
+    cm_py = soup.new_tag("script", src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js")
+    soup.head.append(cm_py)
+
+    # 3. The logic to find Python blocks, make them editable, and run them
+    logic = soup.new_tag("script")
+    logic.string = """
+    document.addEventListener("DOMContentLoaded", async () => {
+      let pyodide = await loadPyodide();
+      const pyBlocks = document.querySelectorAll("pre code.language-python");
+      
+      pyBlocks.forEach((block, index) => {
+        const pre = block.parentElement;
+        const container = document.createElement("div");
+        container.className = "interactive-code-container";
+        
+        // Create Editor
+        const textarea = document.createElement("textarea");
+        textarea.value = block.innerText;
+        container.appendChild(textarea);
+        
+        // Create Run Button
+        const btn = document.createElement("button");
+        btn.innerText = "▶ Run Python";
+        btn.className = "run-btn";
+        container.appendChild(btn);
+        
+        // Output area
+        const output = document.createElement("div");
+        output.className = "code-output";
+        container.appendChild(output);
+        
+        // Replace static pre with interactive container
+        pre.replaceWith(container);
+        
+        // Initialize CodeMirror
+        const editor = CodeMirror.fromTextArea(textarea, {
+          mode: "python",
+          lineNumbers: true,
+          theme: "default"
+        });
+        
+        // Run logic
+        btn.addEventListener("click", async () => {
+          btn.innerText = "Running...";
+          btn.disabled = true;
+          output.innerHTML = "";
+          try {
+            // Setup matplotlib
+            await pyodide.loadPackage("matplotlib");
+            await pyodide.runPythonAsync(`
+              import matplotlib
+              matplotlib.use("module://matplotlib_pyodide.wasm_backend")
+              import matplotlib.pyplot as plt
+              from io import StringIO
+              import sys
+            `);
+            
+            // Capture stdout and figures
+            const result = await pyodide.runPythonAsync(`
+import io, base64
+_buf = io.StringIO()
+sys.stdout = _buf
+try:
+${editor.getValue().split('\\n').map(line => "    " + line).join('\\n')}
+finally:
+    sys.stdout = sys.__stdout__
+_buf.getvalue()
+            `);
+            
+            output.innerHTML = `<pre>${result}</pre>`;
+            
+            // Render any active matplotlib figures
+            const fig_b64 = await pyodide.runPythonAsync(`
+import matplotlib.pyplot as plt
+from io import BytesIO
+import base64
+if plt.get_fignums():
+    _fig = plt.gcf()
+    _buf = BytesIO()
+    _fig.savefig(_buf, format='png', bbox_inches='tight')
+    _buf.seek(0)
+    _img = base64.b64encode(_buf.read()).decode('utf-8')
+    plt.close('all')
+    _img
+else:
+    ""
+            `);
+            
+            if (fig_b64) {
+                const img = document.createElement("img");
+                img.src = "data:image/png;base64," + fig_b64;
+                img.style.maxWidth = "100%";
+                output.appendChild(img);
+            }
+            
+          } catch (err) {
+            output.innerHTML = `<div class="error">${err.message}</div>`;
+          }
+          btn.innerText = "▶ Run Python";
+          btn.disabled = false;
+        });
+      });
+    });
+    """
+    soup.head.append(logic)
+    
 if __name__ == "__main__":
     main()
