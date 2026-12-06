@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Table of Contents &mdash; Computational Physics Documentation</title>
+  <title>How to use these notes &mdash; Computational Physics Documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -47,8 +47,7 @@
               <p class="caption" role="heading"><span class="caption-text">Courses:</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Numerov Method and Quantum Problems</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#how-to-use-these-notes">How to use these notes</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">How to use these notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-the-numerov-method.html">Part I — The Numerov method</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#the-mathematical-problem">The mathematical problem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="01-the-numerov-method.html#derivation">Derivation</a></li>
@@ -426,8 +425,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../special-functions/index.html">Special Functions in Mathematical Physics</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html#how-to-use-this-course">How to use this course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../special-functions/00-introduction.html">How to use this course</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../special-functions/01-foundations.html">Part 0 — Common foundations</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#what-a-special-function-is">What a “special function” is</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../special-functions/01-foundations.html#liouville-normal-form-the-bridge-to-numerov">Liouville normal form — the bridge to Numerov</a></li>
@@ -507,7 +505,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Numerov Method and Quantum Problems</a></li>
-      <li class="breadcrumb-item active">Table of Contents</li>
+      <li class="breadcrumb-item active">How to use these notes</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/numerov/00-introduction.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -517,81 +515,7 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="table-of-contents">
-<h1>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h1>
-<p><a class="reference external" href="#how-to-use-these-notes">How to use these notes</a>
-<a class="reference external" href="#how-to-use-these-notes">4</a></p>
-<p><a class="reference external" href="#part-i-the-numerov-method">Part I — The Numerov method</a>
-<a class="reference external" href="#part-i-the-numerov-method">5</a></p>
-<p><a class="reference external" href="#the-mathematical-problem">The mathematical problem</a>
-<a class="reference external" href="#the-mathematical-problem">5</a></p>
-<p><a class="reference external" href="#derivation">Derivation</a> <a class="reference external" href="#derivation">5</a></p>
-<p><a class="reference external" href="#physical-and-geometrical-interpretation">Physical and geometrical
-interpretation</a>
-<a class="reference external" href="#physical-and-geometrical-interpretation">6</a></p>
-<p><a class="reference external" href="#error-of-the-method">Error of the method</a>
-<a class="reference external" href="#error-of-the-method">6</a></p>
-<p><a class="reference external" href="#strengths-and-faults-limitations-of-the-numerov-method">Strengths and faults (limitations) of the Numerov
-method</a>
-<a class="reference external" href="#strengths-and-faults-limitations-of-the-numerov-method">7</a></p>
-<p><a class="reference external" href="#how-eigenvalues-are-found-the-shooting-idea">How eigenvalues are found: the shooting
-idea</a>
-<a class="reference external" href="#how-eigenvalues-are-found-the-shooting-idea">7</a></p>
-<p><a class="reference external" href="#generic-logic-chart-of-the-numerov-integrator">Generic logic chart of the Numerov
-integrator</a>
-<a class="reference external" href="#generic-logic-chart-of-the-numerov-integrator">8</a></p>
-<p><a class="reference external" href="#tools-for-verification-and-error-analysis-used-throughout">Tools for verification and error analysis used
-throughout</a>
-<a class="reference external" href="#tools-for-verification-and-error-analysis-used-throughout">8</a></p>
-<p><a class="reference external" href="#part-ii-problem-1-the-free-particle">Part II — Problem 1: The free
-particle</a>
-<a class="reference external" href="#part-ii-problem-1-the-free-particle">10</a></p>
-<p><a class="reference external" href="#physics-and-analytical-solution">Physics and analytical solution</a>
-<a class="reference external" href="#physics-and-analytical-solution">10</a></p>
-<p><a class="reference external" href="#numerical-scheme">Numerical scheme</a> <a class="reference external" href="#numerical-scheme">10</a></p>
-<p><a class="reference external" href="#logic-chart">Logic chart</a> <a class="reference external" href="#logic-chart">11</a></p>
-<p><a class="reference external" href="#python-3-code">Python 3 code</a> <a class="reference external" href="#python-3-code">11</a></p>
-<p><a class="reference external" href="#fortran-90-code">Fortran 90 code</a> <a class="reference external" href="#fortran-90-code">14</a></p>
-<p><a class="reference external" href="#results-normalisation-and-verification">Results, normalisation and
-verification</a>
-<a class="reference external" href="#results-normalisation-and-verification">16</a></p>
-<p><a class="reference external" href="#error-analysis-and-convergence">Error analysis and convergence</a>
-<a class="reference external" href="#error-analysis-and-convergence">18</a></p>
-<p><a class="reference external" href="#part-iii-problem-2-the-square-potential-barrier">Part III — Problem 2: The square potential
-barrier</a>
-<a class="reference external" href="#part-iii-problem-2-the-square-potential-barrier">19</a></p>
-<p><a class="reference external" href="#physics-and-analytical-solution-1">Physics and analytical solution</a>
-<a class="reference external" href="#physics-and-analytical-solution-1">19</a></p>
-<p><a class="reference external" href="#numerical-scheme-1">Numerical scheme</a> <a class="reference external" href="#numerical-scheme-1">19</a></p>
-<p><a class="reference external" href="#logic-chart-1">Logic chart</a> <a class="reference external" href="#logic-chart-1">20</a></p>
-<p><a class="reference external" href="#python-3-code-1">Python 3 code</a> <a class="reference external" href="#python-3-code-1">21</a></p>
-<p><a class="reference external" href="#fortran-90-code-1">Fortran 90 code</a> <a class="reference external" href="#fortran-90-code-1">23</a></p>
-<p><a class="reference external" href="#results-normalisation-and-verification-1">Results, normalisation and
-verification</a>
-<a class="reference external" href="#results-normalisation-and-verification-1">25</a></p>
-<p><a class="reference external" href="#error-analysis-and-convergence-1">Error analysis and convergence</a>
-<a class="reference external" href="#error-analysis-and-convergence-1">26</a></p>
-<p><a class="reference external" href="#part-iv-problem-3-the-quantum-harmonic-oscillator">Part IV — Problem 3: The quantum harmonic
-oscillator</a>
-<a class="reference external" href="#part-iv-problem-3-the-quantum-harmonic-oscillator">28</a></p>
-<p><a class="reference external" href="#physics-and-analytical-solution-2">Physics and analytical solution</a>
-<a class="reference external" href="#physics-and-analytical-solution-2">28</a></p>
-<p><a class="reference external" href="#numerical-scheme-2">Numerical scheme</a> <a class="reference external" href="#numerical-scheme-2">28</a></p>
-<p><a class="reference external" href="#logic-chart-2">Logic chart</a> <a class="reference external" href="#logic-chart-2">29</a></p>
-<p><a class="reference external" href="#python-3-code-2">Python 3 code</a> <a class="reference external" href="#python-3-code-2">29</a></p>
-<p><a class="reference external" href="#fortran-90-code-2">Fortran 90 code</a> <a class="reference external" href="#fortran-90-code-2">32</a></p>
-<p><a class="reference external" href="#section">Results, normalisation and verification</a> <a class="reference external" href="#section">35</a></p>
-<p><a class="reference external" href="#error-analysis-and-convergence-2">Error analysis and convergence</a>
-<a class="reference external" href="#error-analysis-and-convergence-2">36</a></p>
-<p><a class="reference external" href="#part-v-cross-check-of-the-fortran-and-python-implementations">Part V — Cross-check of the Fortran and Python
-implementations</a>
-<a class="reference external" href="#part-v-cross-check-of-the-fortran-and-python-implementations">38</a></p>
-<p><a class="reference external" href="#part-vi-summary">Part VI — Summary</a> <a class="reference external" href="#part-vi-summary">39</a></p>
-<p><a class="reference external" href="#part-vii-exercises">Part VII — Exercises</a>
-<a class="reference external" href="#part-vii-exercises">40</a></p>
-<p><a class="reference external" href="#references">References</a> <a class="reference external" href="#references">41</a></p>
-</section>
-<section id="how-to-use-these-notes">
+  <section id="how-to-use-these-notes">
 <h1>How to use these notes<a class="headerlink" href="#how-to-use-these-notes" title="Link to this heading"></a></h1>
 <p>These notes form a self-contained study unit on one of the most useful algorithms of computational quantum mechanics. Each of the three physical problems is treated in exactly the same order, so that the student can see how the same tool is adapted to different physics:</p>
 <p>* *Physics and analytical solution* — the exact result we will test against.
