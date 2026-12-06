@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.">
+<title>Monte Carlo and Deterministic Methods | Computational Physics</title>
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/course-editorial.css">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="../assets/js/site.js"></script></head>
+<body class="course-editorial course-monte-carlo-deterministic-methods"><a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="nav"><a class="brand" href="/computational_physics-course/"><span class="brand-mark">∇</span> COMPUTATIONAL PHYSICS</a>
+<button class="toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+<nav class="links" aria-label="Main navigation"><a href="/computational_physics-course/course/">Courses</a><a href="/computational_physics-course/lab/">JupyterLite</a><a href="/computational_physics-course/">Home</a></nav></div></header>
+<main id="main">
+<section class="course-hero"><div class="course-hero-inner">
+<div class="course-hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> COMPUTATIONAL PHYSICS / COURSE</div>
+<p class="course-overline">MATHEMATICAL METHODS · NUMERICAL COMPUTATION</p>
+<h1>Monte Carlo and Deterministic Methods</h1><p class="course-intro">Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods.</p>
+<div class="course-hero-actions"><a class="course-button primary" href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/01_mc_fixed_source.ipynb">Open course workspace <span>↗</span></a><a class="course-text-link" href="/computational_physics-course/course/">All courses <span>→</span></a></div>
+</div>
+<div class="hero-graphic" aria-label="Course-specific scientific illustration">
+<div class="graphic-top"><span>NEUTRON TRANSPORT · BARE SLAB</span><span>01 — 04</span></div>
+<div class="graphic-equation"><span class="eq-small">COLLISION ESTIMATOR</span><span class="eq-main">\(k=\frac{1}{N}\sum_c\frac{\nu\Sigma_f}{\Sigma_t}\)</span></div>
+<div class="wave-label">SCHEMATIC NEUTRON HISTORIES · COLLISION SITES</div>
+<svg class="wave-plot" viewBox="0 0 520 190" role="img" aria-label="Schematic neutron histories and collision sites between vacuum slab boundaries">
+<defs><pattern id="plot-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.13)"/></pattern></defs>
+<rect width="520" height="190" fill="url(#plot-grid)"/>
+<path d="M38 12V168M482 12V168" stroke="#c58f60" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M38 30L92 50L151 28L205 68L260 52L321 92L382 68L445 105L482 92" fill="none" stroke="#9bd8d0" stroke-width="2.5"/>
+<path d="M38 72L90 92L146 70L205 112L264 96L322 130L382 110L438 145L482 132" fill="none" stroke="#8fb4d1" stroke-width="2.5"/>
+<path d="M38 118L93 104L151 132L207 108L264 145L322 122L380 155L440 128L482 148" fill="none" stroke="#d9b18c" stroke-width="2.5"/>
+<g fill="#f0bd88" stroke="#203b4c" stroke-width="1.5">
+<circle cx="92" cy="50" r="4"/><circle cx="205" cy="68" r="4"/><circle cx="321" cy="92" r="4"/>
+<circle cx="90" cy="92" r="4"/><circle cx="205" cy="112" r="4"/><circle cx="382" cy="110" r="4"/>
+<circle cx="151" cy="132" r="4"/><circle cx="264" cy="145" r="4"/><circle cx="440" cy="128" r="4"/>
+</g>
+<g fill="#b8c9ca" font-family="sans-serif" font-size="10"><text x="24" y="183">−a</text><text x="254" y="183">x</text><text x="478" y="183">+a</text></g>
+</svg>
+<div class="graphic-caption"><span>FLIGHT · COLLISION · LEAKAGE</span><span>SCHEMATIC, NOT MONTE CARLO DATA</span></div>
+</div></div></section>
+<section class="course-body">
+<aside class="course-rail"><div class="rail-sticky"><span class="rail-label">ON THIS PAGE</span><a href="#overview">Overview</a><a href="#lessons">Interactive lessons</a><a href="#materials">Source material</a><div class="rail-note"><span class="rail-dot"></span><span>Learn the mathematics.<br>Test the computation.</span></div></div></aside>
+<div class="course-main">
+<section class="overview-section" id="overview"><div class="section-heading"><span class="section-number">01</span><div><span class="section-kicker">PHYSICAL MODEL</span><h2>Monte Carlo criticality of a bare slab</h2></div></div>
+<p class="overview-copy">A one-group neutron transport eigenvalue problem in a homogeneous bare slab. Follow the physical model, derive the collision estimator, run the original Monte Carlo engine, and investigate leakage, source convergence, statistical uncertainty and the limits of diffusion theory.</p>
+<div class="lesson-excerpt">
+<div><span class="section-kicker">01 / PHYSICAL MODEL</span>
+<p>For a one-speed slab, the angular flux satisfies</p>
+<div class="lesson-equation">\[\mu\frac{\partial\psi}{\partial x}+\Sigma_t\psi
+=\frac{1}{2}\left(\Sigma_s+\frac{\nu\Sigma_f}{k}\right)
+\int_{-1}^{1}\psi(x,\mu')\,d\mu'.\]</div>
+<p>Vacuum boundaries: \(\psi(-a,\mu>0)=0\) and
+\(\psi(a,\mu<0)=0\). The notebook derives the collision estimator
+and tests the criticality condition \(k_{\mathrm{eff}}\approx1\).</p>
+<a class="lesson-inline-link" href="/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/02_mc_keff.html">Read Lesson 02 — Monte Carlo criticality ↗</a>
+</div></div>
+</section>
+<section class="lessons-section" id="lessons"><div class="section-heading"><span class="section-number">02</span><div><span class="section-kicker">LEARN BY DOING</span><h2>Interactive lessons</h2></div></div>
+<p class="section-description">Read the lesson directly on this page. Edit and run Python cells in your browser; JupyterLite remains available as an optional full workspace.</p>
+<div class="lesson-grid"><a class="lesson-card" href="/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/01_mc_fixed_source.html"><span class="lesson-index">LESSON 01</span><strong>01 Mc Fixed Source</strong><span class="lesson-path">lessons/01_mc_fixed_source.ipynb</span><span class="lesson-arrow">↗</span></a><a class="lesson-card" href="/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/02_mc_keff.html"><span class="lesson-index">LESSON 02</span><strong>Monte Carlo criticality of a bare slab</strong><span class="lesson-path">lessons/02_mc_keff.ipynb</span><span class="lesson-arrow">↗</span></a><a class="lesson-card" href="/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/03_sn_transport.html"><span class="lesson-index">LESSON 03</span><strong>03 Sn Transport</strong><span class="lesson-path">lessons/03_sn_transport.ipynb</span><span class="lesson-arrow">↗</span></a><a class="lesson-card" href="/computational_physics-course/course/monte-carlo-deterministic-methods/lessons/04_diffusion.html"><span class="lesson-index">LESSON 04</span><strong>04 Diffusion</strong><span class="lesson-path">lessons/04_diffusion.ipynb</span><span class="lesson-arrow">↗</span></a></div>
+</section>
+<section class="materials-section" id="materials"><div class="section-heading"><span class="section-number">03</span><div><span class="section-kicker">COMPUTATIONAL RESOURCES</span><h2>Source material</h2></div></div>
+<p class="section-description">Browse the course's organised code directories in the browser workspace. Runtime support depends on the language and package requirements.</p>
+<div class="material-list"><a class="material-card" href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lecture_codes"><span class="material-icon">⌘</span><span><strong>lecture codes</strong><small>Browse files in the course workspace</small></span><span class="material-arrow">↗</span></a></div>
+<div class="workspace-band"><div><span class="section-kicker">YOUR COMPUTATIONAL WORKSPACE</span><strong>Continue in JupyterLite</strong><p>Open the course files, explore the available notebooks and work with the code.</p></div><a href="/computational_physics-course/lab/index.html?path=monte-carlo-deterministic-methods/lessons/01_mc_fixed_source.ipynb">Launch workspace ↗</a></div>
+</section></div></section></main>
+<footer class="course-footer"><a href="/computational_physics-course/">∇ &nbsp; COMPUTATIONAL PHYSICS</a><span>Mathematics · Numerical methods · Scientific computing</span><a href="/computational_physics-course/course/">Explore all courses →</a></footer></body></html>
