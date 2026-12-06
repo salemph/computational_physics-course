@@ -509,7 +509,6 @@ uncertainty in each step and cannot fail once a sign change is found.
 .. figure:: media/image4.png
 
 
-
 *Normalisation* with the composite Simpson rule (error
 :math:`O\left( h^{4} \right)`, consistent with Numerov):
 

@@ -1219,7 +1219,6 @@ shape, because it is a ratio of integrals (11).
 .. figure:: media/rId38.png
 
 
-
 *Expected value of the collision estimator.* Let
 :math:`C\left( \mathbf{r} \right)` be the collision density (collisions
 per cm\ :math:`^{3}` per source neutron). Since
@@ -1833,7 +1832,6 @@ curve :math:`\alpha^{2}/2 - \alpha` within error bars (Table 1.2).
 parentheses.\*
 
 .. figure:: media/rId55.png
-
 
 
 \*Normalisation.\* Monte Carlo tallies are normalised \*per source
@@ -2937,7 +2935,6 @@ orthogonal in the discrete inner product :math:`h\sum_{i}^{}u_{i}v_{i}`
 .. figure:: media/rId91.png
 
 
-
 .. code-block:: text
 
 +---------------+----------------
@@ -3513,7 +3510,6 @@ off-diagonal overlap :math:`6 \times 10^{- 14}` (Fortran) and
 for :math:`n \leq 3`.
 
 .. figure:: media/rId96.png
-
 
 
 *Normalisation.* In a :math:`k`-problem the eigenfunction is defined
@@ -4500,7 +4496,6 @@ solution are the same answer.
 .. figure:: media/rId127.png
 
 
-
 *The eigenvalue of the Neumann recurrence.* The ratio
 :math:`T_{n + 1}/T_{n}` at :math:`n = 39` is 0.704717, equal to the
 dominant eigenvalue of :math:`cP^{T}`, :math:`\rho = 0.704717`, computed
@@ -5040,7 +5035,6 @@ to 0.02%, while the peak capture cross section falls from 22 309 b to 7
 078 b and 4 301 b.
 
 .. figure:: media/rId146.png
-
 
 
 *Normalisation.* All results are per source neutron; :math:`p` is a
