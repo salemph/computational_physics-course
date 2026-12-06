@@ -1,0 +1,1417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1 — Laguerre polynomials and the hydrogen atom &mdash; Computational Physics Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://salemph.github.io/computational_physics-course/special-functions/00-03-chapter-1-laguerre-polynomials-and-the-hydrogen-atom.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 2 — Legendre functions and the angular Schrödinger equation" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html" />
+    <link rel="prev" title="Part 0 — Common foundations" href="00-02-part-0-common-foundations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Computational Physics
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Courses:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../numerov/index.html">Numerov</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-01-how-to-use-these-notes.html">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html">Part I — The Numerov method</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#the-mathematical-problem">The mathematical problem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#derivation">Derivation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#physical-and-geometrical-interpretation">Physical and geometrical interpretation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#error-of-the-method">Error of the method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#strengths-and-faults-limitations-of-the-numerov-method">Strengths and faults (limitations) of the Numerov method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#how-eigenvalues-are-found-the-shooting-idea">How eigenvalues are found: the shooting idea</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#generic-logic-chart-of-the-numerov-integrator">Generic logic chart of the Numerov integrator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-02-part-i-the-numerov-method.html#tools-for-verification-and-error-analysis-used-throughout">Tools for verification and error analysis used throughout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html">Part II — Problem 1: The free particle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#python-3-code">Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-03-part-ii-problem-1-the-free-particle.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html">Part III — Problem 2: The square potential barrier</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#python-3-code">Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-04-part-iii-problem-2-the-square-potential-barrier.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html">Part IV — Problem 3: The quantum harmonic oscillator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#physics-and-analytical-solution">Physics and analytical solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#numerical-scheme">Numerical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#logic-chart">Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#python-3-code">Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#fortran-90-code">Fortran 90 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#id1"></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#results-normalisation-and-verification">Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/00-05-part-iv-problem-3-the-quantum-harmonic-oscillator.html#error-analysis-and-convergence">Error analysis and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-06-part-v-cross-check-of-the-fortran-and-python-implementations.html">Part V — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-07-part-vi-summary.html">Part VI — Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-08-part-vii-exercises.html">Part VII — Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/00-09-references.html">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-01-how-the-solutions-are-organised.html">How the solutions are organised</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-02-exercise-1-order-from-two-grids.html">Exercise 1 — Order from two grids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-03-exercise-2-a-better-start.html">Exercise 2 — A better start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-04-exercise-3-points-per-wavelength.html">Exercise 3 — Points per wavelength</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-05-exercise-4-dispersion-relation-in-the-scattering-problem.html">Exercise 4 — Dispersion relation in the scattering problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-06-exercise-5-thick-barrier.html">Exercise 5 — Thick barrier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-07-exercise-6-smooth-barrier.html">Exercise 6 — Smooth barrier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-08-exercise-7-one-sided-shooting.html">Exercise 7 — One-sided shooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-09-exercise-8-anharmonic-oscillator.html">Exercise 8 — Anharmonic oscillator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-10-exercise-9-finite-square-well.html">Exercise 9 — Finite square well</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-11-exercise-10-round-off-in-single-precision.html">Exercise 10 — Round-off in single precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerov/01-12-appendix-codes.html">Appendix — Codes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-12-appendix-codes.html#exercises-15-python">Exercises 1–5 (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-12-appendix-codes.html#exercises-69-python">Exercises 6–9 (Python)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-12-appendix-codes.html#exercise-10-fortran-90-single-and-double-precision">Exercise 10 (Fortran 90, single and double precision)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../numerov/01-12-appendix-codes.html#exercise-10-plotting-script">Exercise 10 — plotting script</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../monte-carlo-deterministic-methods/index.html">Monte Carlo Deterministic Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-01-how-to-use-these-notes.html">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-02-part-0-foundations-in-brief.html">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-02-part-0-foundations-in-brief.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-02-part-0-foundations-in-brief.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-02-part-0-foundations-in-brief.html#minimal-quantum-mechanics-the-hydrogen-atom">0.3 Minimal quantum mechanics: the hydrogen atom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-02-part-0-foundations-in-brief.html#references-for-part-0">References for Part 0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html">Chapter 1 — Monte Carlo Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#a-theory-and-illustration">1.1 (a) Theory and illustration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#monte-carlo-as-statistical-estimation">1.1.1 Monte Carlo as statistical estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#sampling">1.1.2 Sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#neutron-transport-as-a-random-walk">1.1.3 Neutron transport as a random walk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#the-mathbf-k-eigenvalue-and-power-iteration">1.1.4 The $<code class="docutils literal notranslate"><span class="pre">\mathbf{k}</span></code>$-eigenvalue and power iteration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#b-analytical-scheme">1.2 (b) Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#c-numerical-schemes">1.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#d-codes-python-3-and-fortran-90">1.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#e-verification">1.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#f-normalisation-eigen-structure-generating-functions-error-and-convergence">1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#g-known-faults-and-pitfalls-with-demonstrations">1.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#h-exercises-solutions-in-appendix-a">1.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-03-chapter-1-monte-carlo-methods.html#references-for-chapter-1">References for Chapter 1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html">Chapter 2 — Deterministic Methods and Their Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#a-theory-and-illustration-the-family-of-deterministic-solvers">2.1 (a) Theory and illustration: the family of deterministic solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#b-analytical-schemes-and-derivations">2.2 (b) Analytical schemes and derivations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#legendre-expansion-mathbf-p-mathbf-n-and-diffusion">2.2.1 Legendre expansion, $<code class="docutils literal notranslate"><span class="pre">\mathbf{P}_{\mathbf{N}}</span></code>$ and diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#discrete-ordinates-and-gauss-quadrature">2.2.2 Discrete ordinates and Gauss quadrature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#diamond-difference">2.2.3 Diamond difference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration">2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#collision-probabilities">2.2.5 Collision probabilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-04-chapter-2-deterministic-methods-and-their-solutions.html#transport-eigenfunctions-cases-method">2.2.6 Transport eigenfunctions (Case’s method)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html">Chapter 3 — Recurrence Relations in Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#a-theory-and-illustration">3.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#b-analytical-schemes">3.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#c-numerical-schemes">3.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#d-codes-python-3-and-fortran-90">3.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#e-verification">3.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#f-normalisation-eigen-structure-error-and-convergence">3.6 (f) Normalisation, eigen-structure, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#g-known-faults-and-pitfalls-with-demonstrations">3.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#h-exercises-solutions-in-appendix-a">3.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-05-chapter-3-recurrence-relations-in-both-methods.html#references-for-chapter-3">References for Chapter 3</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#a-theory-and-illustration">4.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#b-analytical-schemes">4.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#c-numerical-schemes">4.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#d-codes-python-3-and-fortran-90">4.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#e-verification">4.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#f-normalisation-eigen-structure-error-and-convergence">4.6 (f) Normalisation, eigen-structure, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#g-known-faults-and-pitfalls-with-demonstrations">4.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#h-exercises-solutions-in-appendix-a">4.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#references-for-chapter-4">References for Chapter 4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#a-theory-and-illustration">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#b-analytical-schemes">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#c-numerical-schemes">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#d-codes-python-3-and-fortran-90">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#e-verification">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#a-theory-and-illustration">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#b-analytical-schemes">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#c-numerical-schemes">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#g-known-faults-and-pitfalls-with-demonstrations">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#h-exercises-solutions-in-appendix-a">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-08-chapter-6-convergence-theory-for-both-families.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#getting-to-know-the-four-codes-an-introduction-for-beginners">7.0 Getting to know the four codes — an introduction for beginners</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#geant4">7.0.1 Geant4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#mcnp6">7.0.2 MCNP6</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#openmc">7.0.3 OpenMC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#scale">7.0.4 SCALE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#which-code-for-which-task-and-how-they-relate-to-our-small-codes">7.0.5 Which code for which task — and how they relate to our small codes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#the-two-problems">7.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#openmc-python-api-14">7.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#mcnp6-18">7.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#geant4-15">7.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#scale-19">7.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#what-the-runs-must-reproduce-a-verification-checklist">7.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#pitfalls-specific-to-production-codes">7.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#exercises-solutions-in-appendix-a">7.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-12-appendix-b-the-numerov-method-for-the-hydrogen-atom.html">Appendix B — The Numerov Method for the Hydrogen Atom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-13-appendix-c-program-listings.html">Appendix C — Program Listings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-13-appendix-c-program-listings.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-13-appendix-c-program-listings.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-13-appendix-c-program-listings.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-13-appendix-c-program-listings.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/00-14-bibliography.html">Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-01-how-to-use-these-notes.html">How to use these notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-02-part-0-foundations-in-brief.html">Part 0 — Foundations in brief</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-02-part-0-foundations-in-brief.html#the-linear-boltzmann-transport-equation">0.1 The linear Boltzmann transport equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-02-part-0-foundations-in-brief.html#the-two-ways-to-solve-it">0.2 The two ways to solve it</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-02-part-0-foundations-in-brief.html#minimal-quantum-mechanics-the-hydrogen-atom">0.3 Minimal quantum mechanics: the hydrogen atom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-02-part-0-foundations-in-brief.html#references-for-part-0">References for Part 0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html">Chapter 1 — Monte Carlo Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#a-theory-and-illustration">1.1 (a) Theory and illustration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#monte-carlo-as-statistical-estimation">1.1.1 Monte Carlo as statistical estimation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#sampling">1.1.2 Sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#neutron-transport-as-a-random-walk">1.1.3 Neutron transport as a random walk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#the-k-eigenvalue-and-power-iteration">1.1.4 The $<code class="docutils literal notranslate"><span class="pre">k</span></code>$-eigenvalue and power iteration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#b-analytical-scheme">1.2 (b) Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#c-numerical-schemes">1.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#d-codes-python-3-and-fortran-90">1.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#e-verification">1.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#f-normalisation-eigen-structure-generating-functions-error-and-convergence">1.6 (f) Normalisation, eigen-structure, generating functions, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#g-known-faults-and-pitfalls-with-demonstrations">1.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#h-exercises-solutions-in-appendix-a">1.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-03-chapter-1-monte-carlo-methods.html#references-for-chapter-1">References for Chapter 1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html">Chapter 2 — Deterministic Methods and Their Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#a-theory-and-illustration-the-family-of-deterministic-solvers">2.1 (a) Theory and illustration: the family of deterministic solvers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#b-analytical-schemes-and-derivations">2.2 (b) Analytical schemes and derivations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#legendre-expansion-p-n-and-diffusion">2.2.1 Legendre expansion, $<code class="docutils literal notranslate"><span class="pre">P_{N}</span></code>$ and diffusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#discrete-ordinates-and-gauss-quadrature">2.2.2 Discrete ordinates and Gauss quadrature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#diamond-difference">2.2.3 Diamond difference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#fourier-analysis-of-source-iteration-and-dsa-the-eigenvalues-of-the-iteration">2.2.4 Fourier analysis of source iteration and DSA — the eigenvalues of the iteration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#collision-probabilities">2.2.5 Collision probabilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#transport-eigenfunctions-cases-method">2.2.6 Transport eigenfunctions (Case’s method)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#hydrogen-as-a-matrix-eigenproblem">2.2.7 Hydrogen as a matrix eigenproblem</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#c-numerical-schemes">2.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#d-codes-python-3-and-fortran-90">2.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#e-verification">2.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#f-normalisation-orthogonality-eigen-structure-error-and-convergence">2.6 (f) Normalisation, orthogonality, eigen-structure, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#g-known-faults-and-pitfalls-with-demonstrations">2.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#h-exercises-solutions-in-appendix-a">2.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-04-chapter-2-deterministic-methods-and-their-solutions.html#references-for-chapter-2">References for Chapter 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html">Chapter 3 — Recurrence Relations in Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#a-theory-and-illustration">3.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#b-analytical-schemes">3.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#c-numerical-schemes">3.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#d-codes-python-3-and-fortran-90">3.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#e-verification">3.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#f-normalisation-eigen-structure-error-and-convergence">3.6 (f) Normalisation, eigen-structure, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#g-known-faults-and-pitfalls-with-demonstrations">3.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#h-exercises-solutions-in-appendix-a">3.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-05-chapter-3-recurrence-relations-in-both-methods.html#references-for-chapter-3">References for Chapter 3</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#a-theory-and-illustration">4.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#b-analytical-schemes">4.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#c-numerical-schemes">4.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#d-codes-python-3-and-fortran-90">4.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#e-verification">4.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#f-normalisation-eigen-structure-error-and-convergence">4.6 (f) Normalisation, eigen-structure, error and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#g-known-faults-and-pitfalls-with-demonstrations">4.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#h-exercises-solutions-in-appendix-a">4.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-06-chapter-4-resonance-absorption-and-self-shielding-by-both-methods.html#references-for-chapter-4">References for Chapter 4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#a-theory-and-illustration">5.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#b-analytical-schemes">5.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#c-numerical-schemes">5.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#d-codes-python-3-and-fortran-90">5.4 (d) Codes — Python 3 and Fortran 90</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#e-verification">5.5 (e) Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#f-error-eigen-structure-and-convergence">5.6 (f) Error, eigen-structure and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#g-known-faults-and-pitfalls-with-demonstrations">5.7 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#h-exercises-solutions-in-appendix-a">5.8 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-07-chapter-5-recursive-and-iterative-algorithms-power-wielandt-krylov-and-markov-chains.html#references-for-chapter-5">References for Chapter 5</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html">Chapter 6 — Convergence Theory for Both Families</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#a-theory-and-illustration">6.1 (a) Theory and illustration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#b-analytical-schemes">6.2 (b) Analytical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#c-numerical-schemes">6.3 (c) Numerical schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#d-e-results-and-verification">6.4 (d)–(e) Results and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#f-summary-of-observed-orders-in-these-notes">6.5 (f) Summary of observed orders in these notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#g-known-faults-and-pitfalls-with-demonstrations">6.6 (g) Known faults and pitfalls — with demonstrations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#h-exercises-solutions-in-appendix-a">6.7 (h) Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-08-chapter-6-convergence-theory-for-both-families.html#references-for-chapter-6">References for Chapter 6</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#the-two-problems">3.1 The two problems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#openmc-python-api-14">3.2 OpenMC (Python API) [14]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#mcnp6-18">3.3 MCNP6 [18]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#geant4-15">3.4 Geant4 [15]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#scale-19">3.5 SCALE [19]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#what-the-runs-must-reproduce-a-verification-checklist">3.6 What the runs must reproduce — a verification checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#pitfalls-specific-to-production-codes">3.7 Pitfalls specific to production codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#exercises-solutions-in-appendix-a">3.8 Exercises (solutions in Appendix A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-09-chapter-7-production-codes-two-classic-problems-in-openmc-mcnp-geant4-and-scale.html#references-for-chapter-7">References for Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#the-question-is-badly-posed-until-the-problem-is-specified">8.1 The question is badly posed — until the problem is specified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#accuracy-two-kinds-of-error">8.2 Accuracy: two kinds of error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#cost-a-measured-comparison">8.3 Cost: a measured comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#where-each-wins">8.4 Where each wins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#hybrid-methods-the-modern-answer">8.5 Hybrid methods: the modern answer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#verdict">8.6 Verdict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-10-chapter-8-deterministic-versus-monte-carlo-which-is-better-and-why.html#references-for-chapter-8">References for Chapter 8</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html">Appendix A — Worked Solutions to the Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-1">Chapter 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-2">Chapter 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-3">Chapter 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-4">Chapter 4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-5">Chapter 5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-6">Chapter 6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-11-appendix-a-worked-solutions-to-the-exercises.html#chapter-7">Chapter 7</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-12-appendix-b-the-numerov-method-for-the-hydrogen-atom.html">Appendix B — The Numerov Method for the Hydrogen Atom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-13-appendix-c-program-listings.html">Appendix C — Program Listings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-13-appendix-c-program-listings.html#c-1-monte-carlo-chapter-1">C.1 Monte Carlo (Chapter 1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-13-appendix-c-program-listings.html#c-2-deterministic-chapter-2-and-appendix-b">C.2 Deterministic (Chapter 2 and Appendix B)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-13-appendix-c-program-listings.html#c-3-recurrences-resonance-iterations-and-convergence-chapters-36">C.3 Recurrences, resonance, iterations and convergence (Chapters 3–6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-13-appendix-c-program-listings.html#c-4-production-code-inputs-chapter-7">C.4 Production-code inputs (Chapter 7)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../monte-carlo-deterministic-methods/01-14-bibliography.html">Bibliography</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Special Functions</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="00-01-how-to-use-this-course.html">How to use this course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-02-part-0-common-foundations.html">Part 0 — Common foundations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#what-a-special-function-is">What a “special function” is</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#sturmliouville-structure">Sturm–Liouville structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#liouville-normal-form-the-bridge-to-numerov">Liouville normal form — the bridge to Numerov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#three-term-recurrences-and-their-stability">Three-term recurrences and their stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#gaussian-quadrature">Gaussian quadrature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#numerov-near-a-regular-singular-point-the-frobenius-start-and-the-start-fault">Numerov near a regular singular point: the Frobenius start and the start fault</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-02-part-0-common-foundations.html#verification-and-error-analysis-toolkit">Verification and error-analysis toolkit</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Chapter 1 — Laguerre polynomials and the hydrogen atom</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-function">1.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-physics-hydrogen-atom">1.2 The physics: hydrogen atom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analytical-scheme">1.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#logic-chart">1.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-3-code">1.5 Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fortran-2008-code">1.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results-normalisation-and-verification">1.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#error-analysis-and-convergence">1.8 Error analysis and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exercises">1.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html">Chapter 2 — Legendre functions and the angular Schrödinger equation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#the-function">2.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#the-physics-the-angular-equation">2.2 The physics: the angular equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#analytical-scheme">2.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#logic-chart">2.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#python-3-code">2.5 Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#fortran-2008-code">2.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#results-normalisation-and-verification">2.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#error-analysis-and-convergence">2.8 Error analysis and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html#exercises">2.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html">Chapter 3 — Cylindrical Bessel functions and the circular well</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#the-function">3.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#the-physics-circular-infinite-well">3.2 The physics: circular infinite well</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#analytical-scheme">3.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#logic-chart">3.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#python-3-code">3.5 Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#fortran-2008-code">3.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#results-normalisation-and-verification">3.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#error-analysis-and-convergence">3.8 Error analysis and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-05-chapter-3-cylindrical-bessel-functions-and-the-circular-well.html#exercises">3.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html">Chapter 4 — Spherical Bessel functions and the spherical well</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#the-function">4.1 The function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#the-physics-spherical-infinite-well">4.2 The physics: spherical infinite well</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#analytical-scheme">4.3 Analytical scheme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#logic-chart">4.4 Logic chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#python-3-code">4.5 Python 3 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#fortran-2008-code">4.6 Fortran 2008 code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#results-normalisation-and-verification">4.7 Results, normalisation and verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#error-analysis-and-convergence">4.8 Error analysis and convergence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-06-chapter-4-spherical-bessel-functions-and-the-spherical-well.html#exercises">4.9 Exercises</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="00-07-chapter-5-cross-check-of-the-fortran-and-python-implementations.html">Chapter 5 — Cross-check of the Fortran and Python implementations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-08-summary.html">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-09-references.html">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Computational Physics</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Special Functions</a></li>
+      <li class="breadcrumb-item active">Chapter 1 — Laguerre polynomials and the hydrogen atom</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/special-functions/00-03-chapter-1-laguerre-polynomials-and-the-hydrogen-atom.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="chapter-1-laguerre-polynomials-and-the-hydrogen-atom">
+<h1>Chapter 1 — Laguerre polynomials and the hydrogen atom<a class="headerlink" href="#chapter-1-laguerre-polynomials-and-the-hydrogen-atom" title="Link to this heading"></a></h1>
+<section id="the-function">
+<h2>1.1 The function<a class="headerlink" href="#the-function" title="Link to this heading"></a></h2>
+<p>The <strong>generalised (associated) Laguerre polynomials</strong> $<code class="docutils literal notranslate"><span class="pre">L_{n}^{(\alpha)}(x)</span></code>$, $<code class="docutils literal notranslate"><span class="pre">\alpha</span> <span class="pre">&gt;</span> <span class="pre">-</span> <span class="pre">1</span></code>$, are the polynomial solutions of</p>
+<p>$$
+x, y’’ + (\alpha + 1 - x), y’ + n, y = 0\quad\quad\text{(DLMF §18.8)}.
+$$python</p>
+<p>Main properties (DLMF §18.3, §18.5, §18.9; Szegő 1939, ch. 5; Arfken et al. 2013, §18.3):</p>
+<ul class="simple">
+<li><p>Rodrigues formula: $<code class="docutils literal notranslate"><span class="pre">L_{n}^{(\alpha)}(x)</span> <span class="pre">=</span> <span class="pre">\frac{x^{-</span> <span class="pre">\alpha}e^{x}}{n!}\frac{d^{n}}{dx^{n}}\left(</span> <span class="pre">e^{-</span> <span class="pre">x}x^{n</span> <span class="pre">+</span> <span class="pre">\alpha}</span> <span class="pre">\right)</span></code>$.</p></li>
+<li><p>Explicit sum: $<code class="docutils literal notranslate"><span class="pre">L_{n}^{(\alpha)}(x)</span> <span class="pre">=</span> <span class="pre">\sum_{k</span> <span class="pre">=</span> <span class="pre">0}^{n}(</span> <span class="pre">-</span> <span class="pre">1)^{k}\binom{n</span> <span class="pre">+</span> <span class="pre">\alpha}{n</span> <span class="pre">-</span> <span class="pre">k}\frac{x^{k}}{k!}</span></code>$.</p></li>
+<li><p>Orthogonality on $<code class="docutils literal notranslate"><span class="pre">\lbrack</span> <span class="pre">0,\infty)</span></code>$: $<code class="docutils literal notranslate"><span class="pre">\int_{0}^{\infty}x^{\alpha}e^{-</span> <span class="pre">x}L_{m}^{(\alpha)}L_{n}^{(\alpha)}\,</span> <span class="pre">dx</span> <span class="pre">=</span> <span class="pre">\frac{\Gamma(n</span> <span class="pre">+</span> <span class="pre">\alpha</span> <span class="pre">+</span> <span class="pre">1)}{n!}\,\delta_{mn}</span></code>$.</p></li>
+<li><p>Three-term recurrence: $<code class="docutils literal notranslate"><span class="pre">(n</span> <span class="pre">+</span> <span class="pre">1)L_{n</span> <span class="pre">+</span> <span class="pre">1}^{(\alpha)}</span> <span class="pre">=</span> <span class="pre">(2n</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">\alpha</span> <span class="pre">-</span> <span class="pre">x)L_{n}^{(\alpha)}</span> <span class="pre">-</span> <span class="pre">(n</span> <span class="pre">+</span> <span class="pre">\alpha)L_{n</span> <span class="pre">-</span> <span class="pre">1}^{(\alpha)}</span></code>$, $<code class="docutils literal notranslate"><span class="pre">L_{0}</span> <span class="pre">=</span> <span class="pre">1</span></code>$, $<code class="docutils literal notranslate"><span class="pre">L_{1}</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">\alpha</span> <span class="pre">-</span> <span class="pre">x</span></code>$.</p></li>
+<li><p>Derivative: $<code class="docutils literal notranslate"><span class="pre">x\,\frac{d}{dx}L_{n}^{(\alpha)}</span> <span class="pre">=</span> <span class="pre">nL_{n}^{(\alpha)}</span> <span class="pre">-</span> <span class="pre">(n</span> <span class="pre">+</span> <span class="pre">\alpha)L_{n</span> <span class="pre">-</span> <span class="pre">1}^{(\alpha)}</span></code>$.</p></li>
+<li><p>Generating function: $<code class="docutils literal notranslate"><span class="pre">\sum_{n}^{}L_{n}^{(\alpha)}(x)t^{n}</span> <span class="pre">=</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">t)^{-</span> <span class="pre">\alpha</span> <span class="pre">-</span> <span class="pre">1}e^{-</span> <span class="pre">xt/(1</span> <span class="pre">-</span> <span class="pre">t)}</span></code>$.</p></li>
+<li><p>Zeros: $<code class="docutils literal notranslate"><span class="pre">n</span></code>$ real simple zeros in $<code class="docutils literal notranslate"><span class="pre">(0,4n</span> <span class="pre">+</span> <span class="pre">2\alpha</span> <span class="pre">+</span> <span class="pre">2)</span></code>$; they are the nodes of Gauss–Laguerre quadrature.</p></li>
+</ul>
+<figure>
+<img src="docs/special-functions/media/media/image6.png" style="width:5.83333in;height:2.21667in" alt="Laguerre polynomials and the orthonormal Laguerre functions e^{-x/2}L_n(x)." />
+<figcaption><p>Laguerre polynomials and the orthonormal Laguerre functions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi><mi>/</mi><mn>2</mn></mrow></msup><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e^{- x/2}L_{n}(x)</annotation></semantics></math>.</p></figcaption>
+</figure>
+</section>
+<section id="the-physics-hydrogen-atom">
+<h2>1.2 The physics: hydrogen atom<a class="headerlink" href="#the-physics-hydrogen-atom" title="Link to this heading"></a></h2>
+<p>For $<code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">Z/r</span></code>$ the separation $<code class="docutils literal notranslate"><span class="pre">\psi</span> <span class="pre">=</span> <span class="pre">R_{nl}(r)Y_{lm}(\theta,\phi)</span></code>$, $<code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">rR</span></code>$, gives</p>
+<p>$$
+u’’ = \left\lbrack \frac{l(l + 1)}{r^{2}} - \frac{2Z}{r} - 2E \right\rbrack u,\quad\quad u(0) = 0,\ u(\infty) = 0.
+$$python</p>
+<p>Writing $<code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">\rho^{l</span> <span class="pre">+</span> <span class="pre">1}e^{-</span> <span class="pre">\rho/2}f(\rho)</span></code>$, $<code class="docutils literal notranslate"><span class="pre">\rho</span> <span class="pre">=</span> <span class="pre">2Zr/n</span></code>$, turns this into the Laguerre equation with $<code class="docutils literal notranslate"><span class="pre">\alpha</span> <span class="pre">=</span> <span class="pre">2l</span> <span class="pre">+</span> <span class="pre">1</span></code>$; normalisability forces $<code class="docutils literal notranslate"><span class="pre">f</span></code>$ to be a polynomial, which quantises the energy (Bethe &amp; Salpeter 1957, §1–3; Landau &amp; Lifshitz 1977, §36; Griffiths &amp; Schroeter 2018, §4.2; DLMF §18.39):</p>
+<p>$$
+E_{n} = - \frac{Z^{2}}{2n^{2}},\quad\quad R_{nl}(r) = \sqrt{\left( \frac{2Z}{n} \right)^{3}\frac{(n - l - 1)!}{2n,(n + l)!}}\mspace{6mu} e^{- \rho/2}\rho^{l}, L_{n - l - 1}^{(2l + 1)}(\rho),\quad n = l + 1,l + 2,\ldots
+$$python</p>
+<p>Exact expectation values used for verification: $<code class="docutils literal notranslate"><span class="pre">\langle</span> <span class="pre">r\rangle</span> <span class="pre">=</span> <span class="pre">\frac{1}{2Z}\left\lbrack</span> <span class="pre">3n^{2}</span> <span class="pre">-</span> <span class="pre">l(l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">\right\rbrack</span></code>$, $<code class="docutils literal notranslate"><span class="pre">\langle</span> <span class="pre">r^{2}\rangle</span> <span class="pre">=</span> <span class="pre">\frac{n^{2}}{2Z^{2}}\left\lbrack</span> <span class="pre">5n^{2}</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">3l(l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">\right\rbrack</span></code>$, $<code class="docutils literal notranslate"><span class="pre">\langle</span> <span class="pre">1/r\rangle</span> <span class="pre">=</span> <span class="pre">Z/n^{2}</span></code>$, virial theorem $<code class="docutils literal notranslate"><span class="pre">\langle</span> <span class="pre">V\rangle</span> <span class="pre">=</span> <span class="pre">2E</span></code>$.</p>
+</section>
+<section id="analytical-scheme">
+<h2>1.3 Analytical scheme<a class="headerlink" href="#analytical-scheme" title="Link to this heading"></a></h2>
+<p><strong>Part A — computing</strong> $<code class="docutils literal notranslate"><span class="pre">L_{n}^{(\alpha)}</span></code>$<strong>.</strong></p>
+<ol class="arabic simple">
+<li><p><em>Recurrence</em> (stable: $<code class="docutils literal notranslate"><span class="pre">L_{n}</span></code>$ is a dominant solution) from $<code class="docutils literal notranslate"><span class="pre">L_{0},L_{1}</span></code>$.</p></li>
+<li><p><em>Explicit sum</em> — for comparison only: its terms alternate in sign and grow like $<code class="docutils literal notranslate"><span class="pre">x^{k}/k!</span></code>$, so for large $<code class="docutils literal notranslate"><span class="pre">x</span></code>$ the sum suffers catastrophic cancellation.</p></li>
+<li><p><em>Gauss–Laguerre nodes</em>: Newton iteration $<code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">\leftarrow</span> <span class="pre">z</span> <span class="pre">-</span> <span class="pre">L_{n}/L_{n}'</span></code>$ with the Stroud–Secrest initial guesses (as in Numerical Recipes, Press et al. 2007, §4.6); weights $<code class="docutils literal notranslate"><span class="pre">w_{i}</span> <span class="pre">=</span> <span class="pre">\frac{\Gamma(n</span> <span class="pre">+</span> <span class="pre">\alpha</span> <span class="pre">+</span> <span class="pre">1)\,</span> <span class="pre">x_{i}}{n!\,(n</span> <span class="pre">+</span> <span class="pre">1)^{2}\,\left\lbrack</span> <span class="pre">L_{n</span> <span class="pre">+</span> <span class="pre">1}^{(\alpha)}\left(</span> <span class="pre">x_{i}</span> <span class="pre">\right)</span> <span class="pre">\right\rbrack^{2}}</span></code>$. Check: Golub–Welsch eigenvalues of the Jacobi matrix with diagonal $<code class="docutils literal notranslate"><span class="pre">2k</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">\alpha</span></code>$ and off-diagonal $<code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">\sqrt{k(k</span> <span class="pre">+</span> <span class="pre">\alpha)}</span></code>$.</p></li>
+</ol>
+<p><strong>Part B — Numerov for hydrogen.</strong></p>
+<ul class="simple">
+<li><p>Grid $<code class="docutils literal notranslate"><span class="pre">r_{j}</span> <span class="pre">=</span> <span class="pre">jh</span></code>$, $<code class="docutils literal notranslate"><span class="pre">j</span> <span class="pre">=</span> <span class="pre">0..N</span></code>$, box $<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">40n</span></code>$ (the tail is $<code class="docutils literal notranslate"><span class="pre">\propto</span> <span class="pre">r^{n}e^{-</span> <span class="pre">r/n}</span></code>$).</p></li>
+<li><p>$<code class="docutils literal notranslate"><span class="pre">k_{j}^{2}</span> <span class="pre">=</span> <span class="pre">2E</span> <span class="pre">+</span> <span class="pre">2/r_{j}</span> <span class="pre">-</span> <span class="pre">l(l</span> <span class="pre">+</span> <span class="pre">1)/r_{j}^{2}</span></code>$, $<code class="docutils literal notranslate"><span class="pre">c_{j}</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">h^{2}k_{j}^{2}/12</span></code>$.</p></li>
+<li><p><strong>Frobenius start</strong>: $<code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">r^{l</span> <span class="pre">+</span> <span class="pre">1}\sum_{k}^{}a_{k}r^{k}</span></code>$ with $<code class="docutils literal notranslate"><span class="pre">a_{0}</span> <span class="pre">=</span> <span class="pre">1</span></code>$, $<code class="docutils literal notranslate"><span class="pre">a_{1}</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">2/(2l</span> <span class="pre">+</span> <span class="pre">2)</span></code>$,</p></li>
+</ul>
+<p>$$
+k(k + 2l + 1), a_{k} = - 2a_{k - 1} - 2E, a_{k - 2},
+$$</p>
+<ul class="simple">
+<li><p>evaluated on all nodes $<code class="docutils literal notranslate"><span class="pre">r_{j}</span> <span class="pre">\leq</span> <span class="pre">r_{s}</span> <span class="pre">+</span> <span class="pre">h</span></code>$, $<code class="docutils literal notranslate"><span class="pre">r_{s}</span> <span class="pre">=</span> <span class="pre">0.25</span></code>$. For comparison: the <strong>naive start</strong> $<code class="docutils literal notranslate"><span class="pre">u_{0}</span> <span class="pre">=</span> <span class="pre">0</span></code>$, $<code class="docutils literal notranslate"><span class="pre">u_{1}</span> <span class="pre">=</span> <span class="pre">h^{l</span> <span class="pre">+</span> <span class="pre">1}</span></code>$.</p></li>
+</ul>
+<!-- -->
+<ul class="simple">
+<li><p><strong>Two-sided shooting</strong> (as for the oscillator of the first course): outward Numerov up to the node $<code class="docutils literal notranslate"><span class="pre">m</span></code>$ nearest the <em>outer</em> classical turning point $<code class="docutils literal notranslate"><span class="pre">r_{t}</span> <span class="pre">=</span> <span class="pre">\left\lbrack</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">\sqrt{1</span> <span class="pre">+</span> <span class="pre">2El(l</span> <span class="pre">+</span> <span class="pre">1)}</span> <span class="pre">\right\rbrack/(</span> <span class="pre">-</span> <span class="pre">2E)</span></code>$; inward Numerov from $<code class="docutils literal notranslate"><span class="pre">R</span></code>$ with $<code class="docutils literal notranslate"><span class="pre">u_{N}</span> <span class="pre">=</span> <span class="pre">0</span></code>$, $<code class="docutils literal notranslate"><span class="pre">u_{N</span> <span class="pre">-</span> <span class="pre">1}</span> <span class="pre">=</span> <span class="pre">10^{-</span> <span class="pre">30}</span></code>$.</p></li>
+<li><p>Matching function: discrete Wronskian $<code class="docutils literal notranslate"><span class="pre">D(E)</span> <span class="pre">=</span> <span class="pre">u_{m</span> <span class="pre">+</span> <span class="pre">1}^{L}u_{m}^{R}</span> <span class="pre">-</span> <span class="pre">u_{m}^{L}u_{m</span> <span class="pre">+</span> <span class="pre">1}^{R}</span></code>$; scan $<code class="docutils literal notranslate"><span class="pre">E</span></code>$ on a logarithmic grid, refine by bisection (60 halvings).</p></li>
+<li><p>Normalise with Simpson; compare with $<code class="docutils literal notranslate"><span class="pre">rR_{nl}</span></code>$ built from the <strong>Part A recurrence</strong> (so Part A is verified by Part B and vice versa).</p></li>
+</ul>
+</section>
+<section id="logic-chart">
+<h2>1.4 Logic chart<a class="headerlink" href="#logic-chart" title="Link to this heading"></a></h2>
+<figure>
+<img src="docs/special-functions/media/media/image7.png" style="width:3.38333in;height:5.49173in" alt="Logic chart of the hydrogen program (Part B). Part A follows the generic charts of Part 0." />
+<figcaption aria-hidden="true"><p>Logic chart of the hydrogen program (Part B). Part A follows the generic charts of Part 0.</p></figcaption>
+</figure>
+</section>
+<section id="python-3-code">
+<h2>1.5 Python 3 code<a class="headerlink" href="#python-3-code" title="Link to this heading"></a></h2>
+<p>File: <code class="docutils literal notranslate"><span class="pre">ch1_laguerre_hydrogen.py</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#!/usr/bin/env python3
+"""
+Chapter 1 -- LAGUERRE POLYNOMIALS and the HYDROGEN ATOM (Numerov)
+=================================================================
+Part A : computation of the generalised Laguerre polynomials L_n^(a)(x)
+         * three-term recurrence  (stable)               DLMF §18.9
+         * explicit finite sum    (cancellation!)          DLMF §18.5
+         * Gauss-Laguerre nodes/weights: Newton on L_n^(a), and Golub-Welsch
+         * verification: orthogonality by quadrature, mpmath reference
+         * error analysis: sum vs recurrence, quadrature convergence
+Part B : hydrogen atom, radial equation (hbar = m_e = e = 4 pi eps0 = 1, Z = 1)
+         u'' = [ l(l+1)/r^2 - 2/r - 2E ] u ,  u = r R(r)
+         exact  E_n = -1/(2n^2),  R_nl ~ e^{-r/n} (2r/n)^l L_{n-l-1}^{(2l+1)}(2r/n)
+         Numerov, two-sided shooting, Frobenius start at r_s, Wronskian matching
+         * verification: normalisation, comparison with the Laguerre-based
+           exact R_nl (computed with Part A), &lt;r&gt;, virial &lt;V&gt; = 2E, orthogonality
+         * error analysis: start at first grid nodes vs fixed r_s, h^4 law
+Outputs: tables + ch1_functions.png, ch1_partA_errors.png, ch1_hydrogen.png,
+         ch1_convergence.png
+"""
+import numpy as np
+from math import lgamma, exp, factorial
+import mpmath as mp
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import eval_genlaguerre
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+C = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#7a5cd6"]
+mp.mp.dps = 50
+
+
+def style(ax):
+    ax.spines[["top", "right"]].set_visible(False); ax.grid(alpha=.25, which="both")
+
+
+# ============================================================ PART A
+def laguerre_rec(n, a, x):
+    """L_0..L_n^(a)(x) by the three-term recurrence (returns array shape (n+1, len(x)))
+       (k+1) L_{k+1} = (2k+1+a-x) L_k - (k+a) L_{k-1}"""
+    x = np.asarray(x, float)
+    L = np.zeros((n + 1,) + x.shape)
+    L[0] = 1.0
+    if n &gt;= 1:
+        L[1] = 1.0 + a - x
+    for k in range(1, n):
+        L[k + 1] = ((2 * k + 1 + a - x) * L[k] - (k + a) * L[k - 1]) / (k + 1)
+    return L
+
+
+def laguerre_sum(n, a, x):
+    """explicit sum  L_n^(a)(x) = sum_k (-1)^k C(n+a, n-k) x^k / k!"""
+    x = np.asarray(x, float)
+    s = np.zeros_like(x)
+    for k in range(n + 1):
+        binom = exp(lgamma(n + a + 1) - lgamma(n - k + 1) - lgamma(a + k + 1))
+        s += (-1) ** k * binom * x ** k / factorial(k)
+    return s
+
+
+def gauss_laguerre_newton(n, a=0.0, tol=1e-15):
+    """nodes &amp; weights of n-point Gauss-Laguerre rule: Newton on L_n^(a)
+       with the Stroud-Secrest / Numerical Recipes initial guesses."""
+    x = np.zeros(n); w = np.zeros(n)
+    for i in range(n):
+        if i == 0:
+            z = (1 + a) * (3 + 0.92 * a) / (1 + 2.4 * n + 1.8 * a)
+        elif i == 1:
+            z = x[0] + (15 + 6.25 * a) / (1 + 0.9 * a + 2.5 * n)
+        else:
+            ai = i - 1
+            z = x[i - 1] + ((1 + 2.55 * ai) / (1.9 * ai) + 1.26 * ai * a / (1 + 3.5 * ai)) \
+                * (x[i - 1] - x[i - 2]) / (1 + 0.3 * a)
+        for _ in range(100):
+            L = laguerre_rec(n, a, np.array([z]))[:, 0]
+            dL = (n * L[n] - (n + a) * L[n - 1]) / z       # derivative, DLMF §18.9
+            dz = L[n] / dL
+            z -= dz
+            if abs(dz) &lt; tol * max(1.0, z):
+                break
+        x[i] = z
+        Lp1 = laguerre_rec(n + 1, a, np.array([z]))[n + 1, 0]
+        w[i] = exp(lgamma(n + a + 1) - lgamma(n + 1)) * z / ((n + 1) ** 2 * Lp1 ** 2)
+    return x, w
+
+
+def gauss_laguerre_gw(n, a=0.0):
+    """Golub-Welsch: eigenvalues of the symmetric Jacobi matrix"""
+    k = np.arange(n)
+    d = 2 * k + 1 + a
+    e = -np.sqrt((k[1:]) * (k[1:] + a))
+    x, V = eigh_tridiagonal(d, e)
+    w = exp(lgamma(a + 1)) * V[0] ** 2
+    return x, w
+
+
+def partA():
+    print("=" * 78)
+    print("PART A  Generalised Laguerre polynomials L_n^(a)(x)")
+    print("=" * 78)
+    # --- 1. values vs high-precision reference
+    xs = np.array([0.5, 5.0, 20.0, 60.0])
+    print("Recurrence vs explicit sum vs mpmath (50 digits), n = 30, a = 1")
+    print(f"{'x':&gt;6} {'recurrence':&gt;24} {'mpmath':&gt;24} {'rel.err rec':&gt;12} {'rel.err sum':&gt;12}")
+    for x in xs:
+        ref = float(mp.laguerre(30, 1, x))
+        r = laguerre_rec(30, 1, np.array([x]))[30, 0]
+        s = laguerre_sum(30, 1, np.array([x]))[0]
+        print(f"{x:6.1f} {r:24.15e} {ref:24.15e} {abs(r-ref)/abs(ref):12.2e} {abs(s-ref)/abs(ref):12.2e}")
+    # --- 2. Gauss-Laguerre rules
+    xn, wn = gauss_laguerre_newton(20)
+    xg, wg = gauss_laguerre_gw(20)
+    print(f"\n20-point Gauss-Laguerre: max|x_newton - x_GW| = {np.max(abs(xn-xg)):.2e}, "
+          f"max|w_newton - w_GW|/w = {np.max(abs(wn-wg)/wg):.2e}, sum w = {wn.sum():.15f}")
+    # --- 3. orthogonality by quadrature  int e^-x x^a L_m L_n = Gamma(n+a+1)/n! delta
+    a = 2.0
+    xq, wq = gauss_laguerre_newton(40, a)
+    L = laguerre_rec(12, a, xq)
+    G = (L * wq) @ L.T
+    hn = np.array([exp(lgamma(n + a + 1) - lgamma(n + 1)) for n in range(13)])
+    print(f"orthogonality (a=2, n,m&lt;=12, 40-pt rule): max |G_mn/h_n - delta| = "
+          f"{np.max(abs(G/np.sqrt(np.outer(hn,hn)) - np.eye(13))):.2e}")
+    print(f"agreement with scipy eval_genlaguerre (n&lt;=12, 40 nodes): "
+          f"{np.max(abs(L - np.array([eval_genlaguerre(n, a, xq) for n in range(13)]))/(1+abs(L))):.2e}")
+
+    # --- error analysis figure data
+    xx = np.linspace(0.1, 100, 300)
+    ref = np.array([float(mp.laguerre(30, 1, x)) for x in xx])
+    e_rec = abs(laguerre_rec(30, 1, xx)[30] - ref) / abs(ref)
+    e_sum = abs(laguerre_sum(30, 1, xx) - ref) / abs(ref)
+    # quadrature convergence
+    ns = np.arange(2, 41, 2)
+    f1 = lambda x: np.cos(x)                    # int e^-x cos x = 1/2
+    f2 = lambda x: 1 / (1 + x)                  # int e^-x/(1+x) = e E1(1)
+    f3 = lambda x: np.sqrt(x)                   # int e^-x sqrt x = sqrt(pi)/2
+    ex2 = float(mp.e * mp.e1(1))
+    err = {k: [] for k in ("cos", "1/(1+x)", "sqrt")}
+    for n in ns:
+        xq, wq = gauss_laguerre_newton(n)
+        err["cos"].append(abs(wq @ f1(xq) - 0.5))
+        err["1/(1+x)"].append(abs(wq @ f2(xq) - ex2))
+        err["sqrt"].append(abs(wq @ f3(xq) - np.sqrt(np.pi) / 2))
+    print("\nGauss-Laguerre quadrature errors:")
+    for i, n in enumerate(ns):
+        if n in (2, 6, 10, 20, 30, 40):
+            print(f"  n={n:2d}: cos {err['cos'][i]:.2e}   1/(1+x) {err['1/(1+x)'][i]:.2e}   sqrt(x) {err['sqrt'][i]:.2e}")
+    sl = np.polyfit(np.log(ns[5:]), np.log(err["sqrt"][5:]), 1)[0]
+    print(f"  sqrt(x): algebraic decay ~ n^{sl:.2f}")
+
+    # ---- figures
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+    x = np.linspace(0, 15, 600)
+    L = laguerre_rec(5, 0, x)
+    for n in range(6):
+        ax[0].plot(x, L[n], color=C[n], lw=2, label=f"$L_{n}$")
+    ax[0].set(ylim=(-10, 20), xlabel="x", title=r"(a) Laguerre polynomials $L_n(x)$ ($\alpha=0$)")
+    ax[0].legend(frameon=False, fontsize=8, ncol=3)
+    for n in range(4):
+        y = np.exp(-x / 2) * laguerre_rec(n, 0, x)[n]
+        ax[1].plot(x, y, color=C[n], lw=2, label=f"$e^{{-x/2}}L_{n}$")
+    ax[1].set(xlabel="x", title="(b) Laguerre functions (orthonormal on $[0,\\infty)$)")
+    ax[1].legend(frameon=False, fontsize=8)
+    for a_ in ax: style(a_)
+    fig.tight_layout(); fig.savefig("ch1_functions.png", dpi=170)
+
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+    ax[0].semilogy(xx, e_sum + 1e-17, color=C[1], lw=1.5, label="explicit sum")
+    ax[0].semilogy(xx, e_rec + 1e-17, color=C[0], lw=1.5, label="three-term recurrence")
+    ax[0].set(xlabel="x", ylabel="relative error", title=r"(a) $L_{30}^{(1)}(x)$ vs 50-digit reference")
+    ax[0].legend(frameon=False, fontsize=8)
+    for i, (k, mk) in enumerate(zip(err, ("o-", "s-", "^-"))):
+        ax[1].semilogy(ns, np.array(err[k]) + 1e-18, mk, color=C[i], lw=2, ms=4, label=fr"$\int_0^\infty e^{{-x}}\,{k}\,dx$" if k != "sqrt" else r"$\int_0^\infty e^{-x}\sqrt{x}\,dx$")
+    ax[1].set(xlabel="number of nodes n", ylabel="absolute error", title="(b) Gauss–Laguerre quadrature convergence")
+    ax[1].legend(frameon=False, fontsize=8)
+    for a_ in ax: style(a_)
+    fig.tight_layout(); fig.savefig("ch1_partA_errors.png", dpi=170)
+
+
+# ============================================================ PART B
+def R_exact(n, l, r):
+    """normalised hydrogen radial function from the Laguerre recurrence (Part A)"""
+    rho = 2 * r / n
+    norm = np.sqrt((2.0 / n) ** 3 * exp(lgamma(n - l) - lgamma(n + l + 1)) / (2 * n))
+    return norm * np.exp(-rho / 2) * rho ** l * laguerre_rec(n - l - 1, 2 * l + 1, rho)[n - l - 1]
+
+
+def frobenius(r, l, E, nterm=40):
+    """u(r) = r^{l+1} sum a_k r^k,  a_k k(k+2l+1) = -2 a_{k-1} - 2E a_{k-2}"""
+    a = [1.0, -2.0 / (2 * l + 2)]
+    for k in range(2, nterm):
+        a.append((-2 * a[k - 1] - 2 * E * a[k - 2]) / (k * (k + 2 * l + 1)))
+    s = np.zeros_like(r); p = np.ones_like(r)
+    for ak in a:
+        s += ak * p; p = p * r
+    return r ** (l + 1) * s
+
+
+def simpson(y, h):
+    return h / 3 * (y[0] + y[-1] + 4 * y[1:-1:2].sum() + 2 * y[2:-1:2].sum())
+
+
+def shoot(E, l, h, R, rs):
+    """returns D(E), assembled u, matching index.  rs = start radius (0 -&gt; first nodes)"""
+    N = int(round(R / h)); r = h * np.arange(N + 1)
+    k2 = np.zeros(N + 1)
+    k2[1:] = 2 * E + 2 / r[1:] - l * (l + 1) / r[1:] ** 2
+    c = 1 + h * h * k2 / 12
+    naive = rs &lt; 0                                          # textbook start u0=0, u1=h^{l+1}
+    js = 0 if naive else max(1, int(rs / h + 0.5))
+    # outer classical turning point  E = -1/r + l(l+1)/(2r^2)
+    rt = (1 + np.sqrt(max(1 + 2 * E * l * (l + 1), 0))) / (-2 * E)
+    m = int(min(max(round(rt / h), js + 3), N - 3))
+    pL = np.zeros(N + 1)
+    if naive:
+        pL[1] = h ** (l + 1)                                # c_0 u_0 taken as 0 (wrong for l&lt;=1)
+    else:
+        pL[:js + 2] = frobenius(r[:js + 2], l, E)          # series up to the start nodes
+    for n in range(js + 1, m + 1):
+        pL[n + 1] = ((12 - 10 * c[n]) * pL[n] - c[n - 1] * pL[n - 1]) / c[n + 1]
+    pR = np.zeros(N + 1); pR[N - 1] = 1e-30
+    for n in range(N - 1, m - 1, -1):
+        pR[n - 1] = ((12 - 10 * c[n]) * pR[n] - c[n + 1] * pR[n + 1]) / c[n - 1]
+    sL = np.max(abs(pL[:m + 2])); sR = np.max(abs(pR[m - 1:]))
+    pL /= sL; pR /= sR
+    D = pL[m + 1] * pR[m] - pL[m] * pR[m + 1]
+    u = np.concatenate([pL[:m + 1], pR[m + 1:] * pL[m] / pR[m]])
+    return D, u, r
+
+
+def eigen(n, l, h, R=None, rs=0.25):
+    """bisection on D(E) in a bracket of +-15% around a scan-located root"""
+    Ex = -0.5 / n ** 2
+    R = 40.0 * n if R is None else R                        # box grows with n (u ~ r^n e^{-r/n})
+    a, b = Ex * 1.25, Ex * 0.75
+    fa = shoot(a, l, h, R, rs)[0]; fb = shoot(b, l, h, R, rs)[0]
+    assert np.sign(fa) != np.sign(fb), (n, l, h)
+    for _ in range(60):
+        mid = 0.5 * (a + b); fm = shoot(mid, l, h, R, rs)[0]
+        if np.sign(fm) == np.sign(fa): a, fa = mid, fm
+        else: b = mid
+    E = 0.5 * (a + b)
+    _, u, r = shoot(E, l, h, R, rs)
+    u /= np.sqrt(simpson(u * u, h))
+    ex = r * R_exact(n, l, r)
+    if np.dot(u, ex) &lt; 0: u = -u
+    return E, u, r
+
+
+def scan_levels(l, h=0.01, R=160.0, rs=0.25):
+    """locate all levels of given l with E &lt; -0.02 by scanning D(E) on a log grid"""
+    Eg = -np.exp(np.linspace(np.log(0.6), np.log(0.02), 500))
+    D = np.array([shoot(E, l, h, R, rs)[0] for E in Eg])
+    return [0.5 * (Eg[i] + Eg[i + 1]) for i in np.where(np.sign(D[:-1]) != np.sign(D[1:]))[0]]
+
+
+def partB():
+    print("\n" + "=" * 78)
+    print("PART B  Hydrogen atom: radial Schroedinger equation, Numerov, h = 0.01, R = 40 n")
+    print("=" * 78)
+    for l in (0, 1, 2):
+        lev = scan_levels(l)
+        print(f"  scan l={l}: sign changes near E = " + ", ".join(f"{E:.4f}" for E in lev))
+    print(f"\n{'n':&gt;2} {'l':&gt;2} {'E Numerov':&gt;17} {'E exact':&gt;13} {'|dE|':&gt;9} {'norm':&gt;15} {'max|u-u_ex|':&gt;12}"
+          f" {'&lt;r&gt;':&gt;9} {'&lt;r&gt;exact':&gt;9} {'&lt;V&gt;/2E':&gt;10}")
+    states = {}
+    for (n, l) in ((1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2), (4, 3)):
+        E, u, r = eigen(n, l, 0.01)
+        h = r[1]
+        ex = r * R_exact(n, l, r)
+        rexp = simpson(u * u * r, h)
+        Vexp = -simpson(np.concatenate([[0.0], u[1:] ** 2 / r[1:]]), h)        # &lt;V&gt; = -&lt;1/r&gt;
+        states[n, l] = (u, r)
+        print(f"{n:2d} {l:2d} {E:17.12f} {-0.5/n**2:13.10f} {abs(E+0.5/n**2):9.1e} {simpson(u*u,h):15.12f} "
+              f"{np.max(abs(u-ex)):12.1e} {rexp:9.5f} {(3*n*n-l*(l+1))/2:9.5f} {Vexp/(2*E):10.7f}")
+    for l in (0, 1):
+        ns = [n for (n, ll) in states if ll == l]
+        def ov(a, b):
+            ua, ub = states[a, l][0], states[b, l][0]; k = min(len(ua), len(ub))
+            return simpson(ua[:k - (k + 1) % 2] * ub[:k - (k + 1) % 2], 0.01)
+        O = max(abs(ov(a, b)) for a in ns for b in ns if a &lt; b)
+        print(f"  orthogonality l={l}: max |&lt;u_n|u_n'&gt;| (n != n') = {O:.1e}")
+
+    # ---------------- convergence: start strategies
+    hs = np.array([0.08, 0.04, 0.02, 0.01, 0.005])
+    cases = [(1, 0), (2, 1), (3, 2)]
+    err = {}
+    for (n, l) in cases:
+        for rs, lab in ((-1.0, "naive"), (0.25, "Frobenius")):
+            err[n, l, lab] = [abs(eigen(n, l, h, rs=rs)[0] + 0.5 / n ** 2) for h in hs]
+    print("\nEigenvalue error vs h  (naive start u0=0,u1=h^(l+1)  |  Frobenius start)")
+    print(f"{'h':&gt;8}" + "".join(f"  {'(%d,%d) naive' % c:&gt;14} {'(%d,%d) Frob.' % c:&gt;13}" for c in cases))
+    for i, h in enumerate(hs):
+        print(f"{h:8.4f}" + "".join(f"  {err[c[0],c[1],'naive'][i]:14.2e} {err[c[0],c[1],'Frobenius'][i]:13.2e}" for c in cases))
+    for c in cases:
+        for lab in ("naive", "Frobenius"):
+            e = np.array(err[c[0], c[1], lab]); ok = e &gt; 2e-12
+            p = np.polyfit(np.log(hs[ok][:5]), np.log(e[ok][:5]), 1)[0]
+            print(f"  (n,l)={c}: {lab:12s} observed order {p:.2f}")
+    # Richardson
+    E1 = eigen(2, 1, 0.04)[0]; E2 = eigen(2, 1, 0.02)[0]
+    print(f"\nRichardson (2p): E(0.04)={E1:.12f}  E(0.02)={E2:.12f}  E_R={(16*E2-E1)/15:.12f}  err={abs((16*E2-E1)/15+0.125):.1e}")
+    # box truncation
+    print("Box truncation (h=0.01), n=3,l=0:")
+    for R in (25, 30, 40, 50, 60, 80, 100, 120):
+        print(f"  R={R:3d}: |dE| = {abs(eigen(3, 0, 0.01, R=float(R))[0] + 0.5/9):.2e}")
+
+    # ---------------- figures
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.9))
+    for i, (n, l) in enumerate(((1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2))):
+        u, r = states[n, l]; sel = r &lt; 25
+        ax[0].plot(r[sel], u[sel] ** 2, color=C[i], lw=2, label=f"{n}{'spd'[l]}")
+        ax[0].plot(r[sel][::60], (r * R_exact(n, l, r))[sel][::60] ** 2, "o", ms=2.5, color="#333333")
+    ax[0].set(xlim=(0, 25))
+    ax[0].set(xlabel="r (Bohr radii)", ylabel=r"$|u_{nl}(r)|^2=r^2|R_{nl}|^2$",
+              title="(a) Radial densities (lines: Numerov, dots: Laguerre exact)")
+    ax[0].legend(frameon=False, fontsize=8, ncol=2)
+    for i, (n, l) in enumerate(((1, 0), (2, 1), (3, 2), (3, 0))):
+        u, r = states[n, l]
+        ax[1].semilogy(r, abs(u - r * R_exact(n, l, r)) + 1e-18, color=C[i], lw=1.2, label=f"{n}{'spd'[l]}")
+    ax[1].set(xlim=(0, 60), ylim=(1e-15, 1e-8), xlabel="r", ylabel=r"$|u_{num}-u_{exact}|$", title="(b) Pointwise error, h = 0.01")
+    ax[1].legend(frameon=False, fontsize=8, ncol=4)
+    for a_ in ax: style(a_)
+    fig.tight_layout(); fig.savefig("ch1_hydrogen.png", dpi=170)
+
+    fig, ax = plt.subplots(figsize=(6.6, 5.4))
+    for i, c in enumerate(cases):
+        ax.loglog(hs, err[c[0], c[1], "naive"], "s--", color=C[i], lw=1.5, ms=5, label=f"{c[0]}{'spd'[c[1]]}: naive start $u_1=h^{{l+1}}$")
+        ax.loglog(hs, err[c[0], c[1], "Frobenius"], "o-", color=C[i], lw=2, ms=5, label=f"{c[0]}{'spd'[c[1]]}: Frobenius start")
+    ax.loglog(hs, err[1, 0, "Frobenius"][0] * (hs / hs[0]) ** 4, ":", color="#888888", label=r"$\propto h^4$")
+    ax.loglog(hs, err[1, 0, "naive"][0] * (hs / hs[0]) ** 2, "-.", color="#888888", label=r"$\propto h^2$")
+    ax.set(xlabel="h", ylabel=r"$|E_{nl}+1/2n^2|$", title="Hydrogen: convergence and the effect of the start")
+    ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2); style(ax)
+    fig.tight_layout(); fig.savefig("ch1_convergence.png", dpi=170)
+
+
+if __name__ == "__main__":
+    partA(); partB()
+</pre></div>
+</div>
+</section>
+<section id="fortran-2008-code">
+<h2>1.6 Fortran 2008 code<a class="headerlink" href="#fortran-2008-code" title="Link to this heading"></a></h2>
+<p>File: <code class="docutils literal notranslate"><span class="pre">ch1_laguerre_hydrogen.f90</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>!=======================================================================
+! Chapter 1 -- LAGUERRE POLYNOMIALS and the HYDROGEN ATOM  (Fortran 2008)
+! Part A: L_n^(a)(x) by recurrence and by explicit sum, Gauss-Laguerre
+!         nodes/weights by Newton, orthogonality check, quadrature errors
+! Part B: radial Schroedinger equation for hydrogen (atomic units, Z=1)
+!         u'' = [l(l+1)/r^2 - 2/r - 2E] u ,   E_n = -1/(2n^2)
+!         Numerov, two-sided shooting, Frobenius start, Wronskian matching
+! Output: screen tables + ch1_f_states.dat, ch1_f_conv.dat
+! Compile: gfortran -O2 -o ch1 ch1_laguerre_hydrogen.f90 &amp;&amp; ./ch1
+!=======================================================================
+module laguerre_mod
+  implicit none
+  integer,  parameter :: dp = kind(1.0d0)
+  real(dp), parameter :: pi = 3.141592653589793238_dp
+contains
+  ! L_0..L_n^(a)(x) by (k+1)L_{k+1} = (2k+1+a-x)L_k - (k+a)L_{k-1}
+  subroutine lag_rec(n, a, x, L)
+    integer,  intent(in)  :: n
+    real(dp), intent(in)  :: a, x
+    real(dp), intent(out) :: L(0:n)
+    integer :: k
+    L(0) = 1.0_dp
+    if (n &gt;= 1) L(1) = 1.0_dp + a - x
+    do k = 1, n-1
+       L(k+1) = ((2*k + 1 + a - x)*L(k) - (k + a)*L(k-1))/(k + 1)
+    end do
+  end subroutine lag_rec
+
+  real(dp) function lag(n, a, x)
+    integer,  intent(in) :: n
+    real(dp), intent(in) :: a, x
+    real(dp) :: L(0:max(n,1))
+    call lag_rec(max(n,1), a, x, L); lag = L(n)
+  end function lag
+
+  ! explicit sum  sum_k (-1)^k C(n+a,n-k) x^k/k!   (suffers cancellation)
+  real(dp) function lag_sum(n, a, x)
+    integer,  intent(in) :: n
+    real(dp), intent(in) :: a, x
+    integer :: k
+    lag_sum = 0.0_dp
+    do k = 0, n
+       lag_sum = lag_sum + (-1)**k*exp(log_gamma(n+a+1) - log_gamma(real(n-k+1,dp)) &amp;
+                 - log_gamma(a+k+1) - log_gamma(real(k+1,dp)))*x**k
+    end do
+  end function lag_sum
+
+  ! Gauss-Laguerre: Newton on L_n^(a) with Stroud-Secrest initial guesses
+  subroutine gauss_laguerre(n, a, x, w)
+    integer,  intent(in)  :: n
+    real(dp), intent(in)  :: a
+    real(dp), intent(out) :: x(n), w(n)
+    real(dp) :: z, dz, L(0:n+1), dL
+    integer  :: i, it, ai
+    do i = 1, n
+       if (i == 1) then
+          z = (1 + a)*(3 + 0.92_dp*a)/(1 + 2.4_dp*n + 1.8_dp*a)
+       else if (i == 2) then
+          z = x(1) + (15 + 6.25_dp*a)/(1 + 0.9_dp*a + 2.5_dp*n)
+       else
+          ai = i - 2
+          z = x(i-1) + ((1 + 2.55_dp*ai)/(1.9_dp*ai) + 1.26_dp*ai*a/(1 + 3.5_dp*ai)) &amp;
+              *(x(i-1) - x(i-2))/(1 + 0.3_dp*a)
+       end if
+       do it = 1, 100
+          call lag_rec(n, a, z, L(0:n))
+          dL = (n*L(n) - (n + a)*L(n-1))/z
+          dz = L(n)/dL; z = z - dz
+          if (abs(dz) &lt; 1.0d-15*max(1.0_dp, z)) exit
+       end do
+       x(i) = z
+       call lag_rec(n+1, a, z, L)
+       w(i) = exp(log_gamma(n+a+1) - log_gamma(real(n+1,dp)))*z/((n+1)**2*L(n+1)**2)
+    end do
+  end subroutine gauss_laguerre
+end module laguerre_mod
+
+module hydrogen_mod
+  use laguerre_mod
+  implicit none
+contains
+  ! normalised exact radial function u = r R_nl, using the Laguerre recurrence
+  real(dp) function u_exact(n, l, r)
+    integer,  intent(in) :: n, l
+    real(dp), intent(in) :: r
+    real(dp) :: rho, nrm
+    rho = 2*r/n
+    nrm = sqrt((2.0_dp/n)**3*exp(log_gamma(real(n-l,dp)) - log_gamma(real(n+l+1,dp)))/(2*n))
+    u_exact = r*nrm*exp(-rho/2)*rho**l*lag(n-l-1, real(2*l+1,dp), rho)
+  end function u_exact
+
+  ! Frobenius series  u = r^{l+1} sum a_k r^k
+  real(dp) function frob(r, l, E)
+    real(dp), intent(in) :: r, E
+    integer,  intent(in) :: l
+    real(dp) :: a(0:39), s, p
+    integer  :: k
+    a(0) = 1.0_dp; a(1) = -2.0_dp/(2*l + 2)
+    do k = 2, 39
+       a(k) = (-2*a(k-1) - 2*E*a(k-2))/(k*(k + 2*l + 1))
+    end do
+    s = 0.0_dp; p = 1.0_dp
+    do k = 0, 39
+       s = s + a(k)*p; p = p*r
+    end do
+    frob = r**(l+1)*s
+  end function frob
+
+  real(dp) function simpson(y, h, n)
+    integer,  intent(in) :: n
+    real(dp), intent(in) :: y(0:n), h
+    simpson = h/3*(y(0) + y(n) + 4*sum(y(1:n-1:2)) + 2*sum(y(2:n-2:2)))
+  end function simpson
+
+  ! two-sided shooting; naive = .true. -&gt; textbook start u0=0, u1=h^(l+1)
+  subroutine shoot(E, l, h, N, naive, D, u)
+    real(dp), intent(in)  :: E, h
+    integer,  intent(in)  :: l, N
+    logical,  intent(in)  :: naive
+    real(dp), intent(out) :: D, u(0:N)
+    real(dp) :: r(0:N), c(0:N), pL(0:N), pR(0:N), rt, sL, sR
+    integer  :: j, m, js
+    r = [(j*h, j=0,N)]
+    c(0) = 1.0_dp
+    c(1:N) = 1 + h*h*(2*E + 2/r(1:N) - l*(l+1)/r(1:N)**2)/12
+    rt = (1 + sqrt(max(1 + 2*E*l*(l+1), 0.0_dp)))/(-2*E)
+    m = min(max(nint(rt/h), nint(0.25_dp/h)+4), N-3)
+    pL = 0.0_dp
+    if (naive) then
+       js = 0; pL(1) = h**(l+1)
+    else
+       js = max(1, nint(0.25_dp/h))                    ! Frobenius start at r_s = 0.25
+       do j = 0, js+1
+          pL(j) = frob(r(j), l, E)
+       end do
+    end if
+    do j = js+1, m
+       pL(j+1) = ((12 - 10*c(j))*pL(j) - c(j-1)*pL(j-1))/c(j+1)
+    end do
+    pR = 0.0_dp; pR(N-1) = 1.0d-30
+    do j = N-1, m, -1
+       pR(j-1) = ((12 - 10*c(j))*pR(j) - c(j+1)*pR(j+1))/c(j-1)
+    end do
+    sL = maxval(abs(pL(0:m+1))); sR = maxval(abs(pR(m-1:N)))
+    pL = pL/sL; pR = pR/sR
+    D = pL(m+1)*pR(m) - pL(m)*pR(m+1)
+    u(0:m) = pL(0:m); u(m+1:N) = pR(m+1:N)*pL(m)/pR(m)
+  end subroutine shoot
+
+  subroutine eigen(n, l, h, naive, E, u, Nout)
+    integer,  intent(in)  :: n, l
+    real(dp), intent(in)  :: h
+    logical,  intent(in)  :: naive
+    real(dp), intent(out) :: E
+    real(dp), allocatable, intent(out) :: u(:)
+    integer,  intent(out) :: Nout
+    real(dp) :: a, b, fa, fm, mid, Ex, D
+    integer  :: it
+    Ex = -0.5_dp/n**2
+    Nout = nint(40.0_dp*n/h); Nout = Nout + mod(Nout, 2)
+    allocate(u(0:Nout))
+    a = 1.25_dp*Ex; b = 0.75_dp*Ex
+    call shoot(a, l, h, Nout, naive, fa, u)
+    do it = 1, 60
+       mid = 0.5_dp*(a + b)
+       call shoot(mid, l, h, Nout, naive, fm, u)
+       if (sign(1.0_dp, fm) == sign(1.0_dp, fa)) then
+          a = mid; fa = fm
+       else
+          b = mid
+       end if
+    end do
+    E = 0.5_dp*(a + b)
+    call shoot(E, l, h, Nout, naive, D, u)
+    u = u/sqrt(simpson(u*u, h, Nout))
+  end subroutine eigen
+end module hydrogen_mod
+
+program ch1
+  use laguerre_mod
+  use hydrogen_mod
+  implicit none
+  real(dp) :: xq(40), wq(40), Lm(0:12), G(0:12,0:12), hn, maxo, E, x
+  real(dp), allocatable :: u(:)
+  real(dp) :: hs(5) = [0.08_dp, 0.04_dp, 0.02_dp, 0.01_dp, 0.005_dp], errn(5), errf(5)
+  real(dp) :: rexp, vexp, mx, rr
+  integer  :: i, j, k, n, l, ng, cases(2,3)
+  integer  :: nlist(6) = [1, 2, 2, 3, 3, 3], llist(6) = [0, 0, 1, 0, 1, 2]
+  real(dp) :: xs(4) = [0.5_dp, 5.0_dp, 20.0_dp, 60.0_dp]
+
+  print '(a)', repeat('=',78)
+  print '(a)', 'PART A  Laguerre polynomials (Fortran)'
+  print '(a)', repeat('=',78)
+  print '(a)', 'L_30^(1)(x): recurrence vs explicit sum (difference shows the cancellation of the sum)'
+  do i = 1, 4
+     x = xs(i)
+     print '(a,f5.1,a,es24.15,a,es24.15,a,es9.2)', ' x=', x, '  rec=', lag(30, 1.0_dp, x), &amp;
+          '  sum=', lag_sum(30, 1.0_dp, x), '  rel.diff=', abs(lag_sum(30,1.0_dp,x)/lag(30,1.0_dp,x) - 1)
+  end do
+  call gauss_laguerre(40, 2.0_dp, xq, wq)
+  G = 0.0_dp
+  do k = 1, 40
+     call lag_rec(12, 2.0_dp, xq(k), Lm)
+     do i = 0, 12
+        do j = 0, 12
+           G(i,j) = G(i,j) + wq(k)*Lm(i)*Lm(j)
+        end do
+     end do
+  end do
+  maxo = 0.0_dp
+  do i = 0, 12
+     do j = 0, 12
+        hn = sqrt(exp(log_gamma(i+3.0_dp) - log_gamma(i+1.0_dp))*exp(log_gamma(j+3.0_dp) - log_gamma(j+1.0_dp)))
+        maxo = max(maxo, abs(G(i,j)/hn - merge(1.0_dp, 0.0_dp, i == j)))
+     end do
+  end do
+  print '(a,es9.2)', ' orthogonality a=2, n,m&lt;=12, 40-point Gauss-Laguerre: max|G/h - delta| = ', maxo
+  print '(a)', ' Gauss-Laguerre errors for int e^-x cos x = 1/2 and int e^-x sqrt(x) = sqrt(pi)/2:'
+  do n = 4, 40, 6
+     call gauss_laguerre(n, 0.0_dp, xq(1:n), wq(1:n))
+     print '(a,i3,a,es10.2,a,es10.2)', '   n=', n, '  cos: ', abs(sum(wq(1:n)*cos(xq(1:n))) - 0.5_dp), &amp;
+          '   sqrt: ', abs(sum(wq(1:n)*sqrt(xq(1:n))) - sqrt(pi)/2)
+  end do
+
+  print '(/a)', repeat('=',78)
+  print '(a)', 'PART B  Hydrogen atom, Numerov h = 0.01, R = 40 n, Frobenius start'
+  print '(a)', repeat('=',78)
+  print '(a2,a3,a17,a14,a10,a16,a12,a10,a10,a11)', 'n', 'l', 'E Numerov', 'E exact', '|dE|', 'norm', &amp;
+       'max|u-ue|', '&lt;r&gt;', '&lt;r&gt;ex', '&lt;V&gt;/2E'
+  open(10, file='ch1_f_states.dat', status='replace')
+  do i = 1, 6
+     n = nlist(i); l = llist(i)
+     call eigen(n, l, 0.01_dp, .false., E, u, ng)
+     mx = 0.0_dp
+     if (sum(u*[(u_exact(n,l,k*0.01_dp), k=0,ng)]) &lt; 0) u = -u     ! fix arbitrary sign
+     do j = 0, ng
+        rr = j*0.01_dp
+        mx = max(mx, abs(u(j) - u_exact(n, l, rr)))
+     end do
+     rexp = simpson(u*u*[(j*0.01_dp, j=0,ng)], 0.01_dp, ng)
+     vexp = -simpson([0.0_dp, u(1:ng)**2/[(j*0.01_dp, j=1,ng)]], 0.01_dp, ng)
+     print '(i2,i3,f17.12,f14.10,es10.1,f16.12,es12.1,f10.5,f10.5,f11.7)', n, l, E, -0.5_dp/n**2, &amp;
+          abs(E + 0.5_dp/n**2), simpson(u*u, 0.01_dp, ng), mx, rexp, (3*n*n - l*(l+1))/2.0_dp, vexp/(2*E)
+     write(10,'(2i3,2es24.15)') n, l, E, abs(E + 0.5_dp/n**2)
+     deallocate(u)
+  end do
+  close(10)
+
+  cases = reshape([1,0, 2,1, 3,2], [2,3])
+  open(11, file='ch1_f_conv.dat', status='replace')
+  print '(/a)', 'Eigenvalue error vs h: naive start u1 = h^(l+1)  |  Frobenius start'
+  do k = 1, 3
+     n = cases(1,k); l = cases(2,k)
+     do i = 1, 5
+        call eigen(n, l, hs(i), .true.,  E, u, ng); errn(i) = abs(E + 0.5_dp/n**2); deallocate(u)
+        call eigen(n, l, hs(i), .false., E, u, ng); errf(i) = abs(E + 0.5_dp/n**2); deallocate(u)
+        write(11,'(2i3,3es16.7)') n, l, hs(i), errn(i), errf(i)
+     end do
+     print '(a,i1,a,i1,a,5es10.2)', ' (', n, ',', l, ') naive    : ', errn
+     print '(a,i1,a,i1,a,5es10.2)', ' (', n, ',', l, ') Frobenius: ', errf
+  end do
+  close(11)
+end program ch1
+</pre></div>
+</div>
+</section>
+<section id="results-normalisation-and-verification">
+<h2>1.7 Results, normalisation and verification<a class="headerlink" href="#results-normalisation-and-verification" title="Link to this heading"></a></h2>
+<p><strong>Part A.</strong> $<code class="docutils literal notranslate"><span class="pre">L_{30}^{(1)}(x)</span></code>$ against a 50-digit reference:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><strong>x</strong></p></th>
+<th class="head text-right"><p><strong>recurrence</strong></p></th>
+<th class="head text-right"><p><strong>rel. error recurrence</strong></p></th>
+<th class="head text-right"><p><strong>rel. error explicit sum</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>2.163585262160450</p></td>
+<td class="text-right"><p>1.2e-15</p></td>
+<td class="text-right"><p>1.9e-12</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>5</p></td>
+<td class="text-right"><p>−4.516468178217739</p></td>
+<td class="text-right"><p>5.9e-16</p></td>
+<td class="text-right"><p>2.7e-07</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>20</p></td>
+<td class="text-right"><p>−1624.339169078655</p></td>
+<td class="text-right"><p>1.4e-16</p></td>
+<td class="text-right"><p>6.9e-02</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>60</p></td>
+<td class="text-right"><p>4.650827778222133e+11</p></td>
+<td class="text-right"><p>2.6e-16</p></td>
+<td class="text-right"><p>2.3e-01</p></td>
+</tr>
+</tbody>
+</table>
+<p>Further checks: the 20-point Gauss–Laguerre nodes from Newton and from Golub–Welsch agree to $<code class="docutils literal notranslate"><span class="pre">3.6</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">14}</span></code>$, $<code class="docutils literal notranslate"><span class="pre">\sum</span> <span class="pre">w_{i}</span> <span class="pre">=</span> <span class="pre">1</span></code>$ to $<code class="docutils literal notranslate"><span class="pre">10^{-</span> <span class="pre">14}</span></code>$; orthogonality of $<code class="docutils literal notranslate"><span class="pre">L_{0}^{(2)}\ldots</span> <span class="pre">L_{12}^{(2)}</span></code>$ with a 40-point rule holds to $<code class="docutils literal notranslate"><span class="pre">2.8</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">14}</span></code>$; agreement with SciPy <code class="docutils literal notranslate"><span class="pre">eval_genlaguerre</span></code> to $<code class="docutils literal notranslate"><span class="pre">1.4</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">14}</span></code>$. A 20-point rule integrates $<code class="docutils literal notranslate"><span class="pre">x^{39}e^{-</span> <span class="pre">x}</span></code>$ exactly ($<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">16}</span></code>$) but not $<code class="docutils literal notranslate"><span class="pre">x^{40}e^{-</span> <span class="pre">x}</span></code>$ ($<code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">12}</span></code>$), as the theory of Gaussian quadrature predicts.</p>
+<p><strong>Part B.</strong> Hydrogen, $<code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">0.01</span></code>$, Frobenius start:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><strong>n</strong></p></th>
+<th class="head text-right"><p><strong>l</strong></p></th>
+<th class="head text-right"><p><strong>E Numerov</strong></p></th>
+<th class="head text-right"><p><strong>E exact</strong></p></th>
+<th class="head text-right"><p><strong>|ΔE|</strong></p></th>
+<th class="head text-right"><p><strong>∫u²dr</strong></p></th>
+<th class="head text-right"><p><strong>max|u − u_ex|</strong></p></th>
+<th class="head text-right"><p><strong>⟨r⟩</strong></p></th>
+<th class="head text-right"><p><strong>⟨r⟩ exact</strong></p></th>
+<th class="head text-right"><p><strong>⟨V⟩/2E</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>−0.500000000093</p></td>
+<td class="text-right"><p>−0.5</p></td>
+<td class="text-right"><p>9.3e-11</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>9.4e-10</p></td>
+<td class="text-right"><p>1.50000</p></td>
+<td class="text-right"><p>1.5</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>−0.125000000001</p></td>
+<td class="text-right"><p>−0.125</p></td>
+<td class="text-right"><p>1.4e-12</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>7.1e-11</p></td>
+<td class="text-right"><p>6.00000</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>−0.124999999999</p></td>
+<td class="text-right"><p>−0.125</p></td>
+<td class="text-right"><p>1.5e-12</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>8.2e-12</p></td>
+<td class="text-right"><p>5.00000</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>−0.055555555556</p></td>
+<td class="text-right"><p>−1/18</p></td>
+<td class="text-right"><p>1.9e-13</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>1.6e-11</p></td>
+<td class="text-right"><p>13.50000</p></td>
+<td class="text-right"><p>13.5</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>−0.055555555555</p></td>
+<td class="text-right"><p>−1/18</p></td>
+<td class="text-right"><p>5.2e-13</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>8.3e-12</p></td>
+<td class="text-right"><p>12.50000</p></td>
+<td class="text-right"><p>12.5</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>−0.055555555556</p></td>
+<td class="text-right"><p>−1/18</p></td>
+<td class="text-right"><p>1.8e-13</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>1.6e-12</p></td>
+<td class="text-right"><p>10.50000</p></td>
+<td class="text-right"><p>10.5</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>4</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>−0.031250000000</p></td>
+<td class="text-right"><p>−1/32</p></td>
+<td class="text-right"><p>1.0e-13</p></td>
+<td class="text-right"><p>1.000000000000</p></td>
+<td class="text-right"><p>3.1e-12</p></td>
+<td class="text-right"><p>18.00000</p></td>
+<td class="text-right"><p>18</p></td>
+<td class="text-right"><p>1.0000000</p></td>
+</tr>
+</tbody>
+</table>
+<p>The energy scan finds, for each $<code class="docutils literal notranslate"><span class="pre">l</span></code>$, exactly the levels $<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">l</span> <span class="pre">+</span> <span class="pre">1,l</span> <span class="pre">+</span> <span class="pre">2,\ldots</span></code>$ — the $<code class="docutils literal notranslate"><span class="pre">l</span></code>$<strong>-degeneracy</strong> of the Coulomb problem is reproduced. States of equal $<code class="docutils literal notranslate"><span class="pre">l</span></code>$ are orthogonal (below $<code class="docutils literal notranslate"><span class="pre">10^{-</span> <span class="pre">9}</span></code>$), and the virial theorem holds to 7 digits.</p>
+<figure>
+<img src="docs/special-functions/media/media/image8.png" style="width:5.83333in;height:2.275in" alt="(a) Radial probability densities u_{nl}^2 (lines: Numerov; dots: exact functions built from the Laguerre recurrence). (b) Pointwise error at h = 0.01." />
+<figcaption><p>(a) Radial probability densities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>u</mi><mrow><mi>n</mi><mi>l</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">u_{nl}^{2}</annotation></semantics></math> (lines: Numerov; dots: exact functions built from the Laguerre recurrence). (b) Pointwise error at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">h = 0.01</annotation></semantics></math>.</p></figcaption>
+</figure>
+</section>
+<section id="error-analysis-and-convergence">
+<h2>1.8 Error analysis and convergence<a class="headerlink" href="#error-analysis-and-convergence" title="Link to this heading"></a></h2>
+<figure>
+<img src="docs/special-functions/media/media/image9.png" style="width:5.83333in;height:2.21667in" alt="(a) L_{30}^{(1)}: the explicit sum loses all accuracy for x\gtrsim 15, the recurrence stays at round-off level. (b) Gauss–Laguerre quadrature: exponential convergence for the entire function \cos x, slower for 1/(1+x) (pole at x=-1), and only algebraic (\propto n^{-1.5}) for \sqrt x, whose derivative is singular at the end point." />
+<figcaption><p>(a) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>L</mi><mn>30</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">L_{30}^{(1)}</annotation></semantics></math>: the explicit sum loses all accuracy for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≳</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">x \gtrsim 15</annotation></semantics></math>, the recurrence stays at round-off level. (b) Gauss–Laguerre quadrature: exponential convergence for the entire function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>o</mi><mi>s</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">cosx</annotation></semantics></math>, slower for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1 + x)</annotation></semantics></math> (pole at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x = - 1</annotation></semantics></math>), and only algebraic (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∝</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1.5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\propto n^{- 1.5}</annotation></semantics></math>) for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>x</mi></msqrt><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math>, whose derivative is singular at the end point.</p></figcaption>
+</figure>
+<p><strong>Discretisation error and the start (Part B).</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><strong>h</strong></p></th>
+<th class="head text-right"><p><strong>1s naive</strong></p></th>
+<th class="head text-right"><p><strong>1s Frobenius</strong></p></th>
+<th class="head text-right"><p><strong>2p naive</strong></p></th>
+<th class="head text-right"><p><strong>2p Frobenius</strong></p></th>
+<th class="head text-right"><p><strong>3d naive</strong></p></th>
+<th class="head text-right"><p><strong>3d Frobenius</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.08</p></td>
+<td class="text-right"><p>1.96e-03</p></td>
+<td class="text-right"><p>3.73e-07</p></td>
+<td class="text-right"><p>1.52e-06</p></td>
+<td class="text-right"><p>6.63e-09</p></td>
+<td class="text-right"><p>1.17e-10</p></td>
+<td class="text-right"><p>1.17e-10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.04</p></td>
+<td class="text-right"><p>5.11e-04</p></td>
+<td class="text-right"><p>2.37e-08</p></td>
+<td class="text-right"><p>1.92e-07</p></td>
+<td class="text-right"><p>4.15e-10</p></td>
+<td class="text-right"><p>7.34e-12</p></td>
+<td class="text-right"><p>7.34e-12</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.02</p></td>
+<td class="text-right"><p>1.31e-04</p></td>
+<td class="text-right"><p>1.47e-09</p></td>
+<td class="text-right"><p>2.42e-08</p></td>
+<td class="text-right"><p>2.59e-11</p></td>
+<td class="text-right"><p>3.97e-13</p></td>
+<td class="text-right"><p>3.87e-13</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.01</p></td>
+<td class="text-right"><p>3.30e-05</p></td>
+<td class="text-right"><p>9.25e-11</p></td>
+<td class="text-right"><p>3.03e-09</p></td>
+<td class="text-right"><p>1.47e-12</p></td>
+<td class="text-right"><p>2.06e-13</p></td>
+<td class="text-right"><p>1.85e-13</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.005</p></td>
+<td class="text-right"><p>8.29e-06</p></td>
+<td class="text-right"><p>5.23e-12</p></td>
+<td class="text-right"><p>3.80e-10</p></td>
+<td class="text-right"><p>1.60e-13</p></td>
+<td class="text-right"><p>4.17e-13</p></td>
+<td class="text-right"><p>5.28e-13</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>order</strong></p></td>
+<td class="text-right"><p><strong>1.97</strong></p></td>
+<td class="text-right"><p><strong>4.02</strong></p></td>
+<td class="text-right"><p><strong>2.99</strong></p></td>
+<td class="text-right"><p><strong>4.00</strong></p></td>
+<td class="text-right"><p>3.99</p></td>
+<td class="text-right"><p>3.99</p></td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="docs/special-functions/media/media/image10.png" style="width:4.2in;height:3.43636in" alt="Hydrogen: convergence of the energy for the naive and the Frobenius start." />
+<figcaption aria-hidden="true"><p>Hydrogen: convergence of the energy for the naive and the Frobenius start.</p></figcaption>
+</figure>
+<p>Interpretation (Part 0): $<code class="docutils literal notranslate"><span class="pre">u</span></code>$ is analytic, so the stencil itself is fine; but the naive start sets $<code class="docutils literal notranslate"><span class="pre">c_{0}u_{0}</span> <span class="pre">=</span> <span class="pre">0</span></code>$ although $<code class="docutils literal notranslate"><span class="pre">\lim_{r</span> <span class="pre">\rightarrow</span> <span class="pre">0}k^{2}u</span> <span class="pre">=</span> <span class="pre">2Zu'(0)</span> <span class="pre">\neq</span> <span class="pre">0</span></code>$ for $<code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">=</span> <span class="pre">0</span></code>$ and $<code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">-</span> <span class="pre">l(l</span> <span class="pre">+</span> <span class="pre">1)\,</span> <span class="pre">u''(0)/2</span> <span class="pre">\neq</span> <span class="pre">0</span></code>$ for $<code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">=</span> <span class="pre">1</span></code>$. The resulting defect excites the irregular solution with relative amplitude $<code class="docutils literal notranslate"><span class="pre">h^{2l</span> <span class="pre">+</span> <span class="pre">1}</span> <span class="pre">\times</span> <span class="pre">\delta</span></code>$, giving order 2 for s states and 3 for p states. For $<code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">\geq</span> <span class="pre">2</span></code>$ the limit vanishes and the naive start is harmless. With the Frobenius start the order is 4 for all $<code class="docutils literal notranslate"><span class="pre">l</span></code>$, until the round-off floor ($<code class="docutils literal notranslate"><span class="pre">\sim</span> <span class="pre">2</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">13}</span></code>$) is reached.</p>
+<p><strong>Richardson extrapolation</strong> (2p): $<code class="docutils literal notranslate"><span class="pre">E(0.04)</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.124999999585</span></code>$, $<code class="docutils literal notranslate"><span class="pre">E(0.02)</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.124999999974</span></code>$, $<code class="docutils literal notranslate"><span class="pre">E_{R}</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.125000000000</span></code>$ (error $<code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">15}</span></code>$).</p>
+<p><strong>Box truncation</strong> ($<code class="docutils literal notranslate"><span class="pre">3s</span></code>$, $<code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">0.01</span></code>$): replacing $<code class="docutils literal notranslate"><span class="pre">u(\infty)</span> <span class="pre">=</span> <span class="pre">0</span></code>$ by $<code class="docutils literal notranslate"><span class="pre">u(R)</span> <span class="pre">=</span> <span class="pre">0</span></code>$ gives $<code class="docutils literal notranslate"><span class="pre">|\Delta</span> <span class="pre">E|</span> <span class="pre">=</span> <span class="pre">9.6</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">4}</span></code>$ ($<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">25</span></code>$), $<code class="docutils literal notranslate"><span class="pre">1.3</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">6}</span></code>$ ($<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">40</span></code>$), $<code class="docutils literal notranslate"><span class="pre">3.3</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">11}</span></code>$ ($<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">60</span></code>$), $<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">13}</span></code>$ ($<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">\geq</span> <span class="pre">80</span></code>$). The decay is $<code class="docutils literal notranslate"><span class="pre">\propto</span> <span class="pre">R^{2n}e^{-</span> <span class="pre">2R/n}</span></code>$, which motivates the choice $<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">40n</span></code>$.</p>
+</section>
+<section id="exercises">
+<h2>1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Exactness of Gauss–Laguerre.</strong> Show that an $<code class="docutils literal notranslate"><span class="pre">n</span></code>$-point rule integrates $<code class="docutils literal notranslate"><span class="pre">x^{k}e^{-</span> <span class="pre">x}</span></code>$ exactly for $<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">\leq</span> <span class="pre">2n</span> <span class="pre">-</span> <span class="pre">1</span></code>$. Verify numerically for $<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code>$. <em>Answer:</em> relative error $<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">16}</span></code>$ for $<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">39</span></code>$ and $<code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">\times</span> <span class="pre">10^{-</span> <span class="pre">12}</span></code>$ for $<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">40</span></code>$.</p></li>
+<li><p><strong>Cancellation in the explicit sum.</strong> Estimate the largest term of the explicit sum of $<code class="docutils literal notranslate"><span class="pre">L_{30}^{(1)}(x)</span></code>$ and explain why the relative error at $<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">60</span></code>$ is of order $<code class="docutils literal notranslate"><span class="pre">10^{-</span> <span class="pre">1}</span></code>$. <em>Hint:</em> the largest term is $<code class="docutils literal notranslate"><span class="pre">\approx</span> <span class="pre">x^{k}/k!</span> <span class="pre">\cdot</span> <span class="pre">\binom{31}{30</span> <span class="pre">-</span> <span class="pre">k}</span></code>$ near $<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">\approx</span> <span class="pre">x</span></code>$; compare with $<code class="docutils literal notranslate"><span class="pre">\left|</span> <span class="pre">L_{30}^{(1)}(60)</span> <span class="pre">\right|</span> <span class="pre">\approx</span> <span class="pre">4.7</span> <span class="pre">\times</span> <span class="pre">10^{11}</span></code>$ and machine precision.</p></li>
+<li><p>$<code class="docutils literal notranslate"><span class="pre">\langle</span> <span class="pre">r^{2}\rangle</span></code>$<strong>.</strong> Compute $<code class="docutils literal notranslate"><span class="pre">\langle</span> <span class="pre">r^{2}\rangle</span></code>$ for the $<code class="docutils literal notranslate"><span class="pre">3d</span></code>$ state with the program and compare with $<code class="docutils literal notranslate"><span class="pre">\frac{n^{2}}{2}\left\lbrack</span> <span class="pre">5n^{2}</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">3l(l</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">\right\rbrack</span></code>$. <em>Answer:</em> 125.999999999 vs 126.</p></li>
+<li><p><strong>Hydrogen-like ions.</strong> Generalise the code to nuclear charge $<code class="docutils literal notranslate"><span class="pre">Z</span></code>$ (change $<code class="docutils literal notranslate"><span class="pre">2/r</span> <span class="pre">\rightarrow</span> <span class="pre">2Z/r</span></code>$ in $<code class="docutils literal notranslate"><span class="pre">k^{2}</span></code>$, in the Frobenius recurrence and in $<code class="docutils literal notranslate"><span class="pre">R_{nl}</span></code>$). Verify $<code class="docutils literal notranslate"><span class="pre">E_{n}</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">Z^{2}/2n^{2}</span></code>$ for He$<code class="docutils literal notranslate"><span class="pre">^{+}</span></code>$ ($<code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">2</span></code>$), and explain why the box can be taken $<code class="docutils literal notranslate"><span class="pre">Z</span></code>$ times smaller.</p></li>
+<li><p><strong>Screened Coulomb (Yukawa) potential</strong> $<code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">e^{-</span> <span class="pre">r/D}/r</span></code>$, $<code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">=</span> <span class="pre">10</span></code>$. There is no closed form. Use the Coulomb Frobenius series with $<code class="docutils literal notranslate"><span class="pre">E</span> <span class="pre">\rightarrow</span> <span class="pre">E</span> <span class="pre">+</span> <span class="pre">1/D</span></code>$ (why?) and compute the ground state for $<code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">0.02</span></code>$ and $<code class="docutils literal notranslate"><span class="pre">0.01</span></code>$, then extrapolate. <em>Answer:</em> $<code class="docutils literal notranslate"><span class="pre">E(0.02)</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.40706410</span></code>$, $<code class="docutils literal notranslate"><span class="pre">E(0.01)</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.40705880</span></code>$, Richardson $<code class="docutils literal notranslate"><span class="pre">E_{0}</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.4070585</span></code>$ (compare: $<code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">0.5</span></code>$ unscreened; first-order perturbation $<code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">0.5</span> <span class="pre">+</span> <span class="pre">1/D</span> <span class="pre">=</span> <span class="pre">-</span> <span class="pre">0.4</span></code>$).</p></li>
+<li><p><strong>Naive start, theory.</strong> Show that $<code class="docutils literal notranslate"><span class="pre">\lim_{r</span> <span class="pre">\rightarrow</span> <span class="pre">0}\left(</span> <span class="pre">k^{2}u</span> <span class="pre">\right)</span></code>$ equals $<code class="docutils literal notranslate"><span class="pre">2Z</span></code>$ for $<code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">=</span> <span class="pre">0</span></code>$ (with $<code class="docutils literal notranslate"><span class="pre">u'(0)</span> <span class="pre">=</span> <span class="pre">1</span></code>$) and $<code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">2a</span></code>$ for $<code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">=</span> <span class="pre">1</span></code>$ with $<code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">ar^{2}</span> <span class="pre">+</span> <span class="pre">\ldots</span></code>$, and use the argument of Part 0 to predict orders 2 and 3.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="00-02-part-0-common-foundations.html" class="btn btn-neutral float-left" title="Part 0 — Common foundations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="00-04-chapter-2-legendre-functions-and-the-angular-schr-dinger-equation.html" class="btn btn-neutral float-right" title="Chapter 2 — Legendre functions and the angular Schrödinger equation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Mohamed Salem.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
