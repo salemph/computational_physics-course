@@ -1,0 +1,5 @@
+/* small typographic tweaks for the course pages */
+.bd-article table { font-size: .88em; }
+.bd-article table td, .bd-article table th { padding: .25em .6em; }
+figure figcaption { font-size: .9em; color: #5b7078; }
+.bd-article h1 { font-size: 2rem; }

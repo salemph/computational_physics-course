@@ -1,46 +1,60 @@
+"""Sphinx configuration of the Computational Physics course site.
+
+The course pages (docs/<course>/...) and docs/_static/code are GENERATED from the
+manuscripts in lecture/ by  scripts/build_docs.py  -- edit the manuscripts, not the
+generated pages.  Build locally with
+
+    python3 scripts/build_docs.py && sphinx-build -b html docs site/docs
+"""
 import os
 import sys
-sys.path.insert(0, os.path.abspath('..'))
+
+sys.path.insert(0, os.path.abspath('_ext'))
 
 project = 'Computational Physics'
-copyright = '2026, Mohamed Salem'
 author = 'Mohamed Salem'
-release = '1.0'
+copyright = '2026, Mohamed Salem'
+release = '2.0'
 
 extensions = [
-    'sphinx_rtd_theme',
+    'myst_parser',
     'sphinx.ext.mathjax',
-    'sphinx.ext.autodoc',
-    'sphinx_pyodide',
-    'sphinx.ext.autosectionlabel',
-    'myst_parser',  # <--- THIS IS THE MAGIC LINE THAT FIXES THE ERROR
+    'sphinx_copybutton',
+    'runcode',
 ]
 
-autosectionlabel_prefix_document = True
-autosectionlabel_maxdepth = 2
+source_suffix = {'.md': 'markdown', '.rst': 'restructuredtext'}
+root_doc = 'index'
+exclude_patterns = ['_build', '_static/code/**', 'Thumbs.db', '.DS_Store']
 
-# Suppress the noisy warnings
-suppress_warnings = ['autosectionlabel.*', 'ref.duplicate', 'toc.not_included']
+myst_enable_extensions = ['dollarmath', 'amsmath', 'colon_fence', 'deflist']
+myst_dmath_double_inline = True
+myst_heading_anchors = 3
+suppress_warnings = ['myst.header', 'misc.highlighting_failure']
 
-html_theme = 'sphinx_rtd_theme'
-html_baseurl = "https://salemph.github.io/computational_physics-course/"
-html_title = "Computational Physics Documentation"
-
+html_theme = 'sphinx_book_theme'
+html_title = 'Computational Physics'
+html_baseurl = 'https://salemph.github.io/computational_physics-course/docs/'
+html_static_path = ['_static']
+html_css_files = ['course.css']
 html_theme_options = {
-    'navigation_depth': 4,
-    'collapse_navigation': False,
-    'sticky_navigation': True,
-    'includehidden': True,
-    'titles_only': False,
+    'repository_url': 'https://github.com/salemph/computational_physics-course',
+    'repository_branch': 'main',
+    'path_to_docs': 'docs',
+    'use_repository_button': True,
+    'use_download_button': True,
+    'home_page_in_toc': True,
+    'show_navbar_depth': 1,
+    'show_toc_level': 2,
+    'navigation_with_keys': True,
+    'extra_footer': '<a href="https://salemph.github.io/computational_physics-course/">Course home</a> · Python cells run with '
+                    '<a href="https://pyodide.org">Pyodide</a>, Fortran cells on '
+                    '<a href="https://godbolt.org">Compiler Explorer</a>.',
 }
 
-mathjax_path = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+# MathJax 3 with the AMS extensions (\tag, \operatorname, \boxed ...)
+mathjax3_config = {'tex': {'tags': 'none'}}
 
-source_suffix = {
-    '.rst': 'restructuredtext',
-    '.md': 'markdown',  # <--- THIS TELLS SPHINX TO READ MARKDOWN
-}
-
-# Suppress the last two Pandoc syntax highlighting glitches
-suppress_warnings = ['misc.highlighting_failure']
-
+# in-browser Python (Pyodide) and Fortran (Compiler Explorer) for the runnable cells
+runcode_pyodide_url = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'
+runcode_ce_url = 'https://godbolt.org'

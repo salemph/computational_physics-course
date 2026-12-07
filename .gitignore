@@ -14,3 +14,10 @@ venv/
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Sphinx build output (built by the GitHub Action)
+site/docs/
+docs/_build/
+# compiled programs and Fortran module files
+*.mod
+*.x

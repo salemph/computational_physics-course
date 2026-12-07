@@ -19,8 +19,10 @@ usage: python3 resonance.py 100 300 200000      (sigma_d [b], T [K], MC historie
 """
 import math
 import sys
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # lecture_codes/ (portable, no absolute paths)
 import numpy as np
-sys.path.insert(0, '/home/claude/lec/code/mc')
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
 from rng import LCG48
 
 # ---- resonance data (U-238, 6.67 eV)  [VERIFY against an evaluated file, e.g. ENDF/B-VIII.0]
@@ -132,6 +134,9 @@ def p_nr_wr(sd, T, tab=None):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = '100 300 200000'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     sd, T, N = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
     tab = xs_table(T)
     pm, sm = p_mc(sd, T, N, tab=tab)

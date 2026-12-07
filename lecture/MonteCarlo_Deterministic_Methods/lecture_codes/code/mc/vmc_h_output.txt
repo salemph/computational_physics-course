@@ -1,0 +1,3 @@
+alpha=0.9 delta=1.0 steps=200000
+E_var   = -0.494133 +/- 0.000694 (blocking)   naive +/- 0.000195
+exact   = -0.495000   Var(E_L) = 0.007600   acceptance = 0.791

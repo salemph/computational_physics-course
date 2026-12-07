@@ -12,12 +12,12 @@ program diff1d
   real(dp), allocatable :: a(:), b(:), c(:), vol(:), area(:), phi(:), phin(:), src(:)
   integer :: nx, m, i, it
 
-  call get_command_argument(1, geom)
-  call get_command_argument(2, arg); read(arg,*) R
-  call get_command_argument(3, mat)
+  call getarg_d(1, geom)
+  call getarg_d(2, arg); read(arg,*) R
+  call getarg_d(3, mat)
   call set_material(mat, nu, SIG_F, SIG_C, SIG_S, SIG_T)
   SIG_A = SIG_F + SIG_C ; D = 1.0_dp/(3.0_dp*SIG_T)
-  call get_command_argument(4, arg); read(arg,*) nx
+  call getarg_d(4, arg); read(arg,*) nx
   allocate(a(nx), b(nx), c(nx), vol(nx), area(0:nx), phi(nx), phin(nx), src(nx))
   m = 2 ; if (trim(geom) == 'slab') m = 0
   h = R/nx
@@ -97,4 +97,20 @@ contains
        x(j) = dq(j) - cp(j)*x(j+1)
     end do
   end subroutine thomas
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = 'sphere 7.428998 Ua 400'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program diff1d

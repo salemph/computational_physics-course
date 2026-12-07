@@ -1,3 +1,5 @@
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 """Shared matplotlib style for all lecture figures (validated palette, light mode)."""
 import matplotlib
 matplotlib.use('Agg')
@@ -16,7 +18,9 @@ plt.rcParams.update({
     'legend.frameon': False, 'legend.fontsize': 8, 'figure.dpi': 150,
     'savefig.bbox': 'tight', 'axes.prop_cycle': matplotlib.cycler(color=C),
 })
-FIG = '/home/claude/lec/figs/'
+FIG = os.path.join(_LEC, 'figs/')
+os.makedirs(FIG, exist_ok=True)
+os.makedirs(os.path.join(_LEC, 'out'), exist_ok=True)
 
 
 def save(fig, name):

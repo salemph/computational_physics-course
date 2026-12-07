@@ -3,61 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Computational Physics</title>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <title>Computational Physics — course notes</title>
+  <meta name="description" content="Course notes on the Numerov method, special functions, and Monte Carlo and deterministic methods, with runnable Python and Fortran programs.">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Manrope, Arial, sans-serif; background: #fbfcfb; color: #25485a; }
-    .hero { max-width: 1100px; margin: 0 auto; padding: 80px 24px 48px; }
-    .kicker { font: 10px ui-monospace, monospace; letter-spacing: .14em; color: #967354; text-transform: uppercase; margin: 0 0 14px; }
-    .hero h1 { font: 700 48px/1.1 Manrope, Arial, sans-serif; color: #183c50; margin: 0 0 18px; letter-spacing: -.015em; }
-    .hero p.lead { font: 18px/1.55 Manrope, Arial, sans-serif; color: #5b7078; max-width: 64ch; margin: 0; }
-    .grid { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-    .card { display: block; text-decoration: none; padding: 28px; border: 1px solid #e3e8e4; border-radius: 8px; background: #fff; color: #25485a; transition: border-color .15s, background .15s; }
-    .card:hover { border-color: #b17d52; background: #f8faf7; }
-    .card .num { font: 10px ui-monospace, monospace; letter-spacing: .12em; color: #967354; text-transform: uppercase; }
-    .card h2 { font: 700 21px/1.3 Manrope, Arial, sans-serif; margin: 10px 0 10px; color: #183c50; }
-    .card p { font: 14px/1.6 Manrope, Arial, sans-serif; color: #5b7078; margin: 0 0 18px; }
-    .card .arrow { font: 13px Manrope, Arial, sans-serif; color: #b17d52; font-weight: 700; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #fbfcfb; color: #25485a; line-height: 1.55; }
+    a { color: #31556a; }
+    .hero { max-width: 1100px; margin: 0 auto; padding: 72px 24px 32px; }
+    .kicker { font: 11px ui-monospace, monospace; letter-spacing: .14em; color: #967354; text-transform: uppercase; margin: 0 0 14px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; color: #183c50; margin: 0 0 18px; letter-spacing: -.015em; }
+    .lead { font-size: 18px; color: #5b7078; max-width: 68ch; margin: 0 0 14px; }
+    .how { max-width: 1100px; margin: 0 auto; padding: 0 24px 28px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .how div { background: #fff; border: 1px solid #e3e8e4; border-radius: 8px; padding: 16px 18px; font-size: 14px; color: #5b7078; }
+    .how b { display: block; color: #183c50; margin-bottom: 4px; }
+    .courses { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+    .course { background: #fff; border: 1px solid #e3e8e4; border-radius: 8px; }
+    .course:hover { border-color: #b17d52; }
+    .course-head { padding: 24px 26px 14px; }
+    .num { font: 11px ui-monospace, monospace; letter-spacing: .12em; color: #967354; }
+    .course h2 { font-size: 21px; margin: 8px 0 10px; }
+    .course h2 a { color: #183c50; text-decoration: none; }
+    .course p { font-size: 14px; color: #5b7078; margin: 0 0 12px; }
+    .open { font-size: 14px; font-weight: 700; color: #b17d52; text-decoration: none; }
+    .toc { border-top: 1px solid #eef1ee; padding: 10px 26px 16px; font-size: 14px; }
+    .toc summary { cursor: pointer; color: #31556a; font-weight: 600; }
+    .toc ol { margin: 8px 0 0; padding-left: 18px; }
+    .toc li { margin: 3px 0; }
+    .toc li.book { list-style: none; margin: 10px 0 2px -18px; font: 11px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #967354; }
     footer { max-width: 1100px; margin: 0 auto; padding: 24px; border-top: 1px solid #e3e8e4; font: 12px ui-monospace, monospace; color: #7a8a92; }
-    footer a { color: #31556a; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-
   <section class="hero">
-    <p class="kicker">COMPUTATIONAL PHYSICS · COURSE CATALOG</p>
-    <h1>Interactive courses in computational physics.</h1>
-    <p class="lead">Notebooks, source code and worked examples on numerical methods for physics — Monte Carlo transport, deterministic solvers, and the special functions of mathematical physics. Each course ships with JupyterLite workspaces you can run in the browser.</p>
+    <p class="kicker">Computational physics · course notes</p>
+    <h1>Numerical methods for physics, with programs you can run on the page.</h1>
+    <p class="lead">Three PhD-level courses: the Numerov method for the Schrödinger equation, the special functions of
+    mathematical physics, and Monte Carlo and deterministic methods for particle transport. Each is organised in subjects
+    (parts and chapters) and sub-subjects (sections), with derivations, logic charts, verification and convergence studies.</p>
+    <p class="lead"><a href="docs/index.html">Read the notes →</a></p>
   </section>
-
-  <div class="grid">
-    <a class="card" href="docs/numerov/index.html">
-      <span class="num">COURSE 01</span>
-      <h2>Numerov Method and Quantum Problems</h2>
-      <p>Numerical integration of second-order differential equations, quantum bound states, scattering, convergence and stability.</p>
-      <span class="arrow">Open course →</span>
-    </a>
-
-    <a class="card" href="docs/special-functions/index.html">
-      <span class="num">COURSE 02</span>
-      <h2>Special Functions in Mathematical Physics</h2>
-      <p>Laguerre, Legendre, Bessel and spherical Bessel functions, with computational examples and applications in mathematical physics.</p>
-      <span class="arrow">Open course →</span>
-    </a>
-
-    <a class="card" href="docs/monte-carlo-deterministic-methods/index.html">
-      <span class="num">COURSE 03</span>
-      <h2>Monte Carlo and Deterministic Methods</h2>
-      <p>Interactive lessons and computational implementations of Monte Carlo and deterministic numerical methods for particle transport.</p>
-      <span class="arrow">Open course →</span>
-    </a>
+  <div class="how">
+    <div><b>Theory first</b>Physics, exact solutions and the analytical scheme are derived before any code is written.</div>
+    <div><b>Python in the browser</b>Press ▶ Run under any Python listing: it runs locally with Pyodide (NumPy, SciPy, Matplotlib).</div>
+    <div><b>Fortran on Compiler Explorer</b>Fortran listings are compiled with gfortran and executed on godbolt.org.</div>
+    <div><b>Verified</b>Python and Fortran give the same numbers; every table is checked against exact results.</div>
   </div>
-
+  <div class="courses">
+    <section class="course">
+      <div class="course-head">
+        <span class="num">COURSE 01</span>
+        <h2><a href="docs/numerov/index.html">Numerov Method and Quantum Problems</a></h2>
+        <p>Fourth-order integration of the Schrödinger equation: free particle, square barrier and harmonic oscillator — starting values, discontinuities, instability, convergence and round-off.</p>
+        <a class="open" href="docs/numerov/index.html">Open the course →</a>
+      </div>
+      <details class="toc"><summary>Subjects (23)</summary><ol><li class="book">Course notes</li><li><a href="docs/numerov/notes-01-how-to-use-these-notes/index.html">How to use these notes</a></li><li><a href="docs/numerov/notes-02-part-i-the-numerov-method/index.html">Part I — The Numerov method</a></li><li><a href="docs/numerov/notes-03-part-ii-problem-1-the-free-particle/index.html">Part II — Problem 1: The free particle</a></li><li><a href="docs/numerov/notes-04-part-iii-problem-2-the-square-potential/index.html">Part III — Problem 2: The square potential barrier</a></li><li><a href="docs/numerov/notes-05-part-iv-problem-3-the-quantum-harmonic/index.html">Part IV — Problem 3: The quantum harmonic oscillator</a></li><li><a href="docs/numerov/notes-06-part-v-cross-check-of-the-fortran-and/index.html">Part V — Cross-check of the Fortran and Python implementations</a></li><li><a href="docs/numerov/notes-07-part-vi-summary/index.html">Part VI — Summary</a></li><li><a href="docs/numerov/notes-08-part-vii-exercises/index.html">Part VII — Exercises</a></li><li><a href="docs/numerov/notes-09-references/index.html">References</a></li><li class="book">Worked solutions of the exercises</li><li><a href="docs/numerov/solutions-01-how-the-solutions-are-organised/index.html">How the solutions are organised</a></li><li><a href="docs/numerov/solutions-02-exercise-1-order-from-two-grids/index.html">Exercise 1 — Order from two grids</a></li><li><a href="docs/numerov/solutions-03-exercise-2-a-better-start/index.html">Exercise 2 — A better start</a></li><li><a href="docs/numerov/solutions-04-exercise-3-points-per-wavelength/index.html">Exercise 3 — Points per wavelength</a></li><li><a href="docs/numerov/solutions-05-exercise-4-dispersion-relation-in-the/index.html">Exercise 4 — Dispersion relation in the scattering problem</a></li><li><a href="docs/numerov/solutions-06-exercise-5-thick-barrier/index.html">Exercise 5 — Thick barrier</a></li><li><a href="docs/numerov/solutions-07-exercise-6-smooth-barrier/index.html">Exercise 6 — Smooth barrier</a></li><li><a href="docs/numerov/solutions-08-exercise-7-one-sided-shooting/index.html">Exercise 7 — One-sided shooting</a></li><li><a href="docs/numerov/solutions-09-exercise-8-anharmonic-oscillator/index.html">Exercise 8 — Anharmonic oscillator</a></li><li><a href="docs/numerov/solutions-10-exercise-9-finite-square-well/index.html">Exercise 9 — Finite square well</a></li><li><a href="docs/numerov/solutions-11-exercise-10-round-off-in-single/index.html">Exercise 10 — Round-off in single precision</a></li><li><a href="docs/numerov/solutions-12-references/index.html">References</a></li><li><a href="docs/numerov/solutions-13-appendix-codes/index.html">Appendix — Codes</a></li><li class="book">Interactive lessons</li><li><a href="docs/numerov/lesson-numerov-method.html">The Numerov Method</a></li></ol></details>
+    </section>
+    <section class="course">
+      <div class="course-head">
+        <span class="num">COURSE 02</span>
+        <h2><a href="docs/special-functions/index.html">Special Functions in Mathematical Physics</a></h2>
+        <p>Laguerre, Legendre, cylindrical and spherical Bessel functions: recurrences and their stability, Gauss quadrature, Frobenius starts — hydrogen atom, rigid rotor, circular and spherical wells.</p>
+        <a class="open" href="docs/special-functions/index.html">Open the course →</a>
+      </div>
+      <details class="toc"><summary>Subjects (9)</summary><ol><li class="book">Course notes</li><li><a href="docs/special-functions/01-how-to-use-this-course/index.html">How to use this course</a></li><li><a href="docs/special-functions/02-part-0-common-foundations/index.html">Part 0 — Common foundations</a></li><li><a href="docs/special-functions/03-chapter-1-laguerre-polynomials-and-the/index.html">Chapter 1 — Laguerre polynomials and the hydrogen atom</a></li><li><a href="docs/special-functions/04-chapter-2-legendre-functions-and-the/index.html">Chapter 2 — Legendre functions and the angular Schrödinger equation</a></li><li><a href="docs/special-functions/05-chapter-3-cylindrical-bessel-functions/index.html">Chapter 3 — Cylindrical Bessel functions and the circular well</a></li><li><a href="docs/special-functions/06-chapter-4-spherical-bessel-functions/index.html">Chapter 4 — Spherical Bessel functions and the spherical well</a></li><li><a href="docs/special-functions/07-chapter-5-cross-check-of-the-fortran/index.html">Chapter 5 — Cross-check of the Fortran and Python implementations</a></li><li><a href="docs/special-functions/08-summary/index.html">Summary</a></li><li><a href="docs/special-functions/09-references/index.html">References</a></li></ol></details>
+    </section>
+    <section class="course">
+      <div class="course-head">
+        <span class="num">COURSE 03</span>
+        <h2><a href="docs/monte-carlo-deterministic-methods/index.html">Monte Carlo and Deterministic Methods</a></h2>
+        <p>Neutron transport by Monte Carlo and by deterministic solvers (S_N, diffusion, collision probabilities), resonance self-shielding, iterative methods, convergence theory, production codes — and the hydrogen atom by both families.</p>
+        <a class="open" href="docs/monte-carlo-deterministic-methods/index.html">Open the course →</a>
+      </div>
+      <details class="toc"><summary>Subjects (14)</summary><ol><li class="book">Lecture notes</li><li><a href="docs/monte-carlo-deterministic-methods/01-how-to-use-these-notes/index.html">How to use these notes</a></li><li><a href="docs/monte-carlo-deterministic-methods/02-part-0-foundations-in-brief/index.html">Part 0 — Foundations in brief</a></li><li><a href="docs/monte-carlo-deterministic-methods/03-chapter-1-monte-carlo-methods/index.html">Chapter 1 — Monte Carlo Methods</a></li><li><a href="docs/monte-carlo-deterministic-methods/04-chapter-2-deterministic-methods-and/index.html">Chapter 2 — Deterministic Methods and Their Solutions</a></li><li><a href="docs/monte-carlo-deterministic-methods/05-chapter-3-recurrence-relations-in-both/index.html">Chapter 3 — Recurrence Relations in Both Methods</a></li><li><a href="docs/monte-carlo-deterministic-methods/06-chapter-4-resonance-absorption-and-self/index.html">Chapter 4 — Resonance Absorption and Self-Shielding by Both Methods</a></li><li><a href="docs/monte-carlo-deterministic-methods/07-chapter-5-recursive-and-iterative/index.html">Chapter 5 — Recursive and Iterative Algorithms: Power, Wielandt, Krylov and Markov Chains</a></li><li><a href="docs/monte-carlo-deterministic-methods/08-chapter-6-convergence-theory-for-both/index.html">Chapter 6 — Convergence Theory for Both Families</a></li><li><a href="docs/monte-carlo-deterministic-methods/09-chapter-7-production-codes-two-classic/index.html">Chapter 7 — Production Codes: Two Classic Problems in OpenMC, MCNP, Geant4 and SCALE</a></li><li><a href="docs/monte-carlo-deterministic-methods/10-chapter-8-deterministic-versus-monte/index.html">Chapter 8 — Deterministic versus Monte Carlo: Which Is Better, and Why?</a></li><li><a href="docs/monte-carlo-deterministic-methods/11-appendix-a-worked-solutions-to-the/index.html">Appendix A — Worked Solutions to the Exercises</a></li><li><a href="docs/monte-carlo-deterministic-methods/12-appendix-b-the-numerov-method-for-the/index.html">Appendix B — The Numerov Method for the Hydrogen Atom</a></li><li><a href="docs/monte-carlo-deterministic-methods/13-appendix-c-program-listings/index.html">Appendix C — Program Listings</a></li><li><a href="docs/monte-carlo-deterministic-methods/14-bibliography/index.html">Bibliography</a></li></ol></details>
+    </section>
+  </div>
   <footer>
-    <a href="course/catalog.json">Course catalog (JSON)</a> · Mathematics · Numerical methods · Scientific computing
+    Mohamed Salem · <a href="https://github.com/salemph/computational_physics-course">source on GitHub</a> · <a href="docs/index.html">all course notes</a>
   </footer>
-
 </body>
 </html>

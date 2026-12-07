@@ -9,21 +9,21 @@ program conv_demo
   real(dp) :: Tsl, c, ref, mu, f1, f2, rel, vov, z
   integer :: N, R
 
-  call get_command_argument(1, mode)
+  call getarg_d(1, mode)
   if (trim(mode) == 'coverage') then
-     call get_command_argument(2, arg); read(arg,*) Tsl
-     call get_command_argument(3, arg); read(arg,*) c
-     call get_command_argument(4, arg); read(arg,*) N
-     call get_command_argument(5, arg); read(arg,*) R
-     call get_command_argument(6, arg); read(arg,*) ref
-     call get_command_argument(7, gm)
+     call getarg_d(2, arg); read(arg,*) Tsl
+     call getarg_d(3, arg); read(arg,*) c
+     call getarg_d(4, arg); read(arg,*) N
+     call getarg_d(5, arg); read(arg,*) R
+     call getarg_d(6, arg); read(arg,*) ref
+     call getarg_d(7, gm)
      call coverage(f1, f2, rel, vov, z)
      write(*,'(a,f4.1,a,f3.1,a,i0,a,i0,1x,a,a,f5.3,a,f5.3,a,f6.4,a,f6.4,a,f5.3)') 'T=', Tsl, ' c=', c, &
           ' N=', N, ' R=', R, trim(gm), ': P(|err|<1s) = ', f1, '  P(|err|<2s) = ', f2, &
           '  mean rel.err = ', rel, '  mean VOV = ', vov, '  zero-score replicas = ', z
   else
-     call get_command_argument(2, arg); read(arg,*) Tsl
-     call get_command_argument(3, arg); read(arg,*) mu
+     call getarg_d(2, arg); read(arg,*) Tsl
+     call getarg_d(3, arg); read(arg,*) mu
      call stability()
   end if
 contains
@@ -97,4 +97,20 @@ contains
        nx = 2*nx
     end do
   end subroutine stability
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = 'coverage 2.0 0.0 1000 1000 0.1353352832366127 analog'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program conv_demo

@@ -15,7 +15,9 @@ usage: python3 rec_demo.py neumann 2.0 0.9 200000 200
 """
 import math
 import sys
-sys.path.insert(0, '/home/claude/lec/code/mc')
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # lecture_codes/ (portable, no absolute paths)
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
 from rng import LCG48, G, M24, M48
 
 
@@ -140,6 +142,9 @@ def mc_neumann(T, c, N, nmax, seed=13579):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = 'neumann 2.0 0.9 200000 200'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     mode = sys.argv[1]
     if mode == 'legendre':
         x, t, lmax = float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])

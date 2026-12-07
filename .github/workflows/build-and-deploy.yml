@@ -19,21 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          
+
       - name: Install Python deps
-        run: |
-          pip install sphinx sphinx-rtd-theme sphinx-pyodide myst-parser
-          
-      - name: Build Sphinx Documentation
-        run: sphinx-build -b html docs site/docs
-        
+        run: pip install -r docs/requirements.txt
+
+      - name: Generate the course pages from the manuscripts
+        run: python scripts/build_docs.py
+
+      - name: Build Sphinx documentation
+        run: sphinx-build -W --keep-going -b html docs site/docs
+
       - name: Create .nojekyll
         run: touch site/.nojekyll
-        
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

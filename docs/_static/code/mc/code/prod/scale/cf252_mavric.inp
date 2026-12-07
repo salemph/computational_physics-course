@@ -1,0 +1,132 @@
+=mavric
+Cf-252 point source in PE block with Pb shield; 15 He-3 point detectors
+' -----------------------------------------------------------------------------
+'  Problem A, Chapter 3.  SCALE 6.2/6.3 MAVRIC = Denovo (3-D S_N adjoint) +
+'  CADIS importance map + Monaco (multigroup Monte Carlo).  This is itself a
+'  HYBRID deterministic/MC method (Chapter 4).  UNTESTED here: run by a licensed
+'  user.  [VERIFY keyword spellings against the MAVRIC/Monaco manual.]
+'  Results are per source neutron (strength = 1).
+' -----------------------------------------------------------------------------
+v7-200n47g
+read composition
+  polyethylene  1  den=0.95  1.0  293  end
+  pb            2  den=11.35 1.0  293  end
+  he-3          3  0  1.0014-4      293  end
+  dryair        4  1.0              293  end
+end composition
+
+read geometry
+global unit 1
+  cuboid 1   15  -15   15 -15   15 -15          ' PE block  (xmax xmin ymax ymin zmax zmin)
+  cuboid 2   20   15   15 -15   15 -15          ' Pb shield
+  sphere 11  2.0  origin x=25.0     y=0.0
+  sphere 12  2.0  origin x=17.6777  y=17.6777
+  sphere 13  2.0  origin x=0.0      y=25.0
+  sphere 14  2.0  origin x=-17.6777 y=17.6777
+  sphere 15  2.0  origin x=-25.0    y=0.0
+  sphere 16  2.0  origin x=50.0     y=0.0
+  sphere 17  2.0  origin x=35.3553  y=35.3553
+  sphere 18  2.0  origin x=0.0      y=50.0
+  sphere 19  2.0  origin x=-35.3553 y=35.3553
+  sphere 20  2.0  origin x=-50.0    y=0.0
+  sphere 21  2.0  origin x=100.0    y=0.0
+  sphere 22  2.0  origin x=70.7107  y=70.7107
+  sphere 23  2.0  origin x=0.0      y=100.0
+  sphere 24  2.0  origin x=-70.7107 y=70.7107
+  sphere 25  2.0  origin x=-100.0   y=0.0
+  sphere 99  200.0
+  media 1 1 1
+  media 2 1 2
+  media 3 1 11
+  media 3 1 12
+  media 3 1 13
+  media 3 1 14
+  media 3 1 15
+  media 3 1 16
+  media 3 1 17
+  media 3 1 18
+  media 3 1 19
+  media 3 1 20
+  media 3 1 21
+  media 3 1 22
+  media 3 1 23
+  media 3 1 24
+  media 3 1 25
+  media 4 1 99 -1 -2 -11 -12 -13 -14 -15 -16 -17 -18 -19 -20 -21 -22 -23 -24 -25
+boundary 99
+end geometry
+
+read definitions
+  location 1   position  25.0      0.0     0 end location
+  location 2   position  17.6777  17.6777  0 end location
+  location 3   position   0.0     25.0     0 end location
+  location 4   position -17.6777  17.6777  0 end location
+  location 5   position -25.0      0.0     0 end location
+  location 6   position  50.0      0.0     0 end location
+  location 7   position  35.3553  35.3553  0 end location
+  location 8   position   0.0     50.0     0 end location
+  location 9   position -35.3553  35.3553  0 end location
+  location 10  position -50.0      0.0     0 end location
+  location 11  position 100.0      0.0     0 end location
+  location 12  position  70.7107  70.7107  0 end location
+  location 13  position   0.0    100.0     0 end location
+  location 14  position -70.7107  70.7107  0 end location
+  location 15  position -100.0     0.0     0 end location
+  response 1                       ' He-3 (n,p) reaction rate per He-3 atom
+    nuclide=2003  reaction=103
+  end response
+  distribution 1                   ' Cf-252 Watt spectrum, a = 1.025 MeV, b = 2.926 /MeV
+    special="wattSpectrum"
+    parameters 1.025 2.926 end
+  end distribution
+  gridGeometry 1                   ' mesh for the Denovo adjoint calculation
+    xLinear 44 -110 110
+    yLinear 44 -110 110
+    zLinear 12  -30  30
+    xplanes -20 -15 15 20 end
+    yplanes -15 15 end
+  end gridGeometry
+end definitions
+
+read sources
+  src 1
+    neutron  strength=1.0
+    sphere 0.0                     ' point source at the origin
+    eDistributionID=1
+  end src
+end sources
+
+read tallies
+  pointDetector 1  neutron locationID=1  responseID=1 end pointDetector
+  pointDetector 2  neutron locationID=2  responseID=1 end pointDetector
+  pointDetector 3  neutron locationID=3  responseID=1 end pointDetector
+  pointDetector 4  neutron locationID=4  responseID=1 end pointDetector
+  pointDetector 5  neutron locationID=5  responseID=1 end pointDetector
+  pointDetector 6  neutron locationID=6  responseID=1 end pointDetector
+  pointDetector 7  neutron locationID=7  responseID=1 end pointDetector
+  pointDetector 8  neutron locationID=8  responseID=1 end pointDetector
+  pointDetector 9  neutron locationID=9  responseID=1 end pointDetector
+  pointDetector 10 neutron locationID=10 responseID=1 end pointDetector
+  pointDetector 11 neutron locationID=11 responseID=1 end pointDetector
+  pointDetector 12 neutron locationID=12 responseID=1 end pointDetector
+  pointDetector 13 neutron locationID=13 responseID=1 end pointDetector
+  pointDetector 14 neutron locationID=14 responseID=1 end pointDetector
+  pointDetector 15 neutron locationID=15 responseID=1 end pointDetector
+end tallies
+
+read parameters
+  randomSeed=00003acdd10e3f2e
+  perBatch=100000  batches=100
+end parameters
+
+read importanceMap
+  ' CADIS: adjoint source = response at the hardest-to-reach detector
+  ' (behind the Pb shield, R = 100 cm, theta = 0 deg)
+  adjointSource 1
+    locationID=11  responseID=1
+  end adjointSource
+  gridGeometryID=1
+  quadrature=8  legendre=3
+end importanceMap
+end data
+end
