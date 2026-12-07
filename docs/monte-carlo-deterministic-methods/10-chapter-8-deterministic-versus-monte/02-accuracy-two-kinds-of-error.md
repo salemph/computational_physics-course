@@ -1,0 +1,11 @@
+# 8.2 Accuracy: two kinds of error
+
+|                        | **Deterministic (**$S_{N}$**, diffusion, CP)**                                                                                                                      | **Monte Carlo**                                                                                            |
+|------------------------|------------------------|------------------------|
+| Error type             | systematic: truncation in angle, space, energy                                                                                                                      | statistical: $\sigma \propto N^{- 1/2}$; no truncation in angle, space or energy (continuous-energy codes) |
+| Convergence            | $O\left( h^{p} \right)$, $O\left( N^{- q} \right)$: we measured $p = 2.00$ (diamond difference), angular $N^{- 2.1}$ (Gauss–Legendre) or much faster (double-Gauss) | $N^{- 0.493}$ measured, $N^{- 1/2}$ theory, in *any* dimension                                             |
+| Error estimate         | requires mesh / quadrature refinement (Richardson)                                                                                                                  | comes free with every tally, *if* histories are independent (Pitfall 2 of Ch. 1 shows when it is not)      |
+| Characteristic failure | ray effects, negative fluxes, model error (diffusion: 5–11% in $k$ for our small systems)                                                                           | undersampling of rare events, unconverged source, under-estimated σ                                        |
+| What you get           | the whole $\psi\left( \mathbf{r},\Omega,E \right)$                                                                                                                  | only the quantities tallied                                                                                |
+
+A deterministic result is *biased but noiseless*; a Monte Carlo result is *unbiased but noisy*. The deterministic bias can be made as small as desired by refinement, but it is easy to forget to check; the Monte Carlo noise can be made as small as desired by more histories, but local tallies converge far more slowly than global ones.

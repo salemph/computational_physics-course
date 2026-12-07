@@ -11,11 +11,11 @@ program vmc_h
   real(dp), allocatable :: samples(:), bm(:)
   integer :: ns, neq, nb, step, acc, n, bs, i
 
-  call get_command_argument(1, arg); read(arg,*) alpha
-  call get_command_argument(2, arg); read(arg,*) delta
-  call get_command_argument(3, arg); read(arg,*) ns
-  call get_command_argument(4, arg); read(arg,*) neq
-  call get_command_argument(5, arg); read(arg,*) nb
+  call getarg_d(1, arg); read(arg,*) alpha
+  call getarg_d(2, arg); read(arg,*) delta
+  call getarg_d(3, arg); read(arg,*) ns
+  call getarg_d(4, arg); read(arg,*) neq
+  call getarg_d(5, arg); read(arg,*) nb
   call rng_seed(24680_i8)
   allocate(samples(ns), bm(nb))
   x = 0.5_dp; y = 0.5_dp; z = 0.5_dp
@@ -49,4 +49,22 @@ program vmc_h
        ' (blocking)   naive +/- ', naive
   write(*,'(a,f10.6,a,f10.6,a,f6.3)') 'exact   = ', alpha*alpha/2 - alpha, &
        '   Var(E_L) = ', var, '   acceptance = ', real(acc,dp)/ns
+
+contains
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = '0.9 1.0 200000 20000 50'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program vmc_h

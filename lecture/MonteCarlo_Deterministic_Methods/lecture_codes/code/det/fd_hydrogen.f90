@@ -11,9 +11,9 @@ program fd_hydrogen
   real(dp) :: Rmax, h, eoff, E(NEV), lo, hi, mid, ov, maxov
   integer :: l, N, i, j, k, nq
 
-  call get_command_argument(1, arg); read(arg,*) l
-  call get_command_argument(2, arg); read(arg,*) Rmax
-  call get_command_argument(3, arg); read(arg,*) N
+  call getarg_d(1, arg); read(arg,*) l
+  call getarg_d(2, arg); read(arg,*) Rmax
+  call getarg_d(3, arg); read(arg,*) N
   allocate(r(N), d(N), u(N,NEV), ue(N))
   h = Rmax/(N + 1)
   do i = 1, N
@@ -104,4 +104,20 @@ contains
        out(i3) = r(i3)*norm*exp(-r(i3)/nn)*rho**ll*l1
     end do
   end subroutine u_exact
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = '0 60 2000'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program fd_hydrogen

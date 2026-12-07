@@ -1,0 +1,7 @@
+# runA.mac -- Problem A: Cf-252 in polyethylene with Pb shield
+/control/verbose 1
+/run/verbose 1
+/nsrc/problem A
+/run/initialize
+/random/setSeeds 12345 67890
+/run/beamOn 10000000

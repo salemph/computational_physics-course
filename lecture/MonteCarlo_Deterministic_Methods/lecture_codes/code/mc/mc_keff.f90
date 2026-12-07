@@ -17,13 +17,13 @@ program mc_keff
   integer :: N, ni, na, nd, gen, i, j, nn, M, cnt(NBINS), maxbank
   logical :: done
 
-  call get_command_argument(1, geom)
-  call get_command_argument(2, arg); read(arg,*) a
-  call get_command_argument(3, mat)
+  call getarg_d(1, geom)
+  call getarg_d(2, arg); read(arg,*) a
+  call getarg_d(3, mat)
   call set_material(mat, nu, SIG_F, SIG_C, SIG_S, SIG_T)
-  call get_command_argument(4, arg); read(arg,*) N
-  call get_command_argument(5, arg); read(arg,*) ni
-  call get_command_argument(6, arg); read(arg,*) na
+  call getarg_d(4, arg); read(arg,*) N
+  call getarg_d(5, arg); read(arg,*) ni
+  call getarg_d(6, arg); read(arg,*) na
   call rng_seed(1234567_i8)
   nd = 3; if (trim(geom) == 'slab') nd = 1
   p_s = SIG_S/SIG_T ; p_f = (SIG_S+SIG_F)/SIG_T ; kcp = nu*SIG_F/SIG_T
@@ -142,4 +142,20 @@ contains
        bin_of = min(NBINS, int(sqrt(sum(q*q))/a*NBINS) + 1)
     end if
   end function bin_of
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = 'slab 2.256751 PUb 2000 50 250'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program mc_keff

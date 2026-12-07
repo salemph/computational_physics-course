@@ -2,8 +2,10 @@
 """Concept illustrations for the lecture notes (no data: explanatory drawings)."""
 import math
 import sys
-sys.path.insert(0, '/home/claude/lec/code')
-sys.path.insert(0, '/home/claude/lec/code/mc')
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
+sys.path.insert(0, os.path.join(_LEC, 'code'))
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
 import numpy as np
 import matplotlib.patches as P
 from plotstyle import plt, C, INK2, save

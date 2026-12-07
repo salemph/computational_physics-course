@@ -4,15 +4,17 @@ import json
 import math
 import subprocess
 import sys
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 import time
-sys.path.insert(0, '/home/claude/lec/code')
-sys.path.insert(0, '/home/claude/lec/code/mc')
+sys.path.insert(0, os.path.join(_LEC, 'code'))
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
 import numpy as np
 from plotstyle import plt, C, MK, INK2, save
 import mc_keff, mc_fixed, vmc_h
 from rng import LCG48, BadLCG
 
-MC = '/home/claude/lec/code/mc/'
+MC = os.path.join(_LEC, 'code/mc/')
 RES = {}
 
 
@@ -53,7 +55,7 @@ print('correlation', RES['correlation'])
 
 
 import json as _j
-old=_j.load(open('/home/claude/lec/out/mc_results.json'))
+old=_j.load(open(os.path.join(_LEC, 'out/mc_results.json')))
 old['source_conv']=RES['source_conv']; old['correlation']=RES['correlation']
-_j.dump(old, open('/home/claude/lec/out/mc_results.json','w'), indent=1)
+_j.dump(old, open(os.path.join(_LEC, 'out/mc_results.json'),'w'), indent=1)
 print(RES)

@@ -1,0 +1,1 @@
+T=2.0 c=0.0 N=1000 R=1000 analog: P(|err|<1s) = 0.690  P(|err|<2s) = 0.962  mean rel.err = 0.0801  mean VOV = 0.0046  zero-score replicas = 0.000

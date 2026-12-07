@@ -8,6 +8,9 @@
 ! matching function D(E) (identical to Problem 3), box [-L, L], L = 6.
 ! Output: h, |E_0 - 0.5| for N = 12 ... 76800  (file ex10_wpX.dat)
 !=======================================================================
+#ifndef WP
+#define WP 8
+#endif
 module prec
   implicit none
   integer, parameter :: wp = WP

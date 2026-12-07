@@ -1,0 +1,8 @@
+# 1.9 Exercises
+
+1. **Exactness of Gauss–Laguerre** [21; 2, §3.5(v)]. Show that an $n$-point rule integrates $x^ke^{-x}$ exactly for $k\le 2n-1$. Verify numerically for $n=20$. *Answer:* relative error $4\times10^{-16}$ for $k=39$ and $7\times10^{-12}$ for $k=40$.
+2. **Cancellation in the explicit sum** [18, ch. 2]. Estimate the largest term of the explicit sum of $L_{30}^{(1)}(x)$ and explain why the relative error at $x=60$ is of order $10^{-1}$. *Hint:* the largest term is $\approx x^k/k!\cdot\binom{31}{30-k}$ near $k\approx x$; compare with $|L_{30}^{(1)}(60)|\approx 4.7\times10^{11}$ and machine precision.
+3. **$\langle r^2\rangle$** [26, §3]. Compute $\langle r^2\rangle$ for the $3d$ state with the program and compare with $\frac{n^2}{2}[5n^2+1-3l(l+1)]$. *Answer:* 125.999999999 vs 126.
+4. **Hydrogen-like ions** [26; 28, §4.2]. Generalise the code to nuclear charge $Z$ (change $2/r\to 2Z/r$ in $k^2$, in the Frobenius recurrence and in $R_{nl}$). Verify $E_n = -Z^2/2n^2$ for He$^+$ ($Z=2$), and explain why the box can be taken $Z$ times smaller.
+5. **Screened Coulomb (Yukawa) potential** $V = -e^{-r/D}/r$, $D = 10$ [31]. There is no closed form. Use the Coulomb Frobenius series with $E\to E + 1/D$ (why?) and compute the ground state for $h = 0.02$ and $0.01$, then extrapolate. *Answer:* $E(0.02) = -0.40706410$, $E(0.01) = -0.40705880$, Richardson $E_0 = -0.4070585$ (compare: $-0.5$ unscreened; first-order perturbation $-0.5 + 1/D = -0.4$; high-precision tabulations of this potential are given in [31]).
+6. **Naive start, theory** [16, ch. 3]. Show that $\lim_{r\to0}(k^2u)$ equals $2Z$ for $l=0$ (with $u'(0)=1$) and $-2a$ for $l=1$ with $u = ar^2+\dots$, and use the argument of Part 0 to predict orders 2 and 3.

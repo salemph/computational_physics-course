@@ -12,25 +12,25 @@ program iter_demo
   real(dp) :: a, off, L, c, alpha, delta
   real(dp), allocatable :: mu(:), w(:)
 
-  call get_command_argument(1, mode)
+  call getarg_d(1, mode)
   select case (trim(mode))
   case ('wielandt')
-     call get_command_argument(2, arg); read(arg,*) a
-     call get_command_argument(3, arg); read(arg,*) off
+     call getarg_d(2, arg); read(arg,*) a
+     call getarg_d(3, arg); read(arg,*) off
      call run_wielandt(a, off, 400)
   case ('gmres')
-     call get_command_argument(2, arg); read(arg,*) L
-     call get_command_argument(3, arg); read(arg,*) c
-     call get_command_argument(4, arg); read(arg,*) nq
-     call get_command_argument(5, arg); read(arg,*) nx
-     call get_command_argument(6, arg); read(arg,*) m
+     call getarg_d(2, arg); read(arg,*) L
+     call getarg_d(3, arg); read(arg,*) c
+     call getarg_d(4, arg); read(arg,*) nq
+     call getarg_d(5, arg); read(arg,*) nx
+     call getarg_d(6, arg); read(arg,*) m
      allocate(mu(nq), w(nq))
      call gauss_legendre(nq, mu, w)
      call run_gmres()
   case ('autocorr')
-     call get_command_argument(2, arg); read(arg,*) alpha
-     call get_command_argument(3, arg); read(arg,*) delta
-     call get_command_argument(4, arg); read(arg,*) n
+     call getarg_d(2, arg); read(arg,*) alpha
+     call getarg_d(3, arg); read(arg,*) delta
+     call getarg_d(4, arg); read(arg,*) n
      call run_autocorr()
   end select
 contains
@@ -237,4 +237,20 @@ contains
          ' delta=', delta, ' n=', n, ': E = ', mean, '  naive err = ', sqrt(c0/n), '  tau_int = ', tau, &
          '  N_eff = ', neff, '  err = ', sqrt(c0/neff), '  acceptance = ', real(acc,dp)/n
   end subroutine run_autocorr
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = 'gmres 100 0.999 8 1000 20'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program iter_demo

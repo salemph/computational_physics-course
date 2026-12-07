@@ -4,15 +4,17 @@ import json
 import math
 import subprocess
 import sys
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 import time
-sys.path.insert(0, '/home/claude/lec/code')
-sys.path.insert(0, '/home/claude/lec/code/mc')
+sys.path.insert(0, os.path.join(_LEC, 'code'))
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
 import numpy as np
 from plotstyle import plt, C, MK, INK2, save
 import mc_keff, mc_fixed, vmc_h
 from rng import LCG48, BadLCG
 
-MC = '/home/claude/lec/code/mc/'
+MC = os.path.join(_LEC, 'code/mc/')
 RES = {}
 
 
@@ -44,7 +46,7 @@ vol = (re[1:] ** 3 - re[:-1] ** 3)
 fl = np.array(flux) / vol
 fl /= fl[0]
 rc = 0.5 * (re[1:] + re[:-1])
-sys.path.insert(0, '/home/claude/lec/code/det')
+sys.path.insert(0, os.path.join(_LEC, 'code/det'))
 import diff1d
 diff1d.set_material('Ua')
 kd, phid, _ = diff1d.power('sphere', R, 2.70, 200)
@@ -165,5 +167,5 @@ ax.set_xlabel('block size'); ax.set_ylabel('error of mean energy'); ax.legend()
 ax.set_title('Pitfall: correlated Metropolis samples (blocking analysis)')
 save(fig, 'vmc_blocking')
 RES['blocking'] = dict(naive=berr[0], plateau=float(np.mean(berr[-4:])), acc=acc)
-json.dump(RES, open('/home/claude/lec/out/mc_results.json', 'w'), indent=1)
+json.dump(RES, open(os.path.join(_LEC, 'out/mc_results.json'), 'w'), indent=1)
 print(json.dumps(RES, indent=1)[:3000])

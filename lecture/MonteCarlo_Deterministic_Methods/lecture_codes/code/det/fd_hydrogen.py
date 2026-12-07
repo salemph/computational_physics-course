@@ -49,6 +49,9 @@ def solve(l, Rmax, N, nev=4):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = '0 60 2000'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     l, Rmax, N = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
     r, h, E, U = solve(l, Rmax, N)
     print(f"l={l} R_max={Rmax} N={N} h={h:.5f}")

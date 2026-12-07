@@ -1,0 +1,1 @@
+CP slab a=2.872934 Ua regions=200: k_eff = 0.99998771   k1/k0 = 0.41223

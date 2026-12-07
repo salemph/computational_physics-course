@@ -1,0 +1,1 @@
+sphere R=7.428998 mat=Ua cells=400: k_FV = 0.95191661  k_exact(diffusion) = 0.95191516  B = 0.323421  power its = 24
