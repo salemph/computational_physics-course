@@ -1,0 +1,2 @@
+source strength S m = 2.30e+07 n/s;  R_np = 1.0e-06 per source neutron
+count rate = 23.0 /s;  time for 1e4 counts (1 %): 435 s = 7.2 min

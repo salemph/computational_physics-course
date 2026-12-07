@@ -1,0 +1,22 @@
+
+### Exercise 1: order from two grids (Problem 1, Part A)
+       N -> 2N     eps(h)   eps(h/2)      p
+    25->    50  1.554e-02  1.011e-03   3.94
+    50->   100  1.011e-03  6.285e-05   4.01
+   100->   200  6.285e-05  3.924e-06   4.00
+   200->   400  3.924e-06  2.455e-07   4.00
+   400->   800  2.455e-07  1.533e-08   4.00
+   800->  1600  1.533e-08  9.503e-10   4.01
+  1600->  3200  9.503e-10  5.401e-11   4.14
+  3200->  6400  5.401e-11  2.180e-10  -2.01
+  6400-> 12800  2.180e-10  1.509e-09  -2.79
+N=    25  error=1.55e-02   truncation est. 1.61e-02   roundoff est. eps*N^2=1.37e-13
+N=    50  error=1.01e-03   truncation est. 1.00e-03   roundoff est. eps*N^2=5.50e-13
+N=   100  error=6.29e-05   truncation est. 6.28e-05   roundoff est. eps*N^2=2.20e-12
+N=   200  error=3.92e-06   truncation est. 3.92e-06   roundoff est. eps*N^2=8.80e-12
+N=   400  error=2.45e-07   truncation est. 2.45e-07   roundoff est. eps*N^2=3.52e-11
+N=   800  error=1.53e-08   truncation est. 1.53e-08   roundoff est. eps*N^2=1.41e-10
+N=  1600  error=9.50e-10   truncation est. 9.58e-10   roundoff est. eps*N^2=5.63e-10
+N=  3200  error=5.40e-11   truncation est. 5.99e-11   roundoff est. eps*N^2=2.25e-09
+N=  6400  error=2.18e-10   truncation est. 3.74e-12   roundoff est. eps*N^2=9.01e-09
+N= 12800  error=1.51e-09   truncation est. 2.34e-13   roundoff est. eps*N^2=3.60e-08

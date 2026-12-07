@@ -27,7 +27,7 @@ fortran:
 
 python:
 	cd $(V1)/python && for f in p1_free_particle p2_square_barrier p3_harmonic_oscillator; do $(PY) $$f.py > $${f%%_*}_output.txt; done
-	cd $(V1)/exercises && $(PY) ex01_05.py > ex01_05_output.txt && $(PY) ex06_09.py > ex06_09_output.txt
+	cd $(V1)/exercises && for k in 01 02 03 04 05 06 07 08 09; do $(PY) ex$$k.py > ex$${k}_output.txt; done
 	cd $(V2)/python && for f in ch1_laguerre_hydrogen ch2_legendre_rotor ch3_bessel_circular ch4_spherical_bessel_well; do \
 	  $(PY) $$f.py > $${f%%_*}_output.txt; done
 

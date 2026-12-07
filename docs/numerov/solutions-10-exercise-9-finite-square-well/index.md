@@ -49,6 +49,12 @@ Exercise 9. (a) The three bound states of the finite well (even–odd–even); n
 
 **Answer.** The method works and the exact even/odd conditions are verified. The behaviour seen for the barrier repeats exactly for the well: without the correction the energies converge only as $h^2$, with the correction as $h^4$ (at $h=0.003$ the corrected scheme is 30 000–60 000 times more accurate).
 
+**Program.** Exercise 9 is solved by its own self-contained program `ex09.py` (run it with `python3 ex09.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex09.py
+```
+
 ## References for this exercise
 
 [7] D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., Cambridge University Press (2018).

@@ -25,6 +25,12 @@
 * Extrapolating the clean $h^4$ law from $N=200$ predicts $\varepsilon(N{=}3200) = 5.99\times10^{-11}$; the computed value is $5.40\times10^{-11}$. The measured error is *smaller* than the truncation error because the accumulated round-off error (of size $10^{-11}$ here, with a random sign) happens to partially cancel it. The ratio is therefore artificially large (17.6 instead of 16).
 * One more halving confirms the diagnosis: the error *increases* ($p<0$). Below $h\approx 3\times10^{-3}$ the round-off error, which grows roughly like $\epsilon/h^2$ for a second-order recursion [3, ch. 1–2], dominates. A ratio larger than 16 is thus the first warning sign that the round-off floor has been reached; the optimum step for this problem is $h \approx 3\times10^{-3}$.
 
+**Program.** Exercise 1 is solved by its own self-contained program `ex01.py` (run it with `python3 ex01.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex01.py
+```
+
 ## References for this exercise
 
 [1] J. M. Blatt, "Practical points concerning the solution of the Schrödinger equation", *Journal of Computational Physics* **1**, 382–396 (1967).

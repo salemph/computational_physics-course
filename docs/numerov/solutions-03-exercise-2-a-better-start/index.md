@@ -29,6 +29,12 @@ Exercise 2. The third-order Taylor start (triangles, dashed) lies on top of the 
 
 **Answer.** As predicted, the global order is 4. The third-order start adds only about 2 % to the error (the start contribution $|\varepsilon_3 - \varepsilon_{\text{exact}}|$ is $1.4\times10^{-6}$ at $N=100$ against a total of $6.4\times10^{-5}$). Rule: *the starting value must be accurate to $O(h^5)$*; any Taylor start of order 4 or higher is sufficient.
 
+**Program.** Exercise 2 is solved by its own self-contained program `ex02.py` (run it with `python3 ex02.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex02.py
+```
+
 ## References for this exercise
 
 [1] J. M. Blatt, "Practical points concerning the solution of the Schrödinger equation", *Journal of Computational Physics* **1**, 382–396 (1967).

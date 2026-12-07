@@ -1,0 +1,6 @@
+uniform point in a sphere, r = R xi^(1/3):
+   <r^3>/R^3 = 0.4998  (uniform volume: 1/2);   <r>/R = 0.7499  (exact 3/4)
+   fraction inside r < R/2 = 0.1250  (exact 1/8 = 0.125)
+isotropic direction on the surface:
+   mu = 2 xi - 1      : fraction in the polar cap theta < 0.2 = 0.00994   (uniform on the sphere: (1-cos 0.2)/2 = 0.00997)
+   theta = pi xi (bad): fraction in the polar cap theta < 0.2 = 0.06385   (uniform on the sphere: (1-cos 0.2)/2 = 0.00997)

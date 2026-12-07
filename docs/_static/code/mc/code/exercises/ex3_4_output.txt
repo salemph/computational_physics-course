@@ -1,0 +1,3 @@
+c = 0.5: MC phi = 2.0024   Neumann sum = 2.0000   1/Sig_a = 2.0000   (orders for 1e-6: 21)
+c = 0.9: MC phi = 9.9883   Neumann sum = 10.0000   1/Sig_a = 10.0000   (orders for 1e-6: 153)
+c = 0.99: MC phi = 100.0288   Neumann sum = 100.0000   1/Sig_a = 100.0000   (orders for 1e-6: 1833)

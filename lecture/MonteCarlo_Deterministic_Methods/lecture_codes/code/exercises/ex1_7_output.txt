@@ -1,0 +1,5 @@
+D = 1.0212 cm, L^2 = 10.09 cm^2, a~ = 62.04 cm, B0 = 0.02532 /cm
+symmetric first harmonic:     DR = 0.951,  generations for 1e-3: 138
+antisymmetric first harmonic: DR = 0.981,  generations for 1e-3: 362
+A symmetric start excites only the symmetric modes (about 140 generations, consistent with the entropy plot);
+the antisymmetric mode is fed by noise and sets the generation-to-generation correlation.

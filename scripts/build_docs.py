@@ -59,7 +59,7 @@ COURSES = [
         short='Special Functions in Mathematical Physics',
         blurb='Laguerre, Legendre, cylindrical and spherical Bessel functions: recurrences and their stability, '
               'Gauss quadrature, Frobenius starts — hydrogen atom, rigid rotor, circular and spherical wells.',
-        code={'python': V2 / 'python', 'fortran': V2 / 'fortran'},
+        code={'python': V2 / 'python', 'fortran': V2 / 'fortran', 'exercises': V2 / 'exercises'},
         books=[
             dict(key='notes', caption='Course notes', src=[V2 / f'docs/part{i}.md' for i in range(6)],
                  refs=V2 / 'docs/refs.py', cite=V2 / 'docs/cite.py', cite_kw={}),

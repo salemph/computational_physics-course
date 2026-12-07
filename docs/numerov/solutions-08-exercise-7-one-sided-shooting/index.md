@@ -34,6 +34,12 @@ Exercise 7. (a) The eigenvalue from one-sided shooting reaches the two-sided acc
 
 So one-sided shooting gives correct energies for moderate $L$ but wrong wavefunctions and fails for large boxes; the two-sided method of Problem 3 avoids both problems by never integrating into a forbidden region.
 
+**Program.** Exercise 7 is solved by its own self-contained program `ex07.py` (run it with `python3 ex07.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex07.py
+```
+
 ## References for this exercise
 
 [6] P. Giannozzi, *Numerical Methods in Quantum Mechanics*, lecture notes, University of Udine (updated yearly).

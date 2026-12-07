@@ -1,0 +1,4 @@
+sigma0 = 23742 b, Gamma = 24.5 meV;  energy loss: U-238 up to 0.111 eV, H up to 6.67 eV
+sigma_d =    10 b (sigma_b =    20.6 b): Gamma_p = 0.831 eV -> WR (U-238 heavy on this scale); for hydrogen always NR (Gamma_p << 6.7 eV)
+sigma_d =   100 b (sigma_b =   110.6 b): Gamma_p = 0.359 eV -> WR (U-238 heavy on this scale); for hydrogen always NR (Gamma_p << 6.7 eV)
+sigma_d =  1000 b (sigma_b =  1010.6 b): Gamma_p = 0.119 eV -> intermediate: NR and WR bracket the answer; for hydrogen always NR (Gamma_p << 6.7 eV)

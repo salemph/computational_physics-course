@@ -42,6 +42,12 @@ Thickness scan at $h=0.00625$:
 
 **What happens to $R+T$?** $R = 1 - 4.65\times10^{-15}$ cannot be represented more precisely than about $\pm 10^{-16}$ in double precision, and its round-off error ($10^{-13}$–$10^{-12}$: the relative round-off of $|A|$ and $|B|$, accumulated over thousands of steps) is **larger than $T$ itself**. $R+T-1$ therefore shows only round-off noise and contains no information about $T$. Conclusion: for opaque barriers *never* compute $T$ as $1-R$ and never use $R+T=1$ as an accuracy test; compute $T$ from the transmitted amplitude.
 
+**Program.** Exercise 5 is solved by its own self-contained program `ex05.py` (run it with `python3 ex05.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex05.py
+```
+
 ## References for this exercise
 
 [7] D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., Cambridge University Press (2018).

@@ -1,0 +1,4 @@
+k(80, 160, 320 cells) = 0.90723218, 0.90722400, 0.90722196
+observed order p = 2.000,  GCI = 9.39e-07  ->  band k_320 +- 8.5e-07
+exact diffusion eigenvalue 0.90722127: |k_320 - k_exact| = 6.8e-07 -> inside the band
+(The transport answer k = 1 is far outside: GCI measures the discretisation error only.)

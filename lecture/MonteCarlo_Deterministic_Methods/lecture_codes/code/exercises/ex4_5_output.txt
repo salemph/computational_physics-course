@@ -1,0 +1,2 @@
+p(300 K) = 0.91537   p(1000 K) = 0.90676
+(1/p) dp/dT = -1.344e-05 per K  (-1.34 pcm/K): negative -- the broadened resonance absorbs more.

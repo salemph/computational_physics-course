@@ -1,0 +1,20 @@
+
+### Exercise 5: thick barrier V0=5, a=6, E=1
+  kappa=2.82843, kappa*a=16.9706
+  T exact          = 4.653679e-15
+  T WKB e^-2ka     = 1.817843e-15   ratio exact/WKB = 2.5600
+  T asymptotic 16E(V0-E)/V0^2 e^-2ka = 4.653679e-15  (prefactor 2.560)
+  h= 0.05000  T=4.65345430e-15  rel.err=4.84e-05   R=0.99999999999999079  R+T-1=-4.55e-15
+  h= 0.02500  T=4.65366495e-15  rel.err=3.09e-06   R=0.99999999999996447  R+T-1=-3.09e-14
+  h= 0.01250  T=4.65367840e-15  rel.err=1.95e-07   R=0.99999999999993716  R+T-1=-5.82e-14
+  h= 0.00625  T=4.65367925e-15  rel.err=1.22e-08   R=1.00000000000018985  R+T-1=1.95e-13
+  h= 0.00313  T=4.65367931e-15  rel.err=6.00e-10   R=0.99999999999941303  R+T-1=-5.82e-13
+  |A| ~ 1/sqrt(T) = 1.466e+07  (amplitude grows by e^(kappa a)=2.35e+07 across barrier)
+  thickness scan, h=0.00625:
+    a=  1  T=8.9258e-03  exact=8.9258e-03  rel.err=6.47e-09  WKB/exact=0.391  R+T-1=-3.8e-11
+    a=  2  T=3.1243e-05  exact=3.1243e-05  rel.err=7.63e-09  WKB/exact=0.391  R+T-1=-2.8e-13
+    a=  4  T=3.8131e-10  exact=3.8131e-10  rel.err=9.93e-09  WKB/exact=0.391  R+T-1=-1.0e-15
+    a=  6  T=4.6537e-15  exact=4.6537e-15  rel.err=1.22e-08  WKB/exact=0.391  R+T-1=1.9e-13
+    a=  8  T=5.6796e-20  exact=5.6796e-20  rel.err=1.45e-08  WKB/exact=0.391  R+T-1=-4.7e-14
+    a= 10  T=6.9316e-25  exact=6.9316e-25  rel.err=1.68e-08  WKB/exact=0.391  R+T-1=6.4e-14
+    a= 12  T=8.4597e-30  exact=8.4597e-30  rel.err=1.91e-08  WKB/exact=0.391  R+T-1=-5.0e-13

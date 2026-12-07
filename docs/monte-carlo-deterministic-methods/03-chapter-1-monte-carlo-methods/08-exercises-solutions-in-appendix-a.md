@@ -1,5 +1,7 @@
 # 1.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **1.1** Derive the sampling rule $r = R\xi^{1/3}$ for a uniform point in a sphere, and the rule for a point uniformly distributed on its surface.
 
 **1.2** Show that the collision estimator $\sum\nu\Sigma_{f}/\Sigma_{t}$ and the absorption estimator (score $\nu\Sigma_{f}/\Sigma_{a}$ at each absorption) have the same expectation. Which has the smaller variance in a highly scattering medium?

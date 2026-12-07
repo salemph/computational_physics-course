@@ -41,6 +41,12 @@ Exercise 6. (a) Transmission through the smooth barrier; (b) plain Numerov conve
 
 **Answer.** The fitted orders are 3.99 and 4.02: **no correction is needed**. Compare with the square barrier, where the uncorrected scheme was second order. For $E=8$ the individual ratios scatter (98.6, 10.4, …) because the error is a sum of several $h^4$ contributions of different sign that partly cancel at some $h$; the overall slope is still 4. The maximum error over $0<E<15$ at $h=0.01$ is $2.6\times10^{-9}$. Lesson: the loss of order in Problem 2 was caused by the *discontinuity of the potential*, not by the scattering formulation.
 
+**Program.** Exercise 6 is solved by its own self-contained program `ex06.py` (run it with `python3 ex06.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex06.py
+```
+
 ## References for this exercise
 
 [9] G. Pöschl and E. Teller, "Bemerkungen zur Quantenmechanik des anharmonischen Oszillators", *Zeitschrift für Physik* **83**, 143–151 (1933).

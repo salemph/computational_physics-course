@@ -1,0 +1,6 @@
+u =   0.5 (E = 6.065e+05 eV):  E F(E) = 1.000001
+u =   2.0 (E = 1.353e+05 eV):  E F(E) = 1.000004
+u =   5.0 (E = 6.738e+03 eV):  E F(E) = 1.000010
+u =  10.0 (E = 4.540e+01 eV):  E F(E) = 1.000021
+u =  20.0 (E = 2.061e-03 eV):  E F(E) = 1.000042
+E F(E) = 1 at every energy below the source: F = S0/E, i.e. constant flux per unit lethargy.

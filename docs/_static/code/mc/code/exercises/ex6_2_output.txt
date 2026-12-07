@@ -1,0 +1,3 @@
+Np = 0.091:  R = 3.32,  VOV ~ 11.0  (expected values)
+replicas that scored: 1700 of 20000 (0.085, expected 1 - e^(-Np) = 0.087)
+   mean R over them = 0.99,  mean VOV = 0.98   (acceptance limits: R < 0.1, VOV < 0.1)

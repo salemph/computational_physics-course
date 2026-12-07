@@ -1,0 +1,14 @@
+
+### Exercise 3: smallest N giving E_10 with rel. error < 1e-6 (box L=1)
+  N_min = 254, rel.err = 9.757e-07, previous N=252: 1.007e-06
+  wavelength lambda = 2L/n = 0.2, points per wavelength = 50.8, k h = 0.1237
+  N=  40 kh=0.785 rel.err=1.622e-03  (kh)^4/240=1.585e-03
+  N= 100 kh=0.314 rel.err=4.074e-05  (kh)^4/240=4.059e-05
+  N= 254 kh=0.124 rel.err=9.757e-07  (kh)^4/240=9.751e-07
+  N= 200 kh=0.157 rel.err=2.539e-06  (kh)^4/240=2.537e-06
+  points per wavelength needed for 1e-6, other states:
+    n=  1: N_min=   26  points/wavelength=52.0
+    n=  2: N_min=   52  points/wavelength=52.0
+    n=  5: N_min=  128  points/wavelength=51.2
+    n= 10: N_min=  254  points/wavelength=50.8
+    n= 20: N_min=  506  points/wavelength=50.6

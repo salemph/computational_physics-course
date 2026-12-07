@@ -1,0 +1,7 @@
+iteration 1: relative residual 6.33e-01
+iteration 2: relative residual 4.04e-01
+iteration 3: relative residual 2.59e-01
+iteration 4: relative residual 1.51e-01
+iteration 5: relative residual 7.28e-02
+iteration 6: relative residual 1.28e-13
+converged in 6 iterations = number of distinct eigenvalues (6); one iteration = 1-D least squares.

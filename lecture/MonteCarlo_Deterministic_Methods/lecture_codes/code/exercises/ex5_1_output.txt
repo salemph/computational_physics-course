@@ -1,0 +1,7 @@
+1/k0 = 0.445818, 1/k1 = 0.456780, 1/ke = 0.436097
+DR (power iteration) = 0.976: 948 iterations for 1e-10
+DR_W (Wielandt)      = 0.470: 30 iterations for 1e-10  (Table 5.1: 28)
+   ke = k0 +  0.50: DR_W = 0.881, iterations   182
+   ke = k0 +  0.20: DR_W = 0.769, iterations    88
+   ke = k0 +  0.05: DR_W = 0.470, iterations    30
+   ke = k0 +  0.01: DR_W = 0.153, iterations    12

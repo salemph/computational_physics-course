@@ -1,0 +1,5 @@
+generation-by-generation k (uniform starting source):
+   0.9532 0.9890 1.0320 1.0206 1.0061 0.9873 0.9777 0.9905 0.9780 1.0370 ...
+first generation k_1 = 0.9532;  converged k_eff = 0.9955 +/- 0.0020  (exact 1)
+The first generation is a weighted mean over the modes; only the iterated, renormalised fission source
+(with inactive generations discarded) converges to k_eff -- what Geant4 must be made to do by hand.

@@ -1,0 +1,10 @@
+S_2: alpha_(n+1/2) = 0.0000 0.5774 -0.0000
+       alpha_(1/2) = 0.0e+00, alpha_(N+1/2) = -0.0e+00, all >= 0: True
+S_4: alpha_(n+1/2) = 0.0000 0.2996 0.5213 0.2996 -0.0000
+       alpha_(1/2) = 0.0e+00, alpha_(N+1/2) = -0.0e+00, all >= 0: True
+S_8: alpha_(n+1/2) = 0.0000 0.0972 0.2744 0.4392 0.5058 0.4392 0.2744 0.0972 -0.0000
+       alpha_(1/2) = 0.0e+00, alpha_(N+1/2) = -5.6e-17, all >= 0: True
+S_16: alpha_(n+1/2) = 0.0000 0.0269 0.0857 0.1680 0.2622 0.3546 0.4321 0.4835 0.5015 0.4835 0.4321 0.3546 0.2622 0.1680 0.0857 0.0269 0.0000
+       alpha_(1/2) = 0.0e+00, alpha_(N+1/2) = 1.7e-17, all >= 0: True
+flat flux psi = 1: (alpha_{n+1/2} - alpha_{n-1/2})/w_n = -mu_n, so the angular term (times Delta A/Delta V ~ 2/r) cancels the 2 mu psi/r
+   part of the streaming term exactly: True

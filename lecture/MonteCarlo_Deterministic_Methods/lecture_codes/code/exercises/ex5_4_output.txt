@@ -1,0 +1,5 @@
+c =  0.500: SI needs        27 iterations,  DSA at most  8.4
+c =  0.900: SI needs       175 iterations,  DSA at most 11.5
+c =  0.990: SI needs      1833 iterations,  DSA at most 12.3
+c =  0.999: SI needs     18411 iterations,  DSA at most 12.3
+Table 5.2 measures 10 DSA iterations for every c: the finite slab damps the worst Fourier modes.

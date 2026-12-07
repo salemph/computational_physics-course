@@ -1,6 +1,6 @@
 # How the solutions are organised
 
-Each solution follows the same pattern: **(1) the question**, **(2) a prediction** made from the theory of Part I of the course *before* computing, **(3) the method** (what was changed in the course codes), **(4) the results**, and **(5) the answer and its explanation**. Each exercise ends with its own reference list; the complete bibliography is at the end. All numbers were produced by the programs listed in the Appendix (`ex01_05.py`, `ex06_09.py`, `ex10_precision.F90`, `ex10_plot.py`). Units $\hbar = m = 1$ throughout.
+Each solution follows the same pattern: **(1) the question**, **(2) a prediction** made from the theory of Part I of the course *before* computing, **(3) the method** (what was changed in the course codes), **(4) the results**, and **(5) the answer and its explanation**. Each exercise ends with its own reference list; the complete bibliography is at the end. All numbers were produced by one self-contained program per exercise (`ex01.py` … `ex09.py`, `ex10_precision.F90` + `ex10_plot.py`), listed — and runnable — at the end of each exercise. Units $\hbar = m = 1$ throughout.
 
 | Ex. | Topic | Short answer |
 |--|----------|----------------------------------|

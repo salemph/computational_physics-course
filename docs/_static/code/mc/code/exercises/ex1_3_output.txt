@@ -1,0 +1,4 @@
+T =  2 mfp: p = 1.353e-01, N(1%) = 6.39e+04 histories;  MC with N = 63890: T_est = 1.3514e-01, R = 0.0100
+T =  5 mfp: p = 6.738e-03, N(1%) = 1.47e+06 histories;  MC with N = 1474131: T_est = 6.6690e-03, R = 0.0101
+T = 10 mfp: p = 4.540e-05, N(1%) = 2.20e+08 histories
+The cost grows like e^T: the deep-penetration problem.
