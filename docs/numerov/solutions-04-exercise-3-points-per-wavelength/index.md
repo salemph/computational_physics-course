@@ -46,6 +46,12 @@ Exercise 3. Relative error of $E_{10}$ versus points per wavelength; the formula
 
 **Comparison with the rule of thumb.** The rule "20–30 points per wavelength" [5; 6] of Part I gives relative errors of $(2\pi/20)^4/240 = 4.1\times10^{-5}$ to $(2\pi/30)^4/240 = 8.0\times10^{-6}$: it is adequate for 4–5 significant digits. For $10^{-6}$ one needs about **51 points per wavelength**; in general $P \approx 2\pi\,(240\,\varepsilon)^{-1/4}$ for a target relative error $\varepsilon$ — doubling the accuracy demand costs only a factor $2^{1/4} = 1.19$ in grid points, the benefit of a fourth-order method.
 
+**Program.** Exercise 3 is solved by its own self-contained program `ex03.py` (run it with `python3 ex03.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex03.py
+```
+
 ## References for this exercise
 
 [4] S. Elaydi, *An Introduction to Difference Equations*, 3rd ed., Springer (2005).

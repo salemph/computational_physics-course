@@ -45,6 +45,17 @@ Exercise 10. Error of $E_0$ in single and double precision. Right branches: trun
 
 **Practical lesson.** In single precision Numerov cannot deliver more than about 5 significant digits, whatever the grid; refining beyond $h\approx0.1$ makes the result *worse*. Scientific Numerov codes should always use double precision, and Richardson extrapolation from two moderately fine grids is preferable to brute-force refinement.
 
+**Programs.** Exercise 10 uses one Fortran source compiled twice (`gfortran -O2 -cpp -DWP=4 ex10_precision.F90` for single and `-DWP=8` for double precision; in the cell below, change the flag to switch precision) and a plotting script that reads the two `.dat` files.
+
+```{runcode} fortran
+:file: numerov/exercises/ex10_precision.F90
+:flags: -O2 -cpp -DWP=4
+```
+
+```{runcode} python
+:file: numerov/exercises/ex10_plot.py
+```
+
 ## References for this exercise
 
 [3] N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM (2002).

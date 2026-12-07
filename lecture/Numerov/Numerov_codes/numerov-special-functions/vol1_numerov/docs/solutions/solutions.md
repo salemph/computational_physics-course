@@ -6,7 +6,7 @@ date: "November 2026"
 
 # How the solutions are organised
 
-Each solution follows the same pattern: **(1) the question**, **(2) a prediction** made from the theory of Part I of the course *before* computing, **(3) the method** (what was changed in the course codes), **(4) the results**, and **(5) the answer and its explanation**. Each exercise ends with its own reference list; the complete bibliography is at the end. All numbers were produced by the programs listed in the Appendix (`ex01_05.py`, `ex06_09.py`, `ex10_precision.F90`, `ex10_plot.py`). Units $\hbar = m = 1$ throughout.
+Each solution follows the same pattern: **(1) the question**, **(2) a prediction** made from the theory of Part I of the course *before* computing, **(3) the method** (what was changed in the course codes), **(4) the results**, and **(5) the answer and its explanation**. Each exercise ends with its own reference list; the complete bibliography is at the end. All numbers were produced by one self-contained program per exercise (`ex01.py` … `ex09.py`, `ex10_precision.F90` + `ex10_plot.py`), listed — and runnable — at the end of each exercise. Units $\hbar = m = 1$ throughout.
 
 | Ex. | Topic | Short answer |
 |--|----------|----------------------------------|
@@ -48,6 +48,10 @@ Each solution follows the same pattern: **(1) the question**, **(2) a prediction
 * Extrapolating the clean $h^4$ law from $N=200$ predicts $\varepsilon(N{=}3200) = 5.99\times10^{-11}$; the computed value is $5.40\times10^{-11}$. The measured error is *smaller* than the truncation error because the accumulated round-off error (of size $10^{-11}$ here, with a random sign) happens to partially cancel it. The ratio is therefore artificially large (17.6 instead of 16).
 * One more halving confirms the diagnosis: the error *increases* ($p<0$). Below $h\approx 3\times10^{-3}$ the round-off error, which grows roughly like $\epsilon/h^2$ for a second-order recursion [@Higham, ch. 1–2], dominates. A ratio larger than 16 is thus the first warning sign that the round-off floor has been reached; the optimum step for this problem is $h \approx 3\times10^{-3}$.
 
+**Program.** Exercise 1 is solved by its own self-contained program `ex01.py` (run it with `python3 ex01.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex01.py}}
+
 # Exercise 2 — A better start
 
 **Question.** Use $\psi_1 = kh - (kh)^3/6$. Predict, then measure, the global order.
@@ -72,6 +76,10 @@ Fitted orders: exact start 3.99, first-order Taylor 2.02, **third-order Taylor 4
 ![Exercise 2. The third-order Taylor start (triangles, dashed) lies on top of the exact start: the global order 4 is restored.](../../exercises/ex2.png){width=72%}
 
 **Answer.** As predicted, the global order is 4. The third-order start adds only about 2 % to the error (the start contribution $|\varepsilon_3 - \varepsilon_{\text{exact}}|$ is $1.4\times10^{-6}$ at $N=100$ against a total of $6.4\times10^{-5}$). Rule: *the starting value must be accurate to $O(h^5)$*; any Taylor start of order 4 or higher is sufficient.
+
+**Program.** Exercise 2 is solved by its own self-contained program `ex02.py` (run it with `python3 ex02.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex02.py}}
 
 # Exercise 3 — Points per wavelength
 
@@ -115,6 +123,10 @@ The numerical energy is always **below** the exact one (as in the table of Probl
 
 **Comparison with the rule of thumb.** The rule "20–30 points per wavelength" [@Thijssen; @Giannozzi] of Part I gives relative errors of $(2\pi/20)^4/240 = 4.1\times10^{-5}$ to $(2\pi/30)^4/240 = 8.0\times10^{-6}$: it is adequate for 4–5 significant digits. For $10^{-6}$ one needs about **51 points per wavelength**; in general $P \approx 2\pi\,(240\,\varepsilon)^{-1/4}$ for a target relative error $\varepsilon$ — doubling the accuracy demand costs only a factor $2^{1/4} = 1.19$ in grid points, the benefit of a fourth-order method.
 
+**Program.** Exercise 3 is solved by its own self-contained program `ex03.py` (run it with `python3 ex03.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex03.py}}
+
 # Exercise 4 — Dispersion relation in the scattering problem
 
 **Question.** Replace $e^{ikx}$ by $e^{ik_hx}$ in the starting values and in the extraction of $A, B$ (Problem 2). Does the error decrease? Why?
@@ -141,6 +153,10 @@ The numerical energy is always **below** the exact one (as in the table of Probl
 2. **The error lives in the barrier.** The remaining $O(h^4)$ error comes from integrating through the region $0<x<a$, where $\psi$ changes rapidly (evanescent or short-wavelength) and from the edge treatment — the boundary treatment cannot remove it.
 
 The modification is still good practice: it makes the result independent of where the computational box ends.
+
+**Program.** Exercise 4 is solved by its own self-contained program `ex04.py` (run it with `python3 ex04.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex04.py}}
 
 # Exercise 5 — Thick barrier
 
@@ -186,6 +202,10 @@ Thickness scan at $h=0.00625$:
 
 **What happens to $R+T$?** $R = 1 - 4.65\times10^{-15}$ cannot be represented more precisely than about $\pm 10^{-16}$ in double precision, and its round-off error ($10^{-13}$–$10^{-12}$: the relative round-off of $|A|$ and $|B|$, accumulated over thousands of steps) is **larger than $T$ itself**. $R+T-1$ therefore shows only round-off noise and contains no information about $T$. Conclusion: for opaque barriers *never* compute $T$ as $1-R$ and never use $R+T=1$ as an accuracy test; compute $T$ from the transmitted amplitude.
 
+**Program.** Exercise 5 is solved by its own self-contained program `ex05.py` (run it with `python3 ex05.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex05.py}}
+
 # Exercise 6 — Smooth barrier
 
 **Question.** Replace the square barrier by $V(x) = V_0/\cosh^2(x/w)$, whose exact $T$ is known; show that no correction is needed to obtain fourth order.
@@ -223,6 +243,10 @@ $$
 
 **Answer.** The fitted orders are 3.99 and 4.02: **no correction is needed**. Compare with the square barrier, where the uncorrected scheme was second order. For $E=8$ the individual ratios scatter (98.6, 10.4, …) because the error is a sum of several $h^4$ contributions of different sign that partly cancel at some $h$; the overall slope is still 4. The maximum error over $0<E<15$ at $h=0.01$ is $2.6\times10^{-9}$. Lesson: the loss of order in Problem 2 was caused by the *discontinuity of the potential*, not by the scattering formulation.
 
+**Program.** Exercise 6 is solved by its own self-contained program `ex06.py` (run it with `python3 ex06.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex06.py}}
+
 # Exercise 7 — One-sided shooting
 
 **Question.** Modify Problem 3 to integrate from $-L$ to $+L$ and require $\psi_N = 0$. For which $L$ does the bisection still converge to $E_0$? Explain with fault no. 4.
@@ -252,6 +276,10 @@ $$
 3. **Overflow.** The growing solution reaches $\sim10^{-10}e^{L^2}$ at $x=+L$; this exceeds the largest double ($1.8\times10^{308}$ [@IEEE754]) when $L^2 \gtrsim 732$, i.e. $L\gtrsim 27$ (NaN at $L=30$).
 
 So one-sided shooting gives correct energies for moderate $L$ but wrong wavefunctions and fails for large boxes; the two-sided method of Problem 3 avoids both problems by never integrating into a forbidden region.
+
+**Program.** Exercise 7 is solved by its own self-contained program `ex07.py` (run it with `python3 ex07.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex07.py}}
 
 # Exercise 8 — Anharmonic oscillator
 
@@ -285,6 +313,10 @@ So one-sided shooting gives correct energies for moderate $L$ but wrong wavefunc
 * **Small λ.** $(E_n - E_n^{(0)})/\lambda$ tends to 0.75, 3.75, 9.75 as $\lambda\to0$ (at $\lambda=10^{-4}$: 0.7497, 3.7479, 9.7423). The deviation is linear in $\lambda$, as expected from the second-order term: for $n=0$, $\frac34 - \frac{21}{8}(10^{-3}) = 0.747375$, and adding the third-order term $\frac{333}{16}(10^{-3})^2$ gives 0.747396 — exactly the computed value.
 * **λ = 0.1.** $E_0 = 0.5591463271$, in agreement with the basis diagonalisation to $6\times10^{-11}$ (the Numerov discretisation error at $h=0.01$). First-order perturbation theory gives 0.575 (+2.8 %); for $n=2$ it gives 3.475 instead of 3.1386 (+11 %), because the higher states extend to larger $|x|$ where $\lambda x^4$ is no longer small. Adding more terms does not help much (second order 0.54875, third order 0.56956): the perturbation series is asymptotic.
 * **Practical remarks.** The Problem 3 code works unchanged because the turning-point estimate $\sqrt{2E}$ lies slightly outside the true turning point, which only places the matching node a little inside the forbidden region — harmless. A smaller box ($L=6$) is sufficient because the quartic term makes the wavefunctions decay faster.
+
+**Program.** Exercise 8 is solved by its own self-contained program `ex08.py` (run it with `python3 ex08.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex08.py}}
 
 # Exercise 9 — Finite square well
 
@@ -331,6 +363,10 @@ The exact energies satisfy the transcendental conditions to all printed digits; 
 
 **Answer.** The method works and the exact even/odd conditions are verified. The behaviour seen for the barrier repeats exactly for the well: without the correction the energies converge only as $h^2$, with the correction as $h^4$ (at $h=0.003$ the corrected scheme is 30 000–60 000 times more accurate).
 
+**Program.** Exercise 9 is solved by its own self-contained program `ex09.py` (run it with `python3 ex09.py`, or press **Run** below).
+
+{{CODE:python:../../exercises/ex09.py}}
+
 # Exercise 10 — Round-off in single precision
 
 **Question.** Repeat the $E_0$ study of Problem 3 in single precision (Fortran `real(4)`) and locate the new optimum $h$.
@@ -372,35 +408,31 @@ The exact energies satisfy the transcendental conditions to all printed digits; 
 
 **Practical lesson.** In single precision Numerov cannot deliver more than about 5 significant digits, whatever the grid; refining beyond $h\approx0.1$ makes the result *worse*. Scientific Numerov codes should always use double precision, and Richardson extrapolation from two moderately fine grids is preferable to brute-force refinement.
 
+**Programs.** Exercise 10 uses one Fortran source compiled twice (`gfortran -O2 -cpp -DWP=4 ex10_precision.F90` for single and `-DWP=8` for double precision; in the cell below, change the flag to switch precision) and a plotting script that reads the two `.dat` files.
+
+{{CODE:fortran:../../exercises/ex10_precision.F90}}
+
+{{CODE:python:../../exercises/ex10_plot.py}}
+
 # References
 
 {{BIBLIOGRAPHY}}
 
 # Appendix — Codes
 
-All programs are in the accompanying zip archive. Run with
+Each exercise has its own self-contained program in `vol1_numerov/exercises/`; the listings are given (and can be run) at the end of each exercise.
 
-```bash
-python3 ex01_05.py          # exercises 1-5   (needs numpy, matplotlib)
-python3 ex06_09.py          # exercises 6-9   (needs scipy; imports ../python/p3_harmonic_oscillator.py)
-python3 ex06_09.py 7 9      # only selected exercises
-gfortran -O2 -cpp -DWP=4 -o ex10_sp ex10_precision.F90 && ./ex10_sp
-gfortran -O2 -cpp -DWP=8 -o ex10_dp ex10_precision.F90 && ./ex10_dp
-python3 ex10_plot.py        # plots the two .dat files
-```
+| Exercise | Program | Run |
+|---|---|---|
+| 1 | `ex01.py` | `python3 ex01.py` |
+| 2 | `ex02.py` | `python3 ex02.py` |
+| 3 | `ex03.py` | `python3 ex03.py` |
+| 4 | `ex04.py` | `python3 ex04.py` |
+| 5 | `ex05.py` | `python3 ex05.py` |
+| 6 | `ex06.py` | `python3 ex06.py` |
+| 7 | `ex07.py` | `python3 ex07.py` |
+| 8 | `ex08.py` | `python3 ex08.py` |
+| 9 | `ex09.py` | `python3 ex09.py` |
+| 10 | `ex10_precision.F90`, `ex10_plot.py` | `gfortran -O2 -cpp -DWP=4 -o ex10_sp ex10_precision.F90 && ./ex10_sp`; `-DWP=8` for double; then `python3 ex10_plot.py` |
 
-## Exercises 1–5 (Python)
-
-{{CODE:python:../../exercises/ex01_05.py}}
-
-## Exercises 6–9 (Python)
-
-{{CODE:python:../../exercises/ex06_09.py}}
-
-## Exercise 10 (Fortran 90, single and double precision)
-
-{{CODE:fortran:../../exercises/ex10_precision.F90}}
-
-## Exercise 10 — plotting script
-
-{{CODE:python:../../exercises/ex10_plot.py}}
+Exercise 8 imports the unchanged course code of Problem 3 (`../python/p3_harmonic_oscillator.py`); all other programs need only NumPy, SciPy and Matplotlib.

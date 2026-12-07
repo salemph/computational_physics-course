@@ -1,22 +1,18 @@
 # Appendix — Codes
 
-All programs are in the accompanying zip archive. Run with
+Each exercise has its own self-contained program in `vol1_numerov/exercises/`; the listings are given (and can be run) at the end of each exercise.
 
-```bash
-python3 ex01_05.py          # exercises 1-5   (needs numpy, matplotlib)
-python3 ex06_09.py          # exercises 6-9   (needs scipy; imports ../python/p3_harmonic_oscillator.py)
-python3 ex06_09.py 7 9      # only selected exercises
-gfortran -O2 -cpp -DWP=4 -o ex10_sp ex10_precision.F90 && ./ex10_sp
-gfortran -O2 -cpp -DWP=8 -o ex10_dp ex10_precision.F90 && ./ex10_dp
-python3 ex10_plot.py        # plots the two .dat files
-```
+| Exercise | Program | Run |
+|---|---|---|
+| 1 | `ex01.py` | `python3 ex01.py` |
+| 2 | `ex02.py` | `python3 ex02.py` |
+| 3 | `ex03.py` | `python3 ex03.py` |
+| 4 | `ex04.py` | `python3 ex04.py` |
+| 5 | `ex05.py` | `python3 ex05.py` |
+| 6 | `ex06.py` | `python3 ex06.py` |
+| 7 | `ex07.py` | `python3 ex07.py` |
+| 8 | `ex08.py` | `python3 ex08.py` |
+| 9 | `ex09.py` | `python3 ex09.py` |
+| 10 | `ex10_precision.F90`, `ex10_plot.py` | `gfortran -O2 -cpp -DWP=4 -o ex10_sp ex10_precision.F90 && ./ex10_sp`; `-DWP=8` for double; then `python3 ex10_plot.py` |
 
-```{toctree}
-:maxdepth: 1
-:titlesonly:
-
-01-exercises-1-5-python
-02-exercises-6-9-python
-03-exercise-10-fortran-90-single-and
-04-exercise-10-plotting-script
-```
+Exercise 8 imports the unchanged course code of Problem 3 (`../python/p3_harmonic_oscillator.py`); all other programs need only NumPy, SciPy and Matplotlib.

@@ -1,0 +1,13 @@
+Coulomb series with E -> E - 1/D (approximate start):
+   h = 0.020:  E0 = -0.4070410691
+   h = 0.010:  E0 = -0.4070442040
+   h = 0.005:  E0 = -0.4070446839
+   Richardson (16 E(0.01) - E(0.02))/15 = -0.4070444130
+exact Yukawa Frobenius series:
+   h = 0.020:  E0 = -0.4070580321
+   h = 0.010:  E0 = -0.4070580307
+   h = 0.005:  E0 = -0.4070580306
+   Richardson (16 E(0.01) - E(0.02))/15 = -0.4070580306
+The approximate start leaves an h-independent error of 1.4e-5 that Richardson cannot remove;
+the exact series gives E0 = -0.4070580 (Rogers et al. 1970: -0.407058).
+Compare: unscreened -0.5;  first-order perturbation -0.5 + 1/D = -0.4

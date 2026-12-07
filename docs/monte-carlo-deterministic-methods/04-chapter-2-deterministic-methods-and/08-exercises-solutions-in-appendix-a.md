@@ -1,5 +1,7 @@
 # 2.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **2.1** Derive the $P_{1}$ equations from (2.3) and show that the Marshak boundary condition $\phi/2 + D\phi\prime = 0$ at the right face corresponds to zero incoming partial current, $J^{-} = \phi/4 - J/2 = 0$.
 
 **2.2** Show from the generating function (2.1) that $P_{l}(1) = 1$ and $P_{l}( - \mu) = ( - 1)^{l}P_{l}(\mu)$, and derive the recurrence (2.2).

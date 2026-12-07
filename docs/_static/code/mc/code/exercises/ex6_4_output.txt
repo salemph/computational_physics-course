@@ -1,0 +1,2 @@
+predicted spread: 0.0147;  simulated: mean 0.6826, std 0.0149
+observed 0.660-0.690 lie within 1.6 sigma; a coverage of 0.096 is 40 sigma away

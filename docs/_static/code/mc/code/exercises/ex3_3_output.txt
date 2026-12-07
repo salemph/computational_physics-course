@@ -1,0 +1,6 @@
+N >= 35.69  ->  36 collision orders
+   N = 20: tail ~ 2.42e-04
+   N = 30: tail ~ 7.32e-06
+   N = 35: tail ~ 1.27e-06
+   N = 36: tail ~ 8.97e-07
+   N = 40: tail ~ 2.21e-07

@@ -1,0 +1,7 @@
+lambda =  -0.60: negative pivots =   0   eigenvalues below =   0
+lambda =  -0.40: negative pivots =   1   eigenvalues below =   1
+lambda =  -0.10: negative pivots =   2   eigenvalues below =   2
+lambda =  -0.05: negative pivots =   3   eigenvalues below =   3
+lambda =  -0.03: negative pivots =   4   eigenvalues below =   4
+lambda =  -0.02: negative pivots =   4   eigenvalues below =   4
+bisection on the count: E_2 = -0.12499297  (eigh: -0.12499297, exact -0.125)

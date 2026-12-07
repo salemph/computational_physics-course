@@ -31,6 +31,12 @@ Exercise 4. The four curves for each energy practically coincide: replacing $k$ 
 
 The modification is still good practice: it makes the result independent of where the computational box ends.
 
+**Program.** Exercise 4 is solved by its own self-contained program `ex04.py` (run it with `python3 ex04.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex04.py
+```
+
 ## References for this exercise
 
 [4] S. Elaydi, *An Introduction to Difference Equations*, 3rd ed., Springer (2005).

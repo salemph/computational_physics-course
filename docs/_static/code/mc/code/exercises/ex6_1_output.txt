@@ -1,0 +1,11 @@
+      r   step err      r^2/2  diamond err     r^3/12
+  0.200   1.46e-02   2.00e-02     5.49e-04   6.67e-04
+  0.100   4.25e-03   5.00e-03     7.55e-05   8.33e-05
+  0.050   1.15e-03   1.25e-03     9.91e-06   1.04e-05
+  0.025   3.00e-04   3.13e-04     1.27e-06   1.30e-06
+global error of the exit flux through T = 2.0 mfp at mu = 0.5:
+     10 cells: step 1.63e-02  diamond 9.74e-04
+     20 cells: step 7.77e-03  diamond 2.44e-04  orders 1.07 2.00
+     40 cells: step 3.78e-03  diamond 6.10e-05  orders 1.04 2.00
+     80 cells: step 1.86e-03  diamond 1.53e-05  orders 1.02 2.00
+    160 cells: step 9.23e-04  diamond 3.82e-06  orders 1.01 2.00

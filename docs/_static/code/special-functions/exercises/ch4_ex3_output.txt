@@ -1,0 +1,10 @@
+exact bound states (q cot q = -kappa): -16.3537992  -5.9978397
+   E = -16.3537992118:  q cot q = -5.7190557283,  -kappa = -5.7190557283
+   E = -5.9978397166:  q cot q = -3.4634779389,  -kappa = -3.4634779389
+       h     |dE| level 1 (naive)  (corrected)     |dE| level 2 (naive)  (corrected)
+  0.0400                 9.11e-03     6.01e-05                 1.89e-02     2.21e-05
+  0.0200                 2.32e-03     4.13e-06                 4.87e-03     1.20e-06
+  0.0100                 5.86e-04     2.71e-07                 1.24e-03     6.88e-08
+  0.0050                 1.47e-04     1.74e-08                 3.11e-04     4.10e-09
+  0.0025                 3.69e-05     1.08e-09                 7.81e-05     1.83e-10
+Naive (edge on a node, V0/2): second order; with the jump correction: fourth order.

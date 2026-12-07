@@ -1,0 +1,6 @@
+c =  0.500:  rho_SI = 0.5000   rho_DSA = 0.0958 at lambda = 3.359   rho_DSA/c = 0.1916
+c =  0.900:  rho_SI = 0.9000   rho_DSA = 0.1939 at lambda = 2.755   rho_DSA/c = 0.2154
+c =  0.990:  rho_SI = 0.9900   rho_DSA = 0.2214 at lambda = 2.555   rho_DSA/c = 0.2236
+c =  0.999:  rho_SI = 0.9990   rho_DSA = 0.2243 at lambda = 2.532   rho_DSA/c = 0.2246
+c =  1.000:  rho_SI = 1.0000   rho_DSA = 0.2247 at lambda = 2.529   rho_DSA/c = 0.2247
+rho_DSA <= 0.2247 c (maximum at lambda ~ 2.5 for c = 1): DSA converges fast for every c.

@@ -37,6 +37,12 @@ Exercise 8. Energy shift divided by λ; the dotted lines are the first-order coe
 * **λ = 0.1.** $E_0 = 0.5591463271$, in agreement with the basis diagonalisation to $6\times10^{-11}$ (the Numerov discretisation error at $h=0.01$). First-order perturbation theory gives 0.575 (+2.8 %); for $n=2$ it gives 3.475 instead of 3.1386 (+11 %), because the higher states extend to larger $|x|$ where $\lambda x^4$ is no longer small. Adding more terms does not help much (second order 0.54875, third order 0.56956): the perturbation series is asymptotic.
 * **Practical remarks.** The Problem 3 code works unchanged because the turning-point estimate $\sqrt{2E}$ lies slightly outside the true turning point, which only places the matching node a little inside the forbidden region — harmless. A smaller box ($L=6$) is sufficient because the quartic term makes the wavefunctions decay faster.
 
+**Program.** Exercise 8 is solved by its own self-contained program `ex08.py` (run it with `python3 ex08.py`, or press **Run** below).
+
+```{runcode} python
+:file: numerov/exercises/ex08.py
+```
+
 ## References for this exercise
 
 [7] D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., Cambridge University Press (2018).

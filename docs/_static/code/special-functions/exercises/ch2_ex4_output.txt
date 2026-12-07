@@ -1,0 +1,12 @@
+beta = 0.1:  perturbation theory -beta^2/6 = -0.0016666667
+   basis diagonalisation (l < 40)      = -0.0016656495
+   Numerov N =  200: correct series -0.0016656848   series without cos (trap) -0.0010431797
+   Numerov N =  400: correct series -0.0016656516   series without cos (trap) -0.0010335319
+   Numerov N =  800: correct series -0.0016656497   series without cos (trap) -0.0010382992
+beta = 1.0:  perturbation theory -beta^2/6 = -0.1666666667
+   basis diagonalisation (l < 40)      = -0.1576634831
+   Numerov N =  200: correct series -0.1576635246   series without cos (trap) -0.1002042972
+   Numerov N =  400: correct series -0.1576634856   series without cos (trap) -0.0993118657
+   Numerov N =  800: correct series -0.1576634833   series without cos (trap) -0.0997545209
+The trap stays wrong by ~40% for every h: refining the grid does not reveal the error; only the series
+that contains the whole potential (cos t, with its sign change at the second pole) is right.

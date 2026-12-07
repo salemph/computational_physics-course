@@ -1,0 +1,8 @@
+8-point Gauss-Legendre on x^k:
+   k = 14: error 8.0e-16
+   k = 15: error 0.0e+00
+   k = 16: error 4.7e-05
+   k = 18: error 2.0e-04
+half-range moment int_0^1 mu psi dmu = 0.541666666666667
+   double-Gauss S_8: error 2.2e-16
+   Gauss-Legendre S_8 over [-1,1] (kink at 0): error 6.2e-03

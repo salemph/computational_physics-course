@@ -1,0 +1,13 @@
+P_0(mu) = 1    P_0(1) = 1    P_0(-mu) - (-1)^0 P_0(mu) = 0
+P_1(mu) = mu    P_1(1) = 1    P_1(-mu) - (-1)^1 P_1(mu) = 0
+P_2(mu) = 3*mu**2/2 - 1/2    P_2(1) = 1    P_2(-mu) - (-1)^2 P_2(mu) = 0
+P_3(mu) = 5*mu**3/2 - 3*mu/2    P_3(1) = 1    P_3(-mu) - (-1)^3 P_3(mu) = 0
+P_4(mu) = 35*mu**4/8 - 15*mu**2/4 + 3/8    P_4(1) = 1    P_4(-mu) - (-1)^4 P_4(mu) = 0
+P_5(mu) = 63*mu**5/8 - 35*mu**3/4 + 15*mu/8    P_5(1) = 1    P_5(-mu) - (-1)^5 P_5(mu) = 0
+P_6(mu) = 231*mu**6/16 - 315*mu**4/16 + 105*mu**2/16 - 5/16    P_6(1) = 1    P_6(-mu) - (-1)^6 P_6(mu) = 0
+recurrence l = 1: (l+1)P_(l+1) - (2l+1) mu P_l + l P_(l-1) = 0
+recurrence l = 2: (l+1)P_(l+1) - (2l+1) mu P_l + l P_(l-1) = 0
+recurrence l = 3: (l+1)P_(l+1) - (2l+1) mu P_l + l P_(l-1) = 0
+recurrence l = 4: (l+1)P_(l+1) - (2l+1) mu P_l + l P_(l-1) = 0
+recurrence l = 5: (l+1)P_(l+1) - (2l+1) mu P_l + l P_(l-1) = 0
+numerical check against numpy.polynomial.legendre: 6.661338147750939e-16

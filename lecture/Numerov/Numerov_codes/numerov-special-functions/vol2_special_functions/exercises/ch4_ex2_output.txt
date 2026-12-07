@@ -1,0 +1,13 @@
+    x   l  rel.err upward    u |y_l/j_l|
+  2.0   2         8.4e-16        4.1e-16
+  2.0   5         2.4e-13        7.8e-13
+  2.0  10         1.8e-04        5.8e-04
+  2.0  15         2.1e+07        7.0e+07
+  2.0  20         7.1e+19        2.3e+20
+ 10.0   2         0.0e+00        9.3e-17
+ 10.0   5         2.5e-16        1.9e-16
+ 10.0  10         4.1e-15        3.0e-16
+ 10.0  15         6.0e-13        4.2e-13
+ 10.0  20         8.4e-08        5.8e-08
+Upward recurrence is accurate while l < x and fails as soon as l exceeds x;
+the error tracks u |y_l/j_l| within a factor of a few (l = 10, x = 2: |y/j| = 5e12).

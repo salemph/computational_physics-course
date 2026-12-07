@@ -366,6 +366,8 @@ The global $k$ is almost insensitive, but the local flux has a lag-1 autocorrela
 
 ## 1.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **1.1** Derive the sampling rule $r = R\xi^{1/3}$ for a uniform point in a sphere, and the rule for a point uniformly distributed on its surface.
 
 **1.2** Show that the collision estimator $\sum\nu\Sigma_{f}/\Sigma_{t}$ and the absorption estimator (score $\nu\Sigma_{f}/\Sigma_{a}$ at each absorption) have the same expectation. Which has the smaller variance in a highly scattering medium?
@@ -663,6 +665,8 @@ The complete programs of this chapter, as listed in Appendix C. Press **Run** to
 
 ## 2.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **2.1** Derive the $P_{1}$ equations from (2.3) and show that the Marshak boundary condition $\phi/2 + D\phi\prime = 0$ at the right face corresponds to zero incoming partial current, $J^{-} = \phi/4 - J/2 = 0$.
 
 **2.2** Show from the generating function (2.1) that $P_{l}(1) = 1$ and $P_{l}( - \mu) = ( - 1)^{l}P_{l}(\mu)$, and derive the recurrence (2.2).
@@ -813,6 +817,8 @@ The two families agree term by term. ($T_{0} = e^{- 2}$ exactly in the determini
 
 ## 3.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **3.1** Show that $( - x)^{n}/n!$ solves the homogeneous part of the $E_{n}$ recurrence and use it to explain why forward recurrence is stable for $n > x$.
 
 **3.2** Prove that the cost of skip-ahead by $k$ is at most $2\lceil\log_{2}k\rceil$ modular multiplications. How many are needed for $k = 10^{12}$?
@@ -957,11 +963,13 @@ The complete programs of this chapter, as listed in Appendix C. Press **Run** to
 
 ## 4.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **4.1** Show that without absorption, $F(E) = S_{0}/E$ satisfies Eq. (4.1) for hydrogen, and that the flux per unit lethargy is constant.
 
 **4.2** Prove that $\int_{- \infty}^{\infty}\psi(x,\xi)\, dx = \pi$ for every $\xi$ (area conservation) and derive $I_{\infty} \approx \pi\sigma_{0}\Gamma_{\gamma}/\left( 2E_{0} \right)$. Evaluate it for our parameters and compare with 128.3 b computed over 4–50 eV.
 
-**4.3** Compute the practical width $\Gamma_{p} = \Gamma\sqrt{\sigma_{0}/\sigma_{b}}$ for $\sigma_{b} = 10$ and 1000 b and compare with the energy loss $\left( 1 - \alpha_{U} \right)E_{0}$ and $\left( 1 - \alpha_{H} \right)E_{0}$. Which approximation should be used in each case?
+**4.3** Compute the practical width $\Gamma_{p} = \Gamma\sqrt{\sigma_{0}/\sigma_{b}}$ for $\sigma_{d} = 10$ and 1000 b ($\sigma_{b} = \sigma_{d} + \sigma_{p}$) and compare with the energy loss $\left( 1 - \alpha_{U} \right)E_{0}$ and $\left( 1 - \alpha_{H} \right)E_{0}$. Which approximation should be used in each case?
 
 **4.4** Explain why the Monte Carlo and deterministic results of Table 4.1 must agree, while NR and WR need not, and estimate how many histories would be needed to resolve the 0.0002 difference between WR and the deterministic result at $\sigma_{d} = 10$ b.
 
@@ -1103,6 +1111,8 @@ At $\delta = 1$, $N = 10^{5}$: naive error $2.9 \times 10^{- 4}$, $\tau_{int} = 
 
 ## 5.8 (h) Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **5.1** Using Eq. (5.3), compute ${DR}_{W}$ for $a = 100$ cm with $k_{0} = 2.24307$, $k_{1} = 0.976\, k_{0}$ and $k_{e} = k_{0} + 0.05$. How many iterations should a factor $10^{- 10}$ take? Compare with Table 5.1.
 
 **5.2** Show that one GMRES iteration minimises the residual over $span\{ r_{0}\}$ and that GMRES never needs more iterations than the number of distinct eigenvalues of $I - K$ (in exact arithmetic).
@@ -1241,6 +1251,8 @@ The complete programs of this chapter, as listed in Appendix C. Press **Run** to
 **Key points to remember.** (1) Lax: consistency + stability = convergence; an unstable scheme can give −7 and +9 for an answer of 0.0003. (2) Measure the observed order and use Richardson/GCI to estimate discretisation error. (3) Monte Carlo error bars are honest for well-sampled tallies (68%/95% coverage) and dishonest for rare events (10% coverage) — check $R$, VOV and the number of non-zero scores. (4) Converging is not validating: a converged diffusion answer can be 9% wrong.
 
 ## 6.7 (h) Exercises (solutions in Appendix A)
+
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
 
 **6.1** Show that the truncation error of diamond difference per cell is $r^{3}/12$ and that of the step scheme $r^{2}/2$, and hence derive the global orders 2 and 1.
 
@@ -1523,6 +1535,8 @@ A blank result table (to be filled by the licensed user) is provided in Exercise
 
 ## 7.8 Exercises (solutions in Appendix A)
 
+Each exercise has its own self-contained program in `lecture_codes/code/exercises/` (`ex<chapter>_<number>.py`); the programs are listed, and can be run, next to the worked solutions in Appendix A.
+
 **7.1** Fill the table $\{ R,\theta\} \times \{\text{MCNP F4, MCNP F25, OpenMC, Geant4, MAVRIC}\}$ for Problem A, with relative errors, and identify every pair of entries that disagrees by more than $3\sigma$. Propose a reason for each.
 
 **7.2** Convert the per-source-neutron He-3 reaction rate to counts per second for a 10 µg Cf-252 source, and estimate the counting time for 1% statistics at $R = 100$ cm, $\theta = 0{^\circ}$.
@@ -1616,93 +1630,243 @@ Neither method is “better”. Deterministic methods are better when phase spac
 
 **1.1 Uniform point in a sphere; point on its surface.** The fraction of volume inside radius $r$ is $F(r) = r^{3}/R^{3}$. Setting $F(r) = \xi$ gives $r = R\xi^{1/3}$; the direction of the position vector is isotropic, $\mu = 2\xi_{2} - 1$, $\varphi = 2\pi\xi_{3}$. A point *on* the surface has $r = R$ and the same isotropic $(\mu,\varphi)$, because the area element $R^{2}\, d\mu\, d\varphi$ is uniform in $\mu$ and $\varphi$. (Sampling $\theta$ uniformly instead of $\mu$ would crowd points at the poles — a common error.)
 
-**1.2 Collision versus absorption estimator.** The collision density is $\Sigma_{t}\phi$ and the absorption density $\Sigma_{a}\phi$. The expectations are $\int\frac{\nu\Sigma_{f}}{\Sigma_{t}}\Sigma_{t}\phi\, dV = \int\nu\Sigma_{f}\phi\, dV$ and $\int\frac{\nu\Sigma_{f}}{\Sigma_{a}}\Sigma_{a}\phi\, dV = \int\nu\Sigma_{f}\phi\, dV$: identical. In a highly scattering medium ($\Sigma_{a} \ll \Sigma_{t}$) the absorption estimator scores rarely (once per history) with a large value $\nu\Sigma_{f}/\Sigma_{a}$, the collision estimator often with the small value $\nu\Sigma_{f}/\Sigma_{t}$; the collision estimator has the smaller variance. The track-length estimator $\sum\nu\Sigma_{f}\ell$ is usually best of all in optically thin regions.
+*Program:* `exercises/ex1_1.py` (self-contained; `python3 ex1_1.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_1.py}}
+
+**1.2 Collision versus absorption estimator.** The collision density is $\Sigma_{t}\phi$ and the absorption density $\Sigma_{a}\phi$. The expectations are $\int\frac{\nu\Sigma_{f}}{\Sigma_{t}}\Sigma_{t}\phi\, dV = \int\nu\Sigma_{f}\phi\, dV$ and $\int\frac{\nu\Sigma_{f}}{\Sigma_{a}}\Sigma_{a}\phi\, dV = \int\nu\Sigma_{f}\phi\, dV$: identical. Which variance is smaller depends on leakage. In a large, highly scattering system ($\Sigma_{a} \ll \Sigma_{t}$, little leakage) almost every history ends in an absorption, so the absorption estimator scores a nearly constant $\nu\Sigma_{f}/\Sigma_{a}$, while the number of collisions — and with it the collision estimator — fluctuates geometrically: the **absorption** estimator has the smaller variance (in an infinite medium its variance is zero). In a small, leaky system the absorption estimator scores rarely, with a large value, and the **collision** estimator wins. The program below finds the variance ratio absorption/collision to be 0.11 for a 20 cm thick slab with $\Sigma_{a}/\Sigma_{t} = 0.05$, but 6.9 for a 0.6 cm slab. The track-length estimator $\sum\nu\Sigma_{f}\ell$ is usually best in optically thin regions; production codes combine the three estimators of $k$.
+
+*Program:* `exercises/ex1_2.py` (self-contained; `python3 ex1_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_2.py}}
 
 **1.3 Pure absorber.** The score is 1 with probability $p = e^{- T}$ and 0 otherwise, so $\sigma^{2} = p(1 - p)$ and the relative error of the mean is $R = \sqrt{(1 - p)/(Np)}$. For $R = 0.01$, $N = (1 - p)/\left( 10^{- 4}p \right)$: $T = 2$: $6.4 \times 10^{4}$; $T = 5$: $1.5 \times 10^{6}$; $T = 10$: $2.2 \times 10^{8}$ histories. The cost grows as $e^{T}$ — the deep-penetration problem in its simplest form.
 
+*Program:* `exercises/ex1_3.py` (self-contained; `python3 ex1_3.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_3.py}}
+
 **1.4 Survival biasing and Russian roulette are unbiased.** At a collision the analog game continues with weight 1 with probability $c$, expected outgoing weight $c$; implicit capture continues with weight $c$ with certainty — same expectation, so every tally has the same mean. Russian roulette keeps a particle of weight $w < w_{low}$ with probability $w/w_{s}$ and gives it weight $w_{s}$: expected weight $\left( w/w_{s} \right)w_{s} = w$. Both games preserve the expected weight at every step, hence the expected score. For a pure absorber $c = 0$: implicit capture sets $w = 0$ at the first collision, analog kills the particle — both score only uncollided transmission, with the same variance and cost, so the FOM is unchanged.
+
+*Program:* `exercises/ex1_4.py` (self-contained; `python3 ex1_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_4.py}}
 
 **1.5 Local energy and its variance.** With $\psi = e^{- \alpha r}$, $\nabla^{2}\psi = \left( \alpha^{2} - 2\alpha/r \right)\psi$, so $H\psi/\psi = - \frac{1}{2}\left( \alpha^{2} - 2\alpha/r \right) - 1/r = - \alpha^{2}/2 + (\alpha - 1)/r$. Under the density $\propto r^{2}e^{- 2\alpha r}$ (normalised: $4\alpha^{3}r^{2}e^{- 2\alpha r}$), $\langle r^{- 1}\rangle = \alpha$ and $\langle r^{- 2}\rangle = 2\alpha^{2}$. Hence $E(\alpha) = - \alpha^{2}/2 + (\alpha - 1)\alpha = \alpha^{2}/2 - \alpha$ and $\operatorname{Var}\left( E_{L} \right) = (\alpha - 1)^{2}\left( \langle r^{- 2}\rangle - \langle r^{- 1}\rangle^{2} \right) = \alpha^{2}(\alpha - 1)^{2}$. Check against Table 1.2: $\alpha = 0.9$: $0.0081$ (measured 0.0082); $\alpha = 0.6$: 0.0576 (0.0523); $\alpha = 1.4$: 0.314 (0.291). The measured values are slightly low for $\alpha$ far from 1 because the $1/r$ score has a long tail that a finite Metropolis run undersamples — Section 1.7, “heavy tails”.
 
+*Program:* `exercises/ex1_5.py` (self-contained; `python3 ex1_5.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_5.py}}
+
 **1.6 Gaussian trial function.** With $\psi = e^{- \beta r^{2}}$: $\langle T\rangle = 3\beta/2$ and $\langle V\rangle = - 2\sqrt{2\beta/\pi}$, so $E(\beta) = \frac{3\beta}{2} - 2\sqrt{\frac{2\beta}{\pi}}$. Setting $dE/d\beta = 0$: $\beta^{*} = 8/(9\pi) = 0.28294$, $E^{*} = - 4/(3\pi) = - 0.42441$ hartree, which lies $0.0756$ hartree (15%) above the exact $- 1/2$ — the variational bound is strict when the trial function has the wrong shape (no cusp at $r = 0$, wrong tail). Var$\left( E_{L} \right)$ is non-zero for every $\beta$.
+
+*Program:* `exercises/ex1_6.py` (self-contained; `python3 ex1_6.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_6.py}}
 
 **1.7 Dominance ratio.** For PUb, $D = 1/(3 \times 0.3264) = 1.0212$ cm, $L^{2} = D/\Sigma_{a} = 10.09$ cm$^{2}$. With the Marshak extrapolation $a + \frac{2}{3}\lambda_{tr} = 62.04$ cm, $B_{0} = \pi/(2 \times 62.04) = 0.02532$ cm$^{- 1}$ and, from Eq. (1.10), $DR = \left( 1 + L^{2}B_{0}^{2} \right)/\left( 1 + 9L^{2}B_{0}^{2} \right) = 0.951$. Reducing a first-harmonic error by $10^{- 3}$ needs $g = \ln 10^{- 3}/\ln 0.951 \approx 138$ generations, consistent with the ≈ 100 generations the Shannon entropy needed to flatten in Section 1.7 (the starting error was not purely first harmonic).
 
+*Program:* `exercises/ex1_7.py` (self-contained; `python3 ex1_7.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_7.py}}
+
 **1.8 Multiplicity generating function.** $G(z) = \sum_{\nu = 0}^{6}p_{\nu}z^{\nu}$, $G(1) = 1$. $G\prime(1) = \sum\nu p_{\nu} = \bar{\nu}$; $G''(1) = \sum\nu(\nu - 1)p_{\nu} = \overline{\nu(\nu - 1)}$. Diven factor $D = G''(1)/\left\lbrack G\prime(1) \right\rbrack^{2}$. Variance of $\nu$: $G''(1) + G\prime(1) - G\prime(1)^{2}$.
+
+*Program:* `exercises/ex1_8.py` (self-contained; `python3 ex1_8.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex1_8.py}}
 
 ## Chapter 2
 
 **2.1** $P_{1}$ **equations and Marshak.** For $N = 1$, Eq. (2.3) with $l = 0$: $J\prime + \Sigma_{a}\phi = Q$; with $l = 1$: $\frac{1}{3}\phi\prime + \Sigma_{t}J = 0$, i.e. $J = - D\phi\prime$. With $\psi = \frac{1}{2}(\phi + 3\mu J)$, the partial current entering through the right face is $J^{-} = \int_{- 1}^{0}|\mu|\psi\, d\mu = \frac{\phi}{4} - \frac{J}{2}$. Setting $J^{-} = 0$ gives $J = \phi/2$, i.e. $- D\phi\prime = \phi/2$, the Marshak condition $\phi/2 + D\phi\prime = 0$ used in diff1d and in the DSA solver.
 
+*Program:* `exercises/ex2_1.py` (self-contained; `python3 ex2_1.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_1.py}}
+
 **2.2 From the generating function.** At $\mu = 1$: $\left( 1 - 2t + t^{2} \right)^{- 1/2} = (1 - t)^{- 1} = \sum t^{l}$, so $P_{l}(1) = 1$. Replacing $\mu \rightarrow - \mu$, $t \rightarrow - t$ leaves the left side unchanged, so $P_{l}( - \mu)( - t)^{l} = P_{l}(\mu)t^{l}$, i.e. $P_{l}( - \mu) = ( - 1)^{l}P_{l}(\mu)$. Differentiating $g = \left( 1 - 2\mu t + t^{2} \right)^{- 1/2}$ in $t$: $\left( 1 - 2\mu t + t^{2} \right)\,\partial_{t}g = (\mu - t)g$. Inserting the series and equating the coefficients of $t^{l}$ gives $(l + 1)P_{l + 1} - 2\mu lP_{l} + (l - 1)P_{l - 1} = \mu P_{l} - P_{l - 1}$, i.e. Eq. (2.2).
+
+*Program:* `exercises/ex2_2.py` (self-contained; `python3 ex2_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_2.py}}
 
 **2.3 Gauss exactness.** Let $p$ have degree $\leq 2N - 1$. Divide by $P_{N}$: $p = qP_{N} + r$ with $\deg q,\deg r \leq N - 1$. Then $\int_{- 1}^{1}p = \int qP_{N} + \int r = \int r$ by orthogonality of $P_{N}$ to all lower-degree polynomials, and $\sum w_{n}p\left( \mu_{n} \right) = \sum w_{n}r\left( \mu_{n} \right)$ because $P_{N}\left( \mu_{n} \right) = 0$; the $N$-point interpolatory rule integrates the degree-$(N - 1)$ polynomial $r$ exactly. A double-Gauss rule applies an $N/2$-point Gauss rule on each half-range; if $\psi$ is a polynomial of degree $\leq N - 2$ on $\lbrack 0,1\rbrack$ then $\mu\psi$ has degree $\leq N - 1 \leq 2(N/2) - 1$ and the half-range moment is exact, *even though* $\psi$ jumps at $\mu = 0$.
 
+*Program:* `exercises/ex2_3.py` (self-contained; `python3 ex2_3.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_3.py}}
+
 **2.4 Diamond-difference transmission.** With $q = 0$, Eq. (2.8) gives $\psi_{c} = \frac{2\mu/\Delta}{\Sigma_{t} + 2\mu/\Delta}\psi_{in}$ and $\psi_{out} = 2\psi_{c} - \psi_{in} = \frac{1 - \tau/2\mu}{1 + \tau/2\mu}\psi_{in}$. The \[1/1\] Padé approximant of $e^{- x}$ is $(1 - x/2)/(1 + x/2)$: identical with $x = \tau/\mu$. It is second-order accurate for small $x$, but negative for $x > 2$. The step-characteristic scheme uses the exact solution for a flat source, $\psi_{out} = \psi_{in}e^{- x} + \frac{q}{\Sigma_{t}}\left( 1 - e^{- x} \right)$: always positive, first-order accurate in thin cells.
+
+*Program:* `exercises/ex2_4.py` (self-contained; `python3 ex2_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_4.py}}
 
 **2.5 Fourier analysis.** Insert $\phi^{\ell} = \omega^{\ell}e^{i\lambda\Sigma_{t}x}$ into an infinite-medium sweep: $\psi = \frac{c\Sigma_{t}\phi/2}{\Sigma_{t}(1 + i\lambda\mu)}$, and $\int_{- 1}^{1}\psi\, d\mu = c\phi\int_{0}^{1}\frac{d\mu}{1 + \lambda^{2}\mu^{2}} = c\frac{\arctan\lambda}{\lambda}\phi$: Eq. (2.9). With $\Sigma_{t} = 1$ and $A = \arctan\lambda/\lambda$, the sweep gives $\phi^{\ell + 1/2} = cA\,\phi^{\ell}$. The DSA correction solves $\left( \lambda^{2}/3 + 1 - c \right)f = c\left( \phi^{\ell + 1/2} - \phi^{\ell} \right) = c(cA - 1)\phi^{\ell}$ (diffusion operator with $D = 1/3$, $\Sigma_{a} = 1 - c$, applied to the Fourier mode). Hence $\phi^{\ell + 1} = \phi^{\ell + 1/2} + f = \left\lbrack cA - c(1 - cA)/\left( \lambda^{2}/3 + 1 - c \right) \right\rbrack\phi^{\ell}$, Eq. (2.10) \[8, Sec. 2\]. For $c = 1$ it becomes $A - 3(1 - A)/\lambda^{2}$, whose modulus is largest at $\lambda^{*} \approx 2.53$ with value 0.22467: the worst-converging mode is a wavelength of about $2\pi/2.53 \approx 2.5$ mean free paths — neither flat (handled by diffusion) nor rapidly varying (damped by transport).
 
+*Program:* `exercises/ex2_5.py` (self-contained; `python3 ex2_5.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_5.py}}
+
 **2.6 Case eigenvalue for** $c = 0.8$**.** Solving $1 = 0.8\,\nu_{0}\tanh^{- 1}\left( 1/\nu_{0} \right)$ gives $\nu_{0} = 1.40763$, $1/\nu_{0} = 0.71041$ (mfp$^{- 1}$), against the diffusion value $\sqrt{3(1 - c)} = 0.77460$: diffusion over-estimates the decay rate by 9%. For $c \rightarrow 1$, $\nu_{0} \rightarrow \infty$ and the expansion $\tanh^{- 1}\left( 1/\nu_{0} \right) = 1/\nu_{0} + 1/\left( 3\nu_{0}^{3} \right) + \ldots$ gives $1 - c \approx c/\left( 3\nu_{0}^{2} \right)$, i.e. $1/\nu_{0} \approx \sqrt{3(1 - c)}$: the two agree because long-wavelength transport solutions are diffusive.
+
+*Program:* `exercises/ex2_6.py` (self-contained; `python3 ex2_6.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_6.py}}
 
 **2.7 Diffusion critical half-thickness of Ua.** $D = 1.0212$ cm, $B^{2} = \left( \nu\Sigma_{f} - \Sigma_{a} \right)/D$, $B = 0.30965$ cm$^{- 1}$. (a) Marshak: $\tan(Ba) = 1/(2DB)$ gives $a = 3.2516$ cm, **13% larger** than the exact 2.872934 cm. (b) Extrapolation distance: $a = \pi/(2B) - 0.7104\lambda_{tr} = 2.8963$ cm, only **0.8% larger**. The transport-corrected extrapolation length \[3, Eq. 5-14\] removes most of the boundary error; the Marshak condition (natural for $P_{1}$, used in our code) is cruder — this explains much of the 9% $k$ error of Table 2.3.
 
+*Program:* `exercises/ex2_7.py` (self-contained; `python3 ex2_7.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_7.py}}
+
 **2.8 Spherical** $S_{N}$**.** $\frac{\mu}{r^{2}}\partial_{r}\left( r^{2}\psi \right) + \frac{1}{r}\partial_{\mu}\left\lbrack \left( 1 - \mu^{2} \right)\psi \right\rbrack + \Sigma_{t}\psi = q$ (conservative form) \[1, Sec. 4-4\]. The $\mu$-derivative is differenced with angular-redistribution coefficients $\alpha_{n \pm 1/2}$ fixed by requiring that a flat flux be preserved; the sweep in angle starts at $\mu = - 1$, where the redistribution term vanishes. The starting direction is solved as a slab-like equation, then the angular diamond relation $\psi_{n} = \frac{1}{2}\left( \psi_{n - 1/2} + \psi_{n + 1/2} \right)$ advances to the next ordinate. At $r = 0$ the inward-moving flux is reflected.
+
+*Program:* `exercises/ex2_8.py` (self-contained; `python3 ex2_8.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex2_8.py}}
 
 ## Chapter 3
 
 **3.1 Homogeneous solution and stability of the** $E_{n}$ **recurrence.** The homogeneous recurrence $y_{n + 1} = - \frac{x}{n}y_{n}$ has the solution $y_{n} = \frac{( - x)^{n - 1}}{(n - 1)!}y_{1}$, i.e. $\propto ( - x)^{n}/n!$. An error committed at step $m$ evolves as this homogeneous solution, so in forward recurrence it is multiplied by $\prod_{j = m}^{n - 1}(x/j)$: once $n > x$ every factor is below one and the error decays faster than $E_{n}(x)$ itself (which falls only like $e^{- x}/(x + n)$). Hence $E_{n}$ is the *dominant* solution in the forward direction, and forward recurrence is stable; backward the multipliers $j/x$ exceed one for $j > x$ and the error grows — exactly what the figure of Section 3.6 shows.
 
+*Program:* `exercises/ex3_1.py` (self-contained; `python3 ex3_1.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex3_1.py}}
+
 **3.2 Cost of skip-ahead.** Writing $k = \sum_{j}^{}k_{j}2^{j}$ with $\lfloor\log_{2}k\rfloor + 1$ bits, square-and-multiply performs one squaring per bit and one extra multiplication per non-zero bit: at most $2\lceil\log_{2}k\rceil$ products. For $k = 10^{12}$ (40 bits, 13 of them non-zero): 40 squarings + 13 multiplications + 1 final product with $x_{n}$ = 54 modular products, against $10^{12}$ for stepping.
+
+*Program:* `exercises/ex3_2.py` (self-contained; `python3 ex3_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex3_2.py}}
 
 **3.3 Collision orders needed for** $10^{- 6}$**.** With $T_{n} \approx T_{10}\rho^{\, n - 10}$, $T_{10} = 0.003362$, $\rho = 0.704717$, the tail after $N$ is $T_{N}\rho/(1 - \rho)$. Requiring it below $10^{- 6}$ gives $N \geq 10 + \ln\left\lbrack 10^{- 6}(1 - \rho)/\left( \rho T_{10} \right) \right\rbrack/\ln\rho \approx 35.7$, i.e. **36 collision orders**.
 
+*Program:* `exercises/ex3_3.py` (self-contained; `python3 ex3_3.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex3_3.py}}
+
 **3.4 Infinite-medium Neumann series.** A unit isotropic source gives uncollided collision density 1 (per cm³ per source neutron, all neutrons collide eventually); each collision re-emits a fraction $c$, so the $n$-th collision density is $c^{n}$. The total collision density is $\sum c^{n} = 1/(1 - c)$ and $\phi =$ collision density$/\Sigma_{t} = \frac{1}{\Sigma_{t}(1 - c)} = \frac{1}{\Sigma_{a}}$. The series converges because $\rho = c < 1$, the infinite-medium spectral radius of source iteration.
 
+*Program:* `exercises/ex3_4.py` (self-contained; `python3 ex3_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex3_4.py}}
+
 **3.5 Sturm sequence.** Gaussian elimination without pivoting on the tridiagonal $\mathbf{H} - \lambda\mathbf{I}$ produces pivots $q_{1} = d_{1} - \lambda$, $q_{i} = \left( d_{i} - \lambda \right) - e^{2}/q_{i - 1}$. Then $\mathbf{H} - \lambda\mathbf{I} = \mathbf{L}\mathbf{D}\mathbf{L}^{T}$ with $\mathbf{D} = \operatorname{diag}\left( q_{i} \right)$. By Sylvester’s law of inertia $\mathbf{H} - \lambda\mathbf{I}$ and $\mathbf{D}$ have the same number of negative eigenvalues, so the number of negative pivots equals the number of eigenvalues of $\mathbf{H}$ below $\lambda$ — the counting function used for bisection in fd_hydrogen.f90.
+
+*Program:* `exercises/ex3_5.py` (self-contained; `python3 ex3_5.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex3_5.py}}
 
 ## Chapter 4
 
 **4.1 Asymptotic flux.** For hydrogen ($\alpha = 0$) without absorption, Eq. (4.1) reads $F(E) = \int_{E}^{\infty}F(E\prime)\, dE\prime/E\prime$ for $E$ well below the source. Trying $F = S_{0}/E$: $\int_{E}^{\infty}S_{0}E\prime^{- 2}dE\prime = S_{0}/E$. ✓. With $u = \ln\left( E_{s}/E \right)$, $\phi(u) = E\phi(E) = F(E)E/\Sigma_{t} = S_{0}/\Sigma_{t}$: constant per unit lethargy.
 
+*Program:* `exercises/ex4_1.py` (self-contained; `python3 ex4_1.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex4_1.py}}
+
 **4.2 Area conservation and** $I_{\infty}$**.** $\int\psi\, dx = \frac{\xi}{2\sqrt{\pi}}\int\int\frac{e^{- \xi^{2}(x - y)^{2}/4}}{1 + y^{2}}dy\, dx = \int\frac{dy}{1 + y^{2}} \cdot \frac{\xi}{2\sqrt{\pi}}\int e^{- \xi^{2}s^{2}/4}ds = \pi \cdot 1$, independent of $\xi$ (Fubini). Hence $I_{\infty} = \int\sigma_{\gamma}\frac{dE}{E} \approx \frac{\sigma_{0}\Gamma_{\gamma}}{\Gamma E_{0}}\int\psi\, dE = \frac{\sigma_{0}\Gamma_{\gamma}}{\Gamma E_{0}}\frac{\Gamma}{2}\pi = \frac{\pi\sigma_{0}\Gamma_{\gamma}}{2E_{0}} = 128.5$ b, against 128.34 b computed over 4–50 eV (the 0.1% difference is the part of the Lorentzian tail outside the window and the $\sqrt{E_{0}/E}$ factor).
+
+*Program:* `exercises/ex4_2.py` (self-contained; `python3 ex4_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex4_2.py}}
 
 **4.3 Practical width.** $\Gamma_{p} = \Gamma\sqrt{\sigma_{0}/\sigma_{b}}$: for $\sigma_{b} = 20.6$ b, $\Gamma_{p} = 0.83$ eV; for $\sigma_{b} = 1010.6$ b, $\Gamma_{p} = 0.119$ eV. The energy lost in a collision with U-238 is up to $\left( 1 - \alpha_{U} \right)E_{0} = 0.111$ eV, with hydrogen up to $E_{0} = 6.7$ eV. At low dilution $\Gamma_{p} \gg 0.111$ eV: the absorber is “infinitely heavy” on the scale of the resonance — **WR**. At $\sigma_{d} = 1000$ b, $\Gamma_{p} \approx 0.12$ eV is comparable with the U-238 energy loss: neither limit is exact, and indeed NR and WR bracket the reference in Table 4.1 (0.96865 and 0.96774 against 0.96787). For both, hydrogen scattering is “narrow” ($\Gamma_{p} \ll 6.7$ eV).
 
+*Program:* `exercises/ex4_3.py` (self-contained; `python3 ex4_3.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex4_3.py}}
+
 **4.4 Why MC and the deterministic solution must agree.** Both solve Eq. (4.1) exactly for the same cross-section table — Monte Carlo by sampling, the recurrence (4.7) by quadrature converged to $10^{- 6}$; NR and WR change the equation. To resolve a difference of 0.0002 at $3\sigma$ with $p = 0.779$: $\sigma = 6.7 \times 10^{- 5} = \sqrt{p(1 - p)/N}$, so $N \approx 3.9 \times 10^{7}$ histories.
 
+*Program:* `exercises/ex4_4.py` (self-contained; `python3 ex4_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex4_4.py}}
+
 **4.5 Doppler coefficient.** $\frac{1}{p}\frac{\Delta p}{\Delta T} = \frac{0.90676 - 0.91537}{0.91537 \times 700\ K} = - 1.34 \times 10^{- 5}$ K$^{- 1}$ at $\sigma_{d} = 100$ b: negative, as required for a stable reactor; real fuel adds hundreds of resonances, giving the familiar few pcm/K.
+
+*Program:* `exercises/ex4_5.py` (self-contained; `python3 ex4_5.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex4_5.py}}
 
 ## Chapter 5
 
 **5.1 Wielandt dominance ratio.** $1/k_{0} = 0.445817$, $1/k_{1} = 1/\left( 0.976k_{0} \right) = 0.456780$, $1/k_{e} = 1/\left( k_{0} + 0.05 \right) = 0.436097$: ${DR}_{W} = (0.445817 - 0.436097)/(0.456780 - 0.436097) = 0.470$. A factor $10^{- 10}$ needs $\ln 10^{- 10}/\ln 0.470 \approx 30$ iterations — Table 5.1 shows 28 (the shift tightens as $k^{(n)}$ converges). Plain power iteration: $\ln 10^{- 10}/\ln 0.976 \approx 948$, against 585 measured, because the stopping test is on $|\Delta k|$, and $k$ — a ratio of integrals — converges faster than the source shape (Section 1.1.4), so the test is met before the source error has fallen by $10^{- 10}$.
 
+*Program:* `exercises/ex5_1.py` (self-contained; `python3 ex5_1.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex5_1.py}}
+
 **5.2 GMRES properties.** With $m = 1$, $\phi_{1} = \phi_{0} + y\, r_{0}$ and the residual $r_{0} - yAr_{0}$ is minimised over $y$: the least-squares solution of a one-dimensional problem. In general GMRES minimises over $\mathcal{K}_{m}$, i.e. over all polynomials $p_{m}$ with $p_{m}(0) = 1$: $\parallel r_{m} \parallel = \min \parallel p_{m}(A)r_{0} \parallel$. If $A = I - K$ is diagonalisable with $d$ distinct eigenvalues $\lambda_{i}$, the polynomial $p(z) = \prod_{i}^{}\left( 1 - z/\lambda_{i} \right)$ of degree $d$ annihilates $r_{0}$, so (in exact arithmetic) GMRES terminates in at most $d$ iterations.
+
+*Program:* `exercises/ex5_2.py` (self-contained; `python3 ex5_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex5_2.py}}
 
 **5.3 AR(1) autocorrelation time.** $\rho(t) = \lambda^{t}$, so $\tau_{int} = \frac{1}{2} + \sum_{t \geq 1}^{}\lambda^{t} = \frac{1}{2} + \frac{\lambda}{1 - \lambda} = \frac{1 + \lambda}{2(1 - \lambda)}$. Blocks of length $B \gg \tau_{int}$ are nearly independent, and the blocked variance of the mean tends to $2\tau_{int}\operatorname{Var}/N$: the plateau height relative to the naive error is $\sqrt{2\tau_{int}}$. At $\delta = 1$, $\sqrt{2 \times 10.2} = 4.5$, matching $1.30 \times 10^{- 3}/2.9 \times 10^{- 4}$.
 
+*Program:* `exercises/ex5_3.py` (self-contained; `python3 ex5_3.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex5_3.py}}
+
 **5.4 DSA iteration count independent of** $c$**.** By Eq. (2.10) $\rho_{DSA} \leq 0.2247c < 0.23$ for all $c \leq 1$, so the error falls by at least a factor 4.4 per iteration; $10^{- 8}$ needs at most $\ln 10^{- 8}/\ln 0.23 \approx 13$ iterations whatever $c$ — 10 measured, because the finite slab damps the worst Fourier modes.
+
+*Program:* `exercises/ex5_4.py` (self-contained; `python3 ex5_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex5_4.py}}
 
 ## Chapter 6
 
 **6.1 Truncation errors.** With $r = \tau/\mu$: $e^{- r} = 1 - r + \frac{r^{2}}{2} - \frac{r^{3}}{6} + \ldots$; the step scheme $\frac{1}{1 + r} = 1 - r + r^{2} - r^{3} + \ldots$ differs by $\frac{r^{2}}{2}$; diamond $\frac{1 - r/2}{1 + r/2} = 1 - r + \frac{r^{2}}{2} - \frac{r^{3}}{4} + \ldots$ differs by $\frac{r^{3}}{12}$. Over $T/\tau$ cells the local errors accumulate to $O(r)$ and $O\left( r^{2} \right)$: global orders 1 and 2 (stability lets the errors add rather than multiply).
 
+*Program:* `exercises/ex6_1.py` (self-contained; `python3 ex6_1.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex6_1.py}}
+
 **6.2 Bernoulli diagnostics.** With score 1 with probability $p$: $R^{2} = \frac{1 - p}{Np} \approx \frac{1}{Np}$ and $VOV \approx \frac{1}{Np}$. For $p = e^{- 10}$, $N = 2000$: $Np = 0.091$, $R \approx 3.3$, $VOV \approx 11$ — the *expected* values. In Table 6.2 the means are taken over replicas that actually scored (mostly exactly one score), for which $R \approx 1$ and $VOV \approx 1$: the diagnostics are themselves biased when the event is that rare, but both are still ten times the acceptance limit of 0.1.
+
+*Program:* `exercises/ex6_2.py` (self-contained; `python3 ex6_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex6_2.py}}
 
 **6.3 GCI for diffusion.** With 80, 160, 320 cells: $k = 0.90723218$, $0.90722400$, $0.90722196$; $p = 2.000$, $GCI = 1.25 \times \left| k_{320} - k_{160} \right|/k_{320}/\left( 2^{2} - 1 \right) = 9.4 \times 10^{- 7}$, i.e. a band of $\pm 8.5 \times 10^{- 7}$ in $k$. The exact diffusion eigenvalue 0.90722127 differs from $k_{320}$ by $6.8 \times 10^{- 7}$: inside the band. (The transport value 1.0 is of course far outside: GCI measures discretisation error only.)
 
+*Program:* `exercises/ex6_3.py` (self-contained; `python3 ex6_3.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex6_3.py}}
+
 **6.4 Sampling error of a coverage frequency.** A frequency estimated from 1000 independent replicas with true value 0.683 has standard deviation $\sqrt{0.683 \times 0.317/1000} = 0.0147$; the observed 0.660–0.690 lie within $1.6\sigma$ of 0.683. Coverage of 0.096 is $40\sigma$ away: a genuine failure.
+
+*Program:* `exercises/ex6_4.py` (self-contained; `python3 ex6_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex6_4.py}}
 
 ## Chapter 7
 
 **7.1 Code comparison table.** The table has 15 rows $(R,\theta)$ and columns: MCNP F4 (He-3 rate), MCNP F25 (point flux), OpenMC (cell flux and (n,p)), Geant4 (track-length flux), MAVRIC (point detector). Discrepancies above $3\sigma$ are expected from (i) different libraries or missing $S(\alpha,\beta)$ (thermal response), (ii) point versus volume detectors near the block (25 cm detectors are only 5–10 cm from the surface), (iii) the Geant4 reaction count, which includes all `neutronInelastic` channels of He-3 (to be checked against the (n,p) channel only), (iv) MAVRIC’s multigroup data (v7-200n47g) against continuous energy.
 
+*No program:* this exercise is conceptual or needs the production codes of Chapter 7.
+
 **7.2 Count rate.** Count rate $= S \times m \times R_{np}$, where $S$ is the specific neutron emission rate of Cf-252 (about $2.3 \times 10^{6}$ s$^{- 1}$µg$^{- 1}$ \[VERIFY\]), $m = 10$ µg, and $R_{np}$ the computed reactions per source neutron in one detector. For 1% statistics, $10^{4}$ counts are needed, i.e. $t = 10^{4}/\left( SmR_{np} \right)$; for an *assumed* $R_{np} = 10^{- 6}$ (replace it by the computed value) this is $10^{4}/\left( 2.3 \times 10^{6} \times 10 \times 10^{- 6} \right) \approx 435$ s, about 7 minutes.
+
+*Program:* `exercises/ex7_2.py` (self-contained; `python3 ex7_2.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex7_2.py}}
 
 **7.3 Symmetry.** In Problem B the geometry (a sphere at the origin) and the source are invariant under rotation, so the flux depends only on $R$; a statistically significant angular variation means a geometry, source-sampling or tally error. Problem A has no rotational symmetry: the lead slab and the cube corners make the flux depend on $\theta$.
 
+*No program:* this exercise is conceptual or needs the production codes of Chapter 7.
+
 **7.4** $k_{1}$ **versus** $k_{eff}$**.** Expanding the uniform Watt source in eigenfunctions, Eq. (1.5), the first generation produces $k_{0}a_{0}S_{0} + \sum k_{n}a_{n}S_{n}$ fission neutrons; the ratio to the source is a weighted mean of $k_{0},k_{1},\ldots$, not $k_{0}$. Iterating — storing the fission sites of generation $g$ as the source of $g + 1$ (e.g. by writing them to a file at `EndOfEventAction` and reading them in `GeneratePrimaries`), with renormalisation and inactive generations — reproduces the power iteration of Chapter 1 and converges to $k_{eff}$.
 
+*Program:* `exercises/ex7_4.py` (self-contained; `python3 ex7_4.py`).
+
+{{CODE:python:../lecture_codes/code/exercises/ex7_4.py}}
+
 **7.5 AmBe source in OpenMC.** Replace `stats.Watt` by `stats.Tabular(energies_eV, probabilities, interpolation='histogram')` from an evaluated AmBe spectrum (ISO 8529); keep `stats.Point` and `stats.Isotropic`; renormalise the per-source results with the AmBe emission rate; note that AmBe also emits 4.4 MeV gamma rays (enable photon transport if the detector is gamma-sensitive) and that the source capsule (steel) should be modelled.
+
+*No program:* this exercise is conceptual or needs the production codes of Chapter 7.
 
 # Appendix B — The Numerov Method for the Hydrogen Atom
 

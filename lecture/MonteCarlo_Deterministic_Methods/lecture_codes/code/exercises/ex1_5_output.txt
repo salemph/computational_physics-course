@@ -1,0 +1,7 @@
+ alpha   E exact  E sampled  Var exact  Var sampled
+  0.60  -0.42000   -0.42004    0.05760      0.05706
+  0.90  -0.49500   -0.49503    0.00810      0.00837
+  1.00  -0.50000   -0.50000    0.00000      0.00000
+  1.20  -0.48000   -0.48026    0.05760      0.05537
+  1.40  -0.42000   -0.42006    0.31360      0.30767
+Var(E_L) = 0 only at alpha = 1, the exact ground state (zero-variance principle).

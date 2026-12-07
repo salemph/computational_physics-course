@@ -1,0 +1,26 @@
+Circular well (radius 1):
+  #         E   m   s   g  cumulative
+  1    2.8916   0   1   1           1
+  2    7.3410   1   1   2           3
+  3   13.1873   2   1   2           5
+  4   15.2356   0   2   1           6
+  5   20.3532   3   1   2           8
+  6   24.6092   1   2   2          10
+  7   28.7915   4   1   2          12
+  8   35.4250   2   2   2          14
+  9   37.4435   0   3   1          15
+ 10   38.4695   5   1   2          17
+Square box of the same area (side sqrt(pi)):
+  1    3.1416  (nx,ny) = [(1, 1)]  g = 1  cumulative 1
+  2    7.8540  (nx,ny) = [(1, 2), (2, 1)]  g = 2  cumulative 3
+  3   12.5664  (nx,ny) = [(2, 2)]  g = 1  cumulative 4
+  4   15.7080  (nx,ny) = [(1, 3), (3, 1)]  g = 2  cumulative 6
+  5   20.4204  (nx,ny) = [(2, 3), (3, 2)]  g = 2  cumulative 8
+  6   26.7035  (nx,ny) = [(1, 4), (4, 1)]  g = 2  cumulative 10
+  7   28.2743  (nx,ny) = [(3, 3)]  g = 1  cumulative 11
+  8   31.4159  (nx,ny) = [(2, 4), (4, 2)]  g = 2  cumulative 13
+  9   39.2699  (nx,ny) = [(3, 4), (4, 3)]  g = 2  cumulative 15
+ 10   40.8407  (nx,ny) = [(1, 5), (5, 1)]  g = 2  cumulative 17
+The circle has the exact twofold +-m degeneracy (rotational symmetry); the square has the symmetry
+(nx,ny) <-> (ny,nx) and accidental degeneracies (e.g. 1^2+7^2 = 5^2+5^2).  Weyl's law: both have the
+same smoothed level density N(E) ~ Area * E / (2 pi) for large E.
