@@ -1,3 +1,5 @@
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 #!/usr/bin/env python3
 """Assemble the markdown chapters, inline code listings, and build the Word document.
 Styling mirrors the earlier volumes of the course (Numerov / special-functions notes):
@@ -10,8 +12,8 @@ from docx.shared import Pt, Cm, RGBColor
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-MD = '/home/claude/lec/md/'
-OUT = '/home/claude/lec/out/'
+MD = os.path.join(_LEC, 'md/')
+OUT = os.path.join(_LEC, 'out/')
 files = ['00_front.md', '01_part0.md', '02_mc.md', '03_det.md', '04a_rec.md', '04b_res.md',
          '04c_iter.md', '04d_conv.md', '04_prod.md',
          '05_compare.md', '06_appA.md', '07_appB.md', '08_appC.md', '09_bib.md']
@@ -19,7 +21,7 @@ files = ['00_front.md', '01_part0.md', '02_mc.md', '03_det.md', '04a_rec.md', '0
 
 def include(m):
     path, lang = m.group(1), m.group(2)
-    rel = path.replace('/home/claude/lec/code/', '')
+    rel = path.replace(os.path.join(_LEC, 'code/'), '')
     body = open(path).read().rstrip('\n')
     return f'\n**Listing — `{rel}`**\n\n```{lang}\n{body}\n```\n'
 

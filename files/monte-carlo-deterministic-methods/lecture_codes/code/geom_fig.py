@@ -1,5 +1,7 @@
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 import math, sys
-sys.path.insert(0,'/home/claude/lec/code')
+sys.path.insert(0,os.path.join(_LEC, 'code'))
 from plotstyle import plt, C, INK2, save
 import matplotlib.patches as P
 fig, axs = plt.subplots(1, 2, figsize=(8.4, 4.0))

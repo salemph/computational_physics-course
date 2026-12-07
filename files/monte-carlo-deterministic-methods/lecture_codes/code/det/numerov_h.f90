@@ -8,9 +8,9 @@ program numerov_h
   character(len=40) :: arg
   real(dp) :: Rmax, lo, hi, mid, E
   integer :: l, N, nq, k
-  call get_command_argument(1, arg); read(arg,*) l
-  call get_command_argument(2, arg); read(arg,*) Rmax
-  call get_command_argument(3, arg); read(arg,*) N
+  call getarg_d(1, arg); read(arg,*) l
+  call getarg_d(2, arg); read(arg,*) Rmax
+  call getarg_d(3, arg); read(arg,*) N
   do nq = l + 1, l + 3
      lo = -1.0_dp ; hi = -1.0e-6_dp
      do k = 1, 100
@@ -46,4 +46,20 @@ contains
        if (abs(u1) > 1.0e250_dp) then ; u0 = u0*1.0e-250_dp ; u1 = u1*1.0e-250_dp ; end if
     end do
   end function shoot
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = '0 60 6000'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program numerov_h

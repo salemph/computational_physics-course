@@ -194,6 +194,9 @@ def cell_avg_exp(x0, x1):
 
 # ---------------------------------------------------------------- main
 if __name__ == '__main__':
+    DEFAULT_ARGS = 'keff 2.256751 16 200 gl PUb'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     mode = sys.argv[1]
     if mode == 'keff':
         a, N, nx = float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])

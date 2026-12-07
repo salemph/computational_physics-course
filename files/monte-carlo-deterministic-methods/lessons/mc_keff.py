@@ -132,6 +132,9 @@ def run(geom, size, mat, N, n_inact, n_act, nbins=20, seed=1234567,
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = 'slab 2.256751 PUb 2000 50 250'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     geom = sys.argv[1]
     size = float(sys.argv[2]); mat = sys.argv[3]
     N, ni, na = int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])

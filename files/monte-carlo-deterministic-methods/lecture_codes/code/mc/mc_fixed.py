@@ -56,6 +56,9 @@ def run(T, c, N, mode='analog', seed=987654321):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = '2.0 0.9 100000 analog'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     T, c, N = float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
     mode = sys.argv[4] if len(sys.argv) > 4 else 'analog'
     mt, st, mr, sr = run(T, c, N, mode)

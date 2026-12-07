@@ -14,8 +14,10 @@ usage: python3 conv_demo.py coverage 2.0 0.0 1000 1000 0.1353352832366127 analog
 """
 import math
 import sys
-sys.path.insert(0, '/home/claude/lec/code/mc')
-sys.path.insert(0, '/home/claude/lec/code/rec')
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # lecture_codes/ (portable, no absolute paths)
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
+sys.path.insert(0, os.path.join(_LEC, 'code/rec'))
 from rng import LCG48
 from rec_demo import skip_ahead
 
@@ -85,6 +87,9 @@ def stability(T, mu):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = 'coverage 2.0 0.0 1000 1000 0.1353352832366127 analog'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     mode = sys.argv[1]
     if mode == 'coverage':
         T, c, N, R, ref, gm = (float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]),

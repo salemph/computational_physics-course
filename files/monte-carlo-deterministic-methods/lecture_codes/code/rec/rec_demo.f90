@@ -12,12 +12,12 @@ program rec_demo
   integer(i8) :: k, xs, kk
   integer, parameter :: show(9) = (/1, 2, 3, 5, 10, 15, 20, 25, 30/)
 
-  call get_command_argument(1, mode)
+  call getarg_d(1, mode)
   select case (trim(mode))
   case ('legendre')
-     call get_command_argument(2, arg); read(arg,*) x
-     call get_command_argument(3, arg); read(arg,*) t
-     call get_command_argument(4, arg); read(arg,*) lmax
+     call getarg_d(2, arg); read(arg,*) x
+     call getarg_d(3, arg); read(arg,*) t
+     call getarg_d(4, arg); read(arg,*) lmax
      allocate(P(0:lmax))
      P(0) = 1.0_dp ; P(1) = x
      do l = 1, lmax - 1                          ! DLMF 18.9.1
@@ -32,8 +32,8 @@ program rec_demo
           ' lmax=', lmax, ': sum P_l t^l = ', s, '  generating fn = ', ex, '  diff = ', s - ex, &
           '   P_', lmax, ' = ', P(lmax)
   case ('expint')
-     call get_command_argument(2, arg); read(arg,*) x
-     call get_command_argument(3, arg); read(arg,*) nmax
+     call getarg_d(2, arg); read(arg,*) x
+     call getarg_d(3, arg); read(arg,*) nmax
      allocate(Ef(nmax), Eb(nmax))
      call expint_forward(x, nmax, Ef)
      Eb(nmax) = Ef(nmax)*(1.0_dp + 1.0e-10_dp)   ! start perturbed by 1e-10
@@ -48,7 +48,7 @@ program rec_demo
              abs(Eb(n) - Ef(n))/Ef(n)
      end do
   case ('skip')
-     call get_command_argument(2, arg); read(arg,*) k
+     call getarg_d(2, arg); read(arg,*) k
      xs = 19073486328125_i8
      do kk = 1, k
         xs = mulmod48(G, xs)
@@ -57,10 +57,10 @@ program rec_demo
           skip_ahead(19073486328125_i8, k), '   jump 10^12 -> ', &
           skip_ahead(19073486328125_i8, 1000000000000_i8)
   case ('neumann')
-     call get_command_argument(2, arg); read(arg,*) Tsl
-     call get_command_argument(3, arg); read(arg,*) c
-     call get_command_argument(4, arg); read(arg,*) Nh
-     call get_command_argument(5, arg); read(arg,*) R
+     call getarg_d(2, arg); read(arg,*) Tsl
+     call getarg_d(3, arg); read(arg,*) c
+     call getarg_d(4, arg); read(arg,*) Nh
+     call getarg_d(5, arg); read(arg,*) R
      nmax = 10
      allocate(Tm(0:nmax), Td(0:nmax))
      call cp_neumann(Tsl, c, R, nmax, Td)
@@ -197,4 +197,20 @@ contains
     end do
     Tn = Tn/NN
   end subroutine mc_neumann
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = 'neumann 2.0 0.9 200000 200'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program rec_demo

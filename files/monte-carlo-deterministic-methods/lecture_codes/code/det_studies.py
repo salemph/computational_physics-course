@@ -5,15 +5,17 @@ import json
 import math
 import subprocess
 import sys
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 import time
-sys.path.insert(0, '/home/claude/lec/code')
-sys.path.insert(0, '/home/claude/lec/code/det')
+sys.path.insert(0, os.path.join(_LEC, 'code'))
+sys.path.insert(0, os.path.join(_LEC, 'code/det'))
 import numpy as np
 from plotstyle import plt, C, MK, INK2, save
 import diff1d, cp_slab, fd_hydrogen, numerov_h, sn_slab
 
-DET = '/home/claude/lec/code/det/'
-MCD = '/home/claude/lec/code/mc/'
+DET = os.path.join(_LEC, 'code/det/')
+MCD = os.path.join(_LEC, 'code/mc/')
 RES = {}
 
 
@@ -268,5 +270,5 @@ ax.set_title('Cost vs accuracy, Ua-1-0-SL (one group, 1-D)'); ax.legend()
 save(fig, 'cmp_cost')
 RES['cost'] = dict(mc=mc_pts, sn=sn_pts)
 
-json.dump(RES, open('/home/claude/lec/out/det_results.json', 'w'), indent=1)
+json.dump(RES, open(os.path.join(_LEC, 'out/det_results.json'), 'w'), indent=1)
 print(json.dumps(RES, indent=1)[:4000])

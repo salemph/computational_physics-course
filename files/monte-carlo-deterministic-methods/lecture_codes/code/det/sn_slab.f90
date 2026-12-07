@@ -180,14 +180,14 @@ program sn_slab
   integer :: N, nx, its, outer, inner, i, jlo
   logical :: dsa
 
-  call get_command_argument(1, mode)
+  call getarg_d(1, mode)
   select case (trim(mode))
   case ('keff')
-     call get_command_argument(2, arg); read(arg,*) a
-     call get_command_argument(3, arg); read(arg,*) N
-     call get_command_argument(4, arg); read(arg,*) nx
-     kind = 'gl'; if (command_argument_count() > 4) call get_command_argument(5, kind)
-     mat = 'PUb'; if (command_argument_count() > 5) call get_command_argument(6, mat)
+     call getarg_d(2, arg); read(arg,*) a
+     call getarg_d(3, arg); read(arg,*) N
+     call getarg_d(4, arg); read(arg,*) nx
+     kind = 'gl'; if (command_argument_count() > 4) call getarg_d(5, kind)
+     mat = 'PUb'; if (command_argument_count() > 5) call getarg_d(6, mat)
      call set_material(mat, nu, SIG_F, SIG_C, SIG_S, SIG_T)
      allocate(mu(N), w(N), phi(nx), phin(nx), phie(0:nx), S(nx))
      call quadrature(N, kind, mu, w)
@@ -215,10 +215,10 @@ program sn_slab
      end do
      write(*,*)
   case ('beam')
-     call get_command_argument(2, arg); read(arg,*) T
-     call get_command_argument(3, arg); read(arg,*) c
-     call get_command_argument(4, arg); read(arg,*) N
-     call get_command_argument(5, arg); read(arg,*) nx
+     call getarg_d(2, arg); read(arg,*) T
+     call getarg_d(3, arg); read(arg,*) c
+     call getarg_d(4, arg); read(arg,*) N
+     call getarg_d(5, arg); read(arg,*) nx
      allocate(mu(N), w(N), phi(nx), phie(0:nx), S(nx))
      call gauss_legendre(N, mu, w)
      dx = T/nx
@@ -230,13 +230,13 @@ program sn_slab
      write(*,'(a,i0,a,i0,a,f10.6,a,f10.6,a,i0,a)') 'S', N, ' cells=', nx, &
           '  transmission = ', exp(-T) + Jr, '  reflection = ', Jl, '  (SI its=', its, ')'
   case ('fixed')
-     call get_command_argument(2, arg); read(arg,*) L
-     call get_command_argument(3, arg); read(arg,*) c
-     call get_command_argument(4, arg); read(arg,*) N
-     call get_command_argument(5, arg); read(arg,*) nx
+     call getarg_d(2, arg); read(arg,*) L
+     call getarg_d(3, arg); read(arg,*) c
+     call getarg_d(4, arg); read(arg,*) N
+     call getarg_d(5, arg); read(arg,*) nx
      dsa = .false.
      if (command_argument_count() > 5) then
-        call get_command_argument(6, arg); dsa = (trim(arg) == 'dsa')
+        call getarg_d(6, arg); dsa = (trim(arg) == 'dsa')
      end if
      allocate(mu(N), w(N), phi(nx), phie(0:nx), S(nx))
      call gauss_legendre(N, mu, w)
@@ -247,4 +247,22 @@ program sn_slab
           ' DSA=', dsa, '  iterations=', its, '  spectral radius ~ ', rho, &
           '   phi(mid) = ', phi(nx/2 + 1)
   end select
+
+contains
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = 'keff 2.256751 16 200 gl PUb'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program sn_slab

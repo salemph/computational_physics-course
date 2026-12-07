@@ -15,8 +15,10 @@ usage: python3 iter_demo.py gmres 100 0.999 8 1000 20
 """
 import math
 import sys
-sys.path.insert(0, '/home/claude/lec/code/det')
-sys.path.insert(0, '/home/claude/lec/code/mc')
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # lecture_codes/ (portable, no absolute paths)
+sys.path.insert(0, os.path.join(_LEC, 'code/det'))
+sys.path.insert(0, os.path.join(_LEC, 'code/mc'))
 import diff1d
 import sn_slab
 from rng import LCG48
@@ -158,6 +160,9 @@ def autocorr(alpha, delta, n, seed=24680):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = 'gmres 100 0.999 8 1000 20'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     mode = sys.argv[1]
     if mode == 'wielandt':
         a, off = float(sys.argv[2]), float(sys.argv[3])

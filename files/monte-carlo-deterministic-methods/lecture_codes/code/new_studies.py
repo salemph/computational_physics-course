@@ -5,14 +5,16 @@ import json
 import math
 import subprocess
 import sys
+import os
+_LEC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lecture_codes/ (portable, no absolute paths)
 import time
 for p in ('', '/mc', '/det', '/rec', '/res', '/iter', '/conv'):
-    sys.path.insert(0, '/home/claude/lec/code' + p)
+    sys.path.insert(0, os.path.join(_LEC, 'code') + p)
 import numpy as np
 from plotstyle import plt, C, MK, INK2, save
 import rec_demo, resonance, iter_demo, conv_demo, diff1d
 
-B = '/home/claude/lec/code/'
+B = os.path.join(_LEC, 'code/')
 RES = {}
 
 
@@ -199,10 +201,10 @@ ax.set_title('Lax equivalence: consistency + stability ⇒ convergence'); ax.leg
 save(fig, 'conv_lax')
 RES['lax'] = rows
 # grid convergence index for S_N (Roache) from Chapter 2 data
-d = json.load(open('/home/claude/lec/out/det_results.json'))['sn_spatial']
+d = json.load(open(os.path.join(_LEC, 'out/det_results.json')))['sn_spatial']
 k1, k2, k3 = d['k'][-1], d['k'][-2], d['k'][-3]
 p_ = math.log(abs(k3 - k2) / abs(k2 - k1)) / math.log(2)
 gci = 1.25 * abs((k1 - k2) / k1) / (2 ** p_ - 1)
 RES['gci'] = dict(k_fine=k1, p=p_, gci=gci)
-json.dump(RES, open('/home/claude/lec/out/new_results.json', 'w'), indent=1, default=float)
+json.dump(RES, open(os.path.join(_LEC, 'out/new_results.json'), 'w'), indent=1, default=float)
 print(json.dumps(RES, indent=1, default=float)[:6000])

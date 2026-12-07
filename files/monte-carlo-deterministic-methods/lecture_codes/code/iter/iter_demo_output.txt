@@ -1,0 +1,1 @@
+L=100.0 c=0.999 S8 cells=1000: SI sweeps = 9005   phi(mid) = 875.920088   |   GMRES(20) sweeps = 414   phi(mid) = 875.926700

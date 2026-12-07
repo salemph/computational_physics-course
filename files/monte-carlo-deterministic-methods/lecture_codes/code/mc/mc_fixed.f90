@@ -10,11 +10,11 @@ program mc_fixed
   real(dp) :: T, c, x, xn, mu, w, s, tr, rf, s1t, s2t, s1r, s2r, mt, mr, st, sr
   integer :: N, h
 
-  call get_command_argument(1, arg); read(arg,*) T
-  call get_command_argument(2, arg); read(arg,*) c
-  call get_command_argument(3, arg); read(arg,*) N
+  call getarg_d(1, arg); read(arg,*) T
+  call getarg_d(2, arg); read(arg,*) c
+  call getarg_d(3, arg); read(arg,*) N
   mode = 'analog'
-  if (command_argument_count() > 3) call get_command_argument(4, mode)
+  if (command_argument_count() > 3) call getarg_d(4, mode)
   call rng_seed(987654321_i8)
   s1t = 0; s2t = 0; s1r = 0; s2r = 0
 
@@ -50,4 +50,22 @@ program mc_fixed
   write(*,'(a,f10.6,a,f10.6)') 'transmission = ', mt, ' +/- ', st
   write(*,'(a,f10.6,a,f10.6)') 'reflection   = ', mr, ' +/- ', sr
   if (c == 0.0_dp) write(*,'(a,f10.6)') 'exact Tr     = ', exp(-T)
+
+contains
+
+  subroutine getarg_d(i, a)
+    ! i-th command-line argument; with no arguments the documented example is used
+    integer, intent(in) :: i
+    character(len=*), intent(out) :: a
+    character(len=*), parameter :: DEFAULT_ARGS = '2.0 0.9 100000 analog'
+    character(len=len(DEFAULT_ARGS)) :: buf
+    character(len=64) :: w(16)
+    if (command_argument_count() == 0) then
+       buf = DEFAULT_ARGS
+       read(buf, *) w(1:i)
+       a = w(i)
+    else
+       call get_command_argument(i, a)
+    end if
+  end subroutine getarg_d
 end program mc_fixed

@@ -52,6 +52,9 @@ def eigen(n, l, Rmax, N, start='series'):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = '0 60 6000'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     l, Rmax, N = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
     for n in range(l + 1, l + 4):
         E = eigen(n, l, Rmax, N)

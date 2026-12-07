@@ -120,6 +120,9 @@ def spectrum(geom, R, nu, nx, nmodes=4):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = 'sphere 7.428998 Ua 400'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     geom, R, mat, nx = sys.argv[1], float(sys.argv[2]), sys.argv[3], int(sys.argv[4])
     nu = set_material(mat)
     k, phi, it = power(geom, R, nu, nx)

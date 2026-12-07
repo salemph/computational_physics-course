@@ -51,6 +51,9 @@ def run(alpha, delta, n_steps, n_eq, n_blocks, seed=24680):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = '0.9 1.0 200000 20000 50'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     alpha, delta = float(sys.argv[1]), float(sys.argv[2])
     ns, neq, nb = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
     mean, berr, naive, var, acc, _ = run(alpha, delta, ns, neq, nb)

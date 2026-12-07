@@ -52,6 +52,9 @@ def keff(a, mat, I):
 
 
 if __name__ == '__main__':
+    DEFAULT_ARGS = '2.872934 Ua 200'   # used when no command-line arguments are given (e.g. in the browser)
+    if len(sys.argv) < 2:
+        sys.argv += DEFAULT_ARGS.split()
     a, mat, I = float(sys.argv[1]), sys.argv[2], int(sys.argv[3])
     k, phi, esc, top = keff(a, mat, I)
     print(f"CP slab a={a} {mat} regions={I}: k_eff = {k:.8f}   k1/k0 = {top[1]/top[0]:.5f}")
