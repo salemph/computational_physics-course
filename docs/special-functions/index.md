@@ -14,13 +14,26 @@ Every program listing has a **▶ Run** button. **Python** runs inside your brow
 :maxdepth: 2
 :titlesonly:
 
-01-how-to-use-this-course/index
-02-part-0-common-foundations/index
-03-chapter-1-laguerre-polynomials-and-the/index
-04-chapter-2-legendre-functions-and-the/index
-05-chapter-3-cylindrical-bessel-functions/index
-06-chapter-4-spherical-bessel-functions/index
-07-chapter-5-cross-check-of-the-fortran/index
-08-summary/index
-09-references/index
+notes-01-how-to-use-this-course/index
+notes-02-part-0-common-foundations/index
+notes-03-chapter-1-laguerre-polynomials-and-the/index
+notes-04-chapter-2-legendre-functions-and-the/index
+notes-05-chapter-3-cylindrical-bessel-functions/index
+notes-06-chapter-4-spherical-bessel-functions/index
+notes-07-chapter-5-cross-check-of-the-fortran/index
+notes-08-summary/index
+notes-09-references/index
+```
+
+```{toctree}
+:caption: Worked solutions of the exercises
+:maxdepth: 2
+:titlesonly:
+
+solutions-01-how-the-solutions-are-organised/index
+solutions-02-chapter-1-laguerre-polynomials-and-the/index
+solutions-03-chapter-2-legendre-functions-and-the/index
+solutions-04-chapter-3-cylindrical-bessel-functions/index
+solutions-05-chapter-4-spherical-bessel-functions/index
+solutions-06-references/index
 ```
