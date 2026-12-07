@@ -1,0 +1,6 @@
+x =   0.5:  max rel. error forward 6.8e-16   backward 3.9e+22
+x =   5.0:  max rel. error forward 1.4e-14   backward 1.9e-05
+x =  20.0:  max rel. error forward 1.4e-09   backward 1.1e-15
+Each step multiplies an error by x/n forward and by n/x backward.  For n > x forward recurrence is stable
+(x = 0.5, 5); for x = 20 the first 20 forward steps amplify it by ~x^n/n! (1e-9 here), and backward
+recurrence from n = 30 is then the stable direction -- the rule depends on n versus x.

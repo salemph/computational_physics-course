@@ -1,0 +1,12 @@
+rho = 1.2198
+   n    |error|    rho^-2n   ratio
+   5   1.58e-01   1.37e-01    1.15
+  10   1.90e-02   1.88e-02    1.01
+  20   3.63e-04   3.54e-04    1.03
+  30   6.84e-06   6.65e-06    1.03
+  40   1.29e-07   1.25e-07    1.03
+  50   2.42e-09   2.35e-09    1.03
+  60   4.55e-11   4.42e-11    1.03
+  80   1.60e-14   1.56e-14    1.02
+The error follows rho^{-2n}: at n = 40 both are 1.3e-7.  An entire function (e.g. e^x) converges
+super-geometrically; a function with a pole close to [-1, 1] converges slowly.

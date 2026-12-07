@@ -1,0 +1,5 @@
+T =    0 K: int psi dx = 3.14159   (pi = 3.14159)
+T =  300 K: int psi dx = 3.14159   (pi = 3.14159)
+T = 1000 K: int psi dx = 3.14158   (pi = 3.14159)
+sigma0 = 23742 b;  I_inf ~ pi sigma0 Gamma_g/(2 E0) = 128.5 b;  numerical 4-50 eV at 300 K: 128.34 b
+The 0.1 % difference: Lorentzian tails outside 4-50 eV and the sqrt(E0/E) factor.

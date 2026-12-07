@@ -1,0 +1,30 @@
+
+### Exercise 4: plane waves e^{ikx} vs discrete e^{i k_h x}
+ E=2.0, padding=2.0:
+   h= 0.10000  |dT| e^ikx = 8.411e-06   e^ik_hx = 8.592e-06   ratio 0.98
+   h= 0.05000  |dT| e^ikx = 5.404e-07   e^ik_hx = 5.518e-07   ratio 0.98
+   h= 0.02500  |dT| e^ikx = 3.427e-08   e^ik_hx = 3.499e-08   ratio 0.98
+   h= 0.01250  |dT| e^ikx = 2.158e-09   e^ik_hx = 2.204e-09   ratio 0.98
+   h= 0.00625  |dT| e^ikx = 1.356e-10   e^ik_hx = 1.385e-10   ratio 0.98
+   h= 0.00313  |dT| e^ikx = 7.874e-12   e^ik_hx = 8.091e-12   ratio 0.97
+ E=2.0, padding=20.0:
+   h= 0.10000  |dT| e^ikx = 8.756e-06   e^ik_hx = 8.592e-06   ratio 1.02
+   h= 0.05000  |dT| e^ikx = 5.625e-07   e^ik_hx = 5.518e-07   ratio 1.02
+   h= 0.02500  |dT| e^ikx = 3.567e-08   e^ik_hx = 3.499e-08   ratio 1.02
+   h= 0.01250  |dT| e^ikx = 2.246e-09   e^ik_hx = 2.204e-09   ratio 1.02
+   h= 0.00625  |dT| e^ikx = 1.411e-10   e^ik_hx = 1.384e-10   ratio 1.02
+   h= 0.00313  |dT| e^ikx = 7.626e-12   e^ik_hx = 7.259e-12   ratio 1.05
+ E=8.0, padding=2.0:
+   h= 0.10000  |dT| e^ikx = 3.119e-04   e^ik_hx = 2.886e-04   ratio 1.08
+   h= 0.05000  |dT| e^ikx = 2.097e-05   e^ik_hx = 1.982e-05   ratio 1.06
+   h= 0.02500  |dT| e^ikx = 1.341e-06   e^ik_hx = 1.279e-06   ratio 1.05
+   h= 0.01250  |dT| e^ikx = 8.446e-08   e^ik_hx = 8.091e-08   ratio 1.04
+   h= 0.00625  |dT| e^ikx = 5.293e-09   e^ik_hx = 5.082e-09   ratio 1.04
+   h= 0.00313  |dT| e^ikx = 3.212e-10   e^ik_hx = 3.085e-10   ratio 1.04
+ E=8.0, padding=20.0:
+   h= 0.10000  |dT| e^ikx = 3.188e-04   e^ik_hx = 2.886e-04   ratio 1.10
+   h= 0.05000  |dT| e^ikx = 2.156e-05   e^ik_hx = 1.982e-05   ratio 1.09
+   h= 0.02500  |dT| e^ikx = 1.381e-06   e^ik_hx = 1.279e-06   ratio 1.08
+   h= 0.01250  |dT| e^ikx = 8.713e-08   e^ik_hx = 8.091e-08   ratio 1.08
+   h= 0.00625  |dT| e^ikx = 5.463e-09   e^ik_hx = 5.081e-09   ratio 1.08
+   h= 0.00313  |dT| e^ikx = 3.313e-10   e^ik_hx = 3.091e-10   ratio 1.07

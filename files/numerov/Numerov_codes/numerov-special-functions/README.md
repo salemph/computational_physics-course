@@ -37,7 +37,7 @@ cd vol2_special_functions/fortran && gfortran -O2 -o ch1 ch1_laguerre_hydrogen.f
 vol1_numerov/
   python/      p1_free_particle.py  p2_square_barrier.py  p3_harmonic_oscillator.py (+ outputs, figures)
   fortran/     p1 … p3 *.f90, plot_fortran_results.py (+ .dat files)
-  exercises/   ex01_05.py  ex06_09.py  ex10_precision.F90  ex10_plot.py
+  exercises/   ex01.py … ex09.py (one program per exercise)  ex10_precision.F90  ex10_plot.py
   figures/     illustrations and logic charts (Graphviz .dot sources)
   docs/        course/ and solutions/: Markdown sources + build scripts
 vol2_special_functions/

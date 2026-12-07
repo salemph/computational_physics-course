@@ -1,0 +1,10 @@
+    x  largest term  at k   |L| (mpmath)  eps*T/|L|  sum: rel.err  recurrence
+    1     7.080e+03     4      1.784e+00    8.8e-13       3.4e-12     0.0e+00
+    5     2.387e+08     9      4.516e+00    1.2e-08       2.7e-07     5.9e-16
+   15     1.006e+14    14      1.907e+02    1.2e-04       3.3e-03     3.0e-16
+   30     8.539e+18    18      3.254e+05    5.8e-03       3.9e-01     3.6e-16
+   45     2.114e+22    20      1.079e+06    4.4e+00       2.5e+02     1.1e-14
+   60     9.238e+24    22      4.651e+11    4.4e-03       2.3e-01     2.6e-16
+The error is far above eps*T_max/|L| because each term is itself computed through exp(lgamma(...)),
+with a relative error ~ |log term| * eps ~ 50 eps; at x = 60, T_max ~ 1e25 (k = 22) against |L| ~ 4.7e11
+gives an error of order 1e-1.  The recurrence stays at round-off level for every x.

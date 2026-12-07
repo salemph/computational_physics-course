@@ -1,0 +1,19 @@
+(a) lim k^2 u at r -> 0, evaluated on the Frobenius series at E = -1/2n^2, Z = 1:
+   l=0  r=1e-02:  k^2 u =  1.970199
+   l=0  r=1e-03:  k^2 u =  1.997002
+   l=0  r=1e-04:  k^2 u =  1.999700
+   l=1  r=1e-02:  k^2 u = -1.970150
+   l=1  r=1e-03:  k^2 u = -1.997001
+   l=1  r=1e-04:  k^2 u = -1.999700
+   l=2  r=1e-02:  k^2 u = -0.059601
+   l=2  r=1e-03:  k^2 u = -0.005996
+   l=2  r=1e-04:  k^2 u = -0.000600
+   -> 2Z = 2 for l = 0, -2a = -2 for l = 1 (a = 1), 0 for l = 2
+(b) eigenvalue error and observed order (successive halvings of h):
+   n=1 l=0     naive: errors 1.96e-03 5.11e-04 1.31e-04 3.30e-05   orders 1.94 1.97 1.98
+   n=1 l=0 Frobenius: errors 3.73e-07 2.37e-08 1.47e-09 9.25e-11   orders 3.98 4.01 3.99
+   n=2 l=1     naive: errors 1.52e-06 1.92e-07 2.42e-08 3.03e-09   orders 2.98 2.99 3.00
+   n=2 l=1 Frobenius: errors 6.63e-09 4.15e-10 2.59e-11 1.47e-12   orders 4.00 4.00 4.14
+   n=3 l=2     naive: errors 1.17e-10 7.34e-12 3.97e-13 2.06e-13   orders 3.99 4.21 0.95
+   n=3 l=2 Frobenius: errors 1.17e-10 7.34e-12 3.87e-13 1.85e-13   orders 3.99 4.25 1.07
+   Expected: naive start order 2 (s) and 3 (p), 4 for d; the Frobenius start gives 4 for all l.

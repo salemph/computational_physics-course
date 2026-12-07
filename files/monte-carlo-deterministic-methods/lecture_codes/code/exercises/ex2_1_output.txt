@@ -1,0 +1,4 @@
+phi = 1.0, J =  0.00:  J^- by quadrature = 0.250000,  phi/4 - J/2 = 0.250000
+phi = 1.0, J =  0.30:  J^- by quadrature = 0.100000,  phi/4 - J/2 = 0.100000
+phi = 2.0, J = -0.50:  J^- by quadrature = 0.750000,  phi/4 - J/2 = 0.750000
+diffusion mode cos(Bx), B = 0.336947/cm:  at x = a, phi/2 + D phi' = 7.8e-14   J^- = phi/4 - J/2 = 3.9e-14

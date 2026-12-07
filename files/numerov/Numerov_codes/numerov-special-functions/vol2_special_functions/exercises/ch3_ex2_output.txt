@@ -1,0 +1,25 @@
+J_5(10) = -0.2340615281867936
+  M =   8:  rel. error 8.3e-01
+  M =  10:  rel. error 1.5e-01
+  M =  12:  rel. error 6.1e-02
+  M =  14:  rel. error 8.4e-03
+  M =  16:  rel. error 7.7e-04
+  M =  18:  rel. error 5.5e-05
+  M =  20:  rel. error 3.2e-06
+  M =  22:  rel. error 1.5e-07
+  M =  24:  rel. error 6.3e-09
+  M =  26:  rel. error 2.2e-10
+  M =  28:  rel. error 6.7e-12
+  M =  30:  rel. error 1.8e-13
+  M =  32:  rel. error 4.2e-15   <- first M with rel. error < 1e-13
+  M =  34:  rel. error 2.4e-16
+  M =  36:  rel. error 1.2e-16
+  M =  38:  rel. error 2.4e-16
+  M =  40:  rel. error 1.2e-16
+  M =  42:  rel. error 1.2e-16
+  M =  44:  rel. error 4.7e-16
+  M =  46:  rel. error 2.4e-16
+  M =  48:  rel. error 3.6e-16
+  M =  50:  rel. error 0.0e+00
+Numerical-Recipes rule: M = 18;  needed here: M = 32.
+The NR rule assumes x < n; for x > n the start must lie well above x (M ~ x + sqrt(40 x) + ... ~ 30).
