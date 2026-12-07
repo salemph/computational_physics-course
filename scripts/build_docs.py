@@ -63,6 +63,9 @@ COURSES = [
         books=[
             dict(key='notes', caption='Course notes', src=[V2 / f'docs/part{i}.md' for i in range(6)],
                  refs=V2 / 'docs/refs.py', cite=V2 / 'docs/cite.py', cite_kw={}),
+            dict(key='solutions', caption='Worked solutions of the exercises', src=[V2 / 'docs/solutions.md'],
+                 refs=V2 / 'docs/refs.py', cite=V2 / 'docs/cite.py',
+                 cite_kw={'chapter_heading': 'References for these solutions', 'further': False}),
         ],
         lessons=[], fortran_flags={},
     ),
@@ -76,6 +79,8 @@ COURSES = [
         code={'code': MC / 'lecture_codes/code'},
         books=[
             dict(key='notes', caption='Lecture notes', src=[MC / 'manuscript/mc_course.md'], refs=None, cite=None, cite_kw={}),
+            dict(key='exercise-set', caption='Exercise set with full solutions', src=[MC / 'manuscript/exercise_set.md'],
+                 refs=None, cite=None, cite_kw={}),
         ],
         lessons=[], fortran_flags={},
         norun_prefix='mc/code/prod/',

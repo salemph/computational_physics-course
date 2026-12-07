@@ -23,7 +23,7 @@ def _parts(body):
     return out
 
 
-def process(md, refs, chapter_heading="References for this chapter"):
+def process(md, refs, chapter_heading="References for this chapter", further=True):
     order = {}
     for m in CITE.finditer(md):
         for _, key, _ in _parts(m.group(1)):
@@ -64,6 +64,6 @@ def process(md, refs, chapter_heading="References for this chapter"):
 
     full = "\n\n".join(f"[{n}] {refs[k][1]}" for k, n in sorted(order.items(), key=lambda kv: kv[1]))
     uncited = [k for k in refs if k not in order]
-    if uncited:
+    if uncited and further:
         full += "\n\n## Further reading (not cited in the text)\n\n" + "\n\n".join(f"* {refs[k][1]}" for k in uncited)
     return md.replace("{{BIBLIOGRAPHY}}", full), order

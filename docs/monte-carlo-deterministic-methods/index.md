@@ -14,18 +14,29 @@ Every program listing has a **▶ Run** button. **Python** runs inside your brow
 :maxdepth: 2
 :titlesonly:
 
-01-how-to-use-these-notes/index
-02-part-0-foundations-in-brief/index
-03-chapter-1-monte-carlo-methods/index
-04-chapter-2-deterministic-methods-and/index
-05-chapter-3-recurrence-relations-in-both/index
-06-chapter-4-resonance-absorption-and-self/index
-07-chapter-5-recursive-and-iterative/index
-08-chapter-6-convergence-theory-for-both/index
-09-chapter-7-production-codes-two-classic/index
-10-chapter-8-deterministic-versus-monte/index
-11-appendix-a-worked-solutions-to-the/index
-12-appendix-b-the-numerov-method-for-the/index
-13-appendix-c-program-listings/index
-14-bibliography/index
+notes-01-how-to-use-these-notes/index
+notes-02-part-0-foundations-in-brief/index
+notes-03-chapter-1-monte-carlo-methods/index
+notes-04-chapter-2-deterministic-methods-and/index
+notes-05-chapter-3-recurrence-relations-in-both/index
+notes-06-chapter-4-resonance-absorption-and-self/index
+notes-07-chapter-5-recursive-and-iterative/index
+notes-08-chapter-6-convergence-theory-for-both/index
+notes-09-chapter-7-production-codes-two-classic/index
+notes-10-chapter-8-deterministic-versus-monte/index
+notes-11-appendix-a-worked-solutions-to-the/index
+notes-12-appendix-b-the-numerov-method-for-the/index
+notes-13-appendix-c-program-listings/index
+notes-14-bibliography/index
+```
+
+```{toctree}
+:caption: Exercise set with full solutions
+:maxdepth: 2
+:titlesonly:
+
+exercise-set-01-about-this-exercise-set/index
+exercise-set-02-exercises/index
+exercise-set-03-full-solutions/index
+exercise-set-04-four-short-programs-to-remember/index
 ```
