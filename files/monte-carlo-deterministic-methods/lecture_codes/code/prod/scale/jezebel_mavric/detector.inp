@@ -4,15 +4,14 @@
 '   MT2MSM        : turns the KENO fission-source map into a MAVRIC mesh source
 '   MAVRIC/Monaco : fixed-source run from that mesh source to the air sphere
 '
-' Changes from the first version (15 Dec 2026):
-'   - the 0.0013752 atoms/b-cm is the gallium of the benchmark; it was entered
-'     as cu. Changed to ga in both composition blocks.
-'   - the biasing block held only windowRatio=3.0, which does nothing without an
-'     importance map. Removed. Monaco runs analog: about 1e5 of the 1e8
-'     histories reach the sphere, enough for a flux error of a few 0.1 %.
-' Checked and unchanged: vol= values, the boundary sphere (x = -57...171 cm),
-' the mesh (covers r = 6.385 cm), start data, region 2 = the air sphere,
-' noFissions (the KENO source already contains the multiplication).
+' Notes:
+'   - 0.0013752 atoms/b-cm is the gallium of the benchmark alloy (ga).
+'   - No biasing block: without an importance map Monaco runs analog. About
+'     1e5 of the 1e8 histories reach the sphere, enough for a flux error of a
+'     few 0.1 %.
+'   - vol= is 4/3 pi r**3; the boundary sphere spans x = -57...171 cm; the mesh
+'     covers r = 6.385 cm; region 2 is the air sphere; noFissions because the
+'     KENO source already contains the multiplication.
 ' If your SCALE version names the mesh files differently, adjust
 ' fissionSource.3dmap / fissionSource.msm below.
 '===============================================================================
