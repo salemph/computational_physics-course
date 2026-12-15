@@ -4,11 +4,9 @@
     python3 python/run_simulation.py --mode he3test --events 10000      # capture test first
     python3 python/run_simulation.py --mode full    --events 100000 --seed 1234567
 
-Corrections with respect to the first version: the generated macro is written to
-build/ (the hand-written macros/run.mac is no longer overwritten), the Python that
-runs the analysis is the current interpreter (sys.executable), every Geant4 log is
-kept in results/<mode>/geant4.log, and the seeds and command lines are recorded in
-results/<mode>/run_config.json.
+The generated macro is written to build/ (macros/run.mac is never overwritten), the
+analysis runs with the current interpreter, the Geant4 log is kept in
+results/<mode>/geant4.log, and the seed is recorded in results/<mode>/run_config.json.
 """
 from __future__ import annotations
 

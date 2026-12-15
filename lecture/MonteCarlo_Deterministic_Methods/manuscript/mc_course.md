@@ -1417,7 +1417,7 @@ Both problems use the same fifteen detectors: He-3 spheres of radius 2 cm filled
 
 ![Geometry of the two problems in the z=0 plane (detectors drawn enlarged).](media/rId213.png){width=80%}
 
-**Status of the inputs.** None of the four production codes could be run in the authoring environment (MCNP and SCALE are licence-controlled; Geant4 and OpenMC, with their nuclear data, were not installed). The inputs below are complete and annotated but **untested**; they are to be run by a licensed user, and Section 7.6 lists the results they must reproduce. Lines whose keyword syntax could not be checked against the current manual are marked \[VERIFY\].
+**Status of the inputs.** The inputs below have not yet been run (MCNP and SCALE are licence-controlled; Geant4 and OpenMC need their nuclear data installed). They are complete and annotated but **untested**; they are to be run by a licensed user, and Section 7.6 lists the results they must reproduce. Lines whose keyword syntax could not be checked against the current manual are marked \[VERIFY\].
 
 ## 7.2 OpenMC (Python API) \[14\]
 

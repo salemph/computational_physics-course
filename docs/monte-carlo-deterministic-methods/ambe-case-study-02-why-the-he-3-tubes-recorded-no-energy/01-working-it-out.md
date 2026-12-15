@@ -2,7 +2,7 @@
 
 When He-3 captures a neutron, ³He(n,p)³H, the proton and triton share 0.764 MeV and most of it stays in the gas. So the real question is whether any captures should have happened.
 
-There were several possible explanations: a wrong He-3 material, missing neutron data, a misplaced volume, a scoring bug, or simply too few interactions. Reading the code rules out the first four. He-3 is defined as a pure ³He element (only its density was slightly off, see the next chapter), the tubes are where the report says, and the energy deposit is summed over every step inside them.
+There were several possible explanations: a wrong He-3 material, missing neutron data, a misplaced volume, a scoring bug, or simply too few interactions. Reading the code rules out the first four. He-3 is defined as a pure ³He element (only its density was slightly off, see the next chapter), the tubes are where they should be, and the energy deposit is summed over every step inside them.
 
 That leaves the physics. The neutrons that reach the tubes are fast. The source emits nothing below 0.125 MeV, a neutron loses at most $4A/(A + 1)^{2} \approx 2\%$ of its energy in an elastic collision with lead ($A = 207$), and there is no moderator anywhere in the model. For a neutron crossing a path $\ell$ through the gas, the chance of an interaction is
 

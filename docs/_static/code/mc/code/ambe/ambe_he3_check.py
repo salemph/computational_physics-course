@@ -3,8 +3,8 @@
 Why did the three He-3 volumes record 306 neutron entries but 0 MeV?  This program
 answers with numbers that need no Geant4:
 
- 1. He-3 gas: number density and density at 4 atm (the supplied 0.000537 g/cm3 is the
-    0 degC value, the material was declared at 20 degC).
+ 1. He-3 gas: number density and density at 4 atm (0.000537 g/cm3 is the 0 degC value;
+    the material is declared at 20 degC).
  2. Geometry: a straight-ray Monte Carlo (no lead, no scattering) of the 100 000
     isotropic source neutrons predicts how many enter each detector, and the chord
     length of each entering ray.

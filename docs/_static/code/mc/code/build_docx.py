@@ -7,6 +7,7 @@ Calibri throughout, blue headings (#1C5CAB), each chapter on a new page, shaded 
 boxes in Consolas, full-grid tables with shaded headers, centred figures, page numbers."""
 import re
 import subprocess
+from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.oxml.ns import qn
@@ -37,7 +38,7 @@ open(OUT + 'lectures.md', 'w').write(text)
 raw = OUT + 'raw.docx'
 subprocess.run(['pandoc', OUT + 'lectures.md', '-f', 'markdown+tex_math_dollars+raw_attribute',
                 '-o', raw, '--toc', '--toc-depth=2', '--highlight-style', 'tango',
-                '--resource-path', '/home/claude/lec'], check=True)
+                '--resource-path', str(Path(__file__).resolve().parents[2])], check=True)
 
 # ---------------------------------------------------------------- styling
 d = Document(raw)

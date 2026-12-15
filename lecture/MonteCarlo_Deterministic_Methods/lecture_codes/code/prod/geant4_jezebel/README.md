@@ -13,7 +13,7 @@ of air 100 cm away with fission switched off. This project does the same in Gean
 Geometry and materials are taken from the input: Jezebel r = 6.38493 cm at the origin
 (Pu-239 0.037047, Pu-240 0.0017512, Pu-241 0.00011674, Ga 0.0013752 atoms/b-cm), an air
 sphere of the same size at x = 100 cm, void inside the boundary sphere r = 114 cm centred
-at x = 57 cm. `--cu` uses copper instead of gallium, as the first version of the input did.
+at x = 57 cm. `--cu` uses copper instead of gallium.
 
 ## Build and run
 

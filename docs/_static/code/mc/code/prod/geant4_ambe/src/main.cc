@@ -2,39 +2,29 @@
 // NaI(Tl)-equivalent detectors (Geant4 11.x, QGSP_BIC_HP, sequential run manager).
 //
 // Two modes (command-line option --mode):
-//   full     source + capsule + detectors (the original application);
+//   full     source + capsule + detectors;
 //   he3test  detectors only; a 0.0253 eV neutron pencil beam aimed at the centre of
-//            N_D1: the controlled He-3 capture test asked for by the review.
+//            N_D1, to check the He-3 capture physics on its own.
 //
 // Usage:  neutron_capsule [macro] [--mode full|he3test] [--spectrum FILE] [--output DIR]
 //
-// Corrections with respect to the supplied main.cc (see the course page for details):
-//  1. Spectrum reader: the file starts with four '#' comment lines and then a header;
-//     the old reader discarded only the first line and called std::stod("energy_MeV")
-//     on the header -> std::invalid_argument, the program stopped before the first
-//     event.  Comment, blank and non-numeric lines are now skipped.
-//  2. Spectrum sampling: each tabulated energy was emitted as a delta (only 43 distinct
-//     energies).  The table is now treated as a histogram of bin centres and the energy
-//     is sampled uniformly inside the bin (edges half-way between centres).
-//  3. He-3 density: 0.000537 g/cm3 is 4 atm at 273.15 K, not at the 293.15 K given to
-//     G4Material.  The density is now computed from the ideal-gas law at 293.15 K
-//     (0.000502 g/cm3); pressure, temperature and density are consistent.
-//  4. Scoring separated as required by the review: boundary entries, UNIQUE tracks,
-//     He-3(n,p)T captures (with incident energy and position, written to
-//     he3_captures.csv), and energy deposition split into heavy charged particles
-//     (p, t, ions), e-/e+ and other.  Crossing energy is now the post-step (entry)
-//     energy and the crossing record carries the track ID.
-//  5. The He-3 capture test is built into the same geometry code, so volume names and
-//     dimensions cannot drift apart.
-//  6. run_metadata.json records mode, events, Geant4 version, physics list and inputs.
+// Notes on the implementation:
+//  * Spectrum file: comment ('#'), blank and non-numeric lines (the header) are skipped;
+//    energies must increase strictly.  Each row is a bin centre; bin edges lie half-way
+//    between centres and the energy is sampled uniformly inside the chosen bin.
+//  * He-3 density from the ideal-gas law at the declared 4 atm and 293.15 K
+//    (0.000502 g/cm3).
+//  * Scoring per event and detector: boundary entries by particle, unique tracks,
+//    He-3(n,p)T captures (also listed with incident energy and position in
+//    he3_captures.csv), and energy deposition split into heavy charged particles
+//    (p, t, ions), e-/e+ and other.  Crossing energy is the energy at entry.
+//  * run_metadata.json records mode, events, Geant4 version, physics list and inputs.
 //
-// Physics note (why the He-3 volumes of the 100 000-event run showed 0 MeV):
-// the He-3 cylinders are bare -- no moderator -- and the neutrons that reach them are
-// fast (MeV).  At 4 atm, n(He-3) = 1.0e20 cm^-3; even with a generous 5 b total
-// cross section and a 1.4 cm chord, an entering fast neutron interacts with
-// probability < 1e-3.  306 entries then give fewer than 0.3 expected interactions:
-// zero deposited energy is the expected result, not a scoring failure.  The he3test
-// mode shows that thermal neutrons ARE captured (about 50 % per pass along a diameter).
+// Physics note: the He-3 cylinders are bare (no moderator) and the neutrons that reach
+// them are fast.  At 4 atm, n(He-3) = 1.0e20 cm^-3; even with a generous 5 b total cross
+// section and a 1.4 cm chord, an entering fast neutron interacts with probability
+// < 1e-3, so in a run of 1e5 source neutrons zero He-3 energy deposition is expected.
+// Thermal neutrons are captured (he3test: about 50 % per pass along a diameter).
 #include "G4Box.hh"
 #include "G4Element.hh"
 #include "G4Event.hh"

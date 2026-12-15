@@ -8,9 +8,9 @@ An Am–Be neutron source sits at the centre of a small lead capsule. Three dete
 
 The run finished without problems, but one result looked wrong: 306 neutrons entered the three He-3 tubes and not one of them left any energy. This case study goes through the code, finds out why, fixes the errors that turned up along the way and lists what still has to be done before the model can be compared with a measurement.
 
-```{admonition} What has been checked
+```{admonition} Status of the code
 :class: note
-All the C++ was compiled against the Geant4 11.3.2 headers (`g++ -std=c++17 -Wall -Wextra`) with no errors or warnings. The program could not be run here because the Geant4 neutron data (G4NDL) were not available, so the Geant4 numbers on these pages are the ones from the original run. The Python scripts were tested on dummy output files, and the check program on the second page runs in your browser.
+The corrected C++ compiles with no errors or warnings against the Geant4 11.3 headers (`g++ -std=c++17 -Wall -Wextra`) but has not yet been re-run, so the Geant4 numbers on these pages are those of the original 100,000-event run. The check program on the second page runs in your browser.
 ```
 
 ## Geometry, materials and source
@@ -46,7 +46,7 @@ There were 670 entries in all: 635 neutrons, 34 gammas and one electron. The two
 
 When He-3 captures a neutron, ³He(n,p)³H, the proton and triton share 0.764 MeV and most of it stays in the gas. So the real question is whether any captures should have happened.
 
-There were several possible explanations: a wrong He-3 material, missing neutron data, a misplaced volume, a scoring bug, or simply too few interactions. Reading the code rules out the first four. He-3 is defined as a pure ³He element (only its density was slightly off, see the next chapter), the tubes are where the report says, and the energy deposit is summed over every step inside them.
+There were several possible explanations: a wrong He-3 material, missing neutron data, a misplaced volume, a scoring bug, or simply too few interactions. Reading the code rules out the first four. He-3 is defined as a pure ³He element (only its density was slightly off, see the next chapter), the tubes are where they should be, and the energy deposit is summed over every step inside them.
 
 That leaves the physics. The neutrons that reach the tubes are fast. The source emits nothing below 0.125 MeV, a neutron loses at most $4A/(A + 1)^{2} \approx 2\%$ of its energy in an elastic collision with lead ($A = 207$), and there is no moderator anywhere in the model. For a neutron crossing a path $\ell$ through the gas, the chance of an interaction is
 
