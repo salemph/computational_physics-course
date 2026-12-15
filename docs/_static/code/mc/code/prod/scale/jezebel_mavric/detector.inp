@@ -1,0 +1,188 @@
+'===============================================================================
+' detector.inp -- Jezebel (PU-MET-FAST-001) fission source -> air "detector" sphere
+'   CSAS6/KENO-VI  : k-eff + fission-source mesh tally (read grid 1, cds=yes)
+'   MT2MSM         : KENO fission-source map -> MAVRIC mesh source (.msm)
+'   MAVRIC/Monaco  : fixed-source transport to a sphere of dry air at x = 100 cm
+'
+' Review (course site, Dec 2026): the input is consistent; no syntax change was needed.
+'  - vol=1090.3277 cm3 = 4/3 pi 6.38493**3                                   (checked)
+'  - boundary sphere 53 (r=114, centre x=57) spans x = -57 ... 171 cm and contains
+'    Jezebel (|x| <= 6.38) and the detector (93.6 ... 106.4)                 (checked)
+'  - grid 1 (12x12x12 over -7...7 cm) covers Jezebel (r = 6.38 cm)          (checked)
+'  - nst=6 with tfx=tfy=tfz=0, lnu=80000 = npg: all first-generation neutrons at
+'    the centre; nsk=25 skipped generations, 1500 active generations     (checked)
+'  - regionTally unit=1 region=2 is the 2nd media card = the air sphere      (checked)
+'  - MAVRIC: noFissions is required (the KENO fission source already contains
+'    the multiplication); strength=1.0 -> tallies per fission-source neutron.
+'  - The biasing block (windowRatio only) has no effect on its own: without an importanceMap
+'    block there are no weight windows and Monaco runs analog.  Analog is adequate
+'    here: the sphere subtends r**2/(4 d**2) = 1.0e-3 of the source, i.e. ~1e5 of the
+'    1e8 histories reach it (flux error ~0.3 %).  For CADIS add read definitions +
+'    read importanceMap as in the MAVRIC manual.
+'  - cu 0.0013752 stands for the GALLIUM of PU-MET-FAST-001 (Ga number density);
+'    use ga (or ga-69/ga-71, 60.1/39.9 %) if the library has it [VERIFY], or state
+'    the substitution when quoting k-eff.  Small effect on k.
+'  - [VERIFY] file names fissionSource.3dmap / .msm against your SCALE version
+'    (6.2 / 6.3 manual, MT2MSM chapter).
+'===============================================================================
+' KENO-VI Criticality Calculation
+'===============================================================================
+=csas6
+Jezebel Benchmark plus detector
+v7-200n47g
+'-------------------------------------------------------------------------------
+' Composition Block 
+'-------------------------------------------------------------------------------
+read composition
+    pu-239 1 0 0.037047   end
+    pu-240 1 0 0.0017512  end
+    pu-241 1 0 0.00011674 end
+    cu     1 0 0.0013752  end
+    dry-air    5 1.0     293.0 end
+end composition
+
+'-------------------------------------------------------------------------------
+' Parameters Block 
+'-------------------------------------------------------------------------------
+read parameters
+    gen=1525 npg=80000 nsk=25
+    cds=yes htm=no
+end parameters
+
+'-------------------------------------------------------------------------------
+' Geometry Block - SCALE standard geometry package (SGGP)
+'-------------------------------------------------------------------------------
+read geometry
+    global unit 1
+        com="jezebel"
+        sphere  51  6.38493
+        sphere  52  6.38493  origin x=100
+        sphere  53  114      origin x=57
+
+        com="jezebel"
+        media  1 1   51     vol=1090.3277
+        media  5 1   52     vol=1090.3277
+        media  0 1   53 -52 -51
+    boundary 53
+end geometry
+
+'-------------------------------------------------------------------------------
+' Start Data - begin all the particles for batch 1 at the center of jezebel
+'-------------------------------------------------------------------------------
+read start
+    nst=6
+    tfx=0  tfy=0  tfz=0
+    lnu=80000
+end start
+
+'-------------------------------------------------------------------------------
+' Grid Block
+'-------------------------------------------------------------------------------
+read grid 1
+    title="Mesh for Collecting Fission Source"
+    xLinear 12  -7 7
+    yLinear 12  -7 7
+    zLinear 12  -7 7
+end grid
+
+end data
+end
+
+
+
+
+
+'===============================================================================
+' Convert the mesh tally into a mesh source
+'===============================================================================
+=mt2msm
+'fissionSource.3dmap'
+1
+-1
+1
+'fissionSource.msm'
+end
+
+
+
+
+
+'===============================================================================
+' Basic MAVRIC Sequence items: title and SCALE Library
+'===============================================================================
+=mavric
+Jezebel Benchmark plus detector
+v7-200n47g   
+'-------------------------------------------------------------------------------
+' Composition Block - standard SCALE input
+'-------------------------------------------------------------------------------
+read composition
+    pu-239 1 0 0.037047   end
+    pu-240 1 0 0.0017512  end
+    pu-241 1 0 0.00011674 end
+    cu     1 0 0.0013752  end
+    dry-air    5 1.0     293.0 end
+end composition
+
+'-------------------------------------------------------------------------------
+' Geometry Block - SCALE standard geometry package (SGGP)
+'-------------------------------------------------------------------------------
+read geometry
+    global unit 1
+        com="jezebel"
+        sphere  51  6.38493
+        sphere  52  6.38493  origin x=100
+        sphere  53  114      origin x=57
+
+        com="jezebel"
+        media  1 1   51     vol=1090.3277
+        media  5 1   52     vol=1090.3277
+        media  0 1   53 -52 -51
+    boundary 53
+end geometry
+
+'-------------------------------------------------------------------------------
+' Sources Block
+'-------------------------------------------------------------------------------
+read sources
+    src 1
+        title="jezebel fission neutron source"
+        neutrons
+        meshSourceFile="fissionSource.msm"
+        strength=1.0
+        mixture=1 allowResampling
+    end src
+end sources
+
+'-------------------------------------------------------------------------------
+' Tallies Block 
+'-------------------------------------------------------------------------------
+read tallies
+    regionTally 1
+        unit=1 region=2
+    end regionTally        
+end tallies
+
+'-------------------------------------------------------------------------------
+' Parameters Block
+'-------------------------------------------------------------------------------
+read parameters
+    randomSeed=2008072900000001
+    perBatch=10000000   batches=10 
+    noFissions
+end parameters
+
+'-------------------------------------------------------------------------------
+' Biasing Block -- inert without an importanceMap block (analog Monaco run)
+'-------------------------------------------------------------------------------
+read biasing
+    windowRatio=3.0
+end biasing
+
+end data
+end
+
+=shell
+  cp fissionSource.msm $RTNDIR/detector.fissionSource.msm
+end
+

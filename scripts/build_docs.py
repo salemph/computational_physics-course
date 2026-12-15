@@ -33,7 +33,7 @@ V1, V2 = NSF / 'vol1_numerov', NSF / 'vol2_special_functions'
 MC = ROOT / 'lecture/MonteCarlo_Deterministic_Methods'
 REPO_URL = 'https://github.com/salemph/computational_physics-course'
 
-CODE_SUFFIXES = {'.py', '.f90', '.F90', '.txt', '.dat', '.i', '.inp', '.cc', '.hh', '.mac', '.json'}
+CODE_SUFFIXES = {'.py', '.f90', '.F90', '.txt', '.dat', '.i', '.inp', '.cc', '.hh', '.mac', '.json', '.csv'}
 
 COURSES = [
     dict(
@@ -81,6 +81,8 @@ COURSES = [
             dict(key='notes', caption='Lecture notes', src=[MC / 'manuscript/mc_course.md'], refs=None, cite=None, cite_kw={}),
             dict(key='exercise-set', caption='Exercise set with full solutions', src=[MC / 'manuscript/exercise_set.md'],
                  refs=None, cite=None, cite_kw={}),
+            dict(key='ambe-case-study', caption='Case study: Am–Be source and detectors (SCALE and Geant4)',
+                 src=[MC / 'manuscript/ambe_case_study.md'], refs=None, cite=None, cite_kw={}),
         ],
         lessons=[], fortran_flags={},
         norun_prefix='mc/code/prod/',

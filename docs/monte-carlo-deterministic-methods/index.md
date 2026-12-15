@@ -40,3 +40,14 @@ exercise-set-02-exercises/index
 exercise-set-03-full-solutions/index
 exercise-set-04-four-short-programs-to-remember/index
 ```
+
+```{toctree}
+:caption: Case study: Am–Be source and detectors (SCALE and Geant4)
+:maxdepth: 2
+:titlesonly:
+
+ambe-case-study-01-overview/index
+ambe-case-study-02-scale-jezebel-fission-source-to-an-air/index
+ambe-case-study-03-geant4-am-be-source-lead-capsule-and/index
+ambe-case-study-04-limitations-and-next-steps/index
+```

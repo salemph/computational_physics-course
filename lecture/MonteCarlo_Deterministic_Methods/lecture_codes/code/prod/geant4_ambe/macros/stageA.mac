@@ -1,0 +1,11 @@
+# Stage A (KENO-VI/MT2MSM analogue): Am-Be source + lead capsule only.
+# Particles leaving the outer capsule surface are written to the phase-space file
+# and killed there.  The file name is given on the command line:
+#   ./build/neutron_capsule macros/stageA.mac --mode stageA --phase-space results/stageA/phase_space.csv
+# A side-car results/stageA/phase_space.csv.meta.json stores source_histories.
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 20261215 314159
+/run/beamOn 100000
