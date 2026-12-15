@@ -1,0 +1,26 @@
+He-3 at 4 atm, 273.15 K: n = 1.0747e+20 cm^-3, rho = 0.000538 g/cm3
+He-3 at 4 atm, 293.15 K: n = 1.0014e+20 cm^-3, rho = 0.000502 g/cm3
+-> 0.000537 g/cm3 is the 273.15 K value; main.cc now uses 0.000502 g/cm3 at 293.15 K
+
+Straight-ray MC, 100000 isotropic neutrons from the origin (no lead, no scattering):
+  N_D1: entries  100 (analytic  98.6, Geant4 run 113), mean chord 1.073 cm
+  N_D2: entries  107 (analytic  98.6, Geant4 run  95), mean chord 1.081 cm
+  N_D3: entries  107 (analytic  98.6, Geant4 run  98), mean chord 1.074 cm
+  G_D1: entries   96 (analytic  98.6, Geant4 run 111), mean chord 1.061 cm
+  G_D2: entries   96 (analytic  98.6, Geant4 run 114), mean chord 1.068 cm
+  G_D3: entries  112 (analytic  98.6, Geant4 run 104), mean chord 1.062 cm
+  Lead scatters some neutrons into and out of the detectors; both columns carry a
+  Poisson error of about 10 per detector and agree: the 306 He-3 entries are geometry.
+
+Fast neutrons: P(interaction per entry) <= 5.39e-04 (sigma_tot <= 5 b, MC chords)
+  306 entries -> expected interactions <= 0.165; Poisson P(none) >= 0.85
+  Zero deposited energy is the EXPECTED outcome for bare He-3 in a fast field.
+
+Thermal test (0.0253 eV, chord = diameter 1.4 cm): Sigma = 0.534 /cm, capture probability 0.527
+  mean free path 1.87 cm; 10 000 neutrons -> 5265 +- 50 captures
+
+He-3(n,p)T at rest: Q = 0.764 MeV -> E_p = 0.573 MeV, E_t = 0.191 MeV (wall-effect edges)
+
+Placeholder spectrum: 43 bins, mean energy 3.890 MeV (exact), sampled 3.886 MeV
+  (the ISO 8529-1 Am-Be reference spectrum has a mean of about 4.2 MeV and several peaks;
+   the placeholder must be replaced by an ISO 8529-1 or source-specific spectrum)

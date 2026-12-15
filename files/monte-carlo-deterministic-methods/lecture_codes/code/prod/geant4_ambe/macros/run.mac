@@ -1,0 +1,9 @@
+# Full model (mode full): source, capsule and detectors.
+#   ./build/neutron_capsule macros/run.mac --mode full
+# The run manager is initialised in main(); do not add /run/initialize here.
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 1234567 7654321
+/run/beamOn 100000

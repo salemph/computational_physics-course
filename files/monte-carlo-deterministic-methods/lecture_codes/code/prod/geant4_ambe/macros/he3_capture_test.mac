@@ -1,0 +1,11 @@
+# Controlled He-3 capture test (mode he3test): detectors only, 0.0253 eV neutrons
+# from the origin aimed at the centre of N_D1 (chord 1.4 cm through the gas).
+#   ./build/neutron_capsule macros/he3_capture_test.mac --mode he3test
+# Expected: about 52 % of the neutrons captured in N_D1 (He-3(n,p)T, Q = 0.764 MeV),
+# heavy-charged energy deposition per capture <= 0.764 MeV (wall effect below).
+/control/verbose 1
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 1234567 7654321
+/run/beamOn 10000
