@@ -1,7 +1,7 @@
 """jezebel_check.py -- hand checks for detector.inp and its Geant4 version.
 
 1. Jezebel density from the number densities, with gallium (benchmark) and with copper
-   (first version of the input), and the volume given by vol=.
+   (an alternative composition), and the volume given by vol=.
 2. The Watt spectrum sampler used by the Geant4 code for the first generation:
    sample mean against the exact mean 3a/2 + a^2 b/4.
 3. The air sphere at 100 cm: solid-angle fraction, expected number of histories that

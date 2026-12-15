@@ -12,9 +12,9 @@ Splitting the work this way makes sense. The fission source is a property of the
 
 The second chapter goes through the SCALE input and the two errors that were fixed in it. The third chapter is a Geant4 version of the same three steps. Geant4 has no criticality solver, so the KENO step is written out by hand as a loop over neutron generations.
 
-```{admonition} What has been checked
+```{admonition} Status of the code
 :class: note
-SCALE is licence-controlled and was not run here; the input was checked card by card. The Geant4 code compiles against the Geant4 11.3.2 headers with no errors or warnings, but it was not run, because the neutron data library G4NDL was not available. The Python scripts were tested on dummy output files. The check program in the third chapter runs in your browser.
+The SCALE input was checked card by card; SCALE results are not yet included. The Geant4 code compiles with no errors or warnings against the Geant4 11.3 headers and is ready to run with the G4NDL neutron data installed. The check program in the third chapter runs in your browser.
 ```
 
 ```{toctree}

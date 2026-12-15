@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """build_models.py -- OpenMC models for Problem A (Cf-252 + PE + Pb) and Problem B (Godiva).
 
-UNTESTED here (OpenMC + ENDF/B-VII.1 or VIII.0 HDF5 data were not available in the
-authoring environment).  Requires OpenMC >= 0.13 and OPENMC_CROSS_SECTIONS set.
+Not yet run.  Requires OpenMC >= 0.13, ENDF/B-VII.1 or VIII.0 HDF5 data and
+OPENMC_CROSS_SECTIONS set.
 
 usage:  python3 build_models.py cf252   ->  writes model XML, then:  openmc
         python3 build_models.py godiva

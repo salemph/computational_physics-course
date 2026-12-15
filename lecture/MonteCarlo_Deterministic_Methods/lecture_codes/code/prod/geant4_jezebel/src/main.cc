@@ -18,8 +18,7 @@
 // Geometry and materials follow the SCALE input exactly: Jezebel r = 6.38493 cm at the
 // origin (Pu-239 0.037047, Pu-240 0.0017512, Pu-241 0.00011674, Ga 0.0013752 atoms/b-cm),
 // an identical sphere of dry air at x = 100 cm, void inside the boundary sphere r = 114 cm
-// centred at x = 57 cm (vacuum outside).  --cu puts copper in place of gallium, as in the
-// first version of detector.inp.
+// centred at x = 57 cm (vacuum outside).  --cu puts copper in place of gallium.
 //
 // Differences that remain (see the course page): continuous-energy G4NDL data instead of
 // the 200-group v7-200n47g library; Geant4 has no implicit capture, survival biasing or

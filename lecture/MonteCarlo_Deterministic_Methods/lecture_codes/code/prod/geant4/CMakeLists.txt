@@ -1,5 +1,5 @@
 # Geant4 application "nsrc": Problem A (Cf-252 + PE + Pb) and Problem B (Godiva)
-# UNTESTED in the authoring environment.  Requires Geant4 >= 11.0 built with
+# Not yet run.  Requires Geant4 >= 11.0 built with
 # GEANT4_INSTALL_DATA=ON (G4NDL neutron data) .
 #   mkdir build && cd build && cmake .. && make -j
 #   ./nsrc runA.mac      ./nsrc runB.mac

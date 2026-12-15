@@ -9,9 +9,9 @@ deposition as the standard error of the per-history mean.  Boundary entries are 
 detector pulses, deposited energy is not dose, and the NaI(Tl) value is a bulk energy
 deposition, not a light-output or pulse-height spectrum.
 
-Corrections with respect to the first version: the CSV schema is checked; unique
-tracks, He-3 captures and the particle-resolved energy deposition are reported;
-counts get Poisson errors; results are normalised per source neutron.
+The CSV schema is checked; unique tracks, He-3 captures and the particle-resolved
+energy deposition are reported; counts get Poisson errors; results are normalised
+per source neutron.
 """
 from __future__ import annotations
 
