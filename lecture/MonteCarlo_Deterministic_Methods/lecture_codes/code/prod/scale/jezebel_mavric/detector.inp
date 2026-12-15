@@ -1,29 +1,20 @@
 '===============================================================================
-' detector.inp -- Jezebel (PU-MET-FAST-001) fission source -> air "detector" sphere
-'   CSAS6/KENO-VI  : k-eff + fission-source mesh tally (read grid 1, cds=yes)
-'   MT2MSM         : KENO fission-source map -> MAVRIC mesh source (.msm)
-'   MAVRIC/Monaco  : fixed-source transport to a sphere of dry air at x = 100 cm
+' detector.inp - Jezebel (PU-MET-FAST-001) and a small sphere of air at x = 100 cm
+'   CSAS6/KENO-VI : k-eff and the fission source on a mesh (read grid 1, cds=yes)
+'   MT2MSM        : turns the KENO fission-source map into a MAVRIC mesh source
+'   MAVRIC/Monaco : fixed-source run from that mesh source to the air sphere
 '
-' Review (course site, Dec 2026): the input is consistent; no syntax change was needed.
-'  - vol=1090.3277 cm3 = 4/3 pi 6.38493**3                                   (checked)
-'  - boundary sphere 53 (r=114, centre x=57) spans x = -57 ... 171 cm and contains
-'    Jezebel (|x| <= 6.38) and the detector (93.6 ... 106.4)                 (checked)
-'  - grid 1 (12x12x12 over -7...7 cm) covers Jezebel (r = 6.38 cm)          (checked)
-'  - nst=6 with tfx=tfy=tfz=0, lnu=80000 = npg: all first-generation neutrons at
-'    the centre; nsk=25 skipped generations, 1500 active generations     (checked)
-'  - regionTally unit=1 region=2 is the 2nd media card = the air sphere      (checked)
-'  - MAVRIC: noFissions is required (the KENO fission source already contains
-'    the multiplication); strength=1.0 -> tallies per fission-source neutron.
-'  - The biasing block (windowRatio only) has no effect on its own: without an importanceMap
-'    block there are no weight windows and Monaco runs analog.  Analog is adequate
-'    here: the sphere subtends r**2/(4 d**2) = 1.0e-3 of the source, i.e. ~1e5 of the
-'    1e8 histories reach it (flux error ~0.3 %).  For CADIS add read definitions +
-'    read importanceMap as in the MAVRIC manual.
-'  - cu 0.0013752 stands for the GALLIUM of PU-MET-FAST-001 (Ga number density);
-'    use ga (or ga-69/ga-71, 60.1/39.9 %) if the library has it [VERIFY], or state
-'    the substitution when quoting k-eff.  Small effect on k.
-'  - [VERIFY] file names fissionSource.3dmap / .msm against your SCALE version
-'    (6.2 / 6.3 manual, MT2MSM chapter).
+' Changes from the first version (15 Dec 2026):
+'   - the 0.0013752 atoms/b-cm is the gallium of the benchmark; it was entered
+'     as cu. Changed to ga in both composition blocks.
+'   - the biasing block held only windowRatio=3.0, which does nothing without an
+'     importance map. Removed. Monaco runs analog: about 1e5 of the 1e8
+'     histories reach the sphere, enough for a flux error of a few 0.1 %.
+' Checked and unchanged: vol= values, the boundary sphere (x = -57...171 cm),
+' the mesh (covers r = 6.385 cm), start data, region 2 = the air sphere,
+' noFissions (the KENO source already contains the multiplication).
+' If your SCALE version names the mesh files differently, adjust
+' fissionSource.3dmap / fissionSource.msm below.
 '===============================================================================
 ' KENO-VI Criticality Calculation
 '===============================================================================
@@ -37,7 +28,7 @@ read composition
     pu-239 1 0 0.037047   end
     pu-240 1 0 0.0017512  end
     pu-241 1 0 0.00011674 end
-    cu     1 0 0.0013752  end
+    ga     1 0 0.0013752  end
     dry-air    5 1.0     293.0 end
 end composition
 
@@ -120,7 +111,7 @@ read composition
     pu-239 1 0 0.037047   end
     pu-240 1 0 0.0017512  end
     pu-241 1 0 0.00011674 end
-    cu     1 0 0.0013752  end
+    ga     1 0 0.0013752  end
     dry-air    5 1.0     293.0 end
 end composition
 
@@ -172,12 +163,6 @@ read parameters
     noFissions
 end parameters
 
-'-------------------------------------------------------------------------------
-' Biasing Block -- inert without an importanceMap block (analog Monaco run)
-'-------------------------------------------------------------------------------
-read biasing
-    windowRatio=3.0
-end biasing
 
 end data
 end

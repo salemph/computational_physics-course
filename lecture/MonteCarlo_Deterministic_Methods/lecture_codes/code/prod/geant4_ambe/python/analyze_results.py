@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Summarise the detector CSV files of one run (mode full, stageB or he3test).
+"""Summarise the detector CSV files of one run (mode full or he3test).
 
     python3 python/analyze_results.py --results results/full --source-histories 100000
-    python3 python/analyze_results.py --results results/stageB   # reads Stage A meta data
 
 Every quantity is reported PER SOURCE HISTORY with its statistical uncertainty:
 counts (entries, unique tracks, He-3 captures) as Poisson sigma = sqrt(n)/N, energy
@@ -12,9 +11,7 @@ deposition, not a light-output or pulse-height spectrum.
 
 Corrections with respect to the first version: the CSV schema is checked; unique
 tracks, He-3 captures and the particle-resolved energy deposition are reported;
-counts get Poisson errors; for Stage B the normalisation is the number of Stage A
-source histories (not the number of replayed events); missing rows (events in which a
-detector saw nothing are still written, but a truncated file is detected) are flagged.
+counts get Poisson errors; results are normalised per source neutron.
 """
 from __future__ import annotations
 
@@ -47,12 +44,7 @@ def source_histories(results, given):
         return int(given)
     meta = results / "run_metadata.json"
     if meta.exists():
-        m = json.loads(meta.read_text())
-        if m.get("mode") == "stageB":
-            ps = Path(m["phase_space"])
-            ps = ps if ps.is_absolute() else results.parents[1] / ps
-            return int(json.loads(Path(str(ps) + ".meta.json").read_text())["source_histories"])
-        return int(m["events"])
+        return int(json.loads(meta.read_text())["events"])
     raise SystemExit("Give --source-histories (number of source neutrons).")
 
 

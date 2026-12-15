@@ -1,0 +1,7 @@
+# Verbosity and seeds only: main() runs the generations (--mode keff) or the batches
+# (--mode fixed).  Same macro for both stages; change the seeds for an independent run.
+/control/verbose 1
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 20080729 1

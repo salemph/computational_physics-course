@@ -42,12 +42,23 @@ exercise-set-04-four-short-programs-to-remember/index
 ```
 
 ```{toctree}
-:caption: Case study: Am–Be source and detectors (SCALE and Geant4)
+:caption: Case study 1: Am–Be source in a lead capsule (Geant4)
 :maxdepth: 2
 :titlesonly:
 
-ambe-case-study-01-overview/index
-ambe-case-study-02-scale-jezebel-fission-source-to-an-air/index
-ambe-case-study-03-geant4-am-be-source-lead-capsule-and/index
-ambe-case-study-04-limitations-and-next-steps/index
+ambe-case-study-01-the-am-be-problem/index
+ambe-case-study-02-why-the-he-3-tubes-recorded-no-energy/index
+ambe-case-study-03-errors-found-in-the-code-and-the-fixes/index
+ambe-case-study-04-before-using-the-results/index
+```
+
+```{toctree}
+:caption: Case study 2: Jezebel with a detector (SCALE and Geant4)
+:maxdepth: 2
+:titlesonly:
+
+jezebel-case-study-01-the-jezebel-problem/index
+jezebel-case-study-02-the-scale-input/index
+jezebel-case-study-03-the-same-problem-in-geant4/index
+jezebel-case-study-04-jezebel-exercises/index
 ```

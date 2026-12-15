@@ -1,191 +1,88 @@
 ---
-title: "Case Study — Am–Be Source, Lead Capsule and Detectors: SCALE and Geant4"
+title: "Case Study 1 — Am–Be Source in a Lead Capsule with He-3 and NaI Detectors (Geant4)"
 ---
 
-# Overview
+# The Am–Be Problem
 
-This case study reviews and corrects two production-code projects and puts them side by side:
+An Am–Be neutron source sits at the centre of a small lead capsule. Three detector stations are placed 15 cm away, at 0°, 120° and 240°, and each station holds a He-3 gas tube and a NaI(Tl) crystal side by side. The model was written in Geant4 11.4.1 with the `QGSP_BIC_HP` physics list and run for 100,000 source neutrons.
 
--   a **SCALE** input (`detector.inp`) that chains **CSAS6/KENO-VI → MT2MSM → MAVRIC**: a $k$-eigenvalue calculation of the Jezebel plutonium sphere collects the fission source on a mesh, MT2MSM converts it into a mesh source, and MAVRIC transports that source to a small sphere of air 100 cm away;
--   a **Geant4** application of an **Am–Be neutron source in a lead capsule** seen by three He-3 and three NaI(Tl)-equivalent detectors, with a staged *source → phase space → detector* workflow that borrows the architecture of the SCALE chain.
+The run finished without problems, but one result looked wrong: 306 neutrons entered the three He-3 tubes and not one of them left any energy. This case study goes through the code, finds out why, fixes the errors that turned up along the way and lists what still has to be done before the model can be compared with a measurement.
 
-Both follow the plan of the production-code chapter of the lecture notes (Chapter 7): what the code computes, how the input is built, what was wrong, how it was fixed, and how the result must be checked before it is believed.
-
-```{admonition} Status of the codes
+```{admonition} What has been checked
 :class: note
-The SCALE input was checked card by card; it is consistent and needed no syntax change (comments were added; one modelling substitution — gallium entered as copper — is flagged). The Geant4 sources were **compiled** (syntax and type check, `g++ -std=c++17 -Wall -Wextra`) against the Geant4 11.3.2 headers with zero errors and zero warnings — the original phase-space writer did **not** compile. Neither code could be **run** here: SCALE is licence-controlled and the Geant4 neutron data (G4NDL) were not available. The Python scripts were run on synthetic output files, and the independent check in "Why the He-3 volumes recorded zero energy" runs in your browser.
+All the C++ was compiled against the Geant4 11.3.2 headers (`g++ -std=c++17 -Wall -Wextra`) with no errors or warnings. The program could not be run here because the Geant4 neutron data (G4NDL) were not available, so the Geant4 numbers on these pages are the ones from the original run. The Python scripts were tested on dummy output files, and the check program on the second page runs in your browser.
 ```
-
-## The staged workflow in SCALE and in Geant4
-
-The SCALE chain separates *where the neutrons come from* from *how they reach the detector*. Geant4 has no criticality solver, so the analogue is architectural, not literal:
-
-| SCALE stage | role | Geant4 analogue in this project |
-|---|---|---|
-| CSAS6 / KENO-VI | $k$-eigenvalue calculation; fission source collected on `read grid 1` (`cds=yes`) | **Stage A** (`--mode stageA`): Am–Be source and lead capsule only; every particle leaving the outer capsule surface is recorded and killed |
-| MT2MSM | converts the KENO fission-source map into a mesh source file (`.msm`) | **phase-space file**: particle, energy, position, direction, time, weight, event and track IDs, creator process; side-car `.meta.json` with the number of source histories |
-| MAVRIC / Monaco | fixed-source transport with `noFissions`, region tally in the air sphere | **Stage B** (`--mode stageB`): detectors only; the phase space is replayed, one Geant4 event per Stage A source event |
-
-The hand-off is exact only if the file keeps **everything** the downstream transport needs: an energy histogram alone would lose the position–direction correlation of the leaking particles, and replaying one record per event would break the correlation between particles that left the capsule together. The normalisation is per *source* history of the first stage (KENO: per fission neutron; Stage A: per Am–Be neutron), never per record of the second stage.
-
-**When not to stage.** For a compact problem in which source and detectors sit in one geometry, a single run (`--mode full`) is simpler and has no hand-off error. Staging pays when the source stage is expensive or one source is reused for many detector or shielding configurations — and it neglects particles that leave the capsule, scatter in the detectors and come back into the capsule (here a negligible effect: the detectors subtend about $10^{- 3}$ of the solid angle each).
-
-## Summary of the review
-
-| item | finding | action |
-|---|---|---|
-| SCALE `detector.inp` | consistent: volumes, boundary, grid, start data, region numbering, `noFissions` checked; gallium of the benchmark entered as `cu` | comments added; Ga substitution flagged; no syntax change |
-| SCALE `read biasing` | `windowRatio` alone has no effect without an importance map (analog run); analog is adequate here | documented |
-| Geant4 spectrum reader | the file starts with four `#` lines and a header; the reader discarded one line and called `std::stod("energy_MeV")` → the program stopped before the first event | robust reader: comments, blanks and text lines skipped; energies must increase |
-| Geant4 spectrum sampling | 43 discrete energies (delta functions) | histogram sampling inside each bin |
-| He-3 density | 0.000537 g/cm³ is 4 atm at **0 °C**; the material was declared at 20 °C | ideal-gas density 0.000502 g/cm³ at 293.15 K |
-| **He-3: 306 entries, 0 MeV** | not a scoring bug: bare He-3 is almost transparent to fast neutrons (≤ 0.17 expected interactions) | proven in "Why the He-3 volumes recorded zero energy"; `he3test` mode (thermal beam) added |
-| scoring | entries, unique particles and energy deposit were mixed | separate tallies: entries, unique tracks, He-3(n,p)T captures, $E_{dep}$ split by heavy charged / e± / other |
-| `PhaseSpaceWriter` | did not compile (`G4VProcess` incomplete); `event_id` always 0; recorded *entry into* the volume, not exit; could double count | rewritten: exit through the outer surface, real event ID, kill at surface, meta data |
-| `PhaseSpacePrimaryGenerator` | one row per event (correlations lost) | rows grouped by `event_id`, weights kept, errors with line numbers |
-| `run_simulation.py` | overwrote the hand-written `macros/run.mac` | macros generated in `build/`, logs and seeds kept, staged mode automated |
-| `analyze_results.py`, `check_phase_space.py` | no schema checks, no uncertainties, no capture tally | schema checks, Poisson/standard errors per source history, surface/direction/grouping checks |
-
-# SCALE: Jezebel Fission Source to an Air Detector
-
-## The input, block by block
-
-**CSAS6 (KENO-VI).** Jezebel is a bare sphere of δ-phase plutonium, radius 6.38493 cm, number densities (atoms/b·cm) Pu-239 0.037047, Pu-240 0.0017512, Pu-241 0.00011674, and 0.0013752 for the gallium of the δ-phase alloy — entered in the input as **copper** (`cu`). The geometry holds three spheres in `global unit 1`: region 51 (Jezebel, mixture 1), region 52 (an identical sphere of `dry-air`, mixture 5, centred at $x = 100$ cm — the *detector*), and the void region 53 − 52 − 51 bounded by sphere 53 of radius 114 cm centred at $x = 57$ cm. The `vol=` entries give KENO the exact region volumes ($\frac{4}{3}\pi\, 6.38493^{3} = 1090.33$ cm³) for the flux-per-volume edits. `gen=1525 npg=80000 nsk=25` runs 1500 active generations of 80 000 neutrons ($1.2 \times 10^{8}$ active histories); `nst=6` with `tfx=tfy=tfz=0` and `lnu=80000` starts every neutron of the first generation at the centre. `read grid 1` (12 × 12 × 12 cells over $-7 \le x,y,z \le 7$ cm) and `cds=yes` collect the fission source on a mesh that covers the whole sphere.
-
-**MT2MSM.** Reads `fissionSource.3dmap` and writes the mesh source `fissionSource.msm` (positional input: map file, then the options `1 −1 1`, then the output file — see the MT2MSM chapter of the SCALE manual for their meaning in your version).
-
-**MAVRIC.** The same materials and geometry; the source is the mesh source, sampled only in mixture 1 (`mixture=1 allowResampling`), strength 1, so every tally is **per fission-source neutron**. `noFissions` is essential: the KENO source already contains the multiplication, and letting Monaco create fission neutrons again would count it twice. `regionTally 1` with `unit=1 region=2` is the flux in the second `media` card — the air sphere. $10^{8}$ histories (10 batches of $10^{7}$). The final `=shell` block copies the mesh source back to the run directory.
-
-## Review findings
-
-The input was checked against the geometry and the numbers it implies:
-
--   **Containment.** Sphere 53 spans $-57 \le x \le 171$ cm and $|y|,|z| \le 114$ cm; Jezebel ($|x| \le 6.4$) and the detector ($93.6 \le x \le 106.4$) are inside. ✓
--   **Mesh.** The grid half-width 7 cm exceeds the radius 6.385 cm. ✓
--   **Region numbering.** Region 2 of unit 1 is the second `media` card, the air sphere. ✓
--   **Biasing.** The `read biasing` block contains only `windowRatio=3.0`. Without a `read importanceMap` block there are no weight windows, so this line has no effect and Monaco runs **analog**. This is acceptable: the detector subtends a fraction
-$$\frac{\pi r^{2}}{4\pi d^{2}} = \frac{r^{2}}{4d^{2}} = \frac{6.385^{2}}{4 \times 100^{2}} = 1.0 \times 10^{- 3}$$
-of the leaking neutrons, so about $10^{5}$ of the $10^{8}$ histories cross it and the flux has a relative error of a few tenths of a per cent. For a detector further away or behind a shield, add `read definitions` (location, response, `gridGeometry`) and `read importanceMap` (adjoint source at the detector) to run CADIS, as in the MAVRIC manual.
--   **Gallium entered as copper.** In the ICSBEP evaluation PU-MET-FAST-001, 0.0013752 atoms/b·cm is the number density of **gallium**; the input uses `cu` at that density. The effect on $k_{eff}$ is small (about 1 wt % of a medium-mass element in a fast spectrum), but it is a deviation from the benchmark model: use `ga` (or `ga-69`/`ga-71` in the natural ratio 60.1/39.9) if your library provides it \[VERIFY\], or state the substitution when quoting $k_{eff}$.
--   **Library.** `v7-200n47g` is a coupled neutron–gamma library, as MAVRIC requires; KENO uses the same multigroup data, so the two stages are consistent.
--   **To verify for your SCALE version** \[VERIFY\]: the names of the mesh-tally and mesh-source files (`fissionSource.3dmap`, `fissionSource.msm`) and the meaning of the three MT2MSM options.
-
-**Listing —** `prod/scale/jezebel_mavric/detector.inp`
-
-{{CODE:text:../lecture_codes/code/prod/scale/jezebel_mavric/detector.inp}}
-
-# Geant4: Am–Be Source, Lead Capsule and Detectors
 
 ## Geometry, materials and source
 
-| component | model |
+| part | model |
 |---|---|
-| world | 1 m air box (`G4_AIR`) |
-| capsule | lead (`G4_Pb`) cylindrical shell, cavity $R = 2.5$ cm, $H/2 = 5.0$ cm; outer $R = 3.0$ cm, $H/2 = 5.5$ cm; the cavity is air of the mother volume |
-| stations | 0°, 120°, 240° in the $xy$-plane, radius 15 cm |
-| He-3 detector | pure He-3, 4 atm, 293.15 K, $\rho = 0.000502$ g/cm³ ($n = 1.00 \times 10^{20}$ cm⁻³); cylinder $r = 0.7$ cm, $H/2 = 1.0$ cm, axis $z$; centre displaced by −1 cm tangentially |
-| NaI(Tl) detector | NaI + 0.1 % Tl by mass, 3.67 g/cm³, same cylinder, displaced by +1 cm (surface gap 0.6 cm) |
-| source | point, isotropic, neutrons only; energy from `data/ambe_spectrum.csv` sampled as a histogram |
-| physics | `QGSP_BIC_HP` (G4NDL high-precision neutrons below 20 MeV) |
+| world | 1 m box of air (`G4_AIR`) |
+| capsule | lead shell with closed ends; cavity radius 2.5 cm and half-height 5.0 cm, outside radius 3.0 cm and half-height 5.5 cm. The cavity is filled with the air of the world volume |
+| stations | 0°, 120° and 240° in the $xy$-plane, 15 cm from the centre |
+| He-3 tube | pure He-3 at 4 atm and 293.15 K, 0.000502 g/cm³ ($1.00 \times 10^{20}$ atoms/cm³); cylinder of radius 0.7 cm and half-length 1.0 cm along $z$, shifted 1 cm sideways |
+| NaI(Tl) crystal | NaI with 0.1 % Tl by mass, 3.67 g/cm³; same cylinder, shifted 1 cm the other way (0.6 cm gap between the two) |
+| source | point at the centre, isotropic, neutrons only, energies from `data/ambe_spectrum.csv` |
+| physics | `QGSP_BIC_HP`, with the high-precision G4NDL neutron data below 20 MeV |
 
-The spectrum file is an explicitly labelled **placeholder** (mean 3.89 MeV), not the ISO 8529-1 Am–Be reference spectrum (mean energy about 4.2 MeV, several broad peaks). An Am–Be source also emits the 4.44 MeV photon of ¹²C\* and the 59.5 keV line of Am-241; both are absent, so the NaI volumes see only photons produced by neutron interactions.
+The spectrum file is a placeholder written for testing. Its mean energy is 3.89 MeV, while the ISO 8529-1 reference spectrum for Am–Be has a mean of about 4.2 MeV and several broad peaks. A real Am–Be source also emits the 4.44 MeV gamma from carbon-12 and the 59.5 keV line of Am-241. Neither is in the model, so the only photons the NaI crystals see come from neutron reactions.
 
-## Why the He-3 volumes recorded zero energy
+## Results of the 100,000-event run
 
-The 100 000-event run reported 306 neutron entries into the three He-3 volumes and exactly 0 MeV deposited in them, while the NaI volumes collected 6.28 MeV in 55 events. The review listed possible causes — wrong material, missing data, scoring error. The numbers say it is none of these: **the detectors are bare**.
+| detector | neutron entries | gamma entries | energy deposited | events with energy |
+|---|---|---|---|---|
+| N_D1 (He-3) | 113 | 6 | 0 MeV | 0 |
+| N_D2 (He-3) | 95 | 2 | 0 MeV | 0 |
+| N_D3 (He-3) | 98 | 6 | 0 MeV | 0 |
+| G_D1 (NaI) | 111 | 7 | 2.054 MeV | 18 |
+| G_D2 (NaI) | 114 | 5 | 1.872 MeV | 18 |
+| G_D3 (NaI) | 104 | 8 | 2.350 MeV | 19 |
 
-The neutrons that reach the detectors are fast: the source emits above 0.125 MeV, and lead ($A = 207$) loses at most $4A/(A + 1)^{2} \approx 2\%$ of the energy per elastic collision. The probability that a neutron crossing a chord $\ell$ of gas interacts is
+There were 670 entries in all: 635 neutrons, 34 gammas and one electron. The two output files agree with each other. The names N_D and G_D refer to the detector volume, not to the particle, so a neutron entering G_D1 is counted there. An "entry" is a crossing of the surface: a particle that leaves and comes back is counted twice.
+
+# Why the He-3 Tubes Recorded No Energy
+
+## Working it out
+
+When He-3 captures a neutron, ³He(n,p)³H, the proton and triton share 0.764 MeV and most of it stays in the gas. So the real question is whether any captures should have happened.
+
+There were several possible explanations: a wrong He-3 material, missing neutron data, a misplaced volume, a scoring bug, or simply too few interactions. Reading the code rules out the first four. He-3 is defined as a pure ³He element (only its density was slightly off, see the next chapter), the tubes are where the report says, and the energy deposit is summed over every step inside them.
+
+That leaves the physics. The neutrons that reach the tubes are fast. The source emits nothing below 0.125 MeV, a neutron loses at most $4A/(A + 1)^{2} \approx 2\%$ of its energy in an elastic collision with lead ($A = 207$), and there is no moderator anywhere in the model. For a neutron crossing a path $\ell$ through the gas, the chance of an interaction is
+
 $$P = 1 - e^{- n\sigma\ell} \approx n\sigma\ell .$$
-With $n = 1.0 \times 10^{20}$ cm⁻³, a mean chord $\ell \approx 1.07$ cm (from the ray tracing below) and a *generous* upper bound $\sigma \le 5$ b for the total He-3 cross section above 0.1 MeV, $P \le 5.4 \times 10^{- 4}$. The 306 entries therefore give at most 0.17 expected interactions, and the probability of seeing none is about 85 % or more. Zero is the expected answer.
 
-For thermal neutrons the picture reverses: $\sigma_{n,p}(0.0253\ \text{eV}) = 5333$ b gives $\Sigma = 0.53$ cm⁻¹ and a mean free path of 1.9 cm, so a thermal neutron crossing the 1.4 cm diameter is captured with probability 0.53. That is the **controlled He-3 test** asked for by the review, now built in as `--mode he3test`: a 0.0253 eV pencil beam from the origin to the centre of N_D1 must give about 5 200–5 300 captures in 10 000 events (5 270 ± 50 in the gas; the 15 cm of air remove less than 1 % of the beam), each depositing at most $Q = 0.764$ MeV (proton 0.573 MeV + triton 0.191 MeV; less when one of them reaches the wall). If it does not, the He-3 material or the neutron data are wrong; if it does, the zero in the full run is physics.
+Take $n = 1.00 \times 10^{20}$ cm⁻³, an average path of 1.07 cm (from the ray tracing below) and a deliberately high cross section of 5 b. Then $P \le 5.4 \times 10^{- 4}$ per neutron. Over 306 entries that is at most 0.17 interactions, so zero is what you should see at least 85 % of the time.
 
-The program below checks all of this without Geant4: the gas density, a straight-ray Monte Carlo of the detector entries (which reproduces the reported 95–114 entries per detector), the interaction bound, the thermal capture probability, the reaction kinematics and the mean of the placeholder spectrum. Press **▶ Run**; the arguments are the number of histories and the seed.
+Thermal neutrons behave very differently. At 0.0253 eV the capture cross section is 5333 b, which gives $\Sigma = 0.53$ cm⁻¹ and a mean free path of 1.9 cm. A thermal neutron crossing the 1.4 cm tube along a diameter is captured about half the time. This is the basis of the new capture test (`--mode he3test`). It sends 10,000 thermal neutrons from the centre at N_D1 and should give 5,200 to 5,300 captures; the 15 cm of air takes out less than 1 % of the beam. Each capture deposits up to 0.764 MeV: 0.573 MeV for the proton and 0.191 MeV for the triton, less when one of them reaches the wall. If the test fails, something is wrong with the He-3 material or the neutron data. If it passes, the zero in the full run is simply physics.
+
+The program below does all of these checks without Geant4. It works out the gas density, traces straight lines from the source to count how many neutrons should enter each detector (about 99 per 100,000, against 95 to 114 in the run), and works out the interaction limit, the thermal capture probability, the reaction energies and the mean of the placeholder spectrum. Press **▶ Run**. The arguments are the number of histories and the random seed.
 
 **Listing —** `ambe/ambe_he3_check.py`
 
 {{CODE:python:../lecture_codes/code/ambe/ambe_he3_check.py}}
 
-**Consequence for the model.** A He-3 *counter* for an Am–Be field is always used inside a moderator (typically 2–5 cm of polyethylene), which slows the neutrons to thermal energies where the 5333 b cross section acts. To model a neutron detector, add a polyethylene sleeve (with the `G4_POLYETHYLENE` material and the thermal-scattering physics `G4ThermalNeutrons` for `TS_H_of_Polyethylene`, as in the Chapter 7 Geant4 example) and move the NaI volumes so the sleeves do not overlap them.
+## What this means for the model
 
-## Corrections to the application
+A He-3 counter used with an Am–Be source always sits inside a moderator, usually 2 to 5 cm of polyethylene, which slows the neutrons down to the energies where the 5333 b cross section works. To model a real counter, put a polyethylene sleeve around each tube (`G4_POLYETHYLENE`, with the `G4ThermalNeutrons` thermal-scattering physics for `TS_H_of_Polyethylene`, as in the Geant4 example of Chapter 7), and move the NaI crystals so the sleeves do not overlap them.
 
-1.  **Spectrum reader (blocking).** The file has four comment lines and a header. The original reader skipped one line, then `std::stod("energy_MeV")` threw `std::invalid_argument`; `main()` caught it and stopped before the first event. The new reader skips blank, `#` and non-numeric lines, requires strictly increasing energies and non-negative weights, and prints the number of bins and the mean energy.
-2.  **Spectrum sampling.** The table was sampled as 43 delta functions. It is now a histogram: bin edges half-way between the centres, the bin chosen from the cumulative distribution (`std::upper_bound`, so zero-weight bins are never chosen) and the energy uniform inside the bin.
-3.  **He-3 density.** Computed from $\rho = PM/(RT)$ at the declared 4 atm and 293.15 K.
-4.  **Scoring.** Per event and detector: neutron, gamma and other boundary entries; **unique tracks** (a track that leaves and re-enters counts once); **He-3(n,p)T captures** (a neutron step in a He-3 volume whose secondaries include a proton and a triton; incident energy, position and process written to `he3_captures.csv`); deposited energy in total and split into heavy charged particles (p, t, ions), e⁻/e⁺ and other. Crossing records carry the track ID, the entry (post-step) energy and the weight.
-5.  **Modes and metadata.** One geometry code for the four modes, so volume names and dimensions cannot drift; `run_metadata.json` records the mode, number of events, Geant4 version, physics list and inputs.
+# Errors Found in the Code and the Fixes
+
+## The changes to main.cc
+
+1.  **Spectrum reader.** This was the most serious error, because it stopped the program. The spectrum file starts with four comment lines and a header line. The reader skipped only the first line and then tried to read the text `energy_MeV` as a number. `std::stod` threw an exception and `main()` stopped before the first event. The new reader skips comments, blank lines and text, checks that the energies increase and that no weight is negative, and prints the number of bins and the mean energy.
+2.  **Spectrum sampling.** Each listed energy was used as an exact value, so only 43 different energies were ever produced. The values are now treated as bin centres, with bin edges half-way between them. A bin is chosen from the cumulative distribution and the energy is sampled within it. `std::upper_bound` is used, so an empty bin can never be picked.
+3.  **He-3 density.** 0.000537 g/cm³ is the density of He-3 at 4 atm and 0 °C, but the material was declared at 293.15 K. The density is now worked out from $\rho = PM/(RT)$ at the declared pressure and temperature, which gives 0.000502 g/cm³.
+4.  **Scoring.** Entries, distinct particles and deposited energy were mixed together, and captures were not counted. For each event and detector the code now writes the entries by particle type, the number of distinct tracks (a particle that re-enters counts once), the number of He-3(n,p)T captures, and the deposited energy split into heavy charged particles (protons, tritons, ions), electrons and positrons, and the rest. A capture is a neutron step in a He-3 volume that produces a proton and a triton. Each one is also listed in `he3_captures.csv` with the neutron energy and the position. The energy of an entering particle is now taken at the surface, and each crossing record carries the track number.
+5.  **Capture test and run record.** The thermal-beam test uses the same geometry code as the full model, so names and sizes cannot drift apart. Every run writes `run_metadata.json` with the mode, number of events, Geant4 version, physics list and input files.
 
 **Listing —** `prod/geant4_ambe/src/main.cc`
 
 {{CODE:text:../lecture_codes/code/prod/geant4_ambe/src/main.cc}}
 
-## The staged workflow: phase-space writer and replay
+## The Python scripts
 
-**Stage A** records a particle when a step ends on a geometry boundary, starts in the lead (`LeadCapsulePV`), and ends on the **outer** surface ($\rho = 3.0$ cm or $|z| = 5.5$ cm within 1 µm). The test on the surface matters: the cavity belongs to the mother volume, so a particle leaving the lead *inwards* also passes from the capsule to the world. The particle is then killed, so each outgoing particle is written once and the file is a true outward surface source. At the end of the run `phase_space.csv.meta.json` stores the number of source histories $N_{A}$.
-
-**Stage B** reads the file and puts all rows with the same `event_id` into one Geant4 event, one primary vertex per row, with the recorded energy, position, direction, time and weight. It must be run with `/run/beamOn` equal to the number of events with records (the controller does this), and every tally is divided by $N_{A}$:
-$$\text{tally per Am–Be neutron} = \frac{1}{N_{A}}\sum_{\text{Stage B events}} \text{score}.$$
-
-**Validation of the hand-off.** Before Stage B is trusted, compare it with `--mode full` at equal $N_{A}$: entries, unique tracks and NaI deposition per source neutron must agree within the combined statistical errors. The only physics left out by staging is the return of particles from the detectors into the capsule.
-
-**Listing —** `prod/geant4_ambe/include/PhaseSpaceWriter.hh`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/include/PhaseSpaceWriter.hh}}
-
-**Listing —** `prod/geant4_ambe/src/PhaseSpaceWriter.cc`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/src/PhaseSpaceWriter.cc}}
-
-**Listing —** `prod/geant4_ambe/include/PhaseSpacePrimaryGenerator.hh`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/include/PhaseSpacePrimaryGenerator.hh}}
-
-**Listing —** `prod/geant4_ambe/src/PhaseSpacePrimaryGenerator.cc`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/src/PhaseSpacePrimaryGenerator.cc}}
-
-## Build, run and validate
-
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
-python3 python/run_simulation.py --mode he3test --events 10000     # 1. capture test first
-python3 python/run_simulation.py --mode full    --events 100000    # 2. single stage
-python3 python/run_simulation.py --mode staged  --events 100000    # 3. Stage A + B
-```
-
-The validation sequence, in order:
-
-1.  **He-3 capture test** — about 52 % captures in N_D1, heavy-charged deposition ≤ 0.764 MeV with wall-effect shoulders near 0.191 and 0.573 MeV.
-2.  **Geometry** — `checkOverlaps` is on for every placement; read the log for overlap warnings; visualise once.
-3.  **Source** — the log line "Loaded … mean … MeV" must match the spectrum (3.89 MeV for the placeholder); replace the placeholder by a documented spectrum before any quantitative use.
-4.  **Entries** — 95–115 per detector per $10^{5}$ neutrons, as predicted by the ray tracing in "Why the He-3 volumes recorded zero energy".
-5.  **Phase space** — `check_phase_space.py` must report 0 invalid rows (outer surface, outward direction, contiguous events, meta data); Stage B must agree with the single-stage run.
-6.  **Statistics** — repeat with two seeds and with $4\times$ the histories; errors must fall as $1/\sqrt{N}$.
-
-**Listing —** `prod/geant4_ambe/CMakeLists.txt`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/CMakeLists.txt}}
-
-**Listing —** `prod/geant4_ambe/macros/run.mac`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/macros/run.mac}}
-
-**Listing —** `prod/geant4_ambe/macros/stageA.mac`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/macros/stageA.mac}}
-
-**Listing —** `prod/geant4_ambe/macros/stageB.mac`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/macros/stageB.mac}}
-
-**Listing —** `prod/geant4_ambe/macros/he3_capture_test.mac`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/macros/he3_capture_test.mac}}
-
-**Listing —** `prod/geant4_ambe/data/ambe_spectrum.csv`
-
-{{CODE:text:../lecture_codes/code/prod/geant4_ambe/data/ambe_spectrum.csv}}
+`run_simulation.py` used to overwrite the hand-written `macros/run.mac`. It now writes its own macro into `build/`, keeps the Geant4 log, records the seed and uses the Python interpreter it was started with. `analyze_results.py` checks that the CSV files have the expected columns and gives every result per source neutron with its statistical error: $\sqrt{n}/N$ for counts and the standard error of the mean for deposited energy.
 
 **Listing —** `prod/geant4_ambe/python/run_simulation.py`
 
@@ -195,28 +92,56 @@ The validation sequence, in order:
 
 {{CODE:python:../lecture_codes/code/prod/geant4_ambe/python/analyze_results.py}}
 
-**Listing —** `prod/geant4_ambe/python/check_phase_space.py`
+## Build, macros and data
 
-{{CODE:python:../lecture_codes/code/prod/geant4_ambe/python/check_phase_space.py}}
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
+python3 python/run_simulation.py --mode he3test --events 10000     # capture test first
+python3 python/run_simulation.py --mode full    --events 100000    # then the full model
+```
 
-# Limitations and Next Steps
+Run everything from the project folder, because the spectrum file is read with a relative path.
 
-## What the results can and cannot claim
+**Listing —** `prod/geant4_ambe/CMakeLists.txt`
 
--   **Entries are not counts.** A boundary entry is a geometric event; the unique-track tally removes re-entries but is still not a detector pulse.
--   **Energy deposition is not dose**, and in the NaI volume it is not a pulse-height spectrum: scintillation, light collection, photodetector and electronics are not modelled. Call it "bulk energy deposition".
--   **The source is a placeholder.** Use the ISO 8529-1 Am–Be spectrum or, better, a source-specific at-birth spectrum; the spectrum measured outside a capsule is not the spectrum at birth inside it.
--   **No source photons.** The 4.44 MeV ¹²C\* photon (correlated with the neutron emission) and the 59.5 keV Am-241 line must be added from source-specific yields before the NaI response is compared with a measurement.
--   **No room.** Floor, walls, holder and table return scattered, partly thermalised neutrons; in a real laboratory they — not the direct beam — often dominate the response of a moderated He-3 counter.
+{{CODE:text:../lecture_codes/code/prod/geant4_ambe/CMakeLists.txt}}
+
+**Listing —** `prod/geant4_ambe/macros/run.mac`
+
+{{CODE:text:../lecture_codes/code/prod/geant4_ambe/macros/run.mac}}
+
+**Listing —** `prod/geant4_ambe/macros/he3_capture_test.mac`
+
+{{CODE:text:../lecture_codes/code/prod/geant4_ambe/macros/he3_capture_test.mac}}
+
+**Listing —** `prod/geant4_ambe/data/ambe_spectrum.csv`
+
+{{CODE:text:../lecture_codes/code/prod/geant4_ambe/data/ambe_spectrum.csv}}
+
+# Before Using the Results
+
+## Checks, in order
+
+1.  **Capture test.** About 52 % of the thermal neutrons should be captured in N_D1, each depositing up to 0.764 MeV, with steps in the spectrum near 0.191 and 0.573 MeV.
+2.  **Geometry.** Every placement has the overlap check switched on. Read the warnings in the log and look at a picture of the geometry once.
+3.  **Source.** The line "Loaded … mean … MeV" in the log must match the spectrum file (3.89 MeV for the placeholder). Replace the placeholder with a documented spectrum before using any number quantitatively.
+4.  **Entries.** Expect 95 to 115 per detector for 100,000 neutrons, as the ray tracing predicts.
+5.  **Statistics.** Repeat the run with two seeds and with four times the histories. The errors should fall as $1/\sqrt{N}$.
+
+## What the model can and cannot tell you
+
+-   An entry is not a count in a detector. The distinct-track tally removes re-entries, but it is still not a pulse.
+-   Deposited energy is not dose. In the NaI crystals it is also not a pulse-height spectrum, because light production, light collection and electronics are not modelled.
+-   The source is a placeholder. Use the ISO 8529-1 spectrum or, better, one measured or calculated for the actual source. The spectrum measured outside a capsule is not the spectrum at birth inside it.
+-   There are no source gammas. The 4.44 MeV gamma and the 59.5 keV line need source-specific yields before the NaI results can be compared with a measurement.
+-   There is no room. Walls, floor and supports send back slowed-down neutrons, and in a real laboratory these often dominate the count of a moderated He-3 counter.
 
 ## Exercises
 
-**C.1** Using the ray-tracing program, compute the number of entries per $10^{5}$ neutrons for a detector at 30 cm. Check the $1/d^{2}$ law and explain any deviation.
+**C1.1** Use the ray-tracing program to find the number of entries per $10^{5}$ neutrons for a detector at 30 cm. Check the $1/d^{2}$ law and explain any difference.
 
-**C.2** Replace the 5 b bound by 10 b. How many He-3 interactions do you now expect in 306 entries, and does the conclusion change?
+**C1.2** Replace the 5 b limit by 10 b. How many He-3 interactions would you now expect in 306 entries, and does the conclusion change?
 
-**C.3** Show that the thermal capture probability along a diameter is $1 - e^{- 2r\Sigma}$ and that the mean over the chords of an isotropic beam is lower. Compute both for $r = 0.7$ cm.
+**C1.3** Show that the thermal capture probability along a diameter is $1 - e^{- 2r\Sigma}$, and that the average over all paths through the tube is lower. Work out both for $r = 0.7$ cm.
 
-**C.4** In the SCALE input, replace the air sphere at 100 cm by one at 300 cm. How many of the $10^{8}$ MAVRIC histories reach it, and when does CADIS become necessary?
-
-**C.5** Why must Stage B tallies be divided by the number of Stage A histories and not by the number of Stage B events? Give a two-line example in which the two normalisations differ by a factor 1000.
+**C1.4** Add a 3 cm polyethylene sleeve around N_D1 and estimate, using the thermal capture probability, roughly how much the capture rate should rise.

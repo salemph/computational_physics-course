@@ -1,4 +1,4 @@
-# Single-stage run (mode full): source + capsule + detectors.
+# Full model (mode full): source, capsule and detectors.
 #   ./build/neutron_capsule macros/run.mac --mode full
 # The run manager is initialised in main(); do not add /run/initialize here.
 /control/verbose 1

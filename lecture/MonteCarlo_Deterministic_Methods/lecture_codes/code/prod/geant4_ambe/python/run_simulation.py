@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
 """Configure, build and run the Am-Be lead-capsule Geant4 application, then analyse it.
 
+    python3 python/run_simulation.py --mode he3test --events 10000      # capture test first
     python3 python/run_simulation.py --mode full    --events 100000 --seed 1234567
-    python3 python/run_simulation.py --mode staged  --events 100000 --seed 1234567
-    python3 python/run_simulation.py --mode he3test --events 10000
-
---mode staged runs Stage A (source + capsule -> phase space), checks the phase-space
-file, writes the Stage B macro with /run/beamOn = events_with_records, runs Stage B and
-analyses it normalised per Stage A source history.
 
 Corrections with respect to the first version: the generated macro is written to
 build/ (the hand-written macros/run.mac is no longer overwritten), the Python that
@@ -51,14 +46,14 @@ def macro(path, seed, events):
     return path
 
 
-def geant4_run(mode, mac, extra, results):
+def geant4_run(mode, mac, results):
     log = results / "geant4.log"
-    run([EXE, mac, "--mode", mode, "--output", results, *extra], log)
+    run([EXE, mac, "--mode", mode, "--output", results], log)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["full", "staged", "he3test"], default="full")
+    ap.add_argument("--mode", choices=["full", "he3test"], default="full")
     ap.add_argument("--events", type=int, default=100_000)
     ap.add_argument("--seed", type=int, default=1234567)
     ap.add_argument("--no-build", action="store_true")
@@ -80,25 +75,10 @@ def main():
     analyze = [sys.executable, ROOT / "python" / "analyze_results.py"]
     config = {"mode": args.mode, "events": args.events, "seed": args.seed}
 
-    if args.mode in ("full", "he3test"):
-        results = ROOT / "results" / args.mode
-        mac = macro(BUILD / f"{args.mode}.mac", args.seed, args.events)
-        geant4_run(args.mode, mac, [], results)
-        run([*analyze, "--results", results, "--source-histories", args.events])
-    else:
-        resA, resB = ROOT / "results" / "stageA", ROOT / "results" / "stageB"
-        ps = resA / "phase_space.csv"
-        geant4_run("stageA", macro(BUILD / "stageA.mac", args.seed, args.events),
-                   ["--phase-space", ps], resA)
-        run([sys.executable, ROOT / "python" / "check_phase_space.py", ps])
-        meta = json.loads(Path(str(ps) + ".meta.json").read_text())
-        n_b = int(meta["events_with_records"])
-        if n_b < 1:
-            raise SystemExit("Stage A wrote no phase-space records.")
-        geant4_run("stageB", macro(BUILD / "stageB.mac", args.seed + 2, n_b),
-                   ["--phase-space", ps], resB)
-        run([*analyze, "--results", resB, "--source-histories", meta["source_histories"]])
-        results = resB
+    results = ROOT / "results" / args.mode
+    mac = macro(BUILD / f"{args.mode}.mac", args.seed, args.events)
+    geant4_run(args.mode, mac, results)
+    run([*analyze, "--results", results, "--source-histories", args.events])
     (results / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
 
 

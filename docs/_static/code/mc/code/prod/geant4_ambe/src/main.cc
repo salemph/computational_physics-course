@@ -1,17 +1,12 @@
 // main.cc -- Am-Be neutron source in a lead capsule, three He-3 and three
 // NaI(Tl)-equivalent detectors (Geant4 11.x, QGSP_BIC_HP, sequential run manager).
 //
-// One executable, four modes (command-line option --mode):
-//   full     source + capsule + detectors in one run (the original application);
-//   stageA   source + capsule only; particles leaving the OUTER capsule surface are
-//            written to a phase-space file and killed       (KENO-VI/MT2MSM analogue);
-//   stageB   detectors only; the phase-space file is replayed as primaries
-//            (MAVRIC analogue);
+// Two modes (command-line option --mode):
+//   full     source + capsule + detectors (the original application);
 //   he3test  detectors only; a 0.0253 eV neutron pencil beam aimed at the centre of
 //            N_D1: the controlled He-3 capture test asked for by the review.
 //
-// Usage:  neutron_capsule [macro] [--mode full|stageA|stageB|he3test]
-//                         [--phase-space FILE] [--spectrum FILE] [--output DIR]
+// Usage:  neutron_capsule [macro] [--mode full|he3test] [--spectrum FILE] [--output DIR]
 //
 // Corrections with respect to the supplied main.cc (see the course page for details):
 //  1. Spectrum reader: the file starts with four '#' comment lines and then a header;
@@ -29,8 +24,8 @@
 //     he3_captures.csv), and energy deposition split into heavy charged particles
 //     (p, t, ions), e-/e+ and other.  Crossing energy is now the post-step (entry)
 //     energy and the crossing record carries the track ID.
-//  5. Stage A/B phase-space workflow and the He-3 test are built into the same
-//     geometry, so volume names and dimensions cannot drift apart.
+//  5. The He-3 capture test is built into the same geometry code, so volume names and
+//     dimensions cannot drift apart.
 //  6. run_metadata.json records mode, events, Geant4 version, physics list and inputs.
 //
 // Physics note (why the He-3 volumes of the 100 000-event run showed 0 MeV):
@@ -74,9 +69,6 @@
 #include "G4ios.hh"
 #include "Randomize.hh"
 
-#include "PhaseSpacePrimaryGenerator.hh"
-#include "PhaseSpaceWriter.hh"
-
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -98,13 +90,11 @@ struct Config {
     std::string mode = "full";
     std::string macro = "macros/run.mac";
     std::string spectrum = "data/ambe_spectrum.csv";
-    std::string phaseSpace = "results/stageA/phase_space.csv";
     std::string output;            // default: results/<mode>
 };
 static Config gCfg;
 
-static bool HasCapsule() { return gCfg.mode == "full" || gCfg.mode == "stageA"; }
-static bool HasDetectors() { return gCfg.mode != "stageA"; }
+static bool HasCapsule() { return gCfg.mode == "full"; }
 
 // Capsule dimensions (lead shell with closed end caps).
 static const G4double kCavityR = 2.5 * cm, kCavityH = 5.0 * cm;
@@ -147,7 +137,6 @@ public:
 
     static void Open() {
         fs::create_directories(gCfg.output);
-        if (!HasDetectors()) return;
         events.open(gCfg.output + "/detector_events.csv");
         crossings.open(gCfg.output + "/detector_crossings.csv");
         captures.open(gCfg.output + "/he3_captures.csv");
@@ -210,7 +199,7 @@ public:
                               kCapsulePV, worldLV, false, 0, true);
         }
 
-        if (HasDetectors()) {
+        {
             auto* nLV = new G4LogicalVolume(new G4Tubs("He3DetectorSolid", 0.0, kDetR, kDetHalfZ,
                                                        0.0, twopi), he3Gas, "He3DetectorLV");
             auto* gLV = new G4LogicalVolume(new G4Tubs("NaIDetectorSolid", 0.0, kDetR, kDetHalfZ,
@@ -411,13 +400,9 @@ private:
 
 class SteppingAction final : public G4UserSteppingAction {
 public:
-    SteppingAction(EventAction* ev, PhaseSpaceWriter* writer) : ev_(ev), writer_(writer) {}
+    explicit SteppingAction(EventAction* ev) : ev_(ev) {}
 
     void UserSteppingAction(const G4Step* step) override {
-        if (writer_) {                       // Stage A: record and kill at the capsule surface
-            writer_->RecordBoundaryCrossing(step);
-            return;
-        }
         const auto* pre = step->GetPreStepPoint();
         const auto* post = step->GetPostStepPoint();
         const auto* track = step->GetTrack();
@@ -461,60 +446,39 @@ public:
 
 private:
     EventAction* ev_;
-    PhaseSpaceWriter* writer_;
 };
 
 class RunAction final : public G4UserRunAction {
 public:
-    explicit RunAction(PhaseSpaceWriter* writer) : writer_(writer) {}
-
-    void BeginOfRunAction(const G4Run*) override {
-        OutputManager::Open();
-        if (writer_) writer_->Open();
-    }
+    void BeginOfRunAction(const G4Run*) override { OutputManager::Open(); }
 
     void EndOfRunAction(const G4Run* run) override {
         OutputManager::Close();
         const int n = run->GetNumberOfEvent();
-        if (writer_) {
-            writer_->Close(n);
-            G4cout << "Stage A: " << writer_->Records() << " phase-space records from " << n
-                   << " source histories -> " << gCfg.phaseSpace << G4endl;
-        }
         std::ofstream meta(gCfg.output + "/run_metadata.json");
         meta << "{\n  \"mode\": \"" << gCfg.mode << "\",\n  \"events\": " << n
              << ",\n  \"geant4\": \"" << G4Version << "\",\n  \"physics_list\": \"QGSP_BIC_HP\",\n"
-             << "  \"macro\": \"" << gCfg.macro << "\",\n  \"spectrum\": \"" << gCfg.spectrum << "\",\n"
-             << "  \"phase_space\": \"" << gCfg.phaseSpace << "\"\n}\n";
+             << "  \"macro\": \"" << gCfg.macro << "\",\n  \"spectrum\": \"" << gCfg.spectrum << "\"\n}\n";
         G4cout << "Output written to " << gCfg.output << "/" << G4endl;
     }
-
-private:
-    PhaseSpaceWriter* writer_;
 };
 
 class ActionInitialization final : public G4VUserActionInitialization {
 public:
     void Build() const override {
-        PhaseSpaceWriter* writer = nullptr;
-        if (gCfg.mode == "stageA")
-            writer = new PhaseSpaceWriter(gCfg.phaseSpace, kCapsulePV, kOuterR, kOuterH, true);
-
-        if (gCfg.mode == "stageB") SetUserAction(new PhaseSpacePrimaryGenerator(gCfg.phaseSpace));
-        else if (gCfg.mode == "he3test") SetUserAction(new ThermalBeam);
+        if (gCfg.mode == "he3test") SetUserAction(new ThermalBeam);
         else SetUserAction(new AmBeSource);
 
         auto* ev = new EventAction;
-        SetUserAction(new RunAction(writer));   // the writer lives as long as the run manager
+        SetUserAction(new RunAction);
         SetUserAction(ev);
-        SetUserAction(new SteppingAction(ev, writer));
+        SetUserAction(new SteppingAction(ev));
     }
 };
 
 // ------------------------------------------------------------------ main
 static void Usage() {
-    std::cerr << "usage: neutron_capsule [macro] [--mode full|stageA|stageB|he3test]\n"
-                 "                       [--phase-space FILE] [--spectrum FILE] [--output DIR]\n";
+    std::cerr << "usage: neutron_capsule [macro] [--mode full|he3test] [--spectrum FILE] [--output DIR]\n";
 }
 
 int main(int argc, char** argv) {
@@ -526,21 +490,17 @@ int main(int argc, char** argv) {
                 return std::string(argv[++i]);
             };
             if (a == "--mode") gCfg.mode = value("--mode");
-            else if (a == "--phase-space") gCfg.phaseSpace = value("--phase-space");
             else if (a == "--spectrum") gCfg.spectrum = value("--spectrum");
             else if (a == "--output") gCfg.output = value("--output");
             else if (a == "-h" || a == "--help") { Usage(); return 0; }
             else if (!a.empty() && a[0] == '-') { Usage(); return 2; }
             else gCfg.macro = a;
         }
-        if (gCfg.mode != "full" && gCfg.mode != "stageA" && gCfg.mode != "stageB" && gCfg.mode != "he3test") {
+        if (gCfg.mode != "full" && gCfg.mode != "he3test") {
             Usage();
             return 2;
         }
         if (gCfg.output.empty()) gCfg.output = "results/" + gCfg.mode;
-        if (gCfg.mode == "stageA")
-            fs::create_directories(fs::path(gCfg.phaseSpace).parent_path().empty()
-                                       ? fs::path(".") : fs::path(gCfg.phaseSpace).parent_path());
 
         auto runManager = std::make_unique<G4RunManager>();
         runManager->SetUserInitialization(new DetectorConstruction);

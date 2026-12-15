@@ -7,12 +7,7 @@ project(AmBeLeadCapsule LANGUAGES CXX)
 
 find_package(Geant4 11.0 REQUIRED)   # QGSP_BIC_HP needs the G4NDL data set at run time
 
-add_executable(neutron_capsule
-    src/main.cc
-    src/PhaseSpaceWriter.cc
-    src/PhaseSpacePrimaryGenerator.cc
-)
-target_include_directories(neutron_capsule PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+add_executable(neutron_capsule src/main.cc)
 target_compile_features(neutron_capsule PRIVATE cxx_std_17)
 # Geant4's own compile definitions and include paths come with the imported targets.
 target_include_directories(neutron_capsule PRIVATE ${Geant4_INCLUDE_DIRS})
