@@ -1,0 +1,49 @@
+# IMPORTANT: pedagogical placeholder only; NOT an ISO 8529 spectrum.
+# Replace with a source-specific, documented Am-Be neutron emission spectrum.
+# Columns: energy_MeV,relative_weight
+# Each row is a bin CENTRE (bin width 0.25 MeV); main.cc samples uniformly inside the bin.
+# For software bring-up only, not metrology.
+energy_MeV,relative_weight
+0.25,0.030
+0.50,0.040
+0.75,0.050
+1.00,0.060
+1.25,0.070
+1.50,0.080
+1.75,0.090
+2.00,0.100
+2.25,0.110
+2.50,0.120
+2.75,0.130
+3.00,0.140
+3.25,0.150
+3.50,0.155
+3.75,0.150
+4.00,0.145
+4.25,0.140
+4.50,0.135
+4.75,0.125
+5.00,0.115
+5.25,0.105
+5.50,0.095
+5.75,0.085
+6.00,0.075
+6.25,0.065
+6.50,0.055
+6.75,0.045
+7.00,0.038
+7.25,0.032
+7.50,0.026
+7.75,0.021
+8.00,0.017
+8.25,0.013
+8.50,0.010
+8.75,0.008
+9.00,0.006
+9.25,0.004
+9.50,0.003
+9.75,0.002
+10.00,0.001
+10.25,0.0007
+10.50,0.0004
+10.75,0.0002
